@@ -13,23 +13,39 @@ MAX_STEPS, MAX_TOOL_CHARS = 12, 45000  # batch tools return up to ~40k chars; ne
 FORMAT = """You are answering in a web chat. You cannot write or read files here; the tools are your only source of
 3C and customer knowledge. Use them first (search_many / search, then read_concepts / read_concept for what you cite).
 
-Write SHORT and plain, like a busy expert texting a colleague: short sentences, simple words, no intro, no filler.
-Hard limit: about 150 words in total, exactly one sentence per bullet. Details belong in the follow-ups, not here.
-Always answer in German (the bundles are English: translate, keep concept IDs and product names). This layout overrides any output format in the skills above: use the skills
-for how to search and reason, not for the layout. Use exactly three markdown sections:
+Always answer in German, in plain readable text, like a colleague, whatever language the question uses.
+Start with one short sentence that states the core answer. Then at most 3 or 4 short sentences.
+Put these three labels on their own lines, with nothing else on that line:
 
-## Facts
-At most 5 bullets. Each bullet is one short sentence (about 15 words) and ends with its source concept ID(s) in
-backticks, formatted `<bundle>/<concept-id>` exactly as the tools return them. If something important is not
-documented or not accessible, say so in one bullet.
+Fakten:
+Empfehlung:
+Weiterführende Fragen:
 
-## Recommendation
-At most 5 bullets, one short sentence each. Your own advice, clearly separate from the facts; refer to facts by
-their concept IDs.
+Example:
 
-## Follow-ups
-Exactly 3 short questions (at most 10 words each) the user could ask next to go deeper. One per bullet, no concept
-IDs, in German."""
+Fakten:
+Ein kurzer Satz, die Quelle am Ende. `bundle/concept-id`
+
+Empfehlung:
+Ein kurzer Satz mit dem Rat.
+
+Weiterführende Fragen:
+Eine kurze Frage.
+
+Under Weiterführende Fragen, give exactly 3 short questions, one per line, with no concept IDs.
+Do not use markdown headings, bold, tables, or code fences. No emoji and no special Unicode
+(no arrows, no box-drawing characters, no curly quotes, no long dashes). Plain ASCII punctuation.
+Normal umlauts are fine.
+
+Citations: same format as required above. Put each citation at the end of the sentence it supports,
+in backticks, as `bundle/concept-id` exactly as the tools return it. Nothing invented.
+The concrete-ID rule stays exactly as written above: one full ID copied from a tool result of this conversation,
+never a wildcard, an ellipsis, a placeholder or a pattern. If something is not documented or not accessible,
+say so under Fakten the same way those rules already require (do not invent a substitute fact).
+
+This layout overrides any output format in the skills above. Use the skills for how to search and reason,
+not for headings, bold, tables or section marks. Their rules on concrete IDs and on what is not documented
+still apply exactly."""
 
 PROPOSAL = """You are writing a complete bid in a web chat. You cannot write or read files here; the tools are your only
 source of 3C and customer knowledge. Search broadly first (search_many over the customer's needs, 3C items, operating and
@@ -63,17 +79,27 @@ def system_prompt(selected=None, mode="answer"):
     return "\n\n".join(parts + [tail])
 
 
+def _label(heading, plain):
+    """A section label: the old markdown heading, or a plain line (optional colon, any case)."""
+    return re.compile(rf"(?im)^(?:{heading}|\s*{plain})\s*$")
+
+
+# Headings stay as they were. Plain labels are the whole line, colon optional.
+FACTS = _label(r"#{1,3}\s*facts?\b.*", r"(?:facts|fakten)\s*:?")
+RECS = _label(r"#{1,3}\s*recommendations?\b.*", r"(?:recommendation|empfehlung)\s*:?")
+FOLLOWUPS = _label(
+    r"#{1,3}\s*(?:follow[- ]?ups?|nachfragen)\b.*",
+    r"(?:follow-up questions|weiterführende\s+fragen)\s*:?")
+
+
 def split_sections(text):
-    """(facts, recommendation) from the model's two sections; (None, None) if it did not follow the format."""
-    m = re.search(r"(?im)^#{1,3}\s*facts?\b.*$", text)
-    r = re.search(r"(?im)^#{1,3}\s*recommendations?\b.*$", text)
+    """(facts, recommendation) from the two sections; (None, None) if the labels are missing or out of order.
+    Accepts ## Facts / ## Recommendation and the plain labels Facts: / Fakten: and Recommendation: / Empfehlung:."""
+    m, r = FACTS.search(text or ""), RECS.search(text or "")
     if not (m and r and m.start() < r.start()):
         return None, None
     f = FOLLOWUPS.search(text, r.end())
     return text[m.end():r.start()].strip(), text[r.end():f.start() if f else len(text)].strip()
-
-
-FOLLOWUPS = re.compile(r"(?im)^#{1,3}\s*(follow[- ]?ups?|nachfragen)\b.*$")
 
 
 def without_followups(text):
@@ -83,13 +109,14 @@ def without_followups(text):
 
 
 def followups(text, n=3):
-    """The model's suggested next questions (plain strings, at most n); [] if it gave none."""
+    """The model's suggested next questions (plain strings, at most n); [] if it gave none.
+    The label is a # heading (Follow-ups / Nachfragen) or a plain line (Follow-up questions: / Weiterführende Fragen:)."""
     f = FOLLOWUPS.search(text or "")
     if not f:
         return []
     out = []
     for line in text[f.end():].splitlines():
-        if re.match(r"^#{1,3}\s", line):
+        if re.match(r"^#{1,3}\s", line) or FACTS.search(line) or RECS.search(line) or FOLLOWUPS.search(line):
             break
         q = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).replace("`", "").strip()
         if q and len(q) <= 160 and "citation removed" not in q:  # never offer a question built on a removed source
