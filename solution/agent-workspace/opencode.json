@@ -6,12 +6,21 @@
       "url": "http://127.0.0.1:8000/mcp",
       "enabled": true,
       "oauth": false,
-      "headers": { "Authorization": "Bearer {env:THREEC_TOKEN}" }
+      "headers": {
+        "Authorization": "Bearer {env:THREEC_TOKEN}"
+      }
     }
   },
   "permission": {
-    "read": { "*": "deny", "rfp/*": "allow", "output/*": "allow" },
-    "edit": { "*": "deny", "output/*": "allow" },
+    "read": {
+      "*": "deny",
+      "rfp/*": "allow",
+      "output/*": "allow"
+    },
+    "edit": {
+      "*": "deny",
+      "output/*": "allow"
+    },
     "glob": "deny",
     "grep": "deny",
     "list": "deny",
@@ -20,6 +29,10 @@
     "external_directory": "deny",
     "webfetch": "deny",
     "websearch": "deny",
-    "skill": "allow"
+    "skill": {
+      "*": "deny",
+      "bid-strategy": "allow",
+      "rfp-proposal": "allow"
+    }
   }
 }

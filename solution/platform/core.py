@@ -4,7 +4,7 @@ Everything the agent can see goes through `Platform.check()`. MCP and UI code li
 CLI:  python core.py add <bundle-id> <path> --team <owner-team> --title "..." --description "..."
       python core.py list
 """
-import argparse, datetime as dt, fnmatch, json, posixpath, re, sqlite3, threading
+import argparse, datetime as dt, fnmatch, json, posixpath, re, secrets, sqlite3, threading
 from pathlib import Path
 
 import yaml
@@ -14,6 +14,11 @@ STATE = HERE / "state"
 RESERVED = {"index.md", "log.md"}
 LEVELS = ["public", "internal", "confidential"]
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
+
+
+def fts_text(s: str) -> str:
+    """Text as the index sees it: split digit->letter joins so 'S/4HANA' also matches 'HANA' (index + query alike)."""
+    return re.sub(r"(\d)([^\W\d_])", r"\1 \2", s)
 
 
 def parse_md(path: Path):
@@ -32,6 +37,7 @@ class Platform:
         STATE.mkdir(exist_ok=True)
         self.sel_path = STATE / "selection.json"
         self.log_path = STATE / "access-log.jsonl"
+        self.sess_path = STATE / "sessions.json"
         self.reload()
 
     # ---------- loading ----------
@@ -64,7 +70,8 @@ class Platform:
                     self.aliases[f"{b['id']}/{a}"] = key
                     self.aliases[f"{b['id']}/{posixpath.dirname(cid)}/{a}".replace("//", "/")] = key
                 tags = " ".join(map(str, meta.get("tags") or []))
-                db.execute("insert into fts values (?,?,?,?,?)", (key, c["title"], c["description"], tags, body))
+                db.execute("insert into fts values (?,?,?,?,?)",
+                           (key, *map(fts_text, (c["title"], c["description"], tags, body))))
         for c in self.concepts.values():
             c["links"] = self._links(c)
         self.backlinks = {}
@@ -161,6 +168,18 @@ class Platform:
             self.sel_path.write_text(json.dumps(data, indent=1))
         return data[pid]
 
+    # ---------- sessions (server-side per persona; independent of what the MCP client sends) ----------
+    def session(self, pid):
+        data = json.loads(self.sess_path.read_text()) if self.sess_path.exists() else {}
+        return data.get(pid) or self.new_session(pid)
+
+    def new_session(self, pid):
+        with self.lock:
+            data = json.loads(self.sess_path.read_text()) if self.sess_path.exists() else {}
+            data[pid] = f"{pid}-{dt.datetime.now():%H%M%S}-{secrets.token_hex(2)}"
+            self.sess_path.write_text(json.dumps(data, indent=1))
+        return data[pid]
+
     # ---------- access log ----------
     def log(self, pid, session, tool, key, ok, reason):
         e = dict(ts=dt.datetime.now().isoformat(timespec="seconds"), persona=pid, session=session,
@@ -168,21 +187,24 @@ class Platform:
         with self.lock, self.log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(e) + "\n")
 
-    def read_log(self, pid=None):
+    def read_log(self, pid=None, session=None):
         if not self.log_path.exists():
             return []
         rows = [json.loads(l) for l in self.log_path.read_text(encoding="utf-8").splitlines() if l]
-        return [r for r in rows if pid is None or r["persona"] == pid]
+        return [r for r in rows if (pid is None or r["persona"] == pid) and (session is None or r["session"] == session)]
 
     # ---------- search ----------
     def search(self, query, limit=10):
         """Ranked keys: exact phrase hits first, then all-terms, then any-term; bm25 within each tier
-        (title x10, description x5, tags x3, body x1)."""
+        (title x10, description x5, tags x3, body x1). 'cut-over' also matches 'cutover' in the any-term tier."""
+        query = fts_text(query)
         terms = re.findall(r"\w+", query.lower())
         if not terms:
             return []
+        joined = [w.replace("-", "") for w in re.findall(r"\w+(?:-\w+)+", query.lower())]
         tiers = [" ".join(f'"{p}"' for p in re.findall(r'"([^"]+)"', query.replace("'", " ")))] if '"' in query else []
-        tiers += ['"' + " ".join(terms) + '"', " ".join(f'"{t}"' for t in terms), " OR ".join(f'"{t}"' for t in terms)]
+        tiers += ['"' + " ".join(terms) + '"', " ".join(f'"{t}"' for t in terms),
+                  " OR ".join(f'"{t}"' for t in terms + joined)]
         seen, out = set(), []
         for q in [t for t in tiers if t.strip()]:
             for (key,) in self.db.execute("select key from fts where fts match ? order by bm25(fts, 0, 10, 5, 3, 1)", (q,)):

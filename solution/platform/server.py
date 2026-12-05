@@ -19,7 +19,7 @@ DENIED = "Not found, or not accessible with your access rights."
 mcp = MCPServer("3c-knowledge", instructions=(
     "3C Knowledge Exchange: the only source of 3C company knowledge. Rules: "
     "1) Use only these tools for 3C/customer knowledge. 2) Cite every fact with its concept ID in backticks, "
-    "e.g. `portfolio/sap/items/rise-path`. 3) If something is not found or not accessible, say so plainly; "
+    "formatted `<bundle>/<concept-id>`. 3) If something is not found or not accessible, say so plainly; "
     "never guess, never speculate about withheld content. 4) Only selected bundles are usable; use "
     "find_bundles/select_bundles when the user needs another one."))
 
@@ -30,7 +30,7 @@ def who(ctx: Context):
     pid, _ = P.persona(token)
     if not pid:
         raise ValueError("Not connected: no valid 3C token. Open the 3C Knowledge Exchange and click 'Connect agent'.")
-    return pid, h.get("mcp-session-id", "-")
+    return pid, P.session(pid)
 
 
 def _fmt_bundle(i, selected):
@@ -63,7 +63,7 @@ def suggest(pid, topic, n=5):
     for rank, key in enumerate(P.search(topic)[:80]):
         if P.check(pid, key)[0]:  # policy only, ignores selection
             b = P.concepts[key]["bundle"]
-            scores[b] = scores.get(b, 0) + 1 / (rank + 1)
+            scores[b] = max(scores.get(b, 0), 1 / (rank + 1))  # best hit per bundle: big bundles don't win by mass
             why.setdefault(b, []).append(P.concepts[key]["title"])
     return sorted(scores, key=scores.get, reverse=True)[:n], why
 
@@ -76,7 +76,8 @@ def find_bundles(topic: str, ctx: Context) -> str:
     if not best:
         return "No bundle matches this topic."
     sel = P.selection(pid)
-    return "\n".join(_fmt_bundle(P.bundle_info(pid, b), sel) + "\n  matches: " + "; ".join(why[b][:3]) for b in best)
+    # only counts, no concept titles: the agent must not see content of bundles that are not selected
+    return "\n".join(_fmt_bundle(P.bundle_info(pid, b), sel) + f"\n  {len(why[b])} matching concepts" for b in best)
 
 
 @mcp.tool()
@@ -96,7 +97,7 @@ def select_bundles(bundle_ids: list[str], ctx: Context, mode: str = "set") -> st
 @mcp.tool()
 def search(query: str, ctx: Context, bundle: str = "", limit: int = 10) -> str:
     """Full-text search over concept bodies, titles, descriptions and tags in your selected bundles.
-    Supports words, multi-word queries and "exact phrases". Optional bundle filter, e.g. 'portfolio/sap'."""
+    Supports words, multi-word queries and "exact phrases". Optional bundle filter: a bundle ID from list_bundles."""
     pid, session = who(ctx)
     sel = P.selection(pid)
     if not sel:
@@ -119,7 +120,7 @@ def search(query: str, ctx: Context, bundle: str = "", limit: int = 10) -> str:
 
 @mcp.tool()
 def read_concept(concept_id: str, ctx: Context) -> str:
-    """Open a concept by ID: '<bundle>/<concept-path-without-.md>', e.g. 'portfolio/sap/items/rise-path'.
+    """Open a concept by ID: '<bundle>/<concept-path-without-.md>' as returned by search or browse.
     Returns metadata, body and its links (resolved to concept IDs)."""
     pid, session = who(ctx)
     key = P.resolve(concept_id)
@@ -153,7 +154,7 @@ def links(concept_id: str, ctx: Context) -> str:
 
 @mcp.tool()
 def browse(bundle: str, ctx: Context, folder: str = "") -> str:
-    """Table of contents of a selected bundle (optionally one folder, e.g. 'items'): the concepts you may see."""
+    """Table of contents of a selected bundle (optionally one folder of it): the concepts you may see."""
     pid, session = who(ctx)
     bundle, sel = bundle.strip("/"), P.selection(pid)
     if bundle not in sel:
@@ -220,7 +221,7 @@ async def home(req: Request) -> Response:
             f"<input type=hidden name=q value='{html.escape(q)}'>"
             f"<button name=on value='{0 if on else 1}' class='{'off' if on else ''}'>"
             f"{'Disconnect from my agent' if on else 'Connect to my agent'}</button></form></div></div>")
-    head = (f"<form><input type=text name=q value='{html.escape(q)}' placeholder='What do you need? e.g. SAP HANA migration cut-over'>"
+    head = (f"<form><input type=text name=q value='{html.escape(q)}' placeholder='What do you need? Describe a topic or paste a requirement'>"
             f" <button>Find bundles</button></form><p class=muted>Your agent currently uses: "
             f"<b>{html.escape(', '.join(sel) or 'nothing yet')}</b>. Changes apply to the agent's next answer.</p>")
     return page(pid, head + f"<h2>{'Suggested for: ' + html.escape(q) if q else 'All knowledge bundles'}</h2>"
@@ -250,7 +251,7 @@ async def select(req: Request) -> Response:
         cur = P.selection(pid)
         b = f.get("bundle")
         P.set_selection(pid, cur + [b] if f.get("on") == "1" else [x for x in cur if x != b])
-        P.log(pid, "ui", "select_bundles", ",".join(P.selection(pid)), True, "selection changed in UI")
+        P.log(pid, P.session(pid), "select_bundles", ",".join(P.selection(pid)), True, "selection changed in UI")
     return RedirectResponse("/?q=" + quote(f.get("q", "")), 303)
 
 
@@ -274,11 +275,16 @@ async def log_page(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:
         return RedirectResponse("/", 303)
-    rows = P.read_log(pid)[-300:][::-1]
-    tr = "".join(f"<tr><td>{r['ts']}</td><td>{html.escape(r['session'][:8])}</td><td>{r['tool']}</td>"
+    sess, everything = P.session(pid), req.query_params.get("all") == "1"
+    rows = P.read_log(pid, None if everything else sess)[-300:][::-1]
+    tr = "".join(f"<tr><td>{r['ts']}</td><td>{html.escape(r['session'])}</td><td>{r['tool']}</td>"
                  f"<td>{html.escape(str(r['concept']))}</td><td class={r['decision']}>{r['decision']}</td>"
                  f"<td>{html.escape(r['reason'])}</td></tr>" for r in rows)
-    return page(pid, f"<h2>Access log</h2><p><a class=btn href='/log.json'>Export JSON</a></p>"
+    head = (f"<h2>Access log - {'all sessions' if everything else 'session ' + html.escape(sess)}</h2>"
+            f"<form method=post action='/session/new'><a class=btn href='/log.json{'?all=1' if everything else ''}'>Export JSON</a> "
+            f"<a href='/log{'' if everything else '?all=1'}'>{'Current session only' if everything else 'Show all sessions'}</a> "
+            f"<button>Start new session</button></form><p></p>")
+    return page(pid, head +
                      f"<table><tr><th>Time</th><th>Session</th><th>Tool</th><th>Concept</th><th>Decision</th>"
                      f"<th>Reason</th></tr>{tr}</table>")
 
@@ -286,7 +292,16 @@ async def log_page(req: Request) -> Response:
 @mcp.custom_route("/log.json", methods=["GET"])
 async def log_json(req: Request) -> Response:
     pid = ui_pid(req)
-    return JSONResponse(P.read_log(pid) if pid else [], headers={"Content-Disposition": "attachment; filename=access-log.json"})
+    rows = P.read_log(pid, None if req.query_params.get("all") == "1" else P.session(pid)) if pid else []
+    return JSONResponse(rows, headers={"Content-Disposition": "attachment; filename=access-log.json"})
+
+
+@mcp.custom_route("/session/new", methods=["POST"])
+async def session_new(req: Request) -> Response:
+    pid = ui_pid(req)
+    if pid:
+        P.new_session(pid)  # agent and UI of this persona log into the new session from now on
+    return RedirectResponse("/log", 303)
 
 
 @mcp.custom_route("/admin/reload", methods=["POST"])

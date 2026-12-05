@@ -41,6 +41,12 @@ for viewer, own, other in [("teodoro", "account/alutech", conf_fs), ("delphine",
                           and f"{P.concepts[k]['bundle']}/{s.get('resource', '').strip('/')[:-3]}" in other]
             hit = [t for t in targets if t in other] + [i for i in hidden_ids if f"[^{i}]" in body or i in str(meta)]
             assert not hit, (viewer, k, hit)
+# search normalisation, built from the data (no fixed strings): '<digit><Word>' is found by 'Word',
+# and a hyphenated spelling of a long word finds the unhyphenated one
+key, word = next((k, w) for k, c in P.concepts.items() for w in re.findall(r"\d([A-Za-z]{4,})", c["body"]))
+assert key in P.search(word), (key, word)
+key, word = next((k, w) for k, c in P.concepts.items() for w in re.findall(r"\b[a-z]{10,}\b", c["body"]))
+assert key in P.search(f"{word[:5]}-{word[5:]}"), (key, word)
 print("part 1 ok:", len(P.concepts), "concepts,", len(conf_fs), "+", len(conf_at), "confidential checked")
 
 
@@ -71,6 +77,27 @@ async def main():
     assert not leaked, leaked[:5]
     out = await call("teodoro", "read_concept", concept_id=conf_fs[0])
     assert "not accessible" in out, out
+    # old paths (aliases) of confidential concepts are refused exactly like a path that does not exist
+    missing = await call("teodoro", "read_concept", concept_id="account/ferrostahl/no/such/concept")
+    alias_paths = [f"account/ferrostahl/{a}" for k in conf_fs for a in P.concepts[k]["meta"].get("aliases") or []
+                   if "/" in str(a)][:10]
+    assert alias_paths
+    for a in alias_paths:
+        assert await call("teodoro", "read_concept", concept_id=a) == missing, a
+    # L1: every agent call is logged under the persona's current server-side session; a new session starts clean
+    rows = P.read_log("teodoro", P.session("teodoro"))
+    assert rows and all(r["session"] == P.session("teodoro") for r in rows)
+    new = P.new_session("teodoro")
+    await call("teodoro", "whoami")
+    await call("teodoro", "search", query="customer")
+    assert P.read_log("teodoro", new), "new session not used"
+    # L4: find_bundles names bundles, never concept titles of bundles that are not selected
+    await call("teodoro", "select_bundles", bundle_ids=["account/alutech"])
+    unselected = [c["title"] for c in P.concepts.values() if c["bundle"] != "account/alutech" and len(c["title"]) > 25
+                  and not any(c["title"] in (b["title"] + b["description"]) for b in P.bundles.values())]
+    for topic in ["migration risks", "operations service levels", "pricing model"]:
+        out = await call("teodoro", "find_bundles", topic=topic)
+        assert not [t for t in unselected if t in out] and not re.search(r"`[a-z-]+/[a-z-]+/", out), out
     # selection limits the agent, and changes apply to the next call
     await call("delphine", "select_bundles", bundle_ids=["portfolio/cloud"])
     out = await call("delphine", "search", query="S/4HANA RISE")

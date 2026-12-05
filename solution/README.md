@@ -13,6 +13,7 @@ Check that nothing leaks (with the server running, in a second terminal): `..\.v
 npm i -g opencode-ai
 cd solution\agent-workspace
 $env:THREEC_TOKEN = "<your key from the 'Connect agent' page in the UI>"
+$env:OPENCODE_DISABLE_CLAUDE_CODE_SKILLS = 1; $env:OPENCODE_DISABLE_EXTERNAL_SKILLS = 1   # only the team's skills
 opencode            # then /connect -> OpenRouter -> paste the team key; /models -> choose a model
 ```
 After that, users pick bundles in the UI or by asking the agent. No restart needed.

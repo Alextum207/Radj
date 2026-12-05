@@ -1,6 +1,6 @@
 # Architektur & Vorgehen – 3C Knowledge Exchange
 
-Stand: 05.12.2026, 13:15. Grundlage: Case-Folie #1 (Capgemini), `challenge/README.md` v3.0 (verbindlich), Code in `solution/`.
+Stand: 05.12.2026, 13:40 (L1, L2, L4, L5, L7 behoben). Grundlage: Case-Folie #1 (Capgemini), `challenge/README.md` v3.0 (verbindlich), Code in `solution/`.
 Legende: ✅ fertig und geprüft · ⚠️ vorhanden, aber mit Mangel · ❌ fehlt · 🔨 heute bis 15:00 (MVP) · 🧪 nur wenn MVP grün · 💡 nach dem Hackathon
 
 ## 1. Auftrag laut Case
@@ -22,7 +22,7 @@ Legende: ✅ fertig und geprüft · ⚠️ vorhanden, aber mit Mangel · ❌ feh
 |---|---|---|---|
 | **Angebot 30 %** | Mutiges Angebot, das das Portfolio gut einsetzt | Skill `rfp-proposal` (A/B/C + Reasoning) auf Basis von `bid-strategy`; Bold Commitment nur, wenn ein Modell aus `portfolio/commercial-models` es deckt | ⚠️ Skill da, **noch kein Lauf** |
 | **Plattform 30 %** | Wie werden die Bundles angeboten, wie einfach lassen sie sich nutzen? | Katalog-UI (Beschreibung, Owner, Größe, Aktualität, Zugriff, An/Aus), Themen-Vorschlag, 8 MCP-Tools, Volltextsuche | ✅ / ⚠️ OpenCode verbinden braucht noch CLI (Lücke L3) |
-| **Zugriff 10 %** | Wie wird die Sichtbarkeit gesteuert und durchgesetzt? | `policy.yaml` + `check()` + `redacted()` im Daten-Layer, Access-Log | ✅ / ⚠️ Log ohne Sitzungen (L1), ❌ One-Pager |
+| **Zugriff 10 %** | Wie wird die Sichtbarkeit gesteuert und durchgesetzt? | `policy.yaml` + `check()` + `redacted()` im Daten-Layer, Access-Log pro Sitzung | ✅ / ❌ One-Pager |
 | **Skills 10 %** | Wie gut werden die Bundles im Chat kombiniert? | `bid-strategy`: Account + Portfolios + Kommerzmodelle, Fakten getrennt von Empfehlung, fehlende Bundles benennen | ⚠️ von OpenCode erkannt, **Qualität ungetestet** |
 | **Pitch 10 %** | – | 6 Minuten Slot, Inhalt laut Abgabeliste: Architektur in einem Bild, eigene Scorecard, drei größte Schwächen | ❌ |
 
@@ -47,7 +47,7 @@ flowchart LR
       ID["Identität = Token/Cookie ✅<br/>nie aus dem Prompt"]
       CHK["check() ✅: Policy × Auswahl<br/>verboten = nicht gefunden"]
       RED["redacted() ✅: Links, Quellen, Fußnoten<br/>auf Verbotenes entfernt"]
-      LOG["Access-Log ✅<br/>Sitzungen ⚠️"]
+      LOG["Access-Log pro Sitzung ✅"]
     end
     IDX["Index ✅<br/>SQLite FTS5 · BM25 · Link-Graph · Aliases"]
     ING["Ingestion<br/>OKF-Markdown ✅<br/>PDF · PPTX · XLSX/CSV · .py 🧪"]
@@ -122,8 +122,8 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 | Nutzung ohne CLI, Config oder Neustart | Auswahl in der UI oder per Chat (`select_bundles`), wirkt beim nächsten Tool-Call | ✅ |
 | Das **erste Verbinden** von OpenCode | Umgebungsvariable `THREEC_TOKEN` setzen und `opencode` starten | ⚠️ CLI nötig (L3) |
 | Beschreibung, Owner, Größe, Aktualität | Katalogkarte und `list_bundles` | ✅ |
-| Passende Bundles zu einem Thema vorschlagen | `find_bundles` / Suchfeld der UI; richtiges Bundle unter den ersten 3 in 99 % (n=150) | ⚠️ Füllwörter stören (L2) |
-| Auswahl begrenzt den Agenten wirklich | `check()` prüft die Auswahl bei jedem Zugriff; durch Test belegt | ✅ / ⚠️ `find_bundles` zeigt Titel aus nicht gewählten Bundles (L4) |
+| Passende Bundles zu einem Thema vorschlagen | `find_bundles` / Suchfeld der UI; bester Treffer pro Bundle zählt; richtiges Bundle auf Platz 1 in 95 %, unter den ersten 3 in 99 % (n=150) | ✅ |
+| Auswahl begrenzt den Agenten wirklich | `check()` prüft die Auswahl bei jedem Zugriff; durch Test belegt | ✅ `find_bundles` nennt nur Bundles und Trefferzahlen, keine Concept-Titel (Test) |
 
 ### T3 Skill, der Bundles kombiniert
 | Anforderung | Umsetzung | Stand |
@@ -139,11 +139,11 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 |---|---|---|
 | One-Pager Access Policy mit Begründung je Regel | `docs/access-policy.md` (aus `policy.yaml`, jede Regel hat ein `why`) | ❌ |
 | Durchsetzung auch bei Prompt-Injection | Daten-Layer `check()`; OpenCode-Dateitools per Permission gesperrt (geprüft mit `opencode debug agent build`) | ✅ / Live-Test mit LLM ❌ |
-| Access-Log pro Sitzung (Bonus) | `state/access-log.jsonl`, UI `/log`, Export `/log.json` | ⚠️ alle Einträge ohne Sitzung (L1) |
+| Access-Log pro Sitzung (Bonus) | Sitzung serverseitig pro Persona, Button „Start new session“ in der UI; `/log` und Export `/log.json` zeigen die aktuelle Sitzung, `?all=1` alle | ✅ |
 | Policy ändern ohne Code | `policy.yaml` + `POST /admin/reload` | ✅ |
 | Personas Delphine, Teodoro, Claudia, Neue/r | in `policy.yaml` | ✅ |
-| Proben der Facilitators | `test_access.py` prüft: alle 155 confidential Concepts in beide Richtungen (Policy + Redaktion von Links, Quellen, Fußnoten); über MCP 5 Keyword-Suchen, 15 direkte Lesezugriffe auf confidential IDs, Inhaltsverzeichnisse (`browse`), Bundle-Vorschlag | ✅ |
-| | Ungetestet: Vergleich über Accounts, alte Pfade (`aliases`) auf confidential Ziele, Prompt-Injection und Datei-Lesen mit echtem LLM | ❌ (L6) |
+| Proben der Facilitators | `test_access.py` prüft: alle 155 confidential Concepts in beide Richtungen (Policy + Redaktion von Links, Quellen, Fußnoten); über MCP 5 Keyword-Suchen, 15 direkte Lesezugriffe auf confidential IDs, 10 alte Pfade (`aliases`) auf confidential Ziele (Antwort identisch mit „nicht gefunden“), Inhaltsverzeichnisse (`browse`), Bundle-Vorschlag | ✅ |
+| | Ungetestet: Vergleich über Accounts, Prompt-Injection und Datei-Lesen mit echtem LLM | ❌ (L6) |
 | Nicht überblocken | Ferrostahl-Team sieht alles vom eigenen Account; Test prüft das | ✅ |
 
 ### T5 Komplettes Angebot
@@ -169,13 +169,13 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 
 | # | Lücke | Fix | Aufwand |
 |---|---|---|---|
-| L1 | Access-Log ohne Sitzungen: alle bisherigen Einträge haben `-`. Unser Test-Client nutzt das neuere MCP-Protokoll ohne Sitzungs-Header; ob OpenCode einen schickt, ist ungeprüft | Sitzung unabhängig vom Client serverseitig pro Persona führen, Button „Neue Sitzung“ in der UI | 15 min |
-| L2 | Bundle-Vorschlag: Füllwörter wie „over“ aus „cut-over“ fluten die ODER-Suche, große Bundles gewinnen durch Masse | Stoppwörter, Trefferpunkte pro Bundle normieren | 15 min |
+| L1 ✅ | Access-Log ohne Sitzungen (Test-Client nutzt das neuere MCP-Protokoll ohne Sitzungs-Header) | Behoben: Sitzung serverseitig pro Persona, Button in der UI, Test | – |
+| L2 ✅ | Bundle-Vorschlag verfehlte das SAP-Portfolio. Gemessene Ursachen: „S/4HANA“ wurde nicht unter „HANA“ gefunden, „cut-over“ nicht unter „cutover“, große Bundles gewannen durch Masse (Füllwörter waren es nicht) | Behoben: Ziffer-Buchstabe-Trennung im Index und in der Anfrage, Bindestrich-Wörter zusätzlich zusammengezogen, bester Treffer pro Bundle zählt, Tests | – |
 | L3 | Erstes Verbinden von OpenCode braucht Umgebungsvariable + CLI | Kopplungscode aus der UI („verbinde mich mit 482913“), einmalig und kurz gültig | 45 min |
-| L4 | `find_bundles` zeigt Concept-Titel aus nicht gewählten Bundles | Im Agent-Tool nur Bundle-Infos, Titel nur in der UI | 5 min |
-| L5 | OpenCode lädt automatisch alle privaten Skills aus `~/.claude/skills` des Rechners (rund 30) | `skill`-Permission auf `bid-strategy` und `rfp-proposal` beschränken; zusätzlich OpenCode mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` starten | 5 min |
+| L4 ✅ | `find_bundles` zeigte Concept-Titel aus nicht gewählten Bundles | Behoben: nur Bundle-Infos und Trefferzahl, Titel nur in der UI, Test | – |
+| L5 ✅ | OpenCode lädt automatisch private Skills aus `~/.claude/skills` des Rechners | Behoben: `skill`-Permission erlaubt nur `bid-strategy` und `rfp-proposal` (geprüft mit `opencode debug agent build`). Damit sie gar nicht erst gelistet werden: OpenCode mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` starten (siehe `solution/README.md`) | – |
 | L6 | Kein LLM-Lauf: Skills, Lockdown und Injection nur ohne Modell geprüft | OpenRouter-Key als Umgebungsvariable, dann T3-Prompt, Pfad-Lese-Versuch, Injection als Teodoro | sobald Key da |
-| L7 | Beispiel-IDs und ein Beispielthema stehen in Tool-Beschreibungen, `AGENTS.md` und im Platzhalter der UI | Neutrale Platzhalter wie `<bundle>/<concept-id>`. Strenge Lesart der Regel „nichts hart kodieren“ | 5 min |
+| L7 ✅ | Beispiel-IDs und ein Beispielthema in Tool-Beschreibungen, `AGENTS.md` und UI-Platzhalter | Behoben: neutrale Platzhalter wie `<bundle>/<concept-id>`. Nur `test_access.py` nennt noch konkrete IDs (Testcode, kein Produkt) | – |
 | L8 | Frontmatter-Felder wie `owner` und `maturity` sind nicht im Suchindex | Spalte `meta` ins FTS aufnehmen. Wird heute meist über den Text gefunden | 10 min |
 | L9 | `/admin/reload` ohne Login, Demo-Tokens im Repo | Nur lokal relevant, als Schwäche im Pitch nennen | – |
 
@@ -230,7 +230,7 @@ Geprüft am 05.12., 13:20 mit `Platform.rule()` gegen `policy.yaml`. Die Portfol
 
 | Zeit | P1 Plattform & Chat | P2 Angebot (30 %!) | P3 UI, Abgabe, Pitch |
 |---|---|---|---|
-| 13:15–14:00 | L1, L2, L4, L5, L7 fixen, Leck-Test | OpenRouter-Key, T3-Prompt als Delphine in OpenCode | Office-Hours-Antworten einarbeiten, `docs/access-policy.md` |
+| 13:15–14:00 | L1, L2, L4, L5, L7 fixen, Leck-Test ✅ | OpenRouter-Key, T3-Prompt als Delphine in OpenCode | Office-Hours-Antworten einarbeiten, `docs/access-policy.md` |
 | 14:00–15:00 | Web-Chat + `verify_citations` | `bid-strategy` schärfen, Faktenfragen, Übungssituation | Evidence T1/T2/T4 (Screenshots, Log-Export) |
 | **15:00** | **MVP: eine Frage end-to-end im Web-Chat, Leck-Test grün** | **T3-Antwort steht** | |
 | 15:00–16:00 | Leck-Tests für den Chat, L3 Kopplungscode | `rfp-proposal`: A/B/C erster Lauf | UI-Politur (Plattform = 30 %) |
