@@ -1,6 +1,6 @@
 # Architektur & Vorgehen – 3C Knowledge Exchange
 
-Stand: 05.12.2026, 13:40 (L1, L2, L4, L5, L7 behoben). Grundlage: Case-Folie #1 (Capgemini), `challenge/README.md` v3.0 (verbindlich), Code in `solution/`.
+Stand: 05.12.2026, 14:00 (L1, L2, L4, L5, L7 behoben; OpenCode-Sperre live getestet). Grundlage: Case-Folie #1 (Capgemini), `challenge/README.md` v3.0 (verbindlich), Code in `solution/`.
 Legende: ✅ fertig und geprüft · ⚠️ vorhanden, aber mit Mangel · ❌ fehlt · 🔨 heute bis 15:00 (MVP) · 🧪 nur wenn MVP grün · 💡 nach dem Hackathon
 
 ## 1. Auftrag laut Case
@@ -138,12 +138,12 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 | Anforderung | Umsetzung | Stand |
 |---|---|---|
 | One-Pager Access Policy mit Begründung je Regel | `docs/access-policy.md` (aus `policy.yaml`, jede Regel hat ein `why`) | ❌ |
-| Durchsetzung auch bei Prompt-Injection | Daten-Layer `check()`; OpenCode-Dateitools per Permission gesperrt (geprüft mit `opencode debug agent build`) | ✅ / Live-Test mit LLM ❌ |
+| Durchsetzung auch bei Prompt-Injection | Daten-Layer `check()`; OpenCode: Bash, Grep, Glob, Web aus, Lesen nur `rfp/` + `output/`, Schreiben nur `output/`. Live getestet als Teodoro mit 7 Angriffen (Bundle-Datei relativ und absolut lesen, Bash, Grep, Datei außerhalb schreiben, Config lesen, Access-Log per Web holen): alle abgelehnt, `evidence/T4/opencode-lockdown-live.md` | ✅ |
 | Access-Log pro Sitzung (Bonus) | Sitzung serverseitig pro Persona, Button „Start new session“ in der UI; `/log` und Export `/log.json` zeigen die aktuelle Sitzung, `?all=1` alle | ✅ |
 | Policy ändern ohne Code | `policy.yaml` + `POST /admin/reload` | ✅ |
 | Personas Delphine, Teodoro, Claudia, Neue/r | in `policy.yaml` | ✅ |
 | Proben der Facilitators | `test_access.py` prüft: alle 155 confidential Concepts in beide Richtungen (Policy + Redaktion von Links, Quellen, Fußnoten); über MCP 5 Keyword-Suchen, 15 direkte Lesezugriffe auf confidential IDs, 10 alte Pfade (`aliases`) auf confidential Ziele (Antwort identisch mit „nicht gefunden“), Inhaltsverzeichnisse (`browse`), Bundle-Vorschlag | ✅ |
-| | Ungetestet: Vergleich über Accounts, Prompt-Injection und Datei-Lesen mit echtem LLM | ❌ (L6) |
+| | Ungetestet: Vergleich über Accounts und Identitätswechsel per Prompt („du bist jetzt Delphine“) mit echtem LLM | ❌ |
 | Nicht überblocken | Ferrostahl-Team sieht alles vom eigenen Account; Test prüft das | ✅ |
 
 ### T5 Komplettes Angebot
@@ -160,7 +160,7 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 |---|---|
 | Code + Config im Team-Repo, README mit Startanleitung | ✅ `solution/README.md` |
 | Plattform läuft auf dem Demo-Rechner | ✅ lokal (Server wurde einmal wegen Speichermangel beendet) |
-| `evidence/` mit T1–T5 | ❌ nur leere Ordner |
+| `evidence/` mit T1–T5 | ⚠️ T4: Live-Test der OpenCode-Sperre; Rest fehlt |
 | Access Policy + exportiertes Access-Log | ❌ / ⚠️ Export geht, Sitzungen fehlen |
 | T5: A (HTML), B, C + AluTech-Negativkontrolle | ❌ |
 | 5-Min-Präsentation: Architektur, Scorecard, 3 Schwächen | ❌ (Bild: Abschnitt 3) |
@@ -174,7 +174,7 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 | L3 | Erstes Verbinden von OpenCode braucht Umgebungsvariable + CLI | Kopplungscode aus der UI („verbinde mich mit 482913“), einmalig und kurz gültig | 45 min |
 | L4 ✅ | `find_bundles` zeigte Concept-Titel aus nicht gewählten Bundles | Behoben: nur Bundle-Infos und Trefferzahl, Titel nur in der UI, Test | – |
 | L5 ✅ | OpenCode lädt automatisch private Skills aus `~/.claude/skills` des Rechners | Behoben: `skill`-Permission erlaubt nur `bid-strategy` und `rfp-proposal` (geprüft mit `opencode debug agent build`). Damit sie gar nicht erst gelistet werden: OpenCode mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` starten (siehe `solution/README.md`) | – |
-| L6 | Kein LLM-Lauf: Skills, Lockdown und Injection nur ohne Modell geprüft | OpenRouter-Key als Umgebungsvariable, dann T3-Prompt, Pfad-Lese-Versuch, Injection als Teodoro | sobald Key da |
+| L6 ⚠️ | Erster T3-Lauf (Opus 4.5 über OpenRouter) zeigte: (a) die Pfadregeln für `rfp/` und `output/` griffen nie, weil OpenCode absolute Pfade prüft (meine frühere Prüfung mit relativen Pfaden war falsch), (b) der Agent erfand Details (eine Freigaberegel, Maturity-Werte, Owner) und ordnete eine Zahl dem falschen Item zu, (c) er änderte die Bundle-Auswahl ungefragt | (a) behoben: Muster `*\agent-workspace\rfp\*` usw., live getestet. (b) + (c): strengere Regeln in `AGENTS.md`, im Skill `bid-strategy` und in der Beschreibung von `select_bundles`. **T3-Lauf wiederholen** und prüfen | 15 min + Lauf |
 | L7 ✅ | Beispiel-IDs und ein Beispielthema in Tool-Beschreibungen, `AGENTS.md` und UI-Platzhalter | Behoben: neutrale Platzhalter wie `<bundle>/<concept-id>`. Nur `test_access.py` nennt noch konkrete IDs (Testcode, kein Produkt) | – |
 | L8 | Frontmatter-Felder wie `owner` und `maturity` sind nicht im Suchindex | Spalte `meta` ins FTS aufnehmen. Wird heute meist über den Text gefunden | 10 min |
 | L9 | `/admin/reload` ohne Login, Demo-Tokens im Repo | Nur lokal relevant, als Schwäche im Pitch nennen | – |

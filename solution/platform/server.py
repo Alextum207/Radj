@@ -82,8 +82,8 @@ def find_bundles(topic: str, ctx: Context) -> str:
 
 @mcp.tool()
 def select_bundles(bundle_ids: list[str], ctx: Context, mode: str = "set") -> str:
-    """Choose which bundles the agent may use. mode: 'set' (replace), 'add' or 'remove'.
-    Takes effect immediately for the next tool call."""
+    """Change which bundles the agent may use. ONLY call this when the user explicitly asked to change the
+    selection - never on your own. mode: 'set' (replace), 'add' or 'remove'. Takes effect for the next tool call."""
     pid, session = who(ctx)
     cur = P.selection(pid)
     new = {"set": bundle_ids, "add": cur + bundle_ids,
