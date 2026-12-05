@@ -54,8 +54,9 @@ def _post(payload):
         raise RuntimeError(f"LLM request failed: {type(e).__name__}") from None
 
 
-def run(question, schemas, call_tool):
+def run(question, schemas, call_tool, usage=None):
     """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
+    usage: optional dict that receives the summed token counts reported by the provider.
     Raises RuntimeError with a user-safe message (never contains the key)."""
     if not os.environ.get("OPENROUTER_API_KEY"):
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
@@ -67,6 +68,9 @@ def run(question, schemas, call_tool):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})
         if "choices" not in data:
             raise RuntimeError("LLM request failed: " + str(data.get("error", {}).get("message", "no response"))[:300])
+        for k, v in (data.get("usage") or {}).items():
+            if usage is not None and isinstance(v, int):
+                usage[k] = usage.get(k, 0) + v
         msg = data["choices"][0]["message"]
         messages.append({k: v for k, v in msg.items() if v is not None})
         if not msg.get("tool_calls"):

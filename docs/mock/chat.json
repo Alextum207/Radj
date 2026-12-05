@@ -1,0 +1,35 @@
+{
+  "question": "Which of our offerings cover an ECC-to-S/4HANA move with fixed-price delivery and 24/7 operations afterwards?",
+  "answer": "## Facts\n- 3C.RISEPath covers the ECC-to-S/4HANA transformation on RISE with SAP using a Bluefield, Brownfield or Greenfield method; maturity 10, owner Emeka Oyelaran. `portfolio/sap/items/rise-path`\n- RISEPath is delivered as Fixed Price for standardized transformation waves with defined acceptance criteria, and as Time & Materials for exploratory assessments. `portfolio/sap/items/rise-path`\n- 3C.FixedScope offers fixed-price contracts with milestone payments, acceptance criteria and a structured change-request process; maturity 10, owner Oliver Brennan. `portfolio/commercial-models/items/fixed-scope`\n- 3C.AppRun provides application management for SAP and web platforms under multi-year service contracts; maturity 10, owner Vikram Choudhary. `portfolio/operations/items/app-run`\n- Whether 24/7 coverage applies is not stated in the concepts read.\n\n\n## Recommendation\nLead with RISEPath in fixed-price waves (`portfolio/sap/items/rise-path`), contract the transformation under FixedScope (`portfolio/commercial-models/items/fixed-scope`) and hand over to AppRun for ongoing operations (`portfolio/operations/items/app-run`). Confirm the service levels with the AppRun owner before promising round-the-clock cover.",
+  "facts": "- 3C.RISEPath covers the ECC-to-S/4HANA transformation on RISE with SAP using a Bluefield, Brownfield or Greenfield method; maturity 10, owner Emeka Oyelaran. `portfolio/sap/items/rise-path`\n- RISEPath is delivered as Fixed Price for standardized transformation waves with defined acceptance criteria, and as Time & Materials for exploratory assessments. `portfolio/sap/items/rise-path`\n- 3C.FixedScope offers fixed-price contracts with milestone payments, acceptance criteria and a structured change-request process; maturity 10, owner Oliver Brennan. `portfolio/commercial-models/items/fixed-scope`\n- 3C.AppRun provides application management for SAP and web platforms under multi-year service contracts; maturity 10, owner Vikram Choudhary. `portfolio/operations/items/app-run`\n- Whether 24/7 coverage applies is not stated in the concepts read.",
+  "recommendation": "Lead with RISEPath in fixed-price waves (`portfolio/sap/items/rise-path`), contract the transformation under FixedScope (`portfolio/commercial-models/items/fixed-scope`) and hand over to AppRun for ongoing operations (`portfolio/operations/items/app-run`). Confirm the service levels with the AppRun owner before promising round-the-clock cover.",
+  "citations": [
+    {
+      "id": "portfolio/sap/items/rise-path",
+      "title": "3C.RISEPath – S/4HANA & RISE Transformation",
+      "bundle": "portfolio/sap"
+    },
+    {
+      "id": "portfolio/commercial-models/items/fixed-scope",
+      "title": "3C.FixedScope – Fixed Price & Milestone Contracts",
+      "bundle": "portfolio/commercial-models"
+    },
+    {
+      "id": "portfolio/operations/items/app-run",
+      "title": "3C.AppRun – Application Management Services",
+      "bundle": "portfolio/operations"
+    }
+  ],
+  "citation_check": {
+    "removed": 0,
+    "note": null
+  },
+  "sources": 3,
+  "usage": {
+    "prompt_tokens": 14080,
+    "completion_tokens": 508,
+    "total_tokens": 14588
+  },
+  "model": "anthropic/claude-sonnet-4.5",
+  "elapsed_ms": 18400
+}

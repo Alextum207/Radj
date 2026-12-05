@@ -1,0 +1,15 @@
+{
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  },
+  "session": "claudia-135151-f57a",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "chat_enabled": true
+}

@@ -1,0 +1,61 @@
+{
+  "query": "S/4HANA migration",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "bundles": [
+    {
+      "id": "portfolio/sap",
+      "title": "3C SAP portfolio",
+      "description": "S/4HANA and RISE transformation, clean core, SAP data and autonomous SAP processes, with customer references.",
+      "owner_team": "portfolio-sap",
+      "contact": "Claudia Mertens",
+      "concepts_visible": 22,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": [
+        "3C.RISEPath – S/4HANA & RISE Transformation",
+        "3C.RISEPath – Typical Use Cases",
+        "3C.CleanCore – Clean Core & BTP Extensions"
+      ]
+    },
+    {
+      "id": "portfolio/operations",
+      "title": "3C Operations portfolio",
+      "description": "Running applications, cloud, security, AI and OT/robots under service levels (managed services, SLAs).",
+      "owner_team": "portfolio-operations",
+      "contact": "Grzegorz Nowicki",
+      "concepts_visible": 37,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": [
+        "3C.AppRun – Typical Use Cases",
+        "Reference: Global SAP application management for a chemicals group"
+      ]
+    },
+    {
+      "id": "portfolio/ai",
+      "title": "3C AI portfolio",
+      "description": "Agent platforms, grounded assistants, AI-ready data, domain models and AI governance, with blueprints and customer references.",
+      "owner_team": "portfolio-ai",
+      "contact": "Priya Venkataraman",
+      "concepts_visible": 35,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": [
+        "Reference: Lakehouse Migration for an International Retailer"
+      ]
+    }
+  ]
+}

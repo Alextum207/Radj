@@ -145,21 +145,37 @@ class Platform:
             meta["sources"] = [("restricted reference" if s in gone else s) for s in meta["sources"]]
         return body, meta
 
+    def _cite_re(self):
+        groups = "|".join(sorted({re.escape(b.split("/")[0]) for b in self.bundles}))
+        return re.compile(r"`([^`\s]+/[^`\s]+)`" + (rf"|\b((?:{groups})/[\w.-]+(?:/[\w.-]+)*[\w-])" if groups else "")), groups
+
+    def _cite_ref(self, m, groups):
+        """(cited text, concept key or None) if the match is shaped like a concept ID, else None."""
+        ref = m.group(1) or m.group(2)
+        ref_id = ref.split("#")[0]
+        if ref_id.count("/") >= 2 or ref_id.split("/")[0] in groups.split("|"):
+            return ref, self.resolve(ref_id)
+        return None
+
+    def cited_concepts(self, pid, text, selection=None):
+        """Concept keys cited in text that exist and that check() allows (same rules as verify_citations)."""
+        pat, groups = self._cite_re()
+        keys = [p[1] for m in pat.finditer(text) if (p := self._cite_ref(m, groups)) and p[1]
+                and self.check(pid, p[1], selection)[0]]
+        return list(dict.fromkeys(keys))
+
     def verify_citations(self, pid, text, selection=None):
         """Remove every cited concept ID that does not exist or that check() does not allow for this persona
         (and selection, if given). Both cases are treated alike. Returns (text, removed IDs); when something was
         removed, a visible note with only the count is appended (IDs must not be echoed: they could be confidential)."""
-        groups = "|".join(sorted({re.escape(b.split("/")[0]) for b in self.bundles}))
-        pat = re.compile(r"`([^`\s]+/[^`\s]+)`" + (rf"|\b((?:{groups})/[\w.-]+(?:/[\w.-]+)*[\w-])" if groups else ""))
+        pat, groups = self._cite_re()
         removed = []
 
         def verdict(m):
-            ref = m.group(1) or m.group(2)
-            ref_id = ref.split("#")[0]
-            shaped = ref_id.count("/") >= 2 or ref_id.split("/")[0] in groups.split("|")
-            if not shaped:  # e.g. `S/4HANA` is not a concept ID
+            parsed = self._cite_ref(m, groups)
+            if not parsed:  # e.g. `S/4HANA` is not a concept ID
                 return m.group(0)
-            key = self.resolve(ref_id)
+            ref, key = parsed
             if key and self.check(pid, key, selection)[0]:
                 return m.group(0)
             removed.append(ref)

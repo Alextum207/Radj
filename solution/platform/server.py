@@ -4,18 +4,24 @@ Run:  python server.py   ->  UI http://localhost:8000/   MCP http://localhost:80
 Identity = bearer token (Authorization header for the agent, cookie for the UI), mapped in policy.yaml.
 The agent can never change who it is; selecting bundles only narrows what it sees, never widens the policy.
 """
-import asyncio, html, json
+import asyncio, html, json, os, time
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote
 
 from mcp.server.mcpserver import Context, MCPServer
+from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from starlette.routing import Mount
+from starlette.staticfiles import StaticFiles
 
 import chat
 from core import CITATION_NOTE, DENIED, Platform
 
 P = Platform()
+WEB = Path(__file__).resolve().parent.parent / "web"  # the Lovable build; served at / when it has an index.html
+HOME = "/classic" if (WEB / "index.html").is_file() else "/"  # where the built-in server-rendered UI lives
 
 mcp = MCPServer("3c-knowledge", instructions=(
     "3C Knowledge Exchange: the only source of 3C company knowledge. Rules: "
@@ -184,7 +190,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{p
 def page(pid, body):
     p = P.personas.get(pid) if pid else None
     nav = (f"<span>{html.escape(p['name'])} · <span class=muted style='color:#9fb3d6'>{html.escape(p['role'])}</span>"
-           f"<a href='/'>Catalog</a><a href='/chat'>Chat</a><a href='/connect'>Connect agent</a><a href='/log'>Access log</a>"
+           f"<a href='{HOME}'>Catalog</a><a href='/chat'>Chat</a><a href='/connect'>Connect agent</a><a href='/log'>Access log</a>"
            f"<a href='/logout'>Log out</a></span>") if p else ""
     return HTMLResponse(f"<!DOCTYPE html><html><head><meta charset=utf-8><title>3C Knowledge Exchange</title>"
                         f"<style>{CSS}</style></head><body><header><b>3C Knowledge Exchange</b>{nav}</header>"
@@ -195,7 +201,7 @@ def ui_pid(req: Request):
     return P.persona(req.cookies.get("token"))[0]
 
 
-@mcp.custom_route("/", methods=["GET"])
+@mcp.custom_route(HOME, methods=["GET"])
 async def home(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:  # ponytail: demo login by persona; production = company SSO mapping to the same personas
@@ -232,7 +238,7 @@ async def home(req: Request) -> Response:
 @mcp.custom_route("/login", methods=["POST"])
 async def login(req: Request) -> Response:
     pid = (await req.form()).get("pid")
-    r = RedirectResponse("/", 303)
+    r = RedirectResponse(HOME, 303)
     if pid in P.personas:
         r.set_cookie("token", P.personas[pid]["token"], httponly=True, samesite="strict")
     return r
@@ -240,7 +246,7 @@ async def login(req: Request) -> Response:
 
 @mcp.custom_route("/logout", methods=["GET"])
 async def logout(req: Request) -> Response:
-    r = RedirectResponse("/", 303)
+    r = RedirectResponse(HOME, 303)
     r.delete_cookie("token")
     return r
 
@@ -253,14 +259,14 @@ async def select(req: Request) -> Response:
         b = f.get("bundle")
         P.set_selection(pid, cur + [b] if f.get("on") == "1" else [x for x in cur if x != b])
         P.log(pid, P.session(pid), "select_bundles", ",".join(P.selection(pid)), True, "selection changed in UI")
-    return RedirectResponse("/?q=" + quote(f.get("q", "")), 303)
+    return RedirectResponse(HOME + "?q=" + quote(f.get("q", "")), 303)
 
 
 @mcp.custom_route("/connect", methods=["GET"])
 async def connect(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:
-        return RedirectResponse("/", 303)
+        return RedirectResponse(HOME, 303)
     tok = P.personas[pid]["token"]
     return page(pid, f"""<h2>Connect your OpenCode agent (one time)</h2>
 <p>Open the <b>3C bid workspace</b> folder and start OpenCode with your personal key. You only do this once;
@@ -283,7 +289,7 @@ CHAT_CSS = (".chat{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-ite
 async def chat_page(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:
-        return RedirectResponse("/", 303)
+        return RedirectResponse(HOME, 303)
     last, sel = LAST.get(pid), P.selection(pid)
     esc = lambda t: html.escape(t or "")
     out = ""
@@ -342,7 +348,7 @@ async def chat_ask(req: Request) -> Response:
 async def log_page(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:
-        return RedirectResponse("/", 303)
+        return RedirectResponse(HOME, 303)
     sess, everything = P.session(pid), req.query_params.get("all") == "1"
     rows = P.read_log(pid, None if everything else sess)[-300:][::-1]
     tr = "".join(f"<tr><td>{r['ts']}</td><td>{html.escape(r['session'])}</td><td>{r['tool']}</td>"
@@ -372,11 +378,208 @@ async def session_new(req: Request) -> Response:
     return RedirectResponse("/log", 303)
 
 
+# ------------------------------------------------------------------ JSON API for the SPA (docs/API.md)
+# Thin wrappers over the same Platform/tool functions as MCP and the HTML UI: identity -> check() -> redacted() -> log.
+def api_pid(req: Request):
+    """Persona of a JSON request: Authorization: Bearer <token> if sent, else the login cookie."""
+    auth = req.headers.get("authorization")
+    return P.persona(auth.removeprefix("Bearer ").strip() if auth else req.cookies.get("token"))[0]
+
+
+def err(status, code, message):
+    return JSONResponse({"error": code, "message": message}, status_code=status)
+
+
+NOT_LOGGED_IN = ("not_logged_in", "No valid token. Log in first (POST /api/login) and send it as a Bearer token or cookie.")
+
+
+async def json_body(req: Request):
+    try:
+        d = await req.json()
+    except Exception:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def persona_json(pid):
+    p = P.personas[pid]
+    return {"id": pid, "name": p["name"], "role": p["role"], "team": p.get("team")}
+
+
+def concept_ref(pid, key):
+    return {"id": key, "title": P.concepts[key]["title"], "bundle": P.concepts[key]["bundle"]}
+
+
+@mcp.custom_route("/api/personas", methods=["GET"])
+async def api_personas(req: Request) -> Response:
+    return JSONResponse({"personas": [persona_json(pid) for pid in P.personas]})
+
+
+@mcp.custom_route("/api/login", methods=["POST"])
+async def api_login(req: Request) -> Response:
+    pid = (await json_body(req)).get("persona")
+    if pid not in P.personas:
+        return err(400, "unknown_persona", "Unknown persona. See GET /api/personas.")
+    token = P.personas[pid]["token"]  # ponytail: demo login by persona; production = company SSO mapping to the same personas
+    r = JSONResponse({"token": token, "persona": persona_json(pid)})
+    r.set_cookie("token", token, httponly=True, samesite="strict")
+    return r
+
+
+@mcp.custom_route("/api/logout", methods=["POST"])
+async def api_logout(req: Request) -> Response:
+    r = JSONResponse({"ok": True})
+    r.delete_cookie("token")
+    return r
+
+
+@mcp.custom_route("/api/whoami", methods=["GET"])
+async def api_whoami(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    return JSONResponse({"persona": persona_json(pid), "session": P.session(pid), "selected": P.selection(pid),
+                         "chat_enabled": bool(os.environ.get("OPENROUTER_API_KEY"))})
+
+
+@mcp.custom_route("/api/bundles", methods=["GET"])
+async def api_bundles(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    q, sel = req.query_params.get("q", "").strip(), P.selection(pid)
+    order, why = suggest(pid, q) if q else (list(P.bundles), {})
+    return JSONResponse({"query": q, "selected": sel, "bundles": [
+        dict(P.bundle_info(pid, b), selected=b in sel, matches=why.get(b, [])[:3]) for b in order]})
+
+
+@mcp.custom_route("/api/select", methods=["POST"])
+async def api_select(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    d = await json_body(req)
+    ids, mode = d.get("bundles"), d.get("mode", "set")
+    if not isinstance(ids, list) or not all(isinstance(b, str) for b in ids) or mode not in ("set", "add", "remove"):
+        return err(400, "bad_request", "Send {\"bundles\": [\"<bundle-id>\", ...], \"mode\": \"set\"|\"add\"|\"remove\"}.")
+    cur = P.selection(pid)
+    new = {"set": ids, "add": cur + ids, "remove": [b for b in cur if b not in ids]}[mode]
+    sel = P.set_selection(pid, new)
+    P.log(pid, P.session(pid), "select_bundles", ",".join(sel), True, f"selection set ({mode}) via API")
+    return JSONResponse({"selected": sel, "unknown": [b for b in ids if b not in P.bundles]})
+
+
+@mcp.custom_route("/api/chat", methods=["POST"])
+async def api_chat(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    q = str((await json_body(req)).get("question", "")).strip()
+    if not q:
+        return err(400, "bad_request", "Send {\"question\": \"...\"}.")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        return err(503, "llm_not_configured", "The chat is not configured: no LLM key is set on the server.")
+    schemas = await mcp.list_tools()
+    ctx = SimpleNamespace(headers={"authorization": f"Bearer {P.personas[pid]['token']}"})  # same identity path as MCP
+    names = {t.name for t in schemas}
+
+    def call_tool(name, args):
+        return globals()[name](ctx=ctx, **args) if name in names else f"Unknown tool {name}"
+
+    usage, t0 = {}, time.monotonic()
+    try:
+        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage)
+    except RuntimeError as e:
+        return err(502, "llm_error", str(e))
+    sel = P.selection(pid)
+    answer, removed = P.verify_citations(pid, raw, sel)
+    answer = answer.split("\n\n" + CITATION_NOTE)[0]
+    facts, rec = chat.split_sections(answer)
+    cites = [concept_ref(pid, k) for k in P.cited_concepts(pid, answer, sel)]
+    n = len(removed)  # count only: the IDs themselves are never returned
+    return JSONResponse({
+        "question": q, "answer": answer, "facts": facts, "recommendation": rec, "citations": cites,
+        "citation_check": {"removed": n, "note": f"{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed "
+                                                 "(not found or not accessible)" if n else None},
+        "sources": len(cites),
+        "usage": {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage} or None,
+        "model": os.environ.get("OPENROUTER_MODEL", chat.DEFAULT_MODEL), "elapsed_ms": int((time.monotonic() - t0) * 1000)})
+
+
+@mcp.custom_route("/api/concept/{ref:path}", methods=["GET"])
+async def api_concept(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    ref = req.path_params["ref"].split("#")[0]
+    sel, key = P.selection(pid), P.resolve(ref)
+    ok, reason = P.check(pid, key, sel) if key else (False, "not found")
+    P.log(pid, P.session(pid), "read_concept", key or ref, ok, reason)
+    if not ok and reason.endswith("not selected"):  # policy allows it, so saying so reveals nothing
+        return err(403, "bundle_not_selected", f"Bundle {P.concepts[key]['bundle']} is not selected - select it first.")
+    if not ok:  # forbidden and missing look identical
+        return err(404, "not_found", DENIED)
+    c, (body, meta) = P.concepts[key], P.redacted(pid, key)
+    meta.pop("title", None)
+    vis = lambda ks: [concept_ref(pid, k) for k in ks if P.check(pid, k, sel)[0]]
+    return JSONResponse({**concept_ref(pid, key), "type": c["type"], "description": c["description"],
+                         "sensitivity": c["sensitivity"], "metadata": meta, "body": body,
+                         "links": vis(c["links"]), "backlinks": vis(P.backlinks.get(key, []))})
+
+
+@mcp.custom_route("/api/log", methods=["GET"])
+async def api_log(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    sess = P.session(pid)
+    try:
+        limit = max(1, min(500, int(req.query_params.get("limit", 100))))
+    except ValueError:
+        limit = 100
+    rows = P.read_log(pid, sess)[-limit:][::-1]  # newest first
+
+    def shown(r):  # denied: no concept ID, and "missing" and "forbidden" read the same (no existence oracle)
+        if r["decision"] == "allowed" or r["reason"].endswith("not selected"):
+            return r["reason"]
+        return DENIED
+    return JSONResponse({"session": sess, "entries": [
+        {"ts": r["ts"], "tool": r["tool"], "concept": r["concept"] if r["decision"] == "allowed" else None,
+         "decision": r["decision"], "reason": shown(r)} for r in rows]})
+
+
+@mcp.custom_route("/api/session/new", methods=["POST"])
+async def api_session_new(req: Request) -> Response:
+    pid = api_pid(req)
+    if not pid:
+        return err(401, *NOT_LOGGED_IN)
+    return JSONResponse({"session": P.new_session(pid)})
+
+
 @mcp.custom_route("/admin/reload", methods=["POST"])
 async def reload(req: Request) -> Response:
     P.reload()  # picks up new bundles (registry.yaml) and policy changes (policy.yaml) without code changes
     return JSONResponse({"bundles": len(P.bundles), "concepts": len(P.concepts)})
 
 
+def build_app():
+    """The MCP/UI Starlette app, plus (both optional) CORS for /api/* and the Lovable build served at /."""
+    app = mcp.streamable_http_app()
+    if (WEB / "index.html").is_file():  # appended last: every route above (api, mcp, classic UI) wins
+        app.router.routes.append(Mount("/", StaticFiles(directory=WEB, html=True), name="web"))
+    origins = [o.strip().rstrip("/") for o in os.environ.get("RADJ_CORS_ORIGIN", "").split(",") if o.strip()]
+    if not origins:
+        return app
+    cors = CORSMiddleware(app, allow_origins=origins, allow_credentials="*" not in origins,
+                          allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Authorization", "Content-Type"],
+                          max_age=600)
+
+    async def with_cors(scope, receive, send):  # only /api/*: the MCP endpoint and the HTML UI get no CORS headers
+        is_api = scope["type"] == "http" and scope["path"].startswith("/api/")
+        await (cors if is_api else app)(scope, receive, send)
+    return with_cors
+
+
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)
+    import uvicorn
+    uvicorn.run(build_app(), host="127.0.0.1", port=8000, log_level="info")

@@ -1,0 +1,103 @@
+# Lovable prompt (copy everything inside the block into Lovable)
+
+Before pasting: put the files of `docs/mock/*.json` into the Lovable project (upload them to `src/mock/`, same file names).
+Backend contract: `docs/API.md`. The prompt below repeats the essential shapes so it works on its own.
+
+````text
+Build "3C Knowledge Exchange": a single-page web app where a sales colleague picks knowledge bundles and chats with an
+AI agent that answers from those bundles with sourced facts and a recommendation. React + Vite + TypeScript + Tailwind +
+shadcn/ui. It talks to an existing JSON backend (contract below). Do not build a backend and do not invent endpoints.
+
+LOOK AND FEEL (wow, but clear)
+- Dark theme by default, deep navy/near-black background with a soft radial gradient glow (blue to violet), shadcn/ui
+  components and tokens, glass panels (bg-white/5, backdrop-blur-xl, 1px border-white/10, subtle shadow), rounded-2xl,
+  Inter font, generous spacing, smooth 150-250 ms transitions, tasteful framer-motion fade/slide-in for answers and chips.
+- Lucide icons. Accent color electric blue; green for allowed, amber for notes, red for denied. Good contrast, readable
+  text sizes, keyboard accessible, responsive down to tablet width.
+- Layout after login: top bar (logo, persona name + role badge, mock-mode switch, session id, Log out) and three areas:
+  left = bundle picker, centre = chat, right = session access log panel (collapsible on small screens).
+
+SCREENS AND BEHAVIOUR
+1. Login: cards for the personas from GET /api/personas (name, role, team). Click = POST /api/login. Keep the returned
+   token in memory + sessionStorage and send it on every call as `Authorization: Bearer <token>`. On any 401 go back to login.
+2. Bundle picker (left): search box "What do you need? Describe a topic or paste a requirement" -> GET /api/bundles?q=
+   (debounced; empty = all). Each bundle is a glass card: title, plain description, owner team + contact, "N concepts",
+   "updated <date>", stale badge if stale > 0, access badge from `access` ("Full access" green, "No confidential
+   content" amber, "Public only"/"No access" red, tooltip = access_reason), the top `matches` titles when searching, and a
+   switch "Use in my chat" bound to `selected`. Toggling calls POST /api/select {bundles:[id], mode:"add"|"remove"} and
+   updates from the response; show a small toast "Applies to the next answer". Show the current selection as chips above the chat.
+3. Chat (centre): composer with textarea, Ask button (Enter sends, Shift+Enter newline), example prompts are NOT hard-coded:
+   show an empty state with the text "Select bundles on the left, then ask one question." Disable Ask when no bundle is
+   selected. POST /api/chat {question}; it takes 10-60 s, so show an animated "Agent is searching the bundles..." state
+   (shimmer, pulsing dots), timeout 180 s. Render the answer card as a split view:
+   - left glass panel "Facts" (response.facts rendered as Markdown), right glass panel "Recommendation"
+     (response.recommendation as Markdown), stacked on narrow screens. If facts is null, show one panel "Answer" with `answer`.
+   - Citation chips: wherever the text contains a backticked `bundle/concept-id`, render a clickable monospace chip
+     (also list all response.citations below the panels as chips with the concept title as tooltip). Clicking a chip opens
+     a right-hand drawer/sheet that loads GET /api/concept/{concept-id} (id contains slashes, do not encode them) and shows
+     title, type, bundle, sensitivity badge, selected metadata (owner, maturity, status, verified), the Markdown body, and
+     links/backlinks as chips (click to navigate). "[citation removed]" in the text is shown as a muted struck-through pill
+     with a tooltip "This citation could not be verified".
+   - Counter bar under each answer (live feel: count-up animation when the answer arrives): "<usage.total_tokens> tokens"
+     (if usage is null show "tokens n/a"), "<sources> sources", "<elapsed_ms/1000> s", model name small and muted.
+   - Citation-check note: if citation_check.removed > 0 show an amber alert with citation_check.note (exactly that text, never
+     try to show which IDs were removed; the API does not return them). If 0, show a small green "All citations verified".
+   - Keep the conversation history of this browser session (question + answer cards), newest at the bottom. After every answer
+     refresh the access log.
+4. Access-denied state: whenever GET /api/concept answers 404, show in the drawer a red glass card with a lock icon,
+   title "Not available" and the API message verbatim ("Not found, or not accessible with your access rights."), nothing else,
+   no guessing whether it exists. 403 `bundle_not_selected`: amber card with the message and a button "Select this bundle"
+   (POST /api/select add, then retry). In the log panel denied rows get a red lock and the text from `reason`.
+   Chat errors: 503 `llm_not_configured` -> friendly card "Chat is not configured on this server (no LLM key)";
+   502 -> "The agent could not finish. Try again or ask a more specific question."; 401 -> login; network error -> retry hint.
+5. Access log panel (right): GET /api/log?limit=60, refresh after every select/chat/concept read and via a refresh button
+   (also a 10 s poll while the tab is visible). Header shows the session id; button "Start new session"
+   (POST /api/session/new). Rows, newest first: time (HH:MM:SS), tool badge, concept (monospace; `null` shows
+   "restricted"), decision pill (allowed green / denied red), reason as small muted text with truncation + tooltip.
+   Summary line on top: "<n> allowed, <m> denied" for the visible rows.
+
+CONFIGURATION (important)
+- ONE config value for the backend base URL in `src/config.ts`: `export const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ""`
+  (empty string = same origin, which is how it will ship). Provide a small settings popover (gear icon) to override the base
+  URL at runtime (stored in localStorage); all fetches go through one `api()` helper that prefixes BASE_URL, adds the Bearer
+  header, parses `{error, message}` errors into a typed ApiError, and never logs the token.
+- MOCK MODE toggle in the top bar (default OFF, remembered in localStorage, automatically ON
+  when the URL has ?mock=1). In mock mode the same `api()` helper answers from the
+  JSON files in `src/mock/`: personas.json, login.json, logout.json, whoami.json, bundles.json, bundles-search.json (used when
+  q is non-empty), select.json, chat.json (alternate with chat-citation-removed.json on every second question to show the
+  amber note), concept.json (for any id that appears in a citation; any other id returns the 404 body from errors.json
+  "404_not_found_or_denied" to show the denied state), log.json, session-new.json, errors.json. Add an artificial 600-1200 ms
+  delay (chat: 2.5 s) so the loading states are visible. Mock mode needs no network and no login token.
+- Build output must be static files: `vite build` to `dist/`, `base: "./"` in vite.config.ts (relative asset URLs), NO
+  client-side routing (no react-router paths; use component state or the URL hash for tabs and drawers) so index.html works
+  when served from any folder at `/`. No server-side code, no environment secrets, no external API keys, no CDN fonts
+  (bundle fonts locally or use system-ui fallbacks) so it works offline.
+
+BACKEND CONTRACT (JSON; errors are always {"error": "<code>", "message": "<text>"})
+Auth: header `Authorization: Bearer <token>` on everything except personas/login/logout.
+- GET  /api/personas -> {"personas":[{"id":"claudia","name":"Claudia Mertens","role":"Lead, SAP portfolio team","team":"portfolio-sap"}]}
+- POST /api/login {"persona":"<id>"} -> {"token":"...","persona":{id,name,role,team}}   (400 unknown_persona)
+- POST /api/logout -> {"ok":true}
+- GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true}
+- GET  /api/bundles?q=<optional> -> {"query":"","selected":[...],"bundles":[{"id":"portfolio/sap","title":"3C SAP portfolio",
+  "description":"...","owner_team":"portfolio-sap","contact":"Claudia Mertens","concepts_visible":22,"updated":"2026-11-17",
+  "stale":0,"access":"Full access","access_reason":"...","selected":true,"matches":["3C.RISEPath ..."]}]}
+- POST /api/select {"bundles":["portfolio/sap"],"mode":"set"|"add"|"remove"} -> {"selected":[...],"unknown":[]}
+- POST /api/chat {"question":"..."} -> {"question":"...","answer":"markdown","facts":"markdown|null","recommendation":"markdown|null",
+  "citations":[{"id":"portfolio/sap/items/rise-path","title":"3C.RISEPath ...","bundle":"portfolio/sap"}],
+  "citation_check":{"removed":0,"note":null},   // removed = count only; note = text to show or null
+  "sources":3,"usage":{"prompt_tokens":14080,"completion_tokens":508,"total_tokens":14588}|null,"model":"...","elapsed_ms":18400}
+  errors: 400 bad_request, 401 not_logged_in, 502 llm_error, 503 llm_not_configured
+- GET  /api/concept/<bundle>/<concept-id> -> {"id","title","bundle","type","description","sensitivity","metadata":{free-form},
+  "body":"markdown","links":[{id,title,bundle}],"backlinks":[{id,title,bundle}]}
+  errors: 401, 403 bundle_not_selected, 404 not_found (identical for "missing" and "not allowed")
+- GET  /api/log?limit=60 -> {"session":"...","entries":[{"ts":"2026-12-05T13:51:27","tool":"read_concept",
+  "concept":"portfolio/sap/items/rise-path"|null,"decision":"allowed"|"denied","reason":"..."}]}   (newest first)
+- POST /api/session/new -> {"session":"<id>"}
+
+RULES FOR THE UI
+- Never hard-code answers, personas, bundle names or concept IDs in components; everything comes from the API or from the
+  mock JSON files. Never display or request anything the API did not return. Do not try to reveal why something was denied.
+- Treat all text from the API as untrusted: render Markdown safely (no raw HTML), no dangerouslySetInnerHTML.
+- Provide clear empty, loading and error states everywhere, and make the whole app usable with the mock toggle alone.
+````
