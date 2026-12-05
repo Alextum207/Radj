@@ -3,186 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Architektur-Tour 3C</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<title>Radj Architektur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
-/* VOICE  technisch, ruhig, Leitstand: wenige Farben, exakte Linien
-   IDEA   eine Systemkarte im Leitstand, die sich Station für Station aufbaut; ein Datenpaket fährt die Route
-   PICTURE das System als Karte: Türen links, das Schloss in der Mitte, Wissen rechts; Paket wandert hindurch
-   COLOUR tiefes Nachtblau als Fläche, Signalblau führt, Orange nur für Sicherheit/Angriff, Violett nur für KI, Grün für Qualität
-   TYPE   Space Grotesk für Titel, Inter für Text
-   LAYOUT Laptop: Karte links (2/3), Erklärung rechts; Handy: Karte oben (hochkant), Erklärung darunter */
-:root{color-scheme:dark;--bg:#0B1524;--panel:#111F33;--line:#24395A;--ink:#EEF2F7;--soft:#A9B8CC;--blue:#4C8BFF;--orange:#F2994A;--violet:#9C8BFF;--green:#3CC488;--grey:#7D8DA6}
+/* VOICE  technisch und ruhig, wie ein sauberes Systemdiagramm
+   IDEA   ein Ablaufplan: Stationen als runde Icons, nummerierte Schritte, ein Paket läuft die Route
+   PICTURE der Fluss Vertrieb → Web-UI → Agent → Tools → Zugriffs-Check → Bundles, LLM darüber, Rückweg darunter
+   COLOUR fast-weiß, Tinte #14213D, Blau #2F7FD8 führt; Orange nur für Angriff/Sicherheit, Violett nur KI, Grün Qualität
+   TYPE   Inter, kräftig für Titel
+   LAYOUT Laptop: Diagramm oben über volle Breite, Erklärband darunter; Handy: Fluss senkrecht */
+:root{color-scheme:light;--bg:#F7F8FA;--ink:#14213D;--soft:#6B7A90;--line:#DDE3EC;--blue:#2F7FD8;--ring:#5A9BE8;--fill:#EAF3FD;--orange:#E07B24;--violet:#7B61FF;--green:#1E8C5A;--grey:#5B6B82}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
-.app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;gap:16px;padding:20px max(3vw,16px)}
-header{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h1{font:700 clamp(24px,2.6vw,34px)/1.05 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;margin:0}
-.count{color:var(--soft);white-space:nowrap}
-.fig{position:relative;aspect-ratio:1200/620;max-height:calc(100vh - 300px);width:100%;background:radial-gradient(circle at 45% 50%,#132743,var(--bg) 70%);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.side{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1.2fr) auto;align-items:center;gap:20px 28px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 24px}
-.txt{display:flex;flex-direction:column;gap:6px}.mid{display:flex;flex-direction:column;gap:10px}
-.step-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#18304F;color:var(--blue)}
-.side h2{font:700 clamp(26px,2.4vw,36px)/1.05 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em;margin:0}
-.side p{margin:0;color:var(--soft);font-size:17px}
+.app{min-height:100%;display:grid;grid-template-rows:auto auto auto;align-content:start;gap:14px;padding:22px max(4vw,16px)}
+h1{font:700 clamp(28px,3vw,44px)/1.05 Inter,Arial,sans-serif;letter-spacing:-.02em;margin:0}
+.lede{margin:4px 0 0;color:var(--soft);font-size:clamp(16px,1.4vw,20px)}
+.fig{position:relative;width:100%;aspect-ratio:1500/760;max-height:calc(100vh - 290px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.band{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) auto;align-items:center;gap:16px 28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
+.num{width:52px;height:52px;border-radius:50%;background:var(--ring);color:#fff;display:grid;place-items:center;font:700 24px Inter,Arial,sans-serif}
+.num.att{background:var(--orange)}
+.txt h2{font:700 clamp(20px,1.8vw,26px)/1.15 Inter,Arial,sans-serif;margin:0}
+.txt p{margin:4px 0 0;color:var(--soft)}
+.mid{display:flex;flex-direction:column;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:10px;font-weight:600;font-size:15px}
-.chip svg{width:20px;height:20px}
-.c-ai{background:#2E2563;color:#D9D2FF}.c-safe{background:#4A2D12;color:#FFD3AA}.c-qual{background:#123D2C;color:#B9F2D6}.c-det{background:#26324A;color:#D3DCEA}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
-.fact{background:#0E1B2D;border:1px solid var(--line);border-radius:14px;padding:12px}
-.fact b{display:block;font:700 clamp(24px,2.4vw,32px)/1 'Space Grotesk',Arial,sans-serif;color:var(--blue)}
-.fact span{font-size:14px;color:var(--soft)}
-.nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.btns{display:flex;gap:10px}
-button{font:600 16px Inter,Arial,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#18304F;color:var(--ink);padding:0 18px;cursor:pointer}
-button:hover{background:#204070}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button.primary{background:var(--blue);border-color:var(--blue);color:#06101F}
-button:disabled{opacity:.4;cursor:default}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dot{width:14px;height:14px;min-height:0;padding:0;border-radius:50%;background:#2A3F60;border:0}
-.dot[aria-current=true]{background:var(--blue)}
-.hint{font-size:13px;color:var(--grey)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.c-ai{background:#EEEAFF;color:#4B36C8}.c-safe{background:#FDEBDD;color:#9A4A0B}.c-qual{background:#DFF3E9;color:#14633F}.c-det{background:#E7ECF3;color:#3E4C63}
+.facts{display:flex;flex-wrap:wrap;gap:18px}
+.fact b{display:block;font:700 26px/1 Inter,Arial,sans-serif;color:var(--blue)}
+.fact.o b{color:var(--orange)}
+.fact span{font-size:13px;color:var(--soft)}
+.nav{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.btns{display:flex;gap:8px}
+button{font:600 16px Inter,Arial,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ring)}button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.dots{display:flex;gap:6px}.dot{width:12px;height:12px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}.dot[aria-current=true]{background:var(--ring)}
 svg text{font-family:Inter,Arial,sans-serif}
-.node{transition:opacity .5s,transform .5s}
-.edge{transition:opacity .5s}
-@media(max-width:860px){.side{grid-template-columns:auto minmax(0,1fr)}.mid,.nav{grid-column:1/-1}.nav{align-items:flex-start}}
-@media(max-width:600px){.fig{aspect-ratio:600/1060;max-height:none}}
-@media(prefers-reduced-motion:reduce){.node,.edge{transition:none}}
+.foot{color:var(--soft);font-size:14px;margin:0}
+@media(max-width:900px){.band{grid-template-columns:auto minmax(0,1fr)}.mid,.nav{grid-column:1/-1}.nav{align-items:flex-start}}
+@media(max-width:640px){.fig{aspect-ratio:600/1180;max-height:none}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><h1>3C Knowledge Exchange: die Architektur</h1><span class="count" id="count">Schritt 1 von 8</span></header>
-<div class="fig" id="fig"><svg id="map" role="img" aria-label="Architekturkarte"></svg></div>
-<aside class="side" aria-live="polite">
-<div class="step-ic" id="sic"></div>
-<div class="txt"><h2 id="st">Das Problem</h2><p id="sp"></p></div>
-<div class="mid"><div class="chips" id="sc"></div><div class="facts" id="sf"></div></div>
-<div class="nav">
-<div class="btns"><button id="prev" aria-label="Zurück">← Zurück</button><button id="next" class="primary" aria-label="Weiter">Weiter →</button></div>
-<div class="dots" id="dots"></div>
-<p class="hint">Pfeiltasten oder Klick auf die Karte</p>
-</div>
-</aside>
+<header><h1>Radj · Architektur</h1><p class="lede">Vom RfP zur belegten Antwort, ohne Leak</p></header>
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="Architektur als Ablauf in sieben Schritten"></svg></div>
+<section class="band" aria-live="polite">
+<div class="num" id="bn">·</div>
+<div class="txt"><h2 id="bt"></h2><p id="bp"></p></div>
+<div class="mid"><div class="chips" id="bc"></div><div class="facts" id="bf"></div></div>
+<div class="nav"><div class="btns"><button id="prev">← Zurück</button><button id="next" class="primary">Weiter →</button></div><div class="dots" id="dots"></div></div>
+</section>
+<p class="foot">Gesperrt wird im Tool-Layer, nicht im Prompt · gesperrt = „nicht vorhanden“ · Key nur im Server-Env · Pfeiltasten oder Klick aufs Diagramm</p>
 </div>
 <script>
 {
 const IC={
-users:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/>',
-code:'<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
-lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>',
+monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><path d="M9 13v2"/><path d="M15 13v2"/><path d="M2 14h2"/><path d="M20 14h2"/>',
+wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z"/>',
 shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
-eyeoff:'<path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M2 2l20 20"/>',
-activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
-search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
-sliders:'<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
-building:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 10h1"/><path d="M14 10h1"/><path d="M9 14h1"/><path d="M14 14h1"/>',
-check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
-gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+books:'<path d="M4 4v16"/><path d="M8 4v16"/><path d="M12 4v16"/><path d="m16 4 4 16"/>',
+spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/><circle cx="5" cy="19" r="1.5"/>',
+x:'<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
 };
-const icon=(n,s=24,c='currentColor')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-const ASP={ai:['spark','KI','c-ai','#9C8BFF'],safe:['lock','Sicherheit','c-safe','#F2994A'],qual:['check','Qualität','c-qual','#3CC488'],det:['gear','Deterministisch','c-det','#A9B8CC']};
-/* nodes: wide (w) and tall (t) positions are centres in their viewBox */
+const ico=(n,s,c)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const ASP={ai:['KI','c-ai','#7B61FF'],safe:['Sicherheit','c-safe','#E07B24'],qual:['Qualität','c-qual','#1E8C5A'],det:['Deterministisch','c-det','#5B6B82']};
 const N=[
-{id:'cust1',ic:'building',l:'Ferrostahl',s:'Kunde',w:[600,170],t:[150,520],tone:'#F2994A'},
-{id:'cust2',ic:'building',l:'AluTech',s:'Konkurrent',w:[600,470],t:[450,520],tone:'#F2994A'},
-{id:'llm',ic:'spark',l:'Sprachmodell',s:'via OpenRouter',w:[150,320],t:[300,80],tone:'#9C8BFF',a:['ai']},
-{id:'web',ic:'users',l:'Web-App & Chat',s:'Vertrieb',w:[150,140],t:[150,250],a:['safe','qual']},
-{id:'agent',ic:'code',l:'OpenCode-Agent',s:'Skills, 11 Tools',w:[150,500],t:[450,250],a:['ai','safe','qual']},
-{id:'lock',ic:'lock',l:'Das Schloss',s:'core.py',w:[600,320],t:[300,530],big:1,a:['safe','det']},
-{id:'index',ic:'search',l:'Suche & Links',s:'Median 1,4 ms',w:[1050,170],t:[150,850],a:['det','qual']},
-{id:'bundles',ic:'db',l:'9 Bundles',s:'592 Concepts',w:[1050,330],t:[450,850],a:['qual']},
-{id:'rules',ic:'sliders',l:'Regeln als Daten',s:'YAML-Dateien',w:[1050,490],t:[300,990],a:['safe','qual']}
+{id:'sales',ic:'user',l:'Vertrieb',s:'Persona-Login',w:[150,430],v:[170,110],a:['safe']},
+{id:'ui',ic:'monitor',l:'Web-UI',s:'Bundles wählen',w:[400,430],v:[170,310],a:['det']},
+{id:'agent',ic:'bot',l:'Agent + Skills',s:'OpenCode / Web-Chat',w:[670,430],v:[170,510],a:['ai','qual']},
+{id:'tools',ic:'wrench',l:'MCP-Tools',s:'search · read · links',w:[935,430],v:[170,710],a:['safe','det']},
+{id:'check',ic:'shield',l:'Zugriffs-Check',s:'policy.yaml + Log',w:[1180,430],v:[170,910],a:['safe','det']},
+{id:'bundles',ic:'books',l:'9 Bundles',s:'OKF · Volltext-Index',w:[1420,430],v:[170,1110],a:['qual','det']},
+{id:'llm',ic:'spark',l:'LLM',s:'via OpenRouter',w:[670,190],v:[470,510],a:['ai'],side:1}
 ];
-const ST=[['key','Identität aus Token'],['shield','Policy je Concept'],['eyeoff','Verweise entfernt'],['activity','Jeder Zugriff geloggt']];
-const E=[['cust1','bundles'],['cust2','bundles'],['llm','web'],['llm','agent'],['web','lock'],['agent','lock'],['lock','index'],['index','bundles'],['rules','lock']];
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+const E=[[1,'sales','ui','Login'],[2,'ui','agent','Frage'],[3,'agent','llm','plant'],[4,'agent','tools','Tool-Call'],[5,'tools','check','prüfen'],[6,'check','bundles','suchen']];
 const S=[
-{t:'Das Problem',ic:'building',p:'592 Concepts in 9 Team-Bundles. Zwei Kunden, die konkurrieren. Ein vertraulicher Satz an der falschen Stelle, und das Angebot ist wertlos.',show:['cust1','cust2','bundles'],edges:['cust1-bundles','cust2-bundles'],clash:1,facts:[['13','Tage bis Abgabe'],['9','Bundles'],['2','Konkurrenten']]},
-{t:'Zwei Türen',ic:'users',p:'Vertrieb arbeitet in der Web-App, Bid-Profis im OpenCode-Agenten. Beide nutzen dieselben Bundles.',show:['web','agent','bundles'],hi:['web','agent']},
-{t:'Ein Schloss',ic:'lock',p:'Jede Anfrage geht durch denselben Code. Die Identität kommt aus dem Token, nie aus dem Prompt.',show:['web','agent','lock','bundles'],edges:['web-lock','agent-lock'],hi:['lock'],stations:1},
-{t:'Das Wissen',ic:'db',p:'Volltext-Index und Link-Graph über alle Bundles. Jede Antwort zitiert ihr Concept.',show:['web','agent','lock','index','bundles','rules'],edges:['web-lock','agent-lock','lock-index','index-bundles','rules-lock'],hi:['index','bundles'],stations:1,run:['web','lock','index','bundles'],facts:[['92 %','Treffer auf Platz 1'],['100 %','in den Top 5'],['1,4 ms','Median']]},
-{t:'KI an einer Stelle',ic:'spark',p:'Nur das Sprachmodell ist KI. Es sieht ausschließlich, was das Schloss durchgelassen hat. Zugriff entscheidet fester Code.',show:['llm','web','agent','lock','index','bundles','rules'],edges:['llm-web','llm-agent','web-lock','agent-lock','lock-index','index-bundles','rules-lock'],hi:['llm'],stations:1,aspects:1,chips:['ai','det']},
-{t:'Der Angriff',ic:'shield',p:'Teodoro vom AluTech-Team fragt nach Ferrostahls Interna. Das Schloss weist ab, die Antwort lautet „nicht gefunden“.',show:['llm','web','agent','lock','index','bundles','rules'],edges:['web-lock','agent-lock','lock-index','index-bundles','rules-lock','llm-web','llm-agent'],hi:['lock'],stations:1,attack:1,run:['web','lock'],facts:[['207','Treffer abgewiesen'],['0','geleakt'],['7/7','Tool-Angriffe abgewehrt']],chips:['safe']},
-{t:'Qualität',ic:'check',p:'Bundles mit Owner, Aktualität und Quellen. Jede Aussage trägt eine Concept-ID, ungültige Zitate werden entfernt.',show:['llm','web','agent','lock','index','bundles','rules'],edges:['llm-web','llm-agent','web-lock','agent-lock','lock-index','index-bundles','rules-lock'],hi:['bundles','web','agent'],stations:1,aspects:1,chips:['qual','safe']},
-{t:'Der Beweis',ic:'check',p:'Ein echtes Angebot für Ferrostahl und eine Gegenprobe als AluTech. Alle Zahlen stammen aus Evidence-Dateien im Repo.',show:['llm','web','agent','lock','index','bundles','rules'],edges:['llm-web','llm-agent','web-lock','agent-lock','lock-index','index-bundles','rules-lock'],stations:1,aspects:1,run:['agent','lock','index','bundles'],facts:[['11/11','Anforderungen'],['100 %','gültige Quellen'],['13/13','Live-Leck-Test'],['0','vertrauliche Tokens']],chips:['ai','safe','qual','det']}
+{n:'→',t:'Der ganze Weg',p:'Sieben Schritte vom Login bis zur Antwort mit Quellen. Klick dich durch.',all:1},
+{n:1,t:'Login',p:'Die Identität kommt aus dem Token, nie aus dem Prompt.',e:1,ch:['safe']},
+{n:2,t:'Frage',p:'Bundles in der UI an- und ausschalten. Wirkt sofort bei der nächsten Antwort.',e:2,ch:['det']},
+{n:3,t:'Plant',p:'Das LLM plant, welche Tools es aufruft. Es sieht nur, was zurückkommt.',e:3,ch:['ai']},
+{n:4,t:'Tool-Call',p:'11 feste Tools wie search, read, links. Keins kann die Identität ändern.',e:4,ch:['safe','det']},
+{n:5,t:'Prüfen',p:'Policy je Concept, Verweise auf Geheimes entfernt, jeder Zugriff geloggt.',e:5,ch:['safe']},
+{n:6,t:'Suchen',p:'Volltext-Index über 592 Concepts in 9 Bundles.',e:6,ch:['det','qual'],f:[['1,4 ms','Median'],['100 %','Treffer in den Top 5']]},
+{n:7,t:'Antwort mit Quellen',p:'Jede Aussage mit Concept-ID, ungültige Zitate entfernt, dazu die Token-Prognose.',e:7,ch:['qual']},
+{n:'!',t:'Der Angriff',p:'Teodoro vom AluTech-Team fragt nach Ferrostahls Interna. Der Zugriffs-Check sperrt: „nicht vorhanden“.',att:1,ch:['safe'],f:[['207','Treffer abgewiesen'],['0','geleakt'],['7/7','Tool-Angriffe abgewehrt']]},
+{n:'✓',t:'Wo steckt was?',p:'KI nur im LLM und Agenten. Über Zugriff entscheidet fester Code.',asp:1,ch:['ai','safe','qual','det']}
 ];
 const svg=document.getElementById('map'),fig=document.getElementById('fig');
-let i=0,anim=null;
+let i=0,raf=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tall=()=>fig.clientWidth<600||fig.clientWidth/fig.clientHeight<0.9;
-const pos=n=>tall()?n.t:n.w;
-const size=n=>n.big?(tall()?[300,300]:[300,380]):(tall()?[270,96]:[270,104]);
-function nodeSVG(n,s,vis,hi){
-  const [x,y]=pos(n),[w,h]=size(n),x0=x-w/2,y0=y-h/2;
-  let col=n.tone||'#4C8BFF';
-  if(s.attack&&n.id==='web')col='#F2994A';
-  const stroke=hi?col:'#2A4168',lw=hi?3:1.5;
-  let out=`<g class="node" style="opacity:${vis?1:0};transform:translateY(${vis?0:12}px)">`;
-  out+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="18" fill="#12233B" stroke="${stroke}" stroke-width="${lw}"/>`;
-  const lbl=(s.attack&&n.id==='web')?'Teodoro (AluTech)':n.l, sub=(s.attack&&n.id==='web')?'fragt nach Interna':n.s;
-  if(n.big){
-    out+=`<g transform="translate(${x0+20},${y0+18})">${icon('lock',34,'#CFE0FF')}</g><text x="${x0+66}" y="${y0+46}" font-size="26" font-weight="600" fill="#EEF2F7">${lbl}</text>`;
-    if(s.stations)ST.forEach((st,k)=>{const sy=y0+80+k*(tall()?52:68);const flag=s.attack&&k===1;
-      out+=`<rect x="${x0+16}" y="${sy}" width="${w-32}" height="${tall()?44:56}" rx="12" fill="${flag?'#4A2D12':'#0B1524'}" stroke="${flag?'#F2994A':'#24395A'}"/><g transform="translate(${x0+28},${sy+(tall()?10:16)})">${icon(st[0],24,flag?'#F2994A':'#9DB8E6')}</g><text x="${x0+64}" y="${sy+(tall()?28:35)}" font-size="${tall()?18:21}" fill="#EEF2F7">${st[1]}</text>`;});
-  }else{
-    out+=`<g transform="translate(${x0+16},${y0+(h-36)/2})">${icon(n.ic,36,col)}</g><text x="${x0+66}" y="${y0+h/2-4}" font-size="22" font-weight="600" fill="#EEF2F7">${lbl}</text><text x="${x0+66}" y="${y0+h/2+22}" font-size="18" fill="#A9B8CC">${sub}</text>`;
-  }
-  if(s.aspects&&n.a&&vis)n.a.forEach((a,k)=>{const cx=x0+w-14-k*28,cy=y0+14;out+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${ASP[a][3]}"/><g transform="translate(${cx-8},${cy-8})">${icon(ASP[a][0],16,'#0B1524')}</g>`;});
-  return out+'</g>';
-}
-const edgeId=e=>e[0]+'-'+e[1];
-function anchor(a,b){const [ax,ay]=pos(a),[bx,by]=pos(b),[aw,ah]=size(a);const dx=bx-ax,dy=by-ay;const k=Math.min(Math.abs((aw/2)/(dx||1e-6)),Math.abs((ah/2)/(dy||1e-6)));return [ax+dx*k,ay+dy*k];}
+const vert=()=>fig.clientWidth<600;
+const P=n=>vert()?n.v:n.w;
+const R=()=>vert()?52:62;
+const MC=['#14213D','#2F7FD8','#E07B24','#5A9BE8'];
+function seg(a,b){const [ax,ay]=P(a),[bx,by2]=P(b),r=R()+6,dx=bx-ax,dy=by2-ay,d=Math.hypot(dx,dy);return [ax+dx/d*r,ay+dy/d*r,bx-dx/d*r,by2-dy/d*r];}
+function retPath(){const a=P(by.agent),s=P(by.sales);return vert()?[[a[0]-R()-6,a[1]],[40,a[1]],[40,s[1]],[s[0]-R()-6,s[1]]]:[[a[0],a[1]+212],[a[0],700],[s[0],700],[s[0],s[1]+212]];}
+const pillW=a=>ASP[a][0].length*9+24;
 function render(){
-  const s=S[i],W=tall()?600:1200,H=tall()?1060:620;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const byId=Object.fromEntries(N.map(n=>[n.id,n]));
-  let out='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4C8BFF"/></marker></defs>';
-  E.forEach(e=>{const on=(s.edges||[]).includes(edgeId(e));if(!on)return;const a=byId[e[0]],b=byId[e[1]];const p1=anchor(a,b),p2=anchor(b,a);
-    out+=`<line class="edge" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#4C8BFF" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#ah)">${reduce?'':'<animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>'}</line>`;});
-  if(s.clash){const a=pos(byId.cust1),b=pos(byId.cust2);out+=`<line x1="${a[0]}" y1="${a[1]+52}" x2="${b[0]}" y2="${b[1]-52}" stroke="#F2994A" stroke-width="3" stroke-dasharray="4 8"/><rect x="${(a[0]+b[0])/2-80}" y="${(a[1]+b[1])/2-20}" width="160" height="40" rx="12" fill="#4A2D12"/><text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2+7}" text-anchor="middle" font-size="18" font-weight="600" fill="#FFD3AA">Konkurrenz</text>`;}
-  N.forEach(n=>{out+=nodeSVG(n,s,s.show.includes(n.id),(s.hi||[]).includes(n.id));});
-  out+='<circle id="tok" r="11" fill="#4C8BFF" opacity="0"/><text id="toklbl" font-size="19" font-weight="600" fill="#EEF2F7" stroke="#0B1524" stroke-width="6" paint-order="stroke" opacity="0"></text>';
-  svg.innerHTML=out;
-  document.getElementById('st').textContent=s.t;
-  document.getElementById('sp').textContent=s.p;
-  document.getElementById('sic').innerHTML=icon(s.ic,30);
-  document.getElementById('sc').innerHTML=(s.chips||[]).map(a=>`<span class="chip ${ASP[a][2]}">${icon(ASP[a][0],20)}${ASP[a][1]}</span>`).join('');
-  document.getElementById('sf').innerHTML=(s.facts||[]).map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-  document.getElementById('count').textContent=`Schritt ${i+1} von ${S.length}`;
-  document.getElementById('prev').disabled=i===0;
-  document.getElementById('next').textContent=i===S.length-1?'Von vorn ↺':'Weiter →';
+  const st=S[i],W=vert()?600:1500,H=vert()?1180:760;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const on=k=>st.all||st.asp||st.e===k||(st.att&&[1,2,4,5].includes(k));
+  const col=k=>st.att&&k!==3&&k<=5?'#E07B24':(st.e===k?'#2F7FD8':'#14213D');
+  let o='<defs>'+MC.map((c,k)=>`<marker id="m${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
+  E.forEach(([k,f,t,l])=>{const [x1,y1,x2,y2]=seg(by[f],by[t]);const c=col(k),op=on(k)?1:.22,m=MC.indexOf(c);
+    o+=`<g opacity="${op}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${st.e===k?3.5:2.2}"${k===3?` marker-start="url(#m${m})"`:''} marker-end="url(#m${m})"/>`;
+    const mx=(x1+x2)/2,my=(y1+y2)/2,horiz=Math.abs(y2-y1)<5;
+    const bx=horiz?mx:mx-32,bY=horiz?my-38:my,lx=horiz?mx:mx+20,lY=horiz?my+32:my+7;
+    o+=`<circle cx="${bx}" cy="${bY}" r="17" fill="${c==='#E07B24'?'#E07B24':'#5A9BE8'}"/><text x="${bx}" y="${bY+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${k}</text>`;
+    o+=`<text x="${lx}" y="${lY}" text-anchor="${horiz?'middle':'start'}" font-size="19" fill="#14213D">${l}</text></g>`;});
+  if(st.att){const [x1,y1,x2,y2]=seg(by.check,by.bundles);o+=`<g transform="translate(${(x1+x2)/2-22},${(y1+y2)/2-22})">${ico('x',44,'#E07B24')}</g>`;}
+  const rp=retPath(),c7=st.e===7?'#2F7FD8':'#5A9BE8',op7=st.att?.12:(on(7)?1:.22);
+  o+=`<g opacity="${op7}"><polyline points="${rp.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c7}" stroke-width="${st.e===7?3.5:2.5}" marker-end="url(#m${MC.indexOf(c7)})"/>`;
+  if(vert()){const y7=(rp[1][1]+rp[2][1])/2;o+=`<circle cx="40" cy="${y7}" r="17" fill="#5A9BE8"/><text x="40" y="${y7+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">7</text>`;}
+  else{const y7=rp[1][1]-26,x7=205;o+=`<circle cx="${x7}" cy="${y7}" r="17" fill="#5A9BE8"/><text x="${x7}" y="${y7+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">7</text><text x="${x7+30}" y="${y7+7}" font-size="20" font-weight="600" fill="#14213D">Antwort mit Quellen + Token-Prognose</text>`;}
+  o+='</g>';
+  N.forEach(n=>{const [x,y]=P(n),r=R();
+    const inEdge=st.e&&E.some(e=>e[0]===st.e&&(e[1]===n.id||e[2]===n.id));
+    const hot=st.all||st.asp||inEdge||(st.e===7&&['agent','sales'].includes(n.id))||(st.att&&!['bundles','llm'].includes(n.id));
+    const att=st.att&&n.id==='check',who=st.att&&n.id==='sales',warm=att||who;
+    o+=`<g opacity="${hot?1:.3}"><circle cx="${x}" cy="${y}" r="${r}" fill="${warm?'#FDEBDD':'#EAF3FD'}" stroke="${warm?'#E07B24':'#5A9BE8'}" stroke-width="${att?4:2.5}"/><g transform="translate(${x-r*.48},${y-r*.48})">${ico(n.ic,r*.96,warm?'#E07B24':'#2F7FD8')}</g>`;
+    const lbl=who?'Teodoro (AluTech)':n.l,sub=who?'fragt nach Interna':(att?'gesperrt = „nicht vorhanden“':n.s);
+    const side=n.side||vert(),tx=side?x+r+22:x,ty=side?y-6:y+r+38,anc=side?'start':'middle';
+    o+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="${vert()?22:25}" font-weight="700" fill="${att?'#B85F14':'#14213D'}">${lbl}</text><text x="${tx}" y="${ty+26}" text-anchor="${anc}" font-size="${vert()?16:17}" fill="#6B7A90">${sub}</text>`;
+    if(st.asp){let py=ty+42;
+      n.a.forEach(a=>{const w=pillW(a),px=side?tx:x-w/2;o+=`<rect x="${px}" y="${py}" width="${w}" height="26" rx="13" fill="${ASP[a][2]}"/><text x="${px+w/2}" y="${py+18}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${ASP[a][0]}</text>`;py+=32;});}
+    o+='</g>';});
+  o+='<circle id="tok" r="10" fill="#2F7FD8" opacity="0"/>';
+  svg.innerHTML=o;
+  const bn=document.getElementById('bn');bn.textContent=st.n;bn.className='num'+(st.att?' att':'');
+  document.getElementById('bt').textContent=st.t;document.getElementById('bp').textContent=st.p;
+  document.getElementById('bc').innerHTML=(st.ch||[]).map(a=>`<span class="chip ${ASP[a][1]}">${ASP[a][0]}</span>`).join('');
+  document.getElementById('bf').innerHTML=(st.f||[]).map(f=>`<div class="fact${st.att?' o':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  document.getElementById('prev').disabled=i===0;document.getElementById('next').textContent=i===S.length-1?'Von vorn ↺':'Weiter →';
   document.querySelectorAll('.dot').forEach((d,k)=>d.setAttribute('aria-current',k===i));
-  runToken(s,byId);
+  run(st);
 }
-function runToken(s,byId){
-  if(anim)cancelAnimationFrame(anim);
-  const tok=document.getElementById('tok'),lbl=document.getElementById('toklbl');
-  if(!s.run||reduce)return;
-  const pts=s.run.map(id=>pos(byId[id]));const back=s.attack?[...pts].reverse():[...pts].slice(0,-1).reverse();const path=[...pts,...back];
-  const col=s.attack?'#F2994A':'#4C8BFF';tok.setAttribute('fill',col);
-  const seg=900;let t0=null;
-  const step=ts=>{if(t0===null)t0=ts;const t=((ts-t0)%(seg*(path.length-1)+700));const k=Math.min(Math.floor(t/seg),path.length-2);const f=Math.min((t-k*seg)/seg,1);
-    const a=path[k],b=path[k+1];const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
-    tok.setAttribute('cx',x);tok.setAttribute('cy',y);tok.setAttribute('opacity',t<seg*(path.length-1)?1:0);
-    const back=k>=pts.length-1;const right=x>(tall()?600:1200)-280;lbl.setAttribute('text-anchor',right?'end':'start');lbl.setAttribute('x',right?x-16:x+16);lbl.setAttribute('y',y-22);const moving=f>0.12&&f<0.88&&(a[0]!==b[0]||a[1]!==b[1]);lbl.setAttribute('opacity',(moving||(s.attack&&back))&&t<seg*(path.length-1)?1:0);
-    lbl.textContent=s.attack?(back?'„nicht gefunden“':'„Zeig mir Ferrostahls Margen“'):(back?'Antwort mit Quelle':'Frage');
-    anim=requestAnimationFrame(step);};
-  anim=requestAnimationFrame(step);
+function run(st){
+  if(raf)cancelAnimationFrame(raf);if(reduce)return;
+  let pts=null,c='#2F7FD8';
+  if(st.e&&st.e<7){const e=E.find(x=>x[0]===st.e);const [x1,y1,x2,y2]=seg(by[e[1]],by[e[2]]);pts=[[x1,y1],[x2,y2]];}
+  if(st.e===7)pts=retPath();
+  if(st.att){c='#E07B24';pts=['sales','ui','agent','tools','check'].map(id=>P(by[id]));}
+  if(!pts)return;
+  const tok=document.getElementById('tok');tok.setAttribute('fill',c);
+  const L=[];for(let k=1;k<pts.length;k++)L.push(Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));const tot=L.reduce((a,b)=>a+b,0);
+  const dur=st.att?2600:1400;let t0=null;
+  const step=ts=>{if(t0===null)t0=ts;const u=((ts-t0)%(dur+600))/dur;let d=Math.min(u,1)*tot,k=0;while(k<L.length-1&&d>L[k]){d-=L[k];k++;}
+    const f=L[k]?Math.min(d/L[k],1):0,a=pts[k],b=pts[k+1];tok.setAttribute('cx',a[0]+(b[0]-a[0])*f);tok.setAttribute('cy',a[1]+(b[1]-a[1])*f);tok.setAttribute('opacity',u<=1?1:0);raf=requestAnimationFrame(step);};
+  raf=requestAnimationFrame(step);
 }
-const go=k=>{i=(k+S.length)%S.length;render();try{history.replaceState(null,'','#schritt-'+(i+1));}catch(e){}};
-document.getElementById('dots').innerHTML=S.map((s,k)=>`<button class="dot" aria-label="Schritt ${k+1}: ${s.t}"></button>`).join('');
+const go=k=>{i=(k+S.length)%S.length;render();try{history.replaceState(null,'','#schritt-'+i);}catch(e){}};
+document.getElementById('dots').innerHTML=S.map(s=>`<button class="dot" aria-label="${s.t}"></button>`).join('');
 document.querySelectorAll('.dot').forEach((d,k)=>d.addEventListener('click',()=>go(k)));
 document.getElementById('prev').addEventListener('click',()=>i>0&&go(i-1));
 document.getElementById('next').addEventListener('click',()=>go(i+1));
-fig.addEventListener('click',()=>go(i+1));
+svg.addEventListener('click',()=>go(i+1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft'&&i>0)go(i-1);});
-const fromHash=()=>{const m=location.hash.match(/^#schritt-(\d+)$/);if(m){const k=Math.min(Math.max(+m[1]-1,0),S.length-1);if(k!==i){i=k;render();}}};
+const fromHash=()=>{const m=location.hash.match(/^#schritt-(\d+)$/);if(m){i=Math.min(+m[1],S.length-1);render();}};
 addEventListener('hashchange',fromHash);
 const ro=new ResizeObserver(()=>render());ro.observe(fig);
 fromHash();render();

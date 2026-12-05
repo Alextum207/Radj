@@ -79,3 +79,16 @@ p { margin: 0; }
 .irow p { font-size: 30px; line-height: 1.2; }
 .icard { border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: var(--ink-2); border: 2px solid #2A3D5C; }
 .icard .lbl { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; line-height: 1.15; font-weight: 600; }
+section.white { background: #F7F8FA; color: #14213D; }
+.white .eyebrow { color: var(--blue-deep); }
+.nd { position: absolute; width: 280px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.circ { width: 140px; height: 140px; border-radius: 70px; border: 3px solid #5A9BE8; background: #EAF3FD; display: flex; align-items: center; justify-content: center; }
+.circ x-icon { width: 60px; height: 60px; color: #2F7FD8; }
+.nd h3 { font-size: 34px; line-height: 1.1; color: #14213D; text-align: center; }
+.nd .sub { font-size: 24px; line-height: 1.2; color: #6B7A90; text-align: center; }
+.badge { position: absolute; width: 180px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bn { width: 44px; height: 44px; border-radius: 22px; background: #5A9BE8; color: #F7F8FA; font-size: 26px; line-height: 44px; font-weight: 600; text-align: center; }
+.bl { font-size: 26px; line-height: 1.1; color: #14213D; text-align: center; }
+.flow { color: #14213D; border-width: 3px; }
+.ret { color: #5A9BE8; border-width: 3px; }
+.foot { position: absolute; left: 128px; top: 960px; width: 1664px; font-size: 24px; color: #6B7A90; }
