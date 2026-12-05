@@ -85,13 +85,20 @@ def main():
         blocked = client.post("/api/login", json={"persona": "delphine"})
         assert blocked.status_code == 401 and blocked.content == bad.content
         assert headers_without_date(blocked) == headers_without_date(bad)
+        ui = client.post("/login", data={"pid": "delphine"}, follow_redirects=False)
+        assert ui.status_code == blocked.status_code and ui.content == blocked.content
+        assert headers_without_date(ui) == headers_without_date(blocked)
+        assert not any(k.lower() == "set-cookie" and "token=" in v for k, v in ui.headers.items())
         still = client.post("/api/login", json={"username": "ada", "password": PASSWORD})
         assert still.status_code == 200 and still.json()["persona"]["id"] == "delphine"
         os.environ["RADJ_DEMO_LOGIN"] = "1"
         again = client.post("/api/login", json={"persona": "delphine"})
         assert again.status_code == 200 and again.content == demo.content
         assert client.post("/api/login", json={"persona": "nobody"}).status_code == 400
+        classic = client.post("/login", data={"pid": "delphine"}, follow_redirects=False)
+        assert classic.status_code == 303 and server.P.personas["delphine"]["token"] in classic.headers["set-cookie"]
         print("login ok: RADJ_DEMO_LOGIN=0 blocks persona login")
+        print("login ok: RADJ_DEMO_LOGIN=0 blocks POST /login")
 
     salts = []
     compared = []

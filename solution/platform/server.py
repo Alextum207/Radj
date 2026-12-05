@@ -357,6 +357,10 @@ async def home(req: Request) -> Response:
 
 @mcp.custom_route("/login", methods=["POST"])
 async def login(req: Request) -> Response:
+    # The persona button is the same demo login as {"persona": id}. RADJ_DEMO_LOGIN=0 must not set a cookie.
+    if not demo_login_on():
+        _note_login_fail(_client_ip(req))
+        return invalid_credentials()
     pid = (await req.form()).get("pid")
     r = RedirectResponse(HOME, 303)
     if pid in P.personas:

@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 17:36
+Stand: 05.12.2026, 17:43
 
+- 17:43 (Cursor) – **Demo-Login auch für `POST /login`:** Bei `RADJ_DEMO_LOGIN=0` setzt der Persona-Button kein Cookie und antwortet mit demselben 401 `{"error":"invalid_credentials"}` wie `/api/login`. Branch `feat/sqlite-user-login`.
 - 17:36 (Cursor) – **Username/Passwort-Login:** `solution/platform/users.py` (sqlite, PBKDF2) mappt auf eine Persona aus `policy.yaml`. `POST /api/login` mit `{username, password}` gibt denselben Token und dasselbe Cookie wie `{persona}`. Kein Registrierungs-Endpunkt. `RADJ_DEMO_LOGIN=1` (Default) lässt den Persona-Body an. Policy, `check()` und `redacted()` unverändert. Branch `feat/sqlite-user-login`.
 - 16:28 (Cursor) – **estimate.py Docstring:** Kalibrierung ohne Persona-Namen und ohne zitierte Fragen (enge Einzelfrage / breite Mehrfachfrage). Zahlen unverändert: 21.066 eng (Prompt 20.767 + Completion 299), 72.289 breit (Prompt 70.627 + Completion 1.662). Quelle: `solution/evidence/T2/1503-api-chat-live.md`. Nur Kommentar, keine Logik.
 - 16:27 (Cursor) – **T2.4 live** on `main` `b9e5c7b`: Delphine, Suche `S/4HANA cut-over`, `portfolio/sap` verbunden. UI-Prognose danach `approx. 21,100-21,100 tokens for this question`. `OPENROUTER_API_KEY` fehlte, `POST /api/chat` (Modell `google/gemini-3.5-flash-lite`, Frage „Who owns the S/4HANA cut-over offering?“) antwortete 503 `llm_not_configured`, kein Modellaufruf, keine Usage. Dateien: `solution/evidence/T2/live-1627/`, README neu. Kein Leck in den Dateien.

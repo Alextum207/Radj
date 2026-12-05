@@ -38,7 +38,7 @@ python users.py remove <username>
 Environment (see `solution/.env.example`). Do not commit real values:
 
 - `RADJ_USERS_DB` — sqlite file. Default `solution/data/users.db`, which is git-ignored.
-- `RADJ_DEMO_LOGIN` — `1` (default) keeps the demo body below working, which is what the current frontend and `test_api.py` send. `0` rejects that body with the same 401 as a bad password. Password login stays available either way.
+- `RADJ_DEMO_LOGIN` — `1` (default) keeps demo login working: `POST /api/login` with `{"persona": ...}` and the classic `POST /login` persona button. `0` rejects both with the same 401 as a bad password and sets no cookie. Password login stays available either way.
 - `RADJ_USERS_SEED` — optional, for a local demo only: `user:persona:password;user2:persona2:password2`. Missing usernames are inserted the next time the database is opened. **Never commit this value.**
 
 After 8 failed attempts from the same IP within 10 minutes, further attempts get that same 401 until the window passes, including a correct password. A successful login clears the count. Passwords are not written to the log.
@@ -75,7 +75,7 @@ Content-Type: application/json
 {"persona": "delphine"}
 ```
 
-The `200` body and the cookie are the same as for a password login of a user mapped to that persona. With `RADJ_DEMO_LOGIN=0` this body is `401` `{"error":"invalid_credentials"}`.
+The `200` body and the cookie are the same as for a password login of a user mapped to that persona. With `RADJ_DEMO_LOGIN=0` this body, and the classic `POST /login` form, is `401` `{"error":"invalid_credentials"}` with no cookie.
 
 ## Connect OpenCode
 ```powershell
