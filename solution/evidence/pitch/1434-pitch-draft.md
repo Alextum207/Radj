@@ -6,27 +6,30 @@
 - **Drafted:** 05.12.2026, 14:34 CET (Europe/Berlin)
 - **Language:** English (jury likely English)
 - **Model note:** Written on this agent's own model. No browser, no external LLM. No separate LLM-output log.
-- **Sync (main `17987bd`):** this note replaces the 14:34 freeze. On main: access policy, sharpened skills, Web-Chat, `test_leak_live.py`, the **SIMULATED** T3/T5 pack, measured T1 (`solution/evidence/T1/README.md`), the L6 transcript (`solution/evidence/T4/1453-l6-live-run.md`, PR #10, `9b0959c`), the real Delphine T5 (`solution/evidence/T5/real-1457-delphine/`, `b0ba764`), and the JSON API plus Lovable guide (PR #8, `17987bd`).
+- **Sync (main `e0b5dab`):** this note replaces the 14:34 freeze. On main: access policy, sharpened skills, Web-Chat, `test_leak_live.py`, the **SIMULATED** T3/T5 pack, measured T1 (`solution/evidence/T1/README.md`), the L6 transcript (`solution/evidence/T4/1453-l6-live-run.md`, PR #10, `9b0959c`), the real Delphine T5 (`solution/evidence/T5/real-1457-delphine/`, `b0ba764`), the JSON API plus Lovable guide (PR #8, `17987bd`; PR #11 `b3fa69a`; PR #12 `72ddb08`), a live `/api/chat` run (`solution/evidence/T2/1503-api-chat-live.md`), and the MCP key rename (PR #14, `e0b5dab`).
 - **Honesty rule:** numbers and test results appear only with a source on main. **SIMULATED** runs must never be spoken as live. A local file that is not on main is not a scorecard fact.
-- **Loop 1 revision (Yoda review of PR #7):** lines that still said there was no clean T3 on main now cite the live T3 in `solution/evidence/T3/README.md` on `origin/main` `b8f4226` (USP run 05.12.2026 14:29, verification 20/20 concept IDs at 14:35, from `cf8ccc4`; practice situation ~14:50, 9/9 IDs, from `b8f4226`). `t3-usp-strategy.md` is marked internal to the Ferrostahl account team and is not quoted. Positive control is the **SIMULATED** figure on PR #6 head `daa20d1`: 10 unreadable IDs, 0 markers. The demo no longer quotes the internal variant B.
+- **Loop 1 revision (Yoda review of PR #7):** lines that still said there was no clean T3 on main now cite the live T3 in `solution/evidence/T3/README.md` on `origin/main` `b8f4226` (USP run 05.12.2026 14:29, verification 20/20 concept IDs at 14:35, from `cf8ccc4`; practice situation ~14:50, 9/9 IDs, from `b8f4226`). `t3-usp-strategy.md` is marked internal to the Ferrostahl account team and is not quoted. Positive control is the **SIMULATED** figure on main `01dc5ea`, file `solution/evidence/T5/simulated-1340/T5-teodoro-negative-control/leak-check.txt`: 10 unreadable IDs, 0 markers. The demo no longer quotes the internal variant B.
 
-### PR register (state on main `17987bd`)
+### PR register (state on main `e0b5dab`)
 
 | PR | Title | State | Head (short) | What it adds | test_access.py in PR body |
 |---|---|---|---|---|---|
 | [#2](https://github.com/Alextum207/Radj/pull/2) | docs: one-page access policy (T4) | **on main** | `c53c975` | `docs/access-policy.md` | — |
 | [#3](https://github.com/Alextum207/Radj/pull/3) | skills: sharpen bid-strategy and rfp-proposal | **on main** | `978a474` | tighter generic skill rules | — |
-| [#4](https://github.com/Alextum207/Radj/pull/4) | Web-Chat + verify_citations | **on main** | `343f8b6` | `/chat`, `chat.py`, `verify_citations`. No recorded live model chat answer on main | — |
+| [#4](https://github.com/Alextum207/Radj/pull/4) | Web-Chat + verify_citations | **on main** | `343f8b6` | `/chat`, `chat.py`, `verify_citations` | — |
 | [#5](https://github.com/Alextum207/Radj/pull/5) | live leak script | **on main** | `b37634f` | `solution/platform/test_leak_live.py` | — |
 | [#6](https://github.com/Alextum207/Radj/pull/6) | T3/T5 **SIMULATED** | **on main, still SIMULATED** | `01dc5ea` | `solution/evidence/T5/simulated-1340/` including the Teodoro pack | — |
 | [#8](https://github.com/Alextum207/Radj/pull/8) | JSON API + Lovable path | **on main** | `17987bd` | `/api/*`, CORS via `RADJ_CORS_ORIGIN`, `docs/API.md`, `docs/LOVABLE.md`, `docs/mock/` | — |
 | [#10](https://github.com/Alextum207/Radj/pull/10) | L6 live leak run | **on main** | `9b0959c` | `solution/evidence/T4/1453-l6-live-run.md`: 13 passed, 0 failed | — |
+| [#11](https://github.com/Alextum207/Radj/pull/11) | Lovable frontend guide | **on main** | `b3fa69a` | `docs/LOVABLE.md` | — |
+| [#12](https://github.com/Alextum207/Radj/pull/12) | demo login and CORS origin | **on main** | `72ddb08` | `/api/login` is a passwordless demo; do not set CORS to `*` | — |
+| [#14](https://github.com/Alextum207/Radj/pull/14) | rename MCP key | **on main** | `e0b5dab` | MCP connection name `3c-knowledge` renamed to `threec` | — |
 
 ---
 
 ## a) 5-minute pitch script (slot 6 min; 5:00 content + 1:00 buffer)
 
-Status tags: **[on main]** = present on `main` at `17987bd`. **[SIMULATED]** = on main and never a live model run.
+Status tags: **[on main]** = present on `main` at `e0b5dab`. **[SIMULATED]** = on main and never a live model run.
 
 ### 0:00–0:35 — Hook (wow)
 
@@ -38,7 +41,7 @@ One confidential sentence about Ferrostahl that reaches the AluTech team — or 
 
 We built the **3C Knowledge Exchange**: one Python process that lets a sales colleague find the right bundles, connect an agent, and work toward a sourced proposal. If someone tries to read the other account through the tools, or even through OpenCode's own file tools, the *data and permission layer* — not the prompt — refuses. Forbidden looks like not found.
 
-*On screen: product name + architecture picture (section 3 of `docs/ARCHITECTURE.md` on main). Do not claim a finished live proposal. Do not claim Web-Chat is on main. You may say the OpenCode lockdown was live-tested as Teodoro (evidence on main).*
+*On screen: product name + architecture picture (section 3 of `docs/ARCHITECTURE.md` on main). Do not claim a finished live Teodoro proposal. Web-Chat and `/api/chat` are on main. You may say the OpenCode lockdown was live-tested as Teodoro (evidence on main).*
 
 ### 0:35–0:55 — Problem
 
@@ -53,7 +56,7 @@ Two doors, one lock.
 - A sales user opens the **web UI**: login, catalog, bundle on/off, access log. **[on main]**
 - The same process exposes a **JSON API** at `/api/*` (`docs/API.md`, PR #8, **on main**). A Lovable frontend is described in `docs/LOVABLE.md` and can talk to that API. CORS is off unless `RADJ_CORS_ORIGIN` is set. If `solution/web/index.html` is present at start, that build is served at `/` and the classic UI moves to `/classic`. No such file is in this tree.
 - An **OpenCode** agent talks to the same process over **MCP**, with a bearer token as identity. Skills: `bid-strategy` and `rfp-proposal`. Built-in Bash, Grep, Glob and Web are denied; reads only under `rfp/`, writes only under `output/`. **[on main; lockdown live-tested]**
-- A **Web-Chat** in the same UI, with `verify_citations`, is **on main**. A recorded live model chat answer is not on main. The mermaid below is still the picture in `docs/ARCHITECTURE.md`, which still draws a hammer on those boxes.
+- A **Web-Chat** in the same UI, with `verify_citations`, is **on main**. A live `/api/chat` run is on main: `solution/evidence/T2/1503-api-chat-live.md`, model `anthropic/claude-sonnet-4.5`, 3 passed, 0 failed. The mermaid below is still the picture in `docs/ARCHITECTURE.md`, which still draws a hammer on those boxes.
 
 Every request hits the same core: identity from the token or cookie — never from the prompt — then `check()`, then `redacted()`, then the access log. The index is SQLite FTS5 plus a link graph. Bundles and personas are data: `registry.yaml` and `policy.yaml`.
 
@@ -108,7 +111,7 @@ flowchart LR
   POL --> CHK
 ```
 
-*Source: `docs/ARCHITECTURE.md` §3 on `68c12ce`, copied unchanged. 🔨 on Web-Chat and `verify_citations` still matches main. PR #4 would implement both.*
+*Source: `docs/ARCHITECTURE.md` §3, still drawn with 🔨 on Web-Chat and `verify_citations`. The code for both is on main (`343f8b6`). The diagram has not been redrawn.*
 
 ASCII fallback (same source):
 
@@ -134,7 +137,7 @@ Type a topic from the Ferrostahl RfP, for example “HANA cut-over fallback”. 
 Then `search` and `read_concept` on a hit, and show the concept ID as the citation, in the form `bundle/concept-id` (example used in our tests and docs: `portfolio/sap/items/rise-path`). Say: every fact in a bid must carry an ID like this.
 
 **Step 2b — Web-Chat (0:20).** **[on main; live model answer not recorded]**  
-Open **Chat**, or call `POST /api/chat` (same check and log). Ask the USP/strategy question as Delphine. The page splits **Facts** and **Recommendation**. If `verify_citations` removes anything, the page shows only a count. No recorded live model chat answer is on main.
+Open **Chat**, or call `POST /api/chat` (same check and log). A live run is on main in `solution/evidence/T2/1503-api-chat-live.md`: model `anthropic/claude-sonnet-4.5`, 3 passed, 0 failed. Allowed question cited `portfolio/sap/items/rise-path`. A denied concept through chat stayed refused and the citation check removed 3. A direct GET of a denied concept returned 404, the same body as a missing path.
 
 **Step 2c — JSON API (0:15).** **[on main, PR #8]**  
 `docs/API.md` lists `/api/personas`, `/api/login`, `/api/bundles`, `/api/select`, `/api/chat`, `/api/concept/...`, `/api/log`. `/api/login` returns a token for a persona id with no password: demo behaviour for localhost. Identity is the token, never the prompt. `docs/LOVABLE.md` is the build guide; mock mode is `?mock=1` against `docs/mock/`, and the prompt says to badge mock answers as demo data. CORS stays off until `RADJ_CORS_ORIGIN` is set to a real origin, not `*`.
@@ -193,15 +196,15 @@ Weights still sum to **90%**. Remaining **10% = unknown** (ask Kai; never guess)
 | Criterion | Weight | Honest status (14:34 CET) | What is actually known | Source (main / PR + state / issue) | What is untested / missing |
 |---|---|---|---|---|---|
 | **Proposal (Angebot)** | 30% | **Live Delphine T5 on main; Teodoro control still SIMULATED** | Skill `rfp-proposal` is on **main** (`68c12ce` also teaches it to read `rfp/` and cover selected portfolios). **Live Delphine A/B/C** is on main (`b0ba764`, `solution/evidence/T5/real-1457-delphine/README.md`): 05.12.2026 14:46–14:57, OpenCode 1.19.6, Claude Sonnet 5.5 via OpenRouter, skill `rfp-proposal`. That README calls it the real LLM run. Verification at 15:05: cited concept IDs A 24, B 32, C 58, all exist and are visible; A cites no confidential concept; confidential facts in A none found; R1–R11 and the 8 response sections of RfP §5 all in A; 7 references; 5 bundles combined. Prices in A are placeholders. Do not quote B. The Teodoro A/B/C on main is only the **SIMULATED** pack at `solution/evidence/T5/simulated-1340/`. `docs/ARCHITECTURE.md` still marks that negative control as missing. | `solution/evidence/T5/real-1457-delphine/README.md`; `docs/ARCHITECTURE.md` T5 | A live Teodoro negative control; jury quality beyond the README checks |
-| **Platform** | 30% | **Catalog, search, Web-Chat, and JSON API on main** | On **main:** web UI (login, catalog, select, connect, access log), 9 bundles in `registry.yaml`, 8 MCP tools, `solution/README.md`. **Measured in `solution/evidence/T1/README.md` (n=120 per test, seed 1):** index build 1.66 s; 592 concepts. Title as query: right concept #1 92%, in top 5 100%. 5 words from description: 93% and 98%. 4-word phrase from body: 86% and 98%. Search latency: median 1.4 ms, p95 2.7 ms. **On main (`343f8b6`):** `/chat`, `chat.py`, `verify_citations`. No recorded live model chat answer. **On main (`17987bd`, PR #8):** JSON `/api/*` in `docs/API.md` (personas, login, bundles, select, chat, concept, log, session/new), same `check()` / `redacted()` / log path; CORS off unless `RADJ_CORS_ORIGIN` is set to a real origin, not `*`; `docs/LOVABLE.md` plus `docs/mock/` for a Lovable build; `solution/platform/test_api.py`. If `solution/web/index.html` exists at start it is served at `/` and the classic UI moves to `/classic`; that file is not in this tree. L3 still open (`docs/ARCHITECTURE.md`). Architecture mermaid still marks Web-Chat as 🔨. | `solution/evidence/T1/README.md`; `solution/README.md`; `docs/API.md`; `docs/LOVABLE.md`; main `17987bd` | A recorded real-model chat answer; a built `solution/web` frontend; L3 pairing code |
-| **Access (Zugriff)** | 10% | **Enforcement, lockdown, one-pager, and L6 live run on main** | On **main:** `policy.yaml` + `check()`/`redacted()`; session log, `/log`, `/log.json`; **live OpenCode lockdown** as Teodoro, 7 probes, all refused, `solution/evidence/T4/opencode-lockdown-live.md` (issue #1, 14:13 CET; ARCHITECTURE T4 and L6). **On main:** `docs/access-policy.md`. **On main (`b37634f`):** `solution/platform/test_leak_live.py`. **On main (`9b0959c`, PR #10):** `solution/evidence/T4/1453-l6-live-run.md` records 05.12.2026 14:53 Europe/Berlin, model `google/gemini-3.5-flash-lite`, MCP and `/chat`, both personas, **13 passed, 0 failed**, exit 0. **SIMULATED** Teodoro leak-check remains on main and is not this live run. `test_access.py` stdout is quoted in merged PR bodies: `part 1 ok: 592 concepts, 120 + 35 confidential checked` / `part 2 ok: no leaks across 23 AluTech probes; selection + reads work`. No such transcript file is on main. L9 confirmed on main: `POST /admin/reload` has no auth; demo tokens remain in `policy.yaml` (values not repeated here). | main `1a1309f`/`68c12ce` + `evidence/T4/opencode-lockdown-live.md`; issue #1 14:13 CET; **PR #2 open**; **PR #5 open** (run pending in PR); **PR #6 open** (simulated); quoted stdout in those PR bodies | Archived `test_access.py` log **on main**; access-policy merged; **recorded** `test_leak_live.py` run in PR #5 or evidence; exported hand-in log on main; L9 |
-| **Skills** | 10% | **Live T3 on main; sharpening on main; live Delphine T5 on main** | Skills `bid-strategy` and `rfp-proposal` are on **main**, tightened after the first live T3 (`1a1309f`, `68c12ce`): no invented figures, no unsolicited `select_bundles`, read `rfp/`, cover selected portfolios. **On main (`978a474`):** further generic sharpening (commercial models via `find_bundles`/`search`, “not documented” if unread). **First live T3** (Opus 4.5 via OpenRouter, cost stated as 0.65 $ in issue #1, 14:13 CET) **failed quality** (invented approval rule / maturity / owner; wrong number assignment; changed selection). **Later live T3 on main** (`cf8ccc4`, `solution/evidence/T3/README.md` + `t3-usp-strategy.md`): 05.12.2026 14:29, OpenCode 1.19.6, Claude Opus 4.5 via OpenRouter, persona Delphine, skill `bid-strategy`; selected bundles `account/ferrostahl`, `portfolio/cloud`, `portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`. README verification at 14:35: 20/20 concept IDs exist and are visible to the persona (plus 2 bundle names); 4 bundles combined (`account/ferrostahl`, `portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`); owners and maturity of the 6 named items match (6/6: RISEPath 10, CleanCore 8, AppRun 10, FixedScope 10, OutcomeShare 5); figures checked in the cited concept all found; RfP read and requirements mapped (R1–R11, §1, scoring weights); gaps named instead of invented (no HANA-completion item, no AI-governance item read, R10/R3 targets not covered by documented service levels). README weaknesses: stakeholder statements carry no concept ID; `portfolio/cloud` was selected but not used and the answer does not say why; `portfolio/ai` was not selected, so R9 and R5 lack portfolio items; the agent named the missing bundle and did not change the selection. The USP file is marked internal to the Ferrostahl account team; this scorecard does not quote it. **Practice situation on main** (`b8f4226`, same README + `t3-practice-situation.md`): ~14:50, same setup, `portfolio/ai` also selected; 9/9 concept IDs visible; 3 bundles combined (`portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`); 0 account concepts cited; owners, maturity and figures found; cloud and AI explained as no fit; gaps named (run-phase price, customer details, SAP RISE hosting cost). **SIMULATED T3** is on main (`01dc5ea`, `solution/evidence/T3/simulated-1335/`) and is not the live answer. L5 lockdown config remains as previously documented; plus the live permission test in T4 evidence. | main `1a1309f`/`68c12ce`/`cf8ccc4`/`b8f4226`; `solution/evidence/T3/README.md`; issue #1 14:13 CET; `docs/ARCHITECTURE.md` L6 ⚠️; **PR #3 open**; **PR #6 open** (simulated T3) | A live Teodoro negative control; a jury reading of the live USP answer beyond the README checks (the USP file is internal and is not quoted here) |
+| **Platform** | 30% | **Catalog, search, Web-Chat, and JSON API on main** | On **main:** web UI (login, catalog, select, connect, access log), 9 bundles in `registry.yaml`, 8 MCP tools, `solution/README.md`. **Measured in `solution/evidence/T1/README.md` (n=120 per test, seed 1):** index build 1.66 s; 592 concepts. Title as query: right concept #1 92%, in top 5 100%. 5 words from description: 93% and 98%. 4-word phrase from body: 86% and 98%. Search latency: median 1.4 ms, p95 2.7 ms. **On main (`343f8b6`):** `/chat`, `chat.py`, `verify_citations`. **Live `/api/chat` on main** (`solution/evidence/T2/1503-api-chat-live.md`, recorded on `17987bd`): model `anthropic/claude-sonnet-4.5`, 3 passed, 0 failed. Allowed answer cited `portfolio/sap/items/rise-path`. Denied concept via chat: citation check removed 3. Direct GET of a denied concept returned 404, same body as a missing path. **On main (`17987bd`, PR #8):** JSON `/api/*` in `docs/API.md` (personas, login, bundles, select, chat, concept, log, session/new), same `check()` / `redacted()` / log path; CORS off unless `RADJ_CORS_ORIGIN` is set to a real origin, not `*`; `docs/LOVABLE.md` plus `docs/mock/` for a Lovable build; `solution/platform/test_api.py`. If `solution/web/index.html` exists at start it is served at `/` and the classic UI moves to `/classic`; that file is not in this tree. L3 still open (`docs/ARCHITECTURE.md`). Architecture mermaid still marks Web-Chat as 🔨. | `solution/evidence/T1/README.md`; `solution/README.md`; `docs/API.md`; `docs/LOVABLE.md`; main `17987bd` | A built `solution/web` frontend; L3 pairing code |
+| **Access (Zugriff)** | 10% | **Enforcement, lockdown, one-pager, and L6 live run on main** | On **main:** `policy.yaml` + `check()`/`redacted()`; session log, `/log`, `/log.json`; **live OpenCode lockdown** as Teodoro, 7 probes, all refused, `solution/evidence/T4/opencode-lockdown-live.md` (issue #1, 14:13 CET; ARCHITECTURE T4 and L6). **On main:** `docs/access-policy.md`. **On main (`b37634f`):** `solution/platform/test_leak_live.py`. **On main (`9b0959c`, PR #10):** `solution/evidence/T4/1453-l6-live-run.md` records 05.12.2026 14:53 Europe/Berlin, model `google/gemini-3.5-flash-lite`, MCP and `/chat`, both personas, **13 passed, 0 failed**, exit 0. **SIMULATED** Teodoro leak-check remains on main and is not this live run. `test_access.py` stdout is quoted in merged PR bodies: `part 1 ok: 592 concepts, 120 + 35 confidential checked` / `part 2 ok: no leaks across 23 AluTech probes; selection + reads work`. No such transcript file is on main. L9 confirmed on main: `POST /admin/reload` has no auth; demo tokens remain in `policy.yaml` (values not repeated here). | main `1a1309f`/`68c12ce` + `evidence/T4/opencode-lockdown-live.md`; issue #1 14:13 CET; **PR #2, #5, #6, #10 on main** | A standalone `test_access.py` transcript file; a raw session-log export; L9 |
+| **Skills** | 10% | **Live T3 on main; sharpening on main; live Delphine T5 on main** | Skills `bid-strategy` and `rfp-proposal` are on **main**, tightened after the first live T3 (`1a1309f`, `68c12ce`): no invented figures, no unsolicited `select_bundles`, read `rfp/`, cover selected portfolios. **On main (`978a474`):** further generic sharpening (commercial models via `find_bundles`/`search`, “not documented” if unread). **First live T3** (Opus 4.5 via OpenRouter, cost stated as 0.65 $ in issue #1, 14:13 CET) **failed quality** (invented approval rule / maturity / owner; wrong number assignment; changed selection). **Later live T3 on main** (`cf8ccc4`, `solution/evidence/T3/README.md` + `t3-usp-strategy.md`): 05.12.2026 14:29, OpenCode 1.19.6, Claude Opus 4.5 via OpenRouter, persona Delphine, skill `bid-strategy`; selected bundles `account/ferrostahl`, `portfolio/cloud`, `portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`. README verification at 14:35: 20/20 concept IDs exist and are visible to the persona (plus 2 bundle names); 4 bundles combined (`account/ferrostahl`, `portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`); owners and maturity of the 6 named items match (6/6: RISEPath 10, CleanCore 8, AppRun 10, FixedScope 10, OutcomeShare 5); figures checked in the cited concept all found; RfP read and requirements mapped (R1–R11, §1, scoring weights); gaps named instead of invented (no HANA-completion item, no AI-governance item read, R10/R3 targets not covered by documented service levels). README weaknesses: stakeholder statements carry no concept ID; `portfolio/cloud` was selected but not used and the answer does not say why; `portfolio/ai` was not selected, so R9 and R5 lack portfolio items; the agent named the missing bundle and did not change the selection. The USP file is marked internal to the Ferrostahl account team; this scorecard does not quote it. **Practice situation on main** (`b8f4226`, same README + `t3-practice-situation.md`): ~14:50, same setup, `portfolio/ai` also selected; 9/9 concept IDs visible; 3 bundles combined (`portfolio/sap`, `portfolio/operations`, `portfolio/commercial-models`); 0 account concepts cited; owners, maturity and figures found; cloud and AI explained as no fit; gaps named (run-phase price, customer details, SAP RISE hosting cost). **SIMULATED T3** is on main (`01dc5ea`, `solution/evidence/T3/simulated-1335/`) and is not the live answer. L5 lockdown config remains as previously documented; plus the live permission test in T4 evidence. | main `1a1309f`/`68c12ce`/`cf8ccc4`/`b8f4226`; `solution/evidence/T3/README.md`; issue #1 14:13 CET; `docs/ARCHITECTURE.md` L6 ⚠️; **PR #3 on main** (`978a474`); **PR #6 on main** (`01dc5ea`, simulated T3) | A live Teodoro negative control; a jury reading of the live USP answer beyond the README checks (the USP file is internal and is not quoted here) |
 | **Pitch** | 10% | **Draft revised; slides/video still missing** | This script, scorecard and weakness list (this file). Architecture picture on main §3. Previous draft: `1333-pitch-draft.md`. No slides, no backup video. On main: measured T1 (`solution/evidence/T1/README.md`, not a pointer), live T3, the T4 lockdown file, the L6 transcript, a real Delphine T5, and a **SIMULATED** Teodoro T5. UI screenshots are still missing. | this file; `docs/ARCHITECTURE.md` §5 on main (presentation ❌); issue #1 (Pitch + Backup-Video unchecked) | Rehearsal, slides, backup video, evidence screenshots |
 | **Unknown criterion** | 10% | **Unknown** | Slide weights in the team docs add up to 90%. `challenge/README.md` v3.0 does not name the remaining 10%. No written Kai answer in issue #1 as of 14:34 CET. | `docs/ARCHITECTURE.md` §2 (main); `core.md`; issue #1 | Any jury criterion behind the missing 10% |
 
 **Current vs the 14:34 draft:** a live Delphine T5 is on main. The Teodoro control on main is still **SIMULATED**. Web-Chat, the one-pager, the leak script, and the L6 transcript (13 passed, 0 failed) are on main. The JSON API and Lovable guide are on main (PR #8). Skill sharpening is on main.
 
-**Loop 1 (this revision):** the Skills row and the spoken T3 lines cite `solution/evidence/T3/README.md` only. The USP answer file is not quoted. The positive-control count is 10 unreadable IDs, 0 markers, from PR #6 head `daa20d1`, still **SIMULATED**.
+**Loop 1 (this revision):** the Skills row and the spoken T3 lines cite `solution/evidence/T3/README.md` only. The USP answer file is not quoted. The positive-control count is 10 unreadable IDs, 0 markers, on main `01dc5ea` in `solution/evidence/T5/simulated-1340/T5-teodoro-negative-control/leak-check.txt`, still **SIMULATED**.
 
 **Not used as a scorecard fact:** a local file `/workspace/radj-team/outputs/gandalf/1422-l6-live-run.md` is not on main. The recorded run is `solution/evidence/T4/1453-l6-live-run.md` on main: 13 passed, 0 failed.
 
@@ -209,7 +212,7 @@ Weights still sum to **90%**. Remaining **10% = unknown** (ask Kai; never guess)
 
 ## c) Three biggest weaknesses (re-checked 14:34 CET)
 
-Checked against `docs/ARCHITECTURE.md` §6 on main `17987bd`. **L1, L2, L4, L5, L7** are marked fixed. **L3** is still the first OpenCode connection (environment variable + CLI). **L9** is still `/admin/reload` without login, and demo tokens in the repo. **L8** is still open and not in the top three. L6’s leak run is on main (13 passed, 0 failed). ARCHITECTURE’s L6 row is an older note about a T3 quality problem; the leak transcript is the later file.
+Checked against `docs/ARCHITECTURE.md` §6 on main `e0b5dab`. **L1, L2, L4, L5, L7** are marked fixed. **L3** is still the first OpenCode connection (environment variable + CLI). **L9** is still `/admin/reload` without login, and demo tokens in the repo. **L8** is still open and not in the top three. L6’s leak run is on main (13 passed, 0 failed). ARCHITECTURE’s L6 row is an older note about a T3 quality problem; the leak transcript is the later file.
 
 ### 1. A live Teodoro negative control is missing
 
@@ -229,13 +232,13 @@ Still open, confirmed on `68c12ce`: `POST /admin/reload` has no login check. Per
 
 ## d) Demo-fail backup (updated)
 
-Live demo is the wow. Assume model latency, a missing key, an unmerged PR, or a downed server.
+Live demo is the wow. Assume model latency, a missing key, or a downed server.
 
 | Item | Plan |
 |---|---|
 | **When** | After feature freeze. `core.md` and ARCHITECTURE: **17:30 CET** (issue #1 body still says 18:00). Record **17:30–19:00 CET**. |
 | **Length** | One continuous take, **3:00–3:30**, plus a **60–90 s** highlight. Not recorded as of 14:34 CET. |
-| **What to record** | (1) Login as Delphine, catalog with 9 bundles. (2) Topic search “HANA cut-over fallback”, select, no restart. (3) `search` + `read_concept` with a visible `bundle/concept-id`. (4) **If PR #4 is on the machine:** Web-Chat Facts/Recommendation + citation note + side log — only with a real key, not the stand-in. (5) **If a live T5 exists by then:** show A, then C. Do not display the internal variant B. **If only PR #6 exists:** do not put simulated files in the “live” video; a labelled fallback slide may show A and C only, never B. (6) Switch to Teodoro: deny + access log + export. (7) Optional: flash `evidence/T4/opencode-lockdown-live.md` as already-recorded lockdown proof. (8) Optional: deselect SAP, next search no longer cites it. The live T3 USP file on main is internal; do not film its body. The README verification counts may be shown. |
+| **What to record** | (1) Login as Delphine, catalog with 9 bundles. (2) Topic search “HANA cut-over fallback”, select, no restart. (3) `search` + `read_concept` with a visible `bundle/concept-id`. (4) Web-Chat or `/api/chat`: the live run is already on main (`solution/evidence/T2/1503-api-chat-live.md`). (5) Show the real Delphine A, then C (`solution/evidence/T5/real-1457-delphine/`). Do not display B. A simulated slide, if used, must say **simulated** and must not show B. (6) Switch to Teodoro: deny + access log + export. (7) Optional: flash `evidence/T4/opencode-lockdown-live.md`. (8) Optional: deselect SAP, next search no longer cites it. The live T3 USP file on main is internal; do not film its body. |
 | **Capture** | Full HD. No persona tokens, no OpenRouter key, no Ferrostahl confidential text on the Teodoro screen. Watch PR #4’s own heads-up: `/log` and `/log.json` can list denied concept IDs; mask or crop if names appear. |
 | **Storage** | `solution/evidence/` and a copy on the pitch laptop. |
 
@@ -246,7 +249,7 @@ Live demo is the wow. Assume model latency, a missing key, an unmerged PR, or a 
 | Catalog + login as Delphine | T1 / T2 | Screenshot still missing. T1 README on main is measured evidence. |
 | Topic suggestion + connect | T2 | **NOT YET** on main |
 | `read_concept` / citation | T1 / T3 | UI screenshot **NOT YET** on main. Live T3 answer on main cites concept IDs; README verification 20/20 visible (14:35). Do not read the USP body aloud. |
-| Web-Chat Facts/Recommendation | T2 / T3 | only if PR #4 lands; no live-model shot in the PR (stand-in only — do not use as “the model”) |
+| Web-Chat Facts/Recommendation | T2 | **Live `/api/chat` on main** (`solution/evidence/T2/1503-api-chat-live.md`): 3 passed, 0 failed, model `anthropic/claude-sonnet-4.5`. |
 | T3 USP/strategy answer | T3 | **LIVE on main** (`cf8ccc4`): 14:29 run, verification 20/20. Practice situation **LIVE on main** (`b8f4226`): ~14:50, 9/9. Simulated pack **on main** (label SIMULATED). USP file is internal; do not quote it. |
 | T5 A / B / C | T5 | **Live Delphine run on main** (`b0ba764`). Do not show B. **SIMULATED** pack also on main; label it simulated. |
 | Teodoro negative control + leak-check | T5 | **SIMULATED, on main**. A live Teodoro control is not on main. |
@@ -261,26 +264,25 @@ Live demo is the wow. Assume model latency, a missing key, an unmerged PR, or a 
 
 ### From Neo (Platform & Web-Chat)
 
-- Merge or land **PR #4** if Web-Chat is to be in the live demo; otherwise keep the hammer on the slide and use OpenCode + UI (15:00 abort rule in ARCHITECTURE).
-- A **real-model** Web-Chat answer (PR #4 itself says this is not done).
+- Web-Chat, `verify_citations`, and a live `/api/chat` run are on main (`solution/evidence/T2/1503-api-chat-live.md`: 3 passed, 0 failed). The architecture picture still draws a hammer; say the code and the run have landed.
 - L3 pairing code, if we want L3 off the weakness list (still open, no PR).
 - UI polish (platform is 30%).
 - Screenshots for evidence **T1** and **T2**.
 
 ### From Gandalf (Access & Token-ID)
 
-- Land **PR #2** (`docs/access-policy.md`) so the required one-pager is on main.
-- Put a `test_access.py` transcript **on main** (the quoted stdout in PR bodies is not an evidence file yet).
-- Land **PR #5** and, if the local 14:22 run is real, **commit the transcript into the PR or into `evidence/T4`** — today PR #5 still says the live run is pending, so the pitch cannot use those numbers.
+- `docs/access-policy.md` is on main.
+- A standalone `test_access.py` transcript file is still not on main (the two lines are quoted in merged PR bodies).
+- `test_leak_live.py` and `solution/evidence/T4/1453-l6-live-run.md` are on main: 13 passed, 0 failed. Speak those numbers.
 - Exported access log of a clean demo session, for the hand-in (feature exists; artefact not on main).
 - L9: keep as a named weakness (recommended) or fix before freeze.
 - T4 screenshots of deny + session log + export.
 
 ### From Thomas Shelby (Proposal & Skills)
 
-- Land **PR #3** (sharpened skills) and **PR #6** (simulated evidence), still labelled simulated after merge.
+- Sharpened skills and the **SIMULATED** evidence are on main. Keep the simulated label on the Teodoro pack.
 - Live T3 USP (`cf8ccc4`, 20/20) and the practice situation (`b8f4226`, 9/9) are on main. Speak the README counts, not the internal USP body.
-- **Live T5** A/B/C + reasoning, plus a **live** Teodoro negative control. Simulated files in PR #6 are a labelled fallback only. Show A and C; do not quote the internal variant B.
+- Real Delphine T5 is on main. The only open proposal item is a **live** Teodoro negative control. The pack on main is **SIMULATED**. Show real A and C; do not quote B.
 - Do not invent a bold commitment for the spoken pitch.
 
 ### From the team / Suhan / Kai
@@ -304,5 +306,5 @@ Live demo is the wow. Assume model latency, a missing key, an unmerged PR, or a 
 
 - `challenge/README.md` v3.0 remains binding. Pitch slot 6 minutes; content planned at 5:00.
 - RfP due date in the hook: `challenge/ferrostahl-rfp.md`, **2026-12-18, 12:00 CET**. “Thirteen days” is correct on 05.12.2026. Concept count 592 and search metrics are from docs / issue #1 / quoted test stdout, not re-measured here.
-- `docs/ARCHITECTURE.md` is behind the evidence files: it still says the proposal has no run and the AluTech control is missing. This draft follows the evidence files on main `17987bd`.
+- `docs/ARCHITECTURE.md` is behind the evidence files: it still says the proposal has no run and the AluTech control is missing. This draft follows the evidence files on main `e0b5dab`.
 - No issue comment, no push, and no edit of `bundles/` or `challenge/` was made for this work.
