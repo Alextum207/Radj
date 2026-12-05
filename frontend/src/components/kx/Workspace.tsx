@@ -51,12 +51,23 @@ export function Workspace() {
   const who = useQuery({
     queryKey: ["whoami", epoch, persona?.id],
     queryFn: () => call<WhoAmI>("/api/whoami"),
+    // The selection lives on the server and can be changed by another client (e.g. OpenCode).
+    refetchOnWindowFocus: "always",
   });
   const all = useQuery({
     queryKey: ["bundles", epoch, persona?.id, ""],
     queryFn: () => call<BundlesResponse>("/api/bundles?q="),
   });
   const selected = who.data?.selected ?? [];
+  const selKey = selected.join("|");
+  useEffect(() => {
+    if (!who.data) return;
+    const sel = who.data.selected;
+    qc.setQueriesData<BundlesResponse>({ queryKey: ["bundles"] }, (old) =>
+      old ? { ...old, selected: sel, bundles: old.bundles.map((b) => ({ ...b, selected: sel.includes(b.id) })) } : old,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selKey, qc]);
   const titleOf = (id: string) => all.data?.bundles.find((b) => b.id === id)?.title ?? id;
   const activeBundle = all.data?.bundles.find((b) => b.id === activeBundleId);
   const chatOpen = activeBundleId !== null;
@@ -96,6 +107,7 @@ export function Workspace() {
     setOverlayErr(null);
     setTurns((t) => [...t, { id, question, pending: true }]);
     setDraft("");
+    await who.refetch(); // fresh server-side selection right before sending
     try {
       const snap = await call<LogResponse>("/api/log?limit=60").catch(() => ({
         entries: [] as LogResponse["entries"],
@@ -114,7 +126,7 @@ export function Workspace() {
         method: "POST",
         body: { question },
         signal: ctrl.signal,
-        timeoutMs: 180_000,
+        timeoutMs: 300_000,
       });
       setTurns((t) => t.map((x) => (x.id === id ? { id, question, response: r } : x)));
       setHash("");
@@ -153,7 +165,7 @@ export function Workspace() {
     selected.length === 0
       ? "Wähle mindestens ein Bundle aus."
       : who.data?.chat_enabled === false
-        ? "Der Chat ist auf diesem Server nicht eingerichtet."
+        ? "Der Chat ist auf diesem Server nicht eingerichtet (kein LLM-Schlüssel)."
         : null;
 
   const picker = (mode: "overview" | "sidebar") => (

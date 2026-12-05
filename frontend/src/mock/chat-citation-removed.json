@@ -26,10 +26,29 @@
   },
   "sources": 3,
   "usage": {
-    "prompt_tokens": 14080,
+    "prompt_tokens": 20892,
     "completion_tokens": 508,
-    "total_tokens": 14588
+    "total_tokens": 21400
   },
   "model": "anthropic/claude-sonnet-4.5",
-  "elapsed_ms": 18400
+  "elapsed_ms": 18400,
+  "estimate": {
+    "tokens_low": 21100,
+    "tokens_high": 32200,
+    "bundles": [
+      {
+        "id": "portfolio/sap",
+        "tokens": 13219
+      },
+      {
+        "id": "portfolio/commercial-models",
+        "tokens": 19345
+      },
+      {
+        "id": "portfolio/operations",
+        "tokens": 20391
+      }
+    ],
+    "basis": "Fixed prompt about 6,290 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 135,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
+  }
 }

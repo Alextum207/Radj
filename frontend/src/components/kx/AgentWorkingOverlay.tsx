@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minimize2, Maximize2, X, Loader2, CheckCircle2, Circle, Bot } from "lucide-react";
@@ -9,11 +9,23 @@ import { bundleOfConcept, fmtTime, logKey } from "@/lib/format";
 import { DecisionPill, ToolBadge } from "./LogRows";
 
 type Phase = "wartet" | "läuft" | "erledigt";
+// find_bundles, list_bundles and whoami are not logged by the backend: "Bundles finden" runs from
+// sending until the first search or read_concept entry appears.
 const PHASES: { name: string; tools: string[] }[] = [
-  { name: "Bundles finden", tools: ["list_bundles", "find_bundles", "whoami"] },
   { name: "Suchen", tools: ["search", "browse"] },
   { name: "Lesen", tools: ["read_concept", "links"] },
 ];
+
+function useElapsed(running: boolean) {
+  const [start] = useState(() => Date.now());
+  const [now, setNow] = useState(start);
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+  return Math.floor((now - start) / 1000);
+}
 
 function PhaseCard({ name, status }: { name: string; status: Phase }) {
   return (
@@ -72,6 +84,9 @@ export function AgentWorkingOverlay({
     if (!running && !errorSlot) return "erledigt";
     return v === maxIdx ? "läuft" : "erledigt";
   });
+  const found = tools.some((t) => t === "search" || t === "read_concept");
+  const findStatus: Phase = found || (!running && !errorSlot) ? "erledigt" : running ? "läuft" : "wartet";
+  const secs = useElapsed(running);
   const readAny = fresh.some((e) => e.tool === "read_concept");
   const check: Phase = !running && !errorSlot ? "erledigt" : readAny ? "läuft" : "wartet";
 
@@ -94,7 +109,7 @@ export function AgentWorkingOverlay({
     return (
       <div className="glass absolute inset-x-4 top-3 z-20 flex items-center gap-3 px-4 py-2 no-print">
         <Loader2 className="size-4 animate-spin text-primary" />
-        <span className="text-sm">Agent arbeitet … {fresh.length} Schritte</span>
+        <span className="text-sm">Agent arbeitet … {secs} s · {fresh.length} Schritte</span>
         <Button size="sm" variant="ghost" className="ml-auto" onClick={() => onMinimize(false)}>
           <Maximize2 className="size-4" />
           Öffnen
@@ -117,7 +132,9 @@ export function AgentWorkingOverlay({
         </div>
         <div>
           <h2 className="font-semibold">Agent arbeitet</h2>
-          <p className="text-xs text-muted-foreground">Live aus dem Zugriffsprotokoll</p>
+          <p className="text-xs text-muted-foreground">
+            Live aus dem Zugriffsprotokoll{running ? ` · läuft seit ${secs} s` : ""}
+          </p>
         </div>
         <div className="ml-auto flex gap-2">
           {running && (
@@ -134,6 +151,7 @@ export function AgentWorkingOverlay({
       </div>
       {errorSlot}
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <PhaseCard name="Bundles finden" status={findStatus} />
         {PHASES.map((p, i) => (
           <PhaseCard key={p.name} name={p.name} status={statuses[i] ?? "wartet"} />
         ))}

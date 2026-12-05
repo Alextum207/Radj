@@ -7,20 +7,9 @@ import { useSession } from "@/lib/session";
 import { ApiError } from "@/api/client";
 import type { Concept, SelectResponse } from "@/api/types";
 import { Markdown, CitationChip } from "./Markdown";
-import { bundleOfConcept } from "@/lib/format";
+import { bundleOfConcept, metaText } from "@/lib/format";
 import { toast } from "sonner";
 
-const META_KEYS = ["owner", "maturity", "status", "verified"] as const;
-
-function metaText(v: unknown): string {
-  if (v === null || v === undefined) return "–";
-  if (typeof v === "object") {
-    const o = v as Record<string, unknown>;
-    if ("by" in o || "at" in o) return [o["by"], o["at"]].filter(Boolean).map(String).join(" · ");
-    return JSON.stringify(v);
-  }
-  return String(v);
-}
 
 export function ConceptBody({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   const { call, persona, epoch } = useSession();
@@ -46,6 +35,7 @@ export function ConceptBody({ id, onOpen }: { id: string; onOpen: (id: string) =
               void qc.invalidateQueries({ queryKey: ["bundles"] });
               void qc.invalidateQueries({ queryKey: ["log"] });
               toast("Gilt ab der nächsten Antwort");
+              if (r.unknown.length) toast.warning(`Unbekannte Bundles ignoriert: ${r.unknown.join(", ")}`);
               void q.refetch();
             }}
           >Dieses Bundle auswählen</Button>
@@ -80,8 +70,8 @@ export function ConceptBody({ id, onOpen }: { id: string; onOpen: (id: string) =
       </div>
       {c.description && <p className="text-sm text-muted-foreground">{c.description}</p>}
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
-        {META_KEYS.filter((k) => k in c.metadata).map((k) => (
-          <div key={k} className="contents"><dt className="text-muted-foreground">{k}</dt><dd className="truncate">{metaText(c.metadata[k])}</dd></div>
+        {Object.entries(c.metadata ?? {}).map(([k, v]) => (
+          <div key={k} className="contents"><dt className="text-muted-foreground">{k}</dt><dd className="min-w-0 whitespace-pre-wrap break-words font-[inherit]">{metaText(v)}</dd></div>
         ))}
       </dl>
       <div className="glass p-4"><Markdown text={c.body} onOpen={onOpen} /></div>

@@ -35,3 +35,5 @@ use the editor.
 - The login token lives only in React state (src/lib/session.tsx), never storage/URL/logs; logout clears the query cache and all view state. Why: no persona leakage between logins.
 - Views (overlay #arbeitet, one-pager #ergebnis) use the URL hash, all inside the `/` route. Why: spec forbids client-side paths.
 - The UI never computes rights or tokens; it only displays what the API returns. Why: enforcement is server-side.
+- Production target is the static SPA from `bun run build:static` (vite.static.config.ts, entry spa/, base "./") copied to solution/web/; the TanStack Start setup only serves the Lovable preview. Why: the Python backend serves the build itself, with no Node/SSR server.
+- Every response is checked against src/api/schemas.ts in dev only (warn with endpoint + field path, never values); src/mock/*.json mirror docs/mock in the repo and are tested against the schemas. Why: catch backend drift early.

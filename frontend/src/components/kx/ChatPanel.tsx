@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
@@ -293,10 +293,16 @@ export function Composer({
 }
 
 export function Thinking() {
+  const [secs, setSecs] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setSecs((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
   return (
     <div className="glass flex items-center gap-3 p-4 text-sm">
       <Loader2 className="size-4 animate-spin text-primary" />
       <Shimmer as="span">Der Agent durchsucht die Bundles …</Shimmer>
+      <span className="ml-auto font-mono text-xs text-muted-foreground">{secs} s</span>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { Lock, Check } from "lucide-react";
 import type { LogEntry } from "@/api/types";
-import { fmtTime } from "@/lib/format";
+import { TOOL_LABEL, fmtTime } from "@/lib/format";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export function DecisionPill({ d }: { d: LogEntry["decision"] }) {
@@ -10,7 +10,8 @@ export function DecisionPill({ d }: { d: LogEntry["decision"] }) {
 }
 
 export function ToolBadge({ tool }: { tool: string }) {
-  return <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[11px]">{tool}</span>;
+  const label = TOOL_LABEL[tool];
+  return <span title={tool} className={`rounded-md bg-secondary px-1.5 py-0.5 text-[11px] ${label ? "" : "font-mono"}`}>{label ?? tool}</span>;
 }
 
 export function LogRow({ e }: { e: LogEntry }) {

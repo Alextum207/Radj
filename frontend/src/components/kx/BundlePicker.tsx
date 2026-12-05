@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useSession } from "@/lib/session";
 import type { Bundle, BundlesResponse, SelectResponse } from "@/api/types";
-import { ACCESS_LABEL, bundleGroup } from "@/lib/format";
+import { ACCESS_LABEL, bundleGroup, fmtUpdated } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -47,12 +47,13 @@ export function useSelect() {
     );
     void qc.invalidateQueries({ queryKey: ["log"] });
     toast("Gilt ab der nächsten Antwort");
+    if (r.unknown.length) toast.warning(`Unbekannte Bundles ignoriert: ${r.unknown.join(", ")}`);
     return r;
   };
 }
 
 function AccessBadge({ b }: { b: Bundle }) {
-  const a = ACCESS_LABEL[b.access] ?? { label: b.access, tone: "warn" as const };
+  const a = ACCESS_LABEL[b.access] ?? { label: b.access, tone: "neutral" as const };
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -63,6 +64,7 @@ function AccessBadge({ b }: { b: Bundle }) {
             a.tone === "ok" && "bg-success/10 text-success",
             a.tone === "warn" && "bg-warning/10 text-warning",
             a.tone === "bad" && "bg-danger/10 text-danger",
+            a.tone === "neutral" && "bg-secondary text-secondary-foreground",
           )}
         >
           {a.label}
@@ -131,7 +133,8 @@ function BundleCard({
       <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground">
         <span className="inline-flex items-center gap-1">
           <Users className="size-3" />
-          {b.owner_team} · {b.contact}
+          {b.owner_team}
+          {b.contact ? ` · ${b.contact}` : ""}
         </span>
         <span className="inline-flex items-center gap-1">
           <Layers className="size-3" />
@@ -139,7 +142,7 @@ function BundleCard({
         </span>
         <span className="inline-flex items-center gap-1">
           <CalendarDays className="size-3" />
-          aktualisiert {new Date(b.updated).toLocaleDateString("de-DE")}
+          aktualisiert {fmtUpdated(b.updated)}
         </span>
         {b.stale > 0 && (
           <span className="rounded bg-warning/10 px-1.5 text-warning">veraltet: {b.stale}</span>
@@ -285,9 +288,14 @@ export function BundlePicker({
           </div>
         )}
         {res.data && res.data.bundles.length === 0 && (
-          <p className="p-4 text-center text-sm text-muted-foreground">
-            Keine passenden Bundles gefunden.
-          </p>
+          <div className="p-4 text-center text-sm text-muted-foreground">
+            <p>Keine passenden Bundles</p>
+            {dq && (
+              <Button size="sm" variant="secondary" className="mt-3" onClick={() => setQ("")}>
+                Alle anzeigen
+              </Button>
+            )}
+          </div>
         )}
         {groups
           ? groups.map(([g, list]) => (
