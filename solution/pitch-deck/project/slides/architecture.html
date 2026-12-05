@@ -1,24 +1,27 @@
 <section id="architecture" class="dark" data-transition="fade">
-<p class="eyebrow rise">What we built</p>
-<h2 class="rise" style="--i:1; margin-top:24px">Two doors, one lock: every request passes the server.</h2>
+<p class="eyebrow rise">Was wir gebaut haben</p>
+<h2 class="rise" style="--i:1; margin-top:24px">Zwei Türen, ein Schloss.</h2>
 <div class="spacer"></div>
 <div class="row rise" style="--i:2; gap:16px; align-items:center">
-<div style="width:400px; display:flex; flex-direction:column; gap:32px">
-<div class="door"><h3 style="font-size:36px">Web app &amp; chat</h3><p class="small soft">Sales colleague picks bundles, asks, sees sources and the access log</p></div>
-<div class="door"><h3 style="font-size:36px">OpenCode agent</h3><p class="small soft">Skills via MCP; its own file, shell and web tools are switched off</p></div>
+<div class="col" style="width:380px; gap:24px">
+<div class="icard"><x-icon name="Users" class="ibig"></x-icon><p class="lbl">Web-App &amp; Chat</p></div>
+<div class="icard"><x-icon name="Code" class="ibig"></x-icon><p class="lbl">OpenCode-Agent</p></div>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="lock" style="width:700px">
-<h3 style="font-size:40px">The lock – one code path</h3>
-<p class="step">1 · Identity from token, not prompt</p>
-<p class="step">2 · Policy × selection decide</p>
-<p class="step">3 · Links to secrets removed</p>
-<p class="step">4 · Every access logged</p>
+<div class="lock" style="width:640px; gap:22px">
+<div class="irow"><x-icon name="Lock" class="ilock"></x-icon><h3 style="font-size:44px">Das Schloss</h3></div>
+<div class="irow"><x-icon name="Key"></x-icon><p>Identität aus Token</p></div>
+<div class="irow"><x-icon name="Trust"></x-icon><p>Policy prüft jedes Concept</p></div>
+<div class="irow"><x-icon name="Link"></x-icon><p>Verweise auf Geheimes entfernt</p></div>
+<div class="irow"><x-icon name="Activity"></x-icon><p>Jeder Zugriff protokolliert</p></div>
 </div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="door" style="width:340px"><h3 style="font-size:36px">Knowledge</h3><p class="small soft">9 OKF bundles, read-only · full-text index + link graph · median search 1.4 ms</p></div>
+<div class="col" style="width:380px; gap:24px">
+<div class="icard"><x-icon name="Database" class="ibig"></x-icon><p class="lbl">9 Wissens-Bundles</p></div>
+<div class="icard"><x-icon name="Search" class="ibig"></x-icon><p class="lbl">Suche in 1,4 ms</p></div>
+</div>
 </div>
 <div class="spacer"></div>
-<p class="lead soft rise" style="--i:3">Policy is data. Forbidden looks exactly like “not found”.</p>
-<aside>One Python process. Two doors: the web app for sales colleagues and the OpenCode agent over MCP. Both go through the same lock in core.py: identity comes from the token, never from the prompt; the policy file decides what each persona sees; links to forbidden concepts are removed; every access is logged. Bundles and personas are data – registry.yaml and policy.yaml – so adding a bundle or a rule needs no code.</aside>
+<p class="lead soft rise" style="--i:3">Verboten sieht aus wie „nicht gefunden“.</p>
+<aside>Ein Python-Prozess. Zwei Türen: die Web-App für Vertriebskollegen und der OpenCode-Agent über MCP. Beide gehen durch dasselbe Schloss in core.py: Die Identität kommt aus dem Token, nie aus dem Prompt. Die Policy-Datei entscheidet für jedes Concept, wer es sehen darf. Verweise auf verbotene Inhalte werden entfernt, jeder Zugriff wird protokolliert. Bundles und Personas sind Daten – ein neues Bundle braucht keinen Code.</aside>
 </section>
