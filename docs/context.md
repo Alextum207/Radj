@@ -23,6 +23,7 @@ Stand: 05.12.2026, 15:00
 - **Offene Frage:** Die Gewichte der Folie ergeben 90 %. Wofür stehen die fehlenden 10 %? → Kai fragen.
 
 ## Entscheidungen
+- 15:15 (Claude) – **T5 komplett, echt:** Delphine → `solution/evidence/T5/real-1457-delphine/` (geprüft: IDs, Sensitivität, nichts Vertrauliches in A, R1–R11, 7 Referenzen, 5 Bundles; Preise bewusst `[●]`). Teodoro-Negativkontrolle → `solution/evidence/T5/real-1513-teodoro-negative-control/` (207 Treffer serverseitig abgewiesen, 0 vertrauliche Tokens in den Outputs). `simulated-*` vor Abgabe entfernen oder kennzeichnen.
 - 15:00 (Claude) – T5-Lauf echt (Sonnet 5.5, Delphine, 6 Bundles) fertig: A/B/C/reasoning in `solution/agent-workspace/output/` (14:55–14:57). Die Dateien unter `solution/evidence/T5/simulated-*` (PR #6) sind SIMULIERT – vor Abgabe durch den echten Lauf ersetzen oder klar trennen.
 - 15:05 (Claude) – `docs/access-policy.md` (One-Pager, Regeln mit Begründung, Durchsetzung, Log, Grenzen) und `solution/evidence/T1/README.md` (gemessen: 592 Concepts, Suchqualität, Links, Aliases) erstellt. One-Pager beschreibt die Log-Schwärzung – die ist erst nach Server-Neustart live (nach dem T5-Lauf!).
 - 14:51 (Claude) – Eigenes Access-Log der Persona: Ablehnungen nur geschwärzt (keine ID, kein Policy-Grund). Ausnahme „bundle not selected“, das betrifft nur erlaubte Inhalte.
