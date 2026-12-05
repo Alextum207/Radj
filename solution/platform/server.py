@@ -775,8 +775,9 @@ def load_env(path=Path(__file__).resolve().parent.parent / ".env"):
     if path.is_file():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             key, sep, value = line.strip().partition("=")
-            if sep and key and not key.startswith("#"):
-                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+            value = value.strip().strip('"').strip("'")
+            if sep and key and value and not key.startswith("#"):  # empty values are skipped, defaults stay
+                os.environ.setdefault(key.strip(), value)
 
 
 if __name__ == "__main__":
