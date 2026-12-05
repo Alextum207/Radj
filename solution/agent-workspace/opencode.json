@@ -17,7 +17,11 @@
       "*\\agent-workspace\\rfp\\*": "allow",
       "*/agent-workspace/rfp/*": "allow",
       "*\\agent-workspace\\output\\*": "allow",
-      "*/agent-workspace/output/*": "allow"
+      "*/agent-workspace/output/*": "allow",
+      "*\\agent-workspace\\rfp": "allow",
+      "*/agent-workspace/rfp": "allow",
+      "*\\agent-workspace\\output": "allow",
+      "*/agent-workspace/output": "allow"
     },
     "edit": {
       "*": "deny",
