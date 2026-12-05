@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, FileText, Layers3, LogOut, PanelRight, X } from "lucide-react";
+import { ArrowLeft, Layers3, LogOut, PanelRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -19,9 +19,7 @@ import { BundlePicker, useDebounced, useSelect } from "./BundlePicker";
 import { AccessLogPanel } from "./AccessLogPanel";
 import { AgentWorkingOverlay } from "./AgentWorkingOverlay";
 import { ChatErrorCard, ChatTranscript, Composer, type Turn } from "./ChatPanel";
-import { ConceptDrawer } from "./ConceptDrawer";
 import { useForecastText } from "./Forecast";
-import { ResultOnePager } from "./ResultOnePager";
 import { SettingsPopover } from "./SettingsPopover";
 import { BrandLogo, RajBadge } from "./Brand";
 import { RajSays } from "./Raj";
@@ -38,13 +36,11 @@ export function Workspace() {
   const [logOpen, setLogOpen] = useState(false);
   const [mobileLogOpen, setMobileLogOpen] = useState(false);
   const [mobileBundlesOpen, setMobileBundlesOpen] = useState(false);
-  const [concept, setConcept] = useState<string | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [running, setRunning] = useState(false);
   const [overlayErr, setOverlayErr] = useState<{ error: unknown; q: string; mode: OfferMode } | null>(null);
   const [baseline, setBaseline] = useState<Set<string>>(new Set());
-  const [resultFor, setResultFor] = useState<number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
@@ -83,18 +79,6 @@ export function Workspace() {
   const suggestions = new Set(
     dq ? (sugg.data?.bundles ?? []).filter((b) => b.access !== "No access").map((b) => b.id) : [],
   );
-
-  const openConcept = useCallback(
-    (id: string) => {
-      setConcept(id);
-      void qc.invalidateQueries({ queryKey: ["log"] });
-    },
-    [qc],
-  );
-
-  useEffect(() => {
-    if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
-  }, [hash, resultFor]);
 
   const openChat = () => {
     setChatOpen(true);
@@ -150,12 +134,6 @@ export function Workspace() {
     setHash("");
   };
 
-  const latest = [...turns].reverse().find((t) => t.response);
-  const result = resultFor !== null ? turns.find((t) => t.id === resultFor)?.response : undefined;
-  const openResult = (id: number) => {
-    setResultFor(id);
-    setHash("ergebnis");
-  };
   const showOverlay = running || !!overlayErr;
   const minimized = running && hash !== "arbeitet";
   const disabledReason = selected.length === 0 ? "Wähle mindestens ein Bundle aus." : null;
@@ -277,16 +255,6 @@ export function Workspace() {
                     <ArrowLeft className="size-4" />
                     Übersicht
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label="Angebot als One-Pager öffnen"
-                    disabled={!latest}
-                    onClick={() => latest && openResult(latest.id)}
-                  >
-                    <FileText className="size-4" />
-                    <span className="hidden md:inline">One-Pager</span>
-                  </Button>
                   <span className="ml-auto">
                     <RajBadge />
                   </span>
@@ -324,8 +292,6 @@ export function Workspace() {
               <ChatTranscript
                 turns={turns}
                 bundles={selectedBundles}
-                onOpen={openConcept}
-                onOnePager={openResult}
                 onAsk={(q) => void ask(q, "answer")}
               />
               {forecast && (
@@ -418,17 +384,6 @@ export function Workspace() {
         </SheetContent>
       </Sheet>
 
-      {result && (
-        <ResultOnePager
-          r={result}
-          onBack={() => {
-            setResultFor(null);
-            setHash("");
-          }}
-          onOpen={openConcept}
-        />
-      )}
-      <ConceptDrawer id={concept} onOpen={openConcept} onClose={() => setConcept(null)} />
     </div>
   );
 }

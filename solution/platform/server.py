@@ -460,24 +460,48 @@ async def chat_page(req: Request) -> Response:
             out += f"<p class=denied>{esc(last['error'])}</p>"
         else:
             answer = last["answer"].split("\n\n" + CITATION_NOTE)[0]
-            if last.get("slides"):
-                for s in last["slides"]:
-                    items = "".join(f"<li>{esc(b)}</li>" for b in s["bullets"])
-                    out += f"<h3>{esc(s['title'])}</h3><ul>{items}</ul>"
+            mode = last.get("mode") or "answer"
+            if mode == "proposal":
+                out += f"<p class=txt>{esc(answer)}</p>"
+            elif mode == "proposal_explain":
+                sentences = last.get("sentences") or []
+                out += "".join(f"<p class=txt>{esc(s)}</p>" for s in sentences) or f"<p class=txt>{esc(answer)}</p>"
+                if last.get("explain_error"):
+                    out += f"<p>{esc(last['explain_error'])}</p>"
+            elif mode == "proposal_deck" and last.get("slides"):
+                payload = json.dumps(last["slides"], ensure_ascii=False).replace("<", "\\u003c")
+                out += ("<h3 id=deck-title></h3><ul id=deck-bullets></ul>"
+                        "<p><button type=button id=deck-prev>Zurück</button> "
+                        "<span id=deck-n></span> "
+                        "<button type=button id=deck-next>Weiter</button></p>"
+                        f"<script>const slides={payload};let i=0;function show(){{"
+                        "const s=slides[i];document.getElementById('deck-title').textContent=s.title;"
+                        "const ul=document.getElementById('deck-bullets');ul.textContent='';"
+                        "s.bullets.forEach(function(b){const li=document.createElement('li');li.textContent=b;ul.appendChild(li)});"
+                        "document.getElementById('deck-n').textContent='Folie '+(i+1)+'/'+slides.length;"
+                        "document.getElementById('deck-prev').disabled=i===0;"
+                        "document.getElementById('deck-next').disabled=i===slides.length-1}"
+                        "document.getElementById('deck-prev').onclick=function(){if(i){i--;show()}};"
+                        "document.getElementById('deck-next').onclick=function(){if(i<slides.length-1){i++;show()}};"
+                        "show()</script>")
+            elif mode == "proposal_deck":
+                if last.get("slides_error"):
+                    out += f"<p>{esc(last['slides_error'])}</p>"
+                if answer:
+                    out += f"<p class=txt>{esc(answer)}</p>"
             else:
                 facts, rec = chat.split_sections(answer)
                 if facts is None:
                     out += f"<h3>Answer</h3><p class=txt>{esc(answer)}</p>"
                 else:
                     out += f"<h3>Facts</h3><p class=txt>{esc(facts)}</p><h3>Recommendation</h3><p class=txt>{esc(rec)}</p>"
-            if last.get("slides_error"):
-                out += f"<p class=note>{esc(last['slides_error'])}</p>"
             if last["removed"]:
                 n = last["removed"]
-                out += f"<p class=note>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
-        e, u = last.get("estimate"), (last.get("usage") or {}).get("total_tokens")
-        if e and u:
-            out += f"<p class=muted id=actual>Forecast {e['tokens_low']:,}-{e['tokens_high']:,} vs actual {u:,} tokens</p>"
+                out += f"<p>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
+        if (last.get("mode") or "answer") == "answer":
+            e, u = last.get("estimate"), (last.get("usage") or {}).get("total_tokens")
+            if e and u:
+                out += f"<p class=muted id=actual>Forecast {e['tokens_low']:,}-{e['tokens_high']:,} vs actual {u:,} tokens</p>"
         out += "</div>"
     rows = P.read_log(pid, P.session(pid))[-40:][::-1]
     tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"

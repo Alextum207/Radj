@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 19:09
+Stand: 05.12.2026, 19:20
 
+- 19:20 (Cursor) – **Chat ohne Zitat-Chips:** Assistententext ist Klartext (`bundle/concept-id` bleibt Text). `citation_check.note` eine Zeile, kein Badge. Angebot/Kurz/Folien ohne One-Pager, Concept-Drawer, Zähler und Warn-Kasten. Classic `/chat` ebenso, nur HTML. Branch `cursor/offer-mode-buttons-442a`.
 - 19:09 (Cursor) – **Angebot, Folien, Kurz neben Senden:** gleicher Chat-Body plus `mode` `proposal` / `proposal_deck` / `proposal_explain`. Klartext mit Zeilenumbruch und `investment_warning`; eine Folie mit Zurück/Weiter und `Folie n/m`, bei `slides: null` `slides_error` und `answer`; Kurz als Absätze plus `explain_error`. Zitate wie im Chat. `fmtUsd`/`cost` weg, `tsc --noEmit` ohne Befund. Branch `cursor/offer-mode-buttons-442a`.
 - 18:50 (Cursor) – **Folie 1 heisst 3C:** Zeile `Absender: 3C` in der Angebotsvorlage. `RADJ_OFFER_COMPANY` ueberschreibt das. Code-Fallback bleibt Radj. Branch `cursor/proposal-output-modes-5dc4`.
 - 18:50 (Cursor) – **Frontend ohne Mock:** `frontend/` ruft nur noch `/api/*` auf (`VITE_API_BASE_URL` in `frontend/.env.example`, CORS-Origin in `docs/.env.example`). Login: `{username, password}` oder Demo-Persona aus `GET /api/personas`. Mock-JSON, Mock-Schalter, erfundene Token-Preise und der lokale Persona-Abgleich sind weg. Branch `cursor/wire-frontend-api-3461`.
