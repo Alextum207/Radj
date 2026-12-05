@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from urllib.parse import quote
 
 from mcp.server.mcpserver import Context, MCPServer
+from starlette.exceptions import HTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
@@ -601,7 +602,7 @@ async def api_session_new(req: Request) -> Response:
 
 def reload_allowed(req: Request):
     """Fail closed. A persona with admin: true in policy.yaml, else bearer RADJ_ADMIN_TOKEN.
-    No admin and no token: refuse. Same empty 404 either way."""
+    No admin and no token: refuse with the same 404 as an unknown path."""
     marked = [pid for pid, p in P.personas.items() if p.get("admin")]
     if marked:
         return api_pid(req) in marked
@@ -612,10 +613,11 @@ def reload_allowed(req: Request):
     return secrets.compare_digest(got, expected)
 
 
-@mcp.custom_route("/admin/reload", methods=["POST"])
+@mcp.custom_route("/admin/reload", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
 async def reload(req: Request) -> Response:
-    if not reload_allowed(req):
-        return Response(status_code=404)
+    # Same HTTPException the router raises for an unknown path (not an empty 404, not 405).
+    if req.method != "POST" or not reload_allowed(req):
+        raise HTTPException(status_code=404)
     P.reload()  # picks up new bundles (registry.yaml) and policy changes (policy.yaml) without code changes
     return JSONResponse({"bundles": len(P.bundles), "concepts": len(P.concepts)})
 

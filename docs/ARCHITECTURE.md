@@ -177,7 +177,7 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 | L6 ⚠️ | Erster T3-Lauf (Opus 4.5 über OpenRouter) zeigte: (a) die Pfadregeln für `rfp/` und `output/` griffen nie, weil OpenCode absolute Pfade prüft (meine frühere Prüfung mit relativen Pfaden war falsch), (b) der Agent erfand Details (eine Freigaberegel, Maturity-Werte, Owner) und ordnete eine Zahl dem falschen Item zu, (c) er änderte die Bundle-Auswahl ungefragt | (a) behoben: Muster `*\agent-workspace\rfp\*` usw., live getestet. (b) + (c): strengere Regeln in `AGENTS.md`, im Skill `bid-strategy` und in der Beschreibung von `select_bundles`. **T3-Lauf wiederholen** und prüfen | 15 min + Lauf |
 | L7 ✅ | Beispiel-IDs und ein Beispielthema in Tool-Beschreibungen, `AGENTS.md` und UI-Platzhalter | Behoben: neutrale Platzhalter wie `<bundle>/<concept-id>`. Nur `test_access.py` nennt noch konkrete IDs (Testcode, kein Produkt) | – |
 | L8 | Frontmatter-Felder wie `owner` und `maturity` sind nicht im Suchindex | Spalte `meta` ins FTS aufnehmen. Wird heute meist über den Text gefunden | 10 min |
-| L9 | Demo-Tokens im Repo. `/admin/reload` ist geschlossen (Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst leeres 404) | Tokens nicht als Produktions-Login verwenden | – |
+| L9 | Demo-Tokens im Repo. `/admin/reload` ist geschlossen (Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst dieselbe Antwort wie ein unbekannter Pfad) | Tokens nicht als Produktions-Login verwenden | – |
 
 ## 7. Datenmodell
 

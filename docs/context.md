@@ -7,7 +7,7 @@ Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 ## Aktueller Stand
 Stand: 05.12.2026, 15:12
 
-- 15:12 (Cursor) – `/admin/reload` fail-closed: Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst leeres 404. Die Log-Schwärzung von `read_log()` (105db65) bleibt; `/log` zeigt bei Ablehnung kein `None` mehr in der Concept-Spalte. PR #15, Basis `main`.
+- 15:12 (Cursor) – `/admin/reload` fail-closed: Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst dieselbe Antwort wie ein unbekannter Pfad. Die Log-Schwärzung von `read_log()` (105db65) bleibt; `/log` zeigt bei Ablehnung kein `None` mehr in der Concept-Spalte. PR #15, Basis `main`.
 - **Plattform** (`solution/platform/`, ein Python-Prozess `server.py`): Katalog-UI, 10 MCP-Tools, Zugriff in `core.py` (`check()`, `redacted()`), Access-Log pro Sitzung. `test_access.py` part 1 + 2 grün.
 - 14:51 (Claude) – **Log-Leck behoben (Code, noch nicht live):** Das eigene Access-Log (`/log`, `/log.json`) zeigte der Persona abgelehnte Treffer mit voller Concept-ID und Policy-Grund (Teodoro: 1212 Zeilen mit Ferrostahl-confidential-IDs). Jetzt schwärzt `core.read_log()` das: Concept leer, Grund = derselbe Text wie „nicht gefunden“. Volles Audit-Log nur intern (`state/access-log.jsonl`, `read_log(audit=True)`). Neuer Check in `test_access.py` part 2. **Live seit 15:00** (Server neu gestartet, `test_access.py` part 1 + 2 grün, zusammen mit Web-Chat aus PR #4).
 - **Agent** (`solution/agent-workspace/`): OpenCode gesperrt (nur Skills `bid-strategy` und `rfp-proposal`, kein Bash/Grep/Web, keine Bundle-Dateien), live getestet → `solution/evidence/T4/`.

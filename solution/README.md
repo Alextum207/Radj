@@ -34,7 +34,7 @@ cd solution\platform
 ..\.venv\Scripts\python core.py add account/newco ../../bundles/account/newco --team account-newco --title "NewCo account" --description "..."
 curl -X POST http://localhost:8000/admin/reload -H "Authorization: Bearer $RADJ_ADMIN_TOKEN"
 ```
-Access rules and personas: `platform/policy.yaml` (data, reload the same way). Reload answers only for a persona with `admin: true`, or for that bearer token when none is marked. Otherwise an empty 404.
+Access rules and personas: `platform/policy.yaml` (data, reload the same way). Reload answers only for a persona with `admin: true`, or for that bearer token when none is marked. Otherwise, and for any method other than POST, the response is the same 404 as an unknown path.
 
 ## Contents
 | Path | What |

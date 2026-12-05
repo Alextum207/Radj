@@ -1,6 +1,6 @@
 """Leak + function checks. Part 1 needs nothing; part 2 needs `python server.py` running.
 Run: python test_access.py"""
-import asyncio, json, posixpath, re
+import asyncio, json, os, posixpath, re, secrets, urllib.error, urllib.request
 
 import httpx2
 from mcp import Client
@@ -104,10 +104,40 @@ async def main():
     assert denied and not [k for k in conf_fs if f'"{k}"' in json.dumps(own)], denied[:3]
     assert all(r["concept"] is None and r["reason"] == DENIED for r in denied), denied[:3]
     assert any(r["concept"] in conf_fs for r in P.read_log("teodoro", P.session("teodoro"), audit=True))
-    async with httpx2.AsyncClient() as h:
-        for headers in ({}, {"Authorization": f"Bearer {TOK['teodoro']}"}):
-            r = await h.post("http://127.0.0.1:8000/admin/reload", headers=headers)
-            assert r.status_code == 404 and r.content == b"", (r.status_code, r.content)
+    # /admin/reload must be indistinguishable from an unknown path (this server has no RADJ_ADMIN_TOKEN).
+    # urllib, not httpx: httpx refuses the header value "Bearer " (empty token).
+    def http(method, path, headers=None):
+        req = urllib.request.Request("http://127.0.0.1:8000" + path, method=method, headers=headers or {})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, r.headers.get("content-type"), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.headers.get("content-type"), e.read()
+    miss = http("GET", "/" + secrets.token_hex(8))
+    for method, headers in [("POST", None), ("POST", {"Authorization": "Bearer "}),
+                            ("POST", {"Authorization": "Bearer wrong-token"}), ("GET", None)]:
+        assert http(method, "/admin/reload", headers) == miss, (method, headers)
+    # env token set: POST reloads; with the variable unset the same bearer looks like a missing path
+    import logging
+    import server
+    from starlette.testclient import TestClient
+    logging.getLogger("httpx2").setLevel(logging.WARNING)  # TestClient would otherwise log every later MCP call
+    probe, token = "__reload_probe__", "reload-test-token"
+    server.P.bundles[probe] = {"id": probe}
+    os.environ["RADJ_ADMIN_TOKEN"] = token
+    try:
+        c = TestClient(server.build_app())
+        miss = c.get("/" + secrets.token_hex(8))
+        os.environ.pop("RADJ_ADMIN_TOKEN")
+        r = c.post("/admin/reload", headers={"Authorization": "Bearer " + token})
+        assert (r.status_code, r.content, r.headers.get("content-type")) == (
+            miss.status_code, miss.content, miss.headers.get("content-type"))
+        os.environ["RADJ_ADMIN_TOKEN"] = token
+        r = c.post("/admin/reload", headers={"Authorization": "Bearer " + token})
+        assert r.status_code == 200 and probe not in server.P.bundles and r.json()["bundles"] == len(server.P.bundles)
+    finally:
+        os.environ.pop("RADJ_ADMIN_TOKEN", None)
+        server.P.bundles.pop(probe, None)
     out = await call("teodoro", "read_concept", concept_id=conf_fs[0])
     assert "not accessible" in out, out
     # old paths (aliases) of confidential concepts are refused exactly like a path that does not exist
