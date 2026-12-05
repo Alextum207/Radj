@@ -14,12 +14,19 @@
   "permission": {
     "read": {
       "*": "deny",
-      "rfp/*": "allow",
-      "output/*": "allow"
+      "*\\agent-workspace\\rfp\\*": "allow",
+      "*/agent-workspace/rfp/*": "allow",
+      "*\\agent-workspace\\output\\*": "allow",
+      "*/agent-workspace/output/*": "allow",
+      "*\\agent-workspace\\rfp": "allow",
+      "*/agent-workspace/rfp": "allow",
+      "*\\agent-workspace\\output": "allow",
+      "*/agent-workspace/output": "allow"
     },
     "edit": {
       "*": "deny",
-      "output/*": "allow"
+      "*\\agent-workspace\\output\\*": "allow",
+      "*/agent-workspace/output/*": "allow"
     },
     "glob": "deny",
     "grep": "deny",
