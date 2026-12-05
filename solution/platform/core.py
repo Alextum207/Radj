@@ -126,6 +126,16 @@ class Platform:
             return False, f"bundle {c['bundle']} is not selected"
         return True, why
 
+    def readable_chars(self, pid, selection):
+        """{bundle: characters of what read_concept returns for the concepts this persona may read}, for the selected
+        bundles only. The ONLY input is check()-allowed concepts' own text (title, metadata, body), so the numbers are
+        identical whether or not denied content exists. Nothing is logged and no text or ID leaves this method."""
+        out = {b: 0 for b in selection if b in self.bundles}
+        for key, c in self.concepts.items():
+            if c["bundle"] in out and self.check(pid, key, selection)[0]:
+                out[c["bundle"]] += len(c["title"]) + len(key) + len(json.dumps(c["meta"], ensure_ascii=False)) + len(c["body"])
+        return out
+
     def redacted(self, pid, key):
         """Body + metadata as this persona may see them: links/sources pointing at concepts the persona may not
         read are replaced, so titles of restricted concepts never leak through allowed ones."""
