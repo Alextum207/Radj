@@ -37,3 +37,4 @@ use the editor.
 - The UI never computes rights or tokens; it only displays what the API returns. Why: enforcement is server-side.
 - Production target is the static SPA from `bun run build:static` (vite.static.config.ts, entry spa/, base "./") copied to solution/web/; the TanStack Start setup only serves the Lovable preview. Why: the Python backend serves the build itself, with no Node/SSR server.
 - Every response is checked against src/api/schemas.ts in dev only (warn with endpoint + field path, never values); src/mock/*.json mirror docs/mock in the repo and are tested against the schemas. Why: catch backend drift early.
+- One chat works with all currently selected bundles; bundles are never opened as separate chats. Why: the goal is one offer built from the chosen knowledge.

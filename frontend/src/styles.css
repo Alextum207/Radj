@@ -59,6 +59,7 @@
   --shadow-soft: var(--shadow-glass);
   --shadow-agent: var(--shadow-agent-value);
   --shadow-bubble: var(--shadow-bubble-value);
+  --color-canvas: var(--canvas);
 }
 
 :root {
@@ -104,6 +105,7 @@
   --glass: oklch(1 0 0 / 92%);
   --shadow-glass: 0 12px 36px -20px oklch(0.3 0.04 260 / 22%);
   --shadow-agent-value: 0 16px 35px -12px oklch(0.42 0.12 255 / 30%);
+  --canvas: oklch(0.975 0.004 85);
   --shadow-bubble-value: 0 10px 28px -12px oklch(0.55 0.2 255 / 55%);
   --overview-wash: radial-gradient(60rem 30rem at 15% -10%, oklch(0.93 0.05 255 / 70%), transparent 60%),
     radial-gradient(50rem 28rem at 100% 110%, oklch(0.95 0.04 300 / 60%), transparent 60%);

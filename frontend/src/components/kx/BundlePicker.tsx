@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Loader2, Users, CalendarDays, Layers, Sparkles, ArrowUpRight, Check } from "lucide-react";
-import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
+import { Search, Loader2, Users, CalendarDays, Layers, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useSession } from "@/lib/session";
@@ -75,132 +73,85 @@ function AccessBadge({ b }: { b: Bundle }) {
   );
 }
 
-function BundleCard({
-  b,
-  showMatches,
-  suggested,
-  onOpenAgent,
-}: {
-  b: Bundle;
-  showMatches: boolean;
-  suggested: boolean;
-  onOpenAgent?: ((bundle: Bundle) => Promise<void>) | undefined;
-}) {
+function BundleRow({ b, suggested }: { b: Bundle; suggested: boolean }) {
   const select = useSelect();
   const [busy, setBusy] = useState(false);
-  const [opening, setOpening] = useState(false);
+  const [open, setOpen] = useState(false);
   const noAccess = b.access === "No access";
-  const open = async () => {
-    if (!onOpenAgent) return;
-    setOpening(true);
+  const toggle = async () => {
+    if (noAccess || busy) return;
+    setBusy(true);
     try {
-      await onOpenAgent(b);
+      await select(b.id, b.selected ? "remove" : "add");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Chat konnte nicht geöffnet werden");
+      toast.error(e instanceof Error ? e.message : "Fehler");
     } finally {
-      setOpening(false);
+      setBusy(false);
     }
   };
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22 }}
+    <div
       className={cn(
-        "glass flex h-full flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft",
-        b.selected && "border-primary/40",
-        noAccess && "opacity-55",
-        suggested && "ring-1 ring-primary/30",
+        "border-l-[3px] transition-colors",
+        b.selected ? "border-primary bg-accent/60" : "border-transparent hover:bg-secondary/60",
+        noAccess && "opacity-50",
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <h3 className="font-semibold leading-tight tracking-tight">{b.title}</h3>
-            {suggested && (
-              <Badge className="gap-1 bg-accent text-accent-foreground">
-                <Sparkles className="size-3" />
-                Vorschlag
-              </Badge>
+      <div className="flex items-center gap-2 py-2 pl-3 pr-1">
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={b.selected}
+          disabled={noAccess || busy}
+          onClick={() => void toggle()}
+          className="flex min-w-0 flex-1 items-center gap-3 text-left disabled:cursor-not-allowed"
+        >
+          <span
+            className={cn(
+              "grid size-[18px] shrink-0 place-items-center rounded-[4px] border transition-colors",
+              b.selected ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card",
             )}
-          </div>
-          <p className="mt-1 font-mono text-[11px] text-muted-foreground">{b.id}</p>
-        </div>
-        <AccessBadge b={b} />
-      </div>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">{b.description}</p>
-      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1">
-          <Users className="size-3" />
-          {b.owner_team}
-          {b.contact ? ` · ${b.contact}` : ""}
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <Layers className="size-3" />
-          {b.concepts_visible} Konzepte
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <CalendarDays className="size-3" />
-          aktualisiert {fmtUpdated(b.updated)}
-        </span>
-        {b.stale > 0 && (
-          <span className="rounded bg-warning/10 px-1.5 text-warning">veraltet: {b.stale}</span>
-        )}
-      </div>
-      {showMatches && b.matches.length > 0 && (
-        <ul className="mt-3 space-y-0.5 border-l-2 border-primary/30 pl-2 text-[12px]">
-          {b.matches.slice(0, 3).map((m) => (
-            <li key={m} className="truncate">
-              {m}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-auto pt-5">
-        <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
-          <label htmlFor={`sel-${b.id}`} className="text-xs text-muted-foreground">
-            Im Chat verwenden
-          </label>
-          <div className="flex items-center gap-2">
-            {busy && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
-            <Switch
-              id={`sel-${b.id}`}
-              checked={b.selected}
-              disabled={noAccess || busy || opening}
-              onCheckedChange={async (v) => {
-                setBusy(true);
-                try {
-                  await select(b.id, v ? "add" : "remove");
-                } catch (e) {
-                  toast.error(e instanceof Error ? e.message : "Fehler");
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            />
-          </div>
-        </div>
-        {onOpenAgent && (
-          <Button
-            className="mt-3 w-full"
-            variant={b.selected ? "default" : "secondary"}
-            disabled={noAccess || opening || busy}
-            onClick={() => void open()}
           >
-            {opening ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <ArrowUpRight className="size-4" />
+            {busy ? <Loader2 className="size-3 animate-spin" /> : b.selected && <Check className="size-3" />}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-medium">{b.title}</span>
+            {suggested && !b.selected && (
+              <span className="text-[11px] font-medium text-primary">Raj empfiehlt das</span>
             )}
-            Chat öffnen
-          </Button>
-        )}
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`Beschreibung von ${b.title} ${open ? "schließen" : "anzeigen"}`}
+          onClick={() => setOpen((v) => !v)}
+          className="grid size-7 shrink-0 place-items-center rounded-md font-bold text-primary hover:bg-card"
+        >
+          :
+        </button>
       </div>
-    </motion.article>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-2 pb-3 pl-10 pr-3 text-xs leading-5 text-muted-foreground">
+              <p>{b.description}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <AccessBadge b={b} />
+                <span>{b.concepts_visible} Konzepte</span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
-
 
 function BundleBubble({ b, suggested }: { b: Bundle; suggested: boolean }) {
   const select = useSelect();
@@ -315,11 +266,9 @@ function BundleBubble({ b, suggested }: { b: Bundle; suggested: boolean }) {
 
 export function BundlePicker({
   suggestions,
-  onOpenAgent,
   mode = "sidebar",
 }: {
   suggestions: Set<string>;
-  onOpenAgent?: (bundle: Bundle) => Promise<void>;
   mode?: "overview" | "sidebar";
 }) {
   const { call, epoch, persona } = useSession();
@@ -341,26 +290,20 @@ export function BundlePicker({
     return [...m.entries()];
   }, [res.data, dq]);
 
-  const cards = (list: Bundle[], showMatches: boolean) =>
+  const cards = (list: Bundle[], _showMatches: boolean) =>
     overview ? (
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         {list.map((b) => (
           <BundleBubble key={b.id} b={b} suggested={suggestions.has(b.id)} />
         ))}
       </div>
     ) : (
-    <div className={overview ? "grid gap-4 md:grid-cols-2 2xl:grid-cols-3" : "space-y-3"}>
-      {list.map((b) => (
-        <BundleCard
-          key={b.id}
-          b={b}
-          showMatches={showMatches}
-          suggested={suggestions.has(b.id)}
-          onOpenAgent={onOpenAgent}
-        />
-      ))}
-    </div>
-  );
+      <div className="divide-y divide-border/60">
+        {list.map((b) => (
+          <BundleRow key={b.id} b={b} suggested={suggestions.has(b.id)} />
+        ))}
+      </div>
+    );
 
   return (
     <div className={overview ? "flex flex-col" : "flex h-full min-h-0 flex-col"}>
@@ -370,11 +313,11 @@ export function BundlePicker({
           aria-label="Bundles suchen"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          rows={overview ? 1 : 2}
-          placeholder="Thema oder Anforderung beschreiben …"
+          rows={1}
+          placeholder={overview ? "Thema oder Anforderung beschreiben …" : "Bundles suchen"}
           className={cn(
             "w-full resize-none border border-input bg-card pl-11 pr-10 text-sm shadow-soft placeholder:text-muted-foreground focus-visible:outline-2",
-            overview ? "rounded-full py-3.5" : "rounded-2xl py-2.5",
+            overview ? "rounded-full py-3.5" : "rounded-md py-2.5",
           )}
         />
         {res.isFetching && (
@@ -383,7 +326,7 @@ export function BundlePicker({
       </div>
       <div
         className={
-          overview ? "space-y-10 pb-16" : "min-h-0 flex-1 space-y-3 overflow-y-auto pr-1 pb-4"
+          overview ? "space-y-10 pb-16" : "-mx-3 min-h-0 flex-1 space-y-3 overflow-y-auto pb-4"
         }
       >
         {res.isPending && (
@@ -418,8 +361,8 @@ export function BundlePicker({
         )}
         {groups
           ? groups.map(([g, list]) => (
-              <section key={g} className={overview ? "space-y-4" : "space-y-3"}>
-                <h2 className="px-1 pt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <section key={g} className={overview ? "space-y-4" : "space-y-1"}>
+                <h2 className={cn("pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground", overview ? "text-center" : "px-3")}>
                   {g}
                 </h2>
                 {cards(list, false)}

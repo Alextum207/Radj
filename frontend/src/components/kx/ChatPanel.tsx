@@ -26,7 +26,8 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ApiError } from "@/api/client";
 import type { Bundle, ChatResponse } from "@/api/types";
-import { fmtInt, fmtSec } from "@/lib/format";
+import { bundleGroup, fmtInt, fmtSec } from "@/lib/format";
+import { RajSays } from "./Raj";
 import { Markdown, CitationChip } from "./Markdown";
 import { CountUp } from "./CountUp";
 import { ForecastVsActual } from "./Forecast";
@@ -50,9 +51,9 @@ export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () 
     } else if (error.status === 502) {
       icon = <ServerCrash className="size-4" />;
       text =
-        "Der Agent konnte nicht fertig werden. Versuche es erneut oder stelle eine konkretere Frage.";
+        "Raj konnte nicht fertig werden. Versuche es erneut oder stelle eine konkretere Frage.";
     } else if (error.code === "timeout")
-      text = "Zeitüberschreitung. Der Agent hat zu lange gebraucht.";
+      text = "Zeitüberschreitung. Raj hat zu lange gebraucht.";
     else if (error.status === 400) text = error.message;
     else if (error.status > 0) text = error.message;
   }
@@ -164,12 +165,12 @@ export function AnswerCard({
 
 export function ChatTranscript({
   turns,
-  activeBundle,
+  bundles,
   onOpen,
   onOnePager,
 }: {
   turns: Turn[];
-  activeBundle: Bundle | undefined;
+  bundles: Bundle[];
   onOpen: (id: string) => void;
   onOnePager: (id: number) => void;
 }) {
@@ -177,26 +178,29 @@ export function ChatTranscript({
     <Conversation className="min-h-0">
       <ConversationContent className="mx-auto h-full w-full max-w-3xl gap-6 px-1 pb-6 pt-2 sm:px-3">
         {turns.length === 0 && (
-          <ConversationEmptyState className="min-h-full px-4 py-10 sm:px-8">
-            <div className="max-w-xl">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                Dabei hilft dir dieser Agent
-              </p>
-              <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                {activeBundle?.title ?? "Wissensagent"}
-              </h1>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                {activeBundle?.description ??
-                  "Stelle eine Frage zu den ausgewählten Wissens-Bundles."}
-              </p>
-              {activeBundle && (
-                <p className="mt-6 text-sm text-muted-foreground">
-                  {activeBundle.owner_team} · {activeBundle.concepts_visible} Konzepte
-                </p>
+          <ConversationEmptyState className="min-h-full items-start px-4 py-10 text-left sm:px-8">
+            <div className="w-full max-w-2xl space-y-4">
+              <RajSays
+                size={96}
+                text={
+                  <>
+                    Hi, ich bin Raj. Ich arbeite mit {bundles.length === 1 ? "diesem Wissens-Bundle" : `diesen ${bundles.length} Wissens-Bundles`} und nur mit Inhalten, die für dich freigegeben sind.
+                    <span className="mt-1 block text-muted-foreground">
+                      Beschreib mir die Kundenanfrage oder füge den Ausschreibungstext ein. Daraus baue ich dir dein Angebot.
+                    </span>
+                  </>
+                }
+              />
+              {bundles.length > 0 && (
+                <div className="ml-[108px] flex flex-wrap gap-2">
+                  {bundles.map((b) => (
+                    <span key={b.id} className="border-l-2 border-primary bg-card px-3 py-1.5 text-xs shadow-soft">
+                      <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{bundleGroup(b.id)}</span>
+                      <span className="font-medium">{b.title}</span>
+                    </span>
+                  ))}
+                </div>
               )}
-              <p className="mt-8 text-sm text-muted-foreground">
-                Beschreibe unten deine Kundenanfrage oder füge den Ausschreibungstext ein.
-              </p>
             </div>
           </ConversationEmptyState>
         )}
@@ -261,15 +265,15 @@ export function Composer({
         onSubmit={() => {
           if (!disabled) onSend();
         }}
-        className="[&>div]:rounded-3xl [&>div]:border-border [&>div]:bg-card [&>div]:shadow-soft"
+        className="[&>div]:rounded-xl [&>div]:border-border [&>div]:bg-card [&>div]:shadow-soft"
       >
         <PromptInputTextarea
           ref={ref}
           name="message"
           value={value}
           rows={2}
-          aria-label="Frage an den Agenten"
-          placeholder="Kundenanfrage erklären oder Ausschreibungstext einfügen …"
+          aria-label="Nachricht an Raj"
+          placeholder="Schreib Raj die Kundenanfrage oder füge den Ausschreibungstext ein"
           onChange={(e) => onChange(e.target.value)}
           disabled={!!disabledReason || busy}
           className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
@@ -299,7 +303,7 @@ export function Thinking() {
   return (
     <div className="glass flex items-center gap-3 p-4 text-sm">
       <Loader2 className="size-4 animate-spin text-primary" />
-      <Shimmer as="span">Der Agent durchsucht die Bundles …</Shimmer>
+      <Shimmer as="span">Raj liest deine Bundles …</Shimmer>
       <span className="ml-auto font-mono text-xs text-muted-foreground">{secs} s</span>
     </div>
   );

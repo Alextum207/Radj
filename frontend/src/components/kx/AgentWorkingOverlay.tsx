@@ -109,7 +109,7 @@ export function AgentWorkingOverlay({
     return (
       <div className="glass absolute inset-x-4 top-3 z-20 flex items-center gap-3 px-4 py-2 no-print">
         <Loader2 className="size-4 animate-spin text-primary" />
-        <span className="text-sm">Agent arbeitet … {secs} s · {fresh.length} Schritte</span>
+        <span className="text-sm">Raj arbeitet … {secs} s · {fresh.length} Schritte</span>
         <Button size="sm" variant="ghost" className="ml-auto" onClick={() => onMinimize(false)}>
           <Maximize2 className="size-4" />
           Öffnen
@@ -124,14 +124,14 @@ export function AgentWorkingOverlay({
       transition={{ duration: 0.2 }}
       className="glass absolute inset-2 z-20 flex flex-col bg-popover/90 p-3 no-print sm:p-5"
       role="dialog"
-      aria-label="Agent arbeitet"
+      aria-label="Raj arbeitet"
     >
       <div className="mb-4 flex items-center gap-3">
         <div className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
           <Bot className="size-5" />
         </div>
         <div>
-          <h2 className="font-semibold">Agent arbeitet</h2>
+          <h2 className="font-semibold">Raj arbeitet</h2>
           <p className="text-xs text-muted-foreground">
             Live aus dem Zugriffsprotokoll{running ? ` · läuft seit ${secs} s` : ""}
           </p>

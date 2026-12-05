@@ -48,3 +48,12 @@ export function ForecastVsActual({ r, small }: { r: ChatResponse; small?: boolea
     </div>
   );
 }
+
+/** Klartext-Prognose, wie Raj sie sagt. */
+export function useForecastText(estimate: Estimate | undefined) {
+  const { price } = useSession();
+  if (!estimate) return null;
+  const lo = estimate.tokens_low;
+  const hi = estimate.tokens_high;
+  return `Eine Anfrage verbraucht ungefähr ${fmtK(lo)} bis ${fmtK(hi)} Tokens, also etwa ${fmtUsd(cost(lo, price))} bis ${fmtUsd(cost(hi, price))}.`;
+}

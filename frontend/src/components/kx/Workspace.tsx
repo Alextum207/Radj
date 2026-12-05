@@ -14,18 +14,20 @@ import {
 } from "@/components/ui/sheet";
 import { useHash, useSession } from "@/lib/session";
 import { ApiError } from "@/api/client";
-import type { Bundle, BundlesResponse, ChatResponse, LogResponse, WhoAmI } from "@/api/types";
-import { logKey } from "@/lib/format";
+import type { BundlesResponse, ChatResponse, LogResponse, WhoAmI } from "@/api/types";
+import { bundleGroup, logKey } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BundlePicker, useDebounced, useSelect } from "./BundlePicker";
 import { AccessLogPanel } from "./AccessLogPanel";
 import { AgentWorkingOverlay } from "./AgentWorkingOverlay";
 import { ChatErrorCard, ChatTranscript, Composer, type Turn } from "./ChatPanel";
 import { ConceptDrawer } from "./ConceptDrawer";
-import { ForecastChip } from "./Forecast";
+import { useForecastText } from "./Forecast";
 import { ResultOnePager } from "./ResultOnePager";
 import { SettingsPopover } from "./SettingsPopover";
-import { BrandLogo, FloatingAgent } from "./Brand";
+import { BrandLogo, RajBadge } from "./Brand";
+import { RajSays } from "./Raj";
+import { OverviewHero } from "./OverviewHero";
 import { BreadBuddy } from "./BreadBuddy";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -44,7 +46,7 @@ export function Workspace() {
   const [overlayErr, setOverlayErr] = useState<{ error: unknown; q: string } | null>(null);
   const [baseline, setBaseline] = useState<Set<string>>(new Set());
   const [resultFor, setResultFor] = useState<number | null>(null);
-  const [activeBundleId, setActiveBundleId] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
   const select = useSelect();
@@ -70,8 +72,8 @@ export function Workspace() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selKey, qc]);
   const titleOf = (id: string) => all.data?.bundles.find((b) => b.id === id)?.title ?? id;
-  const activeBundle = all.data?.bundles.find((b) => b.id === activeBundleId);
-  const chatOpen = activeBundleId !== null;
+  const selectedBundles = (all.data?.bundles ?? []).filter((b) => selected.includes(b.id));
+  const forecast = useForecastText(who.data?.estimate);
 
   const dq = useDebounced(draft.trim(), 800);
   const sugg = useQuery({
@@ -95,10 +97,8 @@ export function Workspace() {
     if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
   }, [hash, resultFor]);
 
-  const openAgent = async (bundle: Bundle) => {
-    if (bundle.access === "No access") return;
-    if (!bundle.selected) await select(bundle.id, "add");
-    setActiveBundleId(bundle.id);
+  const openChat = () => {
+    setChatOpen(true);
     setMobileBundlesOpen(false);
     setHash("");
   };
@@ -170,17 +170,17 @@ export function Workspace() {
         : null;
 
   const picker = (mode: "overview" | "sidebar") => (
-    <BundlePicker mode={mode} suggestions={suggestions} onOpenAgent={openAgent} />
+    <BundlePicker mode={mode} suggestions={suggestions} />
   );
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background">
-      <header className="z-40 mx-3 mt-3 flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-border bg-card/95 px-3 py-2.5 shadow-soft no-print sm:mx-5 sm:px-4">
+      <header className="z-40 flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-card px-3 py-2.5 no-print sm:px-5">
         <button
           type="button"
           className="flex min-w-0 items-center gap-2.5 rounded-xl text-left"
           onClick={() => {
-            setActiveBundleId(null);
+            setChatOpen(false);
             setHash("");
           }}
           aria-label="Zur Agentenübersicht"
@@ -247,21 +247,10 @@ export function Workspace() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overview-wash min-h-0 flex-1 overflow-y-auto"
+            className="min-h-0 flex-1 overflow-y-auto bg-canvas"
           >
-            <div className="mx-auto w-full max-w-5xl px-4 pb-48 pt-14 sm:px-8 sm:pt-20">
-              <div className="mx-auto mb-12 max-w-3xl text-center">
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  3C Wissensagenten
-                </p>
-                <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-                  Welches Problem möchtest du lösen?
-                </h1>
-                <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                  Tippe auf die Themen, die dich interessieren. Der Doppelpunkt zeigt dir mehr. Danach
-                  öffnest du unten rechts den Chat.
-                </p>
-              </div>
+            <div className="mx-auto w-full max-w-5xl px-4 pb-28 pt-12 sm:px-8 sm:pt-16">
+              <OverviewHero />
               {picker("overview")}
             </div>
           </motion.main>
@@ -273,23 +262,30 @@ export function Workspace() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             className={cn(
-              "grid min-h-0 flex-1 gap-4 px-3 pb-3 pt-3 sm:px-5 sm:pb-5",
+              "grid min-h-0 flex-1",
               logOpen
-                ? "xl:grid-cols-[18rem_minmax(0,1fr)] 2xl:grid-cols-[18rem_minmax(0,1fr)_20rem]"
-                : "xl:grid-cols-[18rem_minmax(0,1fr)]",
+                ? "xl:grid-cols-[20rem_minmax(0,1fr)] 2xl:grid-cols-[20rem_minmax(0,1fr)_20rem]"
+                : "xl:grid-cols-[20rem_minmax(0,1fr)]",
             )}
           >
-            <aside className="glass hidden min-h-0 p-3 pb-20 xl:block">{picker("sidebar")}</aside>
+            <aside className="hidden min-h-0 flex-col border-r border-border bg-card px-3 pb-24 pt-4 xl:flex">
+              <div className="mb-3 px-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Schritt 1</p>
+                <h2 className="text-sm font-semibold">Wissens-Bundles für dein Angebot</h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">Haken setzen, Raj nutzt alle markierten.</p>
+              </div>
+              <div className="min-h-0 flex-1">{picker("sidebar")}</div>
+            </aside>
 
-            <main className="relative flex min-h-0 flex-col overflow-hidden rounded-3xl border border-border bg-card/60 shadow-soft">
-              <div className="z-10 border-b border-border bg-card/90 px-3 py-3 sm:px-5">
+            <main className="relative flex min-h-0 flex-col overflow-hidden bg-background">
+              <div className="z-10 border-b border-border bg-card px-3 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
                     className="-ml-2"
                     onClick={() => {
-                      setActiveBundleId(null);
+                      setChatOpen(false);
                       setHash("");
                     }}
                   >
@@ -306,29 +302,34 @@ export function Workspace() {
                     <FileText className="size-4" />
                     <span className="hidden md:inline">One-Pager</span>
                   </Button>
-                  <span className="hidden min-w-0 flex-1 truncate text-center text-xs font-medium text-muted-foreground md:block">
-                    {activeBundle?.title}
-                  </span>
-                  <span className="ml-auto hidden lg:block">
-                    <ForecastChip estimate={who.data?.estimate} />
+                  <span className="ml-auto">
+                    <RajBadge />
                   </span>
                 </div>
-                <div className="mt-2 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1">
+                <div className="mt-3 flex max-w-full items-stretch gap-2 overflow-x-auto pb-1">
+                  <span className="flex shrink-0 items-center pr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                    Raj nutzt
+                  </span>
                   {selected.length === 0 && (
-                    <span className="text-xs text-muted-foreground">Keine Bundles ausgewählt</span>
+                    <span className="self-center text-xs text-muted-foreground">noch keine Wissens-Bundles</span>
                   )}
                   {selected.map((id) => (
                     <span
                       key={id}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/20 bg-accent py-0.5 pl-2.5 pr-1 text-[11px] text-accent-foreground"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-md border border-primary/25 border-l-[3px] border-l-primary bg-accent py-1.5 pl-3 pr-1.5 text-accent-foreground"
                     >
-                      {titleOf(id)}
+                      <span className="leading-tight">
+                        <span className="block text-[10px] font-semibold uppercase tracking-wider opacity-70">
+                          Bundle · {bundleGroup(id)}
+                        </span>
+                        <span className="block text-sm font-medium">{titleOf(id)}</span>
+                      </span>
                       <button
                         aria-label={`${titleOf(id)} entfernen`}
-                        className="rounded-full p-0.5 hover:bg-background"
+                        className="rounded p-1 hover:bg-background"
                         onClick={() => void select(id, "remove").catch(() => undefined)}
                       >
-                        <X className="size-3" />
+                        <X className="size-3.5" />
                       </button>
                     </span>
                   ))}
@@ -337,10 +338,15 @@ export function Workspace() {
 
               <ChatTranscript
                 turns={turns}
-                activeBundle={activeBundle}
+                bundles={selectedBundles}
                 onOpen={openConcept}
                 onOnePager={openResult}
               />
+              {forecast && (
+                <div className="mx-auto w-full max-w-3xl px-1 pt-2 sm:px-3">
+                  <RajSays size={48} text={forecast} />
+                </div>
+              )}
               <Composer
                 value={draft}
                 onChange={setDraft}
@@ -373,7 +379,7 @@ export function Workspace() {
             </main>
 
             {logOpen && (
-              <aside className="glass hidden min-h-0 p-4 2xl:block">
+              <aside className="hidden min-h-0 border-l border-border bg-card p-4 2xl:block">
                 <AccessLogPanel paused={running} session={who.data?.session} />
               </aside>
             )}
@@ -384,10 +390,8 @@ export function Workspace() {
       {!chatOpen && (
         <ChatLauncher
           count={selected.length}
-          onOpen={() => {
-            const b = all.data?.bundles.find((x) => x.id === selected[0]);
-            if (b) void openAgent(b);
-          }}
+          forecast={forecast}
+          onOpen={openChat}
         />
       )}
       {persona && (
@@ -402,13 +406,12 @@ export function Workspace() {
         </div>
       )}
 
-      {chatOpen && !result && <FloatingAgent title={activeBundle?.title ?? "Wissensagent"} />}
 
       <Sheet open={mobileBundlesOpen} onOpenChange={setMobileBundlesOpen}>
         <SheetContent side="left" className="w-[92vw] p-4 sm:max-w-md">
           <SheetHeader className="mb-4 pr-8">
             <SheetTitle>Wissens-Bundles</SheetTitle>
-            <SheetDescription>Wähle ein Bundle aus oder öffne seinen Chat.</SheetDescription>
+            <SheetDescription>Haken setzen, Raj nutzt alle markierten.</SheetDescription>
           </SheetHeader>
           <div className="h-[calc(100dvh-8rem)]">{picker("sidebar")}</div>
         </SheetContent>
@@ -440,49 +443,43 @@ export function Workspace() {
   );
 }
 
-function ChatLauncher({ count, onOpen }: { count: number; onOpen: () => void }) {
+function ChatLauncher({ count, forecast, onOpen }: { count: number; forecast: string | null; onOpen: () => void }) {
   const ready = count > 0;
   return (
-    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end no-print">
-      <AnimatePresence>
-        <motion.div
-          key={ready ? "ready" : "idle"}
-          initial={{ opacity: 0, y: 6, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 22 }}
-          className="mb-1 mr-24 rounded-2xl rounded-br-sm border border-border bg-card px-3 py-2 text-xs font-medium shadow-soft"
+    <div className="pointer-events-none fixed right-4 top-[4.75rem] z-30 flex w-72 flex-col items-end gap-2 no-print sm:right-5">
+      <motion.div className="pointer-events-auto" whileHover={{ scale: ready ? 1.03 : 1 }} whileTap={{ scale: 0.97 }}>
+        <Button
+          disabled={!ready}
+          onClick={onOpen}
+          className="h-11 rounded-full bg-foreground px-5 text-background shadow-soft hover:bg-foreground/90"
         >
-          {ready
-            ? `${count} ${count === 1 ? "Thema" : "Themen"} gewählt. Los geht's!`
-            : "Wähle ein Thema, dann helfe ich dir."}
+          <MessageCircle className="size-4" />
+          Chat mit Raj öffnen
+          {ready && (
+            <span className="ml-1 grid size-5 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+              {count}
+            </span>
+          )}
+        </Button>
+      </motion.div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={ready ? `r${count}` : "idle"}
+          initial={{ opacity: 0, y: -6, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ type: "spring", stiffness: 280, damping: 24 }}
+          className="pointer-events-auto flex items-start gap-2 rounded-2xl rounded-tr-none border border-border bg-card px-3 py-2.5 text-xs leading-5 shadow-soft"
+        >
+          <BreadBuddy closed={false} size={44} />
+          <span>
+            <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Raj</span>
+            {ready
+              ? `${count} ${count === 1 ? "Bundle" : "Bundles"} gewählt. ${forecast ?? ""}`
+              : "Wähl Bundles, dann sag ich dir, was eine Anfrage kostet."}
+          </span>
         </motion.div>
       </AnimatePresence>
-      <div className="relative">
-        <motion.div
-          className="pointer-events-none absolute -top-[4.5rem] right-2"
-          animate={{ y: ready ? [0, -6, 0] : 0 }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <BreadBuddy closed={false} size={84} />
-        </motion.div>
-        <motion.div whileHover={{ scale: ready ? 1.04 : 1 }} whileTap={{ scale: 0.97 }}>
-          <Button
-            size="lg"
-            disabled={!ready}
-            onClick={onOpen}
-            className="relative h-14 rounded-full px-6 text-base shadow-bubble"
-          >
-            <MessageCircle className="size-5" />
-            Chat öffnen
-            {ready && (
-              <span className="ml-1 grid size-6 place-items-center rounded-full bg-primary-foreground text-xs font-bold text-primary">
-                {count}
-              </span>
-            )}
-          </Button>
-        </motion.div>
-      </div>
     </div>
   );
 }
