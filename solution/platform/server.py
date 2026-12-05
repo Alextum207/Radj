@@ -662,6 +662,16 @@ def build_app():
     return with_cors
 
 
+def load_env(path=Path(__file__).resolve().parent.parent / ".env"):
+    """KEY=VALUE lines from solution/.env (git-ignored, never commit it); variables already set in the environment win."""
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            key, sep, value = line.strip().partition("=")
+            if sep and key and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
 if __name__ == "__main__":
     import uvicorn
+    load_env()
     uvicorn.run(build_app(), host="127.0.0.1", port=8000, log_level="info")
