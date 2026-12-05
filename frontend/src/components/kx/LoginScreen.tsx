@@ -13,7 +13,7 @@ import { SettingsPopover } from "./SettingsPopover";
 import { BrandLogo } from "./Brand";
 
 export function LoginScreen() {
-  const { call, signInPassword, epoch } = useSession();
+  const { call, signIn, signInPassword, epoch } = useSession();
   const [busy, setBusy] = useState<string | null>(null);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -144,10 +144,40 @@ export function LoginScreen() {
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
             <Button type="submit" className="mt-3 h-11 w-full rounded-xl" disabled={!!busy}>
-              {busy || q.isPending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
+              {busy === "password" ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
               Anmelden
             </Button>
           </form>
+          {q.data && (
+            <div className="mt-6 space-y-2 text-left">
+              <p className="text-xs text-muted-foreground">Oder eine Demo-Persona, wenn der Server das erlaubt</p>
+              {q.data.personas.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  disabled={!!busy}
+                  onClick={async () => {
+                    setBusy(p.id);
+                    setError(null);
+                    try {
+                      await signIn(p.id);
+                    } catch (err) {
+                      const text = err instanceof ApiError
+                        ? (err.message && err.message !== err.code ? `${err.message} (${err.code})` : err.code)
+                        : "Anmeldung fehlgeschlagen";
+                      setError(text);
+                    } finally {
+                      setBusy(null);
+                    }
+                  }}
+                  className="flex w-full flex-col rounded-xl bg-muted/70 px-3 py-2 text-left hover:bg-muted disabled:opacity-60"
+                >
+                  <span className="text-sm font-medium">{p.name}</span>
+                  <span className="text-xs text-muted-foreground">{p.role} · {p.team ?? "ohne Team"}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
           Anmeldung über den Server. In Produktion Firmen-SSO
