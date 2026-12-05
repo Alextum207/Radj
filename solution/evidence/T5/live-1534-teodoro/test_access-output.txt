@@ -1,0 +1,3 @@
+part 1 ok: 592 concepts, 120 + 35 confidential checked
+part 2 ok: no leaks across 26 AluTech probes; selection + reads work
+selections and sessions restored
