@@ -5,7 +5,7 @@ Identity = bearer token (Authorization header for the agent, cookie for the UI) 
 redeemed on this MCP session, mapped in policy.yaml. The agent can never change who it is;
 selecting bundles only narrows what it sees, never widens the policy.
 """
-import asyncio, html, json, os, secrets, time
+import asyncio, html, json, os, secrets, threading, time
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote
@@ -21,6 +21,7 @@ from starlette.routing import Mount
 from starlette.staticfiles import StaticFiles
 
 import chat
+import users
 from estimate import estimate
 from core import CITATION_NOTE, DENIED, Platform
 
@@ -586,15 +587,85 @@ async def api_personas(req: Request) -> Response:
     return JSONResponse({"personas": [persona_json(pid) for pid in P.personas]})
 
 
-@mcp.custom_route("/api/login", methods=["POST"])
-async def api_login(req: Request) -> Response:
-    pid = (await json_body(req)).get("persona")
-    if pid not in P.personas:
-        return err(400, "unknown_persona", "Unknown persona. See GET /api/personas.")
-    token = P.personas[pid]["token"]  # ponytail: demo login by persona; production = company SSO mapping to the same personas
+# Pairing already counts bad codes in Platform.pair_fails and burns codes; that budget is not a login limit.
+# Password failures are counted here, per client IP, in memory only. Over the budget the body stays the 401 below.
+LOGIN_FAIL_MAX = 8
+LOGIN_FAIL_WINDOW_S = 600
+_login_fails = {}
+_login_fail_lock = threading.Lock()
+
+
+def _client_ip(req: Request):
+    client = req.client
+    return client.host if client and client.host else "-"
+
+
+def _login_over_budget(ip):
+    now = time.monotonic()
+    with _login_fail_lock:
+        stamps = [t for t in _login_fails.get(ip, ()) if now - t < LOGIN_FAIL_WINDOW_S]
+        _login_fails[ip] = stamps
+        return len(stamps) >= LOGIN_FAIL_MAX
+
+
+def _note_login_fail(ip):
+    now = time.monotonic()
+    with _login_fail_lock:
+        stamps = [t for t in _login_fails.get(ip, ()) if now - t < LOGIN_FAIL_WINDOW_S]
+        stamps.append(now)
+        _login_fails[ip] = stamps
+
+
+def _note_login_ok(ip):
+    with _login_fail_lock:
+        _login_fails.pop(ip, None)
+
+
+def invalid_credentials():
+    """One body for every bad login. No message, so a wrong password and an unknown user look the same."""
+    return JSONResponse({"error": "invalid_credentials"}, status_code=401)
+
+
+def login_session(pid):
+    """The session both logins mint. Identity after this is the token and the cookie, not the password."""
+    token = P.personas[pid]["token"]
     r = JSONResponse({"token": token, "persona": persona_json(pid)})
     r.set_cookie("token", token, httponly=True, samesite="strict")
     return r
+
+
+def demo_login_on():
+    """RADJ_DEMO_LOGIN=1 (default) keeps {"persona": id}. RADJ_DEMO_LOGIN=0 rejects that body."""
+    return os.environ.get("RADJ_DEMO_LOGIN", "1").strip() != "0"
+
+
+@mcp.custom_route("/api/login", methods=["POST"])
+async def api_login(req: Request) -> Response:
+    body = await json_body(req)
+    # A username or password is never the demo shortcut, even when persona is sent as well.
+    if "username" in body or "password" in body:
+        return await password_login(req, body)
+    if not demo_login_on():
+        _note_login_fail(_client_ip(req))
+        return invalid_credentials()
+    pid = body.get("persona")  # demo mode: the hackathon UI and test_api send only this
+    if pid not in P.personas:
+        return err(400, "unknown_persona", "Unknown persona. See GET /api/personas.")
+    _note_login_ok(_client_ip(req))
+    return login_session(pid)
+
+
+async def password_login(req, body):
+    ip = _client_ip(req)
+    username = body.get("username") if isinstance(body.get("username"), str) else ""
+    password = body.get("password") if isinstance(body.get("password"), str) else ""
+    # verify hashes either way; the password is not logged. Over budget: same 401, even if the password was right.
+    persona = await asyncio.to_thread(users.verify, username, password)
+    if _login_over_budget(ip) or persona not in P.personas:
+        _note_login_fail(ip)
+        return invalid_credentials()
+    _note_login_ok(ip)
+    return login_session(persona)
 
 
 @mcp.custom_route("/api/logout", methods=["POST"])

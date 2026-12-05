@@ -3,3 +3,5 @@ __pycache__/
 solution/platform/state/
 .env
 *.key
+solution/data/users.db
+solution/data/*.db
