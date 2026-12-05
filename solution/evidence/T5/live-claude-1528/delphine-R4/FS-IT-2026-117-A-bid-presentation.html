@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3C response to RfP FS-IT-2026-117 - SAP Core Completion</title>
+<style>
+  :root { --navy:#0b2a4a; --teal:#0e7c86; --amber:#b86e00; --red:#a32626; --green:#2a7a3b; --grey:#5b6670; --light:#f3f6f9; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body { margin:0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color:#1b2733; background:#dfe5ea; }
+  section.slide { min-height:100vh; scroll-snap-align:start; padding:36px 56px 48px 56px; background:#fff; border-bottom:6px solid var(--navy); position:relative; }
+  section.slide h1 { font-size:30px; color:var(--navy); margin:0 0 6px 0; }
+  section.slide h2 { font-size:19px; color:var(--teal); margin:18px 0 6px 0; }
+  section.slide p, section.slide li { font-size:15px; line-height:1.45; }
+  .sub { color:var(--grey); font-size:15px; margin:0 0 14px 0; }
+  .c { font-size:11px; color:var(--teal); font-weight:600; white-space:nowrap; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:700; color:#fff; }
+  .met { background:var(--green); } .part { background:var(--amber); } .notmet { background:var(--red); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 12px 0; }
+  th, td { border:1px solid #c4ccd3; padding:6px 8px; font-size:13px; vertical-align:top; text-align:left; }
+  th { background:var(--navy); color:#fff; }
+  tr:nth-child(even) td { background:var(--light); }
+  .cols { display:flex; gap:20px; } .cols > div { flex:1; background:var(--light); padding:12px 16px; border-radius:6px; }
+  .promise { background:var(--navy); color:#fff; padding:16px 20px; border-radius:6px; font-size:17px; line-height:1.45; }
+  .promise .c { color:#9fe0e6; }
+  .box { border-left:5px solid var(--teal); background:var(--light); padding:10px 14px; margin:10px 0; }
+  .warn { border-left:5px solid var(--amber); background:#fff6e6; padding:10px 14px; margin:10px 0; }
+  .ph { background:#fff0b3; padding:0 4px; font-weight:600; }
+  .draft { position:absolute; top:10px; right:56px; background:#fff0b3; color:#6b4a00; padding:3px 10px; font-size:12px; border-radius:4px; }
+  .nav { position:fixed; bottom:8px; right:14px; font-size:12px; color:var(--grey); background:rgba(255,255,255,.9); padding:2px 8px; border-radius:4px; }
+  .small { font-size:12px; color:var(--grey); }
+  .foot { position:absolute; left:56px; bottom:12px; font-size:11px; color:var(--grey); }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide" id="s1">
+  <div class="draft">Draft for internal release - remove this note before submission</div>
+  <h1>SAP Core Completion: One Database, One Truth, One Cut-over</h1>
+  <p class="sub">Response of Cumulus Cloud Consulting (3C) to Request for Proposal FS-IT-2026-117, submitted to Ferrostahl Group Procurement, IT and the Transition Office. Response due 2026-12-18, 12:00 CET <span class="c">[C1]</span></p>
+  <div class="box">
+    <p><b>Lots answered:</b> A. HANA Completion (mandatory) - B. Run on HANA (mandatory) - C. Path beyond HANA (optional, scored) <span class="c">[C2]</span></p>
+    <p><b>Language and currency:</b> English, EUR, net, excluding VAT <span class="c">[C1]</span></p>
+    <p><b>Contacts at 3C:</b> Ingolf Sartorius (Client Partner), Florentin Quaglieri (Delivery Executive), Delphine Achterberg (Bid Manager) <span class="c">[C53]</span></p>
+  </div>
+  <h2>Contents (in the order requested by the RfP)</h2>
+  <ol>
+    <li>Executive summary</li>
+    <li>Bold Commitment</li>
+    <li>Approach per lot (A, B, C)</li>
+    <li>Compliance matrix R1-R11</li>
+    <li>Team and knowledge concept</li>
+    <li>References</li>
+    <li>Commercial proposal and deviation table</li>
+    <li>Risk register (five risks)</li>
+  </ol>
+  <p class="small">Every statement about 3C capabilities, references and numbers carries a tag <span class="c">[C&lt;n&gt;]</span> that points to row n of our source map (document C). <span class="c">[C15]</span></p>
+</section>
+
+<!-- 2. Executive summary -->
+<section class="slide" id="s2">
+  <h1>1. Executive summary</h1>
+  <p class="sub">Ferrostahl wants "a finished SAP HANA migration and a provable state of our SAP core, not hours" <span class="c">[C17]</span></p>
+  <div class="promise">
+    <b>Our central promise.</b> Within 15 working days of kick-off, Ferrostahl holds a verified, re-runnable classification (works / repair / rebuild / retire) of all 40 CDS views and at least 95% of the in-scope custom objects, and part of our Lot A fee is forfeited if we miss it <span class="c">[C3][C78]</span>. On that evidence we lock a milestone-based fixed price <span class="c">[C8][C25][C77]</span>, test every release with automated regression tests <span class="c">[C4][C18]</span>, rehearse the cut-over at least three times <span class="c">[C5][C22]</span>, and bring LogiCore to production on HANA by 2027-06-30 <span class="c">[C13]</span> without touching the SEQ-Master interface and the IDoc flows to your OEM customers <span class="c">[C6][C47]</span>.
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Lot A - HANA Completion</h2>
+      <p>Evidence first, then price lock. Phases M0 to M5 with an evidence gate after the baseline. At least 20% of the Lot A fee depends on measured results <span class="c">[C9][C77]</span>.</p>
+    </div>
+    <div>
+      <h2>Lot B - Run on HANA</h2>
+      <p>3C.AppRun application management from hypercare exit, 24/7 for P1, 15-minute P1 response <span class="c">[C35][C36]</span>. Restore time and availability above our standard levels are priced as an option, not promised (see deviations).</p>
+    </div>
+    <div>
+      <h2>Lot C - Path beyond HANA</h2>
+      <p>Decision basis for the S/4HANA conversion built on the Lot A inventory: recommended path, effort and risk corridor, custom code handling <span class="c">[C2][C18][C80]</span>.</p>
+    </div>
+  </div>
+  <h2>What we have heard from you</h2>
+  <ul>
+    <li>No production downtime, strict budget adherence, an on-time cut-over <span class="c">[C50]</span>; a stable foundation without experiments <span class="c">[C51]</span>.</li>
+    <li>Plants that produce around the clock for automotive OEMs, audited under TISAX <span class="c">[C17][C43]</span>. Ferrostahl is a family-owned steel and metal group with 52 sites in 21 countries, making components largely just-in-time for automotive OEMs <span class="c">[C44]</span>.</li>
+  </ul>
+  <h2>Where we are open with you</h2>
+  <p>We position all eleven requirements as <b>partly met</b>, because for each at least one sub-target is not yet evidenced by documented 3C results. Sub-targets we meet are named on the compliance slides. The two points that deviate most are in Lot B (P1 restore within 2 hours and 99.95% availability are above our standard application-management levels) and R3 (downtime and fallback figures are fixed at the evidence gate after the first dress rehearsal). All deviations, with reason and price effect, are on the deviation slide. <span class="c">[C12][C36][C5]</span></p>
+</section>
+
+<!-- 3. Bold commitment -->
+<section class="slide" id="s3">
+  <h1>2. Bold Commitment</h1>
+  <p class="sub">The one commitment we back with our own fee</p>
+  <div class="promise">
+    If 3C has not delivered, <b>within 15 working days of kick-off</b>, a classification <b>works / repair / rebuild / retire</b> with <b>reproducible, automated evidence</b> for <b>100% of the 40 CDS views</b> and <b>at least 95% of the in-scope custom objects</b> (programs, tables, interfaces), the share of the Lot A fee that is at risk on R1 is not payable. <span class="c">[C3][C78]</span>
+  </div>
+  <h2>Why this commitment</h2>
+  <p>Your RfP says the existing documentation describes the intended state of earlier migration work, not a verified one <span class="c">[C17]</span>. Everything else in Lot A (scope, fixed price, rehearsals) depends on knowing what really works. A fixed price needs a signed-off scope baseline and system inventory first <span class="c">[C26]</span>; this commitment produces exactly that.</p>
+  <h2>How Ferrostahl verifies it</h2>
+  <table>
+    <tr><th>Measurement</th><th>Definition</th><th>Evidence you receive</th></tr>
+    <tr><td>Time</td><td>Working days from the agreed kick-off date to delivery of the baseline report. Limit: 15.</td><td>Time-stamped delivery record in the shared evidence repository <span class="c">[C25]</span></td></tr>
+    <tr><td>Coverage of CDS views</td><td>Classified views divided by 40. Required: 100%.</td><td>Per-view status register with class and reason <span class="c">[C52]</span></td></tr>
+    <tr><td>Coverage of custom objects</td><td>Classified objects divided by the in-scope inventory signed at kick-off. Required: at least 95%.</td><td>Inventory list with class per object, usage-based analysis <span class="c">[C20][C21]</span></td></tr>
+    <tr><td>Reproducibility</td><td>Your team re-runs the automated analysis on the same systems and gets the same classification.</td><td>Scripts, parameters and result files in your repository; acceptance by re-run <span class="c">[C25][C77]</span></td></tr>
+  </table>
+  <h2>Financial backing</h2>
+  <p>At least 20% of the Lot A fee is at risk across R1, R3 and R4, as the RfP requires <span class="c">[C9]</span>. The share on R1 and its payment mechanics are set out in the commercial annex: <span class="ph">EUR amount and share - to be set by 3C Deal Desk before submission</span>. The commitment is offered on the proposed contract terms of the commercial proposal (slide 11).</p>
+  <div class="warn"><b>Honest scope note.</b> Our documented method classifies custom objects by usage and automates remediation across very large estates <span class="c">[C20][C21]</span>. A 15-working-day duration for this specific estate is not yet documented in 3C results; that is why the fee, not only our word, stands behind it.</div>
+</section>
+
+<!-- 4. Approach Lot A -->
+<section class="slide" id="s4">
+  <h1>3a. Approach Lot A - HANA Completion</h1>
+  <p class="sub">Phases, milestones, acceptance criteria, dependencies. Only the dates fixed in the RfP are firm; further dates are set in the detailed plan at the evidence gate. <span class="c">[C77]</span></p>
+  <table>
+    <tr><th>Milestone</th><th>Content</th><th>Acceptance criteria (evidence)</th></tr>
+    <tr><td><b>M0 Security gate</b> (before kick-off)</td><td>Data processing agreement signed; evidence of controls (technical and organisational measures) prepared <span class="c">[C48][C49]</span>; rules for production data and AI use agreed <span class="c">[C10]</span></td><td>Signed agreement; controls evidence accepted by your data protection officer and information security; no data access before this point</td></tr>
+    <tr><td><b>M1 Verified baseline</b> (15 working days after kick-off)</td><td>Inventory of the 40 CDS views, relevant custom programs, tables and interfaces; automated, usage-based classification works / repair / rebuild / retire <span class="c">[C20][C3]</span>; per-view status register <span class="c">[C52]</span></td><td>100% of 40 views, at least 95% of in-scope objects, reproducible by re-run (see Bold Commitment)</td></tr>
+    <tr><td><b>G1 Evidence gate</b></td><td>Fixed price for M2 to M5 confirmed on the signed-off baseline <span class="c">[C26]</span>; the single re-baselining the RfP allows takes place here, inside the corridor stated in the commercial annex <span class="c">[C8][C77]</span>; downtime and fallback figures for R3 fixed after the first dress rehearsal (see deviations)</td><td>Baseline accepted by Ferrostahl; gate decision recorded</td></tr>
+    <tr><td><b>M2 Build and repair</b></td><td>Target landscape on HANA (development, quality, production) <span class="c">[C2][C45]</span>; repair or rebuild of CDS views; custom code and interfaces adapted; Fiori applications for key users <span class="c">[C2][C18]</span></td><td>Each object accepted against its class in the status register; test evidence attached <span class="c">[C25]</span></td></tr>
+    <tr><td><b>M3 Regression and dress rehearsals</b></td><td>Automated regression tests for order processing, picking, shipping, MRP, invoice verification, payment run, run before every release into quality and before cut-over <span class="c">[C4][C18]</span>; at least three full dress rehearsals on copies of production data under the agreed data rules <span class="c">[C5][C22][C82]</span></td><td>Coverage of critical process variants against the variant inventory agreed at M1; results visible to Ferrostahl at all times <span class="c">[C4][C25]</span>; IDoc counts reconciled in every rehearsal <span class="c">[C6][C45]</span></td></tr>
+    <tr><td><b>M4 Cut-over</b></td><td>Planned window, go/no-go decision, tested way back to Oracle; the Oracle primary and standby setup stays available until go/no-go is passed <span class="c">[C46][C82]</span>; production on HANA no later than 2027-06-30 <span class="c">[C13]</span></td><td>Downtime and fallback time measured against the figures fixed at G1; 0 lost or duplicated IDocs, 0 interface-caused line stops <span class="c">[C5][C6]</span></td></tr>
+    <tr><td><b>M5 Hypercare</b></td><td>Stabilisation until 2027-09-30 <span class="c">[C13]</span> with defined exit criteria and handover to the Lot B service team <span class="c">[C18][C35]</span></td><td>Exit criteria met; run documentation and knowledge base handed over <span class="c">[C35][C81]</span></td></tr>
+  </table>
+  <h2>Dependencies</h2>
+  <ul>
+    <li><b>Not disturbed:</b> SEQ-Master (not an object of change) and the IDoc flows through the integration middleware to your OEM customers <span class="c">[C2][C47]</span>. LogiCore sends IDocs via the ALE layer to the middleware and writes a file to SEQ-Master every 15 seconds; we freeze these interfaces and test them in every rehearsal <span class="c">[C45]</span>.</li>
+    <li><b>Provider cut-over in early 2027:</b> we do not change production before it has settled; HANA go-live follows, no later than 2027-06-30 <span class="c">[C17][C13][C82]</span>.</li>
+    <li><b>From Ferrostahl:</b> access to the in-scope systems, documentation and technical experts from kick-off day; inputs on schedule <span class="c">[C26]</span>. The SAP release and version inventory of LogiCore is taken from the baseline.</li>
+  </ul>
+</section>
+
+<!-- 5. Approach Lot B -->
+<section class="slide" id="s5">
+  <h1>3b. Approach Lot B - Run on HANA</h1>
+  <p class="sub">3C.AppRun application management starts at hypercare exit; the project teams hand over to a standing service team <span class="c">[C35][C42]</span></p>
+  <h2>Scope delivered</h2>
+  <p>Incident, problem, change and release management; SAP Basis; job and interface monitoring; support packs; knowledge management and ticket analytics; service transition with hypercare exit criteria and run documentation <span class="c">[C35]</span>. Delivery runs from the follow-the-sun application teams in Pune and Monterrey <span class="c">[C35]</span>.</p>
+  <h2>Service levels: your target against our documented standard</h2>
+  <table>
+    <tr><th>Item</th><th>RfP R10 target</th><th>3C.AppRun documented standard</th><th>Position</th></tr>
+    <tr><td>P1 response</td><td>15 minutes</td><td>15 minutes <span class="c">[C36]</span></td><td><span class="tag met">met</span></td></tr>
+    <tr><td>Round-the-clock coverage</td><td>24/7</td><td>24/7 for P1; P2 and P3 in local business hours with follow-the-sun cover <span class="c">[C36]</span></td><td><span class="tag part">partly met</span></td></tr>
+    <tr><td>P1 restore</td><td>2 hours</td><td>4 hours <span class="c">[C36]</span></td><td><span class="tag notmet">not met</span></td></tr>
+    <tr><td>Availability</td><td>at least 99.95% per month</td><td>99.9% per month for managed production applications <span class="c">[C36]</span></td><td><span class="tag notmet">not met</span></td></tr>
+  </table>
+  <div class="warn">A 99.95% availability target exists in our managed cloud service. It covers cloud infrastructure operations with a 4-hour P1 restore, not SAP application management, so we do not count it as meeting R10 <span class="c">[C37]</span>. We offer a priced option for tighter restore and availability targets, with the technical measures needed, confirmed before contract signature <span class="c">[C79]</span>. See deviation table.</div>
+  <h2>Operating model and improvement</h2>
+  <ul>
+    <li>Multi-year service with standardised service packages and agreed ticket volume corridors; improvement targets are fixed per contract year <span class="c">[C35]</span>.</li>
+    <li>Governance: weekly operations review, monthly service review, annual improvement plan; major incidents escalate to the Major Incident Manager at the Kraków service hub <span class="c">[C35]</span>.</li>
+    <li>Interfaces are monitored proactively; in a comparable order-to-cash support service interface incidents fell by 52% <span class="c">[C39]</span>.</li>
+  </ul>
+  <h2>Acceptance and dependencies</h2>
+  <p>Service start after hypercare exit criteria are met (M5) <span class="c">[C35]</span>. Dependencies: complete run documentation from Lot A, agreed incident priority definitions, and access to ticket and incident history for the availability-linked fee baseline <span class="c">[C35][C79]</span>.</p>
+</section>
+
+<!-- 6. Approach Lot C -->
+<section class="slide" id="s6">
+  <h1>3c. Approach Lot C - Path beyond HANA (optional, scored)</h1>
+  <p class="sub">Decision basis for the planned S/4HANA conversion and the group-wide template discussion from 2028 <span class="c">[C2]</span></p>
+  <table>
+    <tr><th>Phase</th><th>Content</th><th>Acceptance criteria</th></tr>
+    <tr><td>C1 Re-use the baseline</td><td>Take the Lot A inventory and usage data as the starting point for the custom code analysis, so no object is analysed twice <span class="c">[C20][C80]</span></td><td>Inventory and classification accepted in M1</td></tr>
+    <tr><td>C2 Readiness and path options</td><td>Readiness assessment with custom code analysis ending in a path recommendation: Bluefield, Brownfield or Greenfield <span class="c">[C18]</span></td><td>Options compared against your criteria, one recommended path with reasons</td></tr>
+    <tr><td>C3 Effort and risk corridor</td><td>Effort and risk corridor for the recommended path, including wave logic for a group-wide template <span class="c">[C18][C23][C80]</span></td><td>Corridor with stated assumptions and the evidence behind each</td></tr>
+    <tr><td>C4 Custom code handling</td><td>Disposition per custom object (retire, keep, remediate, move to side-by-side extension on SAP BTP) with a clean-core governance proposal <span class="c">[C20]</span></td><td>Disposition list with usage evidence; target custom-object reduction stated as a corridor, not a promise</td></tr>
+  </table>
+  <p>Closest documented results of our method: 62% of custom objects retired and the regression cycle cut from 14 to 5 weeks at a chemicals group <span class="c">[C21]</span>; custom objects reduced from 1,900 to 640 in a pharma conversion <span class="c">[C22]</span>; 14 regional instances consolidated into one template in six waves at an automotive supplier <span class="c">[C23]</span>. These are other customers' results and indicate the method, not a forecast for LogiCore.</p>
+  <h2>Dependencies</h2>
+  <p>Lot A baseline delivered; the SAP release and version of LogiCore taken from it; access to usage data. Dates for Lot C are set with Ferrostahl so that the decision basis is ready before the group-wide template discussion starts in 2028 <span class="c">[C2][C80]</span>.</p>
+</section>
+
+<!-- 7. Compliance matrix part 1 -->
+<section class="slide" id="s7">
+  <h1>4. Compliance matrix R1-R6</h1>
+  <p class="sub">Positions: met = documented 3C result meets or beats the target; partly met = part is documented or a stretch needs approval; not met = nothing documented backs it.</p>
+  <table>
+    <tr><th>ID</th><th>RfP target</th><th>Position</th><th>Evidence and what is not yet evidenced</th></tr>
+    <tr><td>R1 <span class="c">[C3]</span></td><td>All 40 CDS views and at least 95% of in-scope custom objects classified within 15 working days, automated evidence</td><td><span class="tag part">partly met</span></td><td>Usage-based classification of every custom object of a 38,000-object estate <span class="c">[C21]</span>; automated analysis and remediation tooling, more than 1.2 million objects analysed <span class="c">[C20]</span>. Not documented: a 15-working-day duration for this estate and analysis of CDS views specifically. Target accepted, fee at risk.</td></tr>
+    <tr><td>R2 <span class="c">[C4]</span></td><td>Automated regression for six critical processes, at least 90% of variants, results always visible</td><td><span class="tag part">partly met</span></td><td>Test automation with Tricentis Tosca and ABAP Test Cockpit in the transformation method <span class="c">[C18]</span>; validated test automation producing electronic evidence per test cycle <span class="c">[C22]</span>; automated regression tests in a retail programme <span class="c">[C24]</span>; evidence repository <span class="c">[C25]</span>. Not documented: a 90% variant coverage figure; coverage is measured against the variant inventory agreed at M1.</td></tr>
+    <tr><td>R3 <span class="c">[C5]</span></td><td>Downtime at most 4 h; fallback to Oracle within 2 h; at least 3 full dress rehearsals</td><td><span class="tag part">partly met</span></td><td><b>Met sub-target:</b> three full dress rehearsals, as in the pharma conversion <span class="c">[C22]</span>. Not documented: database-migration downtime of 4 h or fallback in 2 h. Our reference cutovers are S/4HANA conversion waves (different scope) with under 30 h and under 40 h per wave <span class="c">[C24][C23]</span>, so they are no basis for the 4 h figure. Figures are fixed at G1 after rehearsal 1.</td></tr>
+    <tr><td>R4 <span class="c">[C6]</span></td><td>SEQ-Master interface and OEM IDoc flows stable; 0 lost or duplicated IDocs, 0 line stops</td><td><span class="tag part">partly met</span></td><td>Proactive interface monitoring reduced interface incidents by 52% in a comparable support service <span class="c">[C39]</span>; IDoc interface stability is a stated Ferrostahl requirement <span class="c">[C47]</span>. Not documented: a zero-defect result. We accept 0 / 0 as acceptance criteria, with IDoc counts reconciled in every rehearsal and the cut-over.</td></tr>
+    <tr><td>R5 <span class="c">[C7]</span></td><td>Each critical area known by at least 2 named people by month 3; searchable knowledge base handed over at exit</td><td><span class="tag part">partly met</span></td><td>Knowledge management is part of the service scope <span class="c">[C35]</span>; knowledge base and onboarding playbook for vendor transitions <span class="c">[C38]</span>; shared knowledge base for 60 applications <span class="c">[C39]</span>. Names of the delivery team are given at award (see team slide) <span class="c">[C81]</span>.</td></tr>
+    <tr><td>R6 <span class="c">[C8]</span></td><td>Binding fixed price for Lot A on evidence milestones; one re-baselining gate; cap and corridor up front; no change requests for deficiencies in existing documentation</td><td><span class="tag part">partly met</span></td><td>Fixed price paid on milestones against acceptance criteria <span class="c">[C25]</span>; automotive ERP programme: evidence-based acceptance gates, cost within 1.5% of fixed price, change requests below 5% of contract value <span class="c">[C28]</span>. The standard model includes a change-request procedure and needs a signed-off baseline first <span class="c">[C25][C26]</span>; the single gate and the no-change-request term are proposed terms, see deviations.</td></tr>
+  </table>
+</section>
+
+<!-- 8. Compliance matrix part 2 -->
+<section class="slide" id="s8">
+  <h1>4. Compliance matrix R7-R11</h1>
+  <table>
+    <tr><th>ID</th><th>RfP target</th><th>Position</th><th>Evidence and what is not yet evidenced</th></tr>
+    <tr><td>R7 <span class="c">[C9]</span></td><td>At least 20% of the Lot A fee at risk on R1, R3, R4</td><td><span class="tag part">partly met</span></td><td>We accept at least 20% in total. Capped bonus-malus bands with independent verification are documented in 3C outcome-based contracts <span class="c">[C32][C33]</span>; these contracts are built for multi-year operations, not for a project of this length, so the Lot A mechanics are a tailored form <span class="c">[C30][C78]</span>. Allocation across R1, R3 and R4 is in the commercial annex; the R3 share is tied to the figures fixed at G1.</td></tr>
+    <tr><td>R8 <span class="c">[C10]</span></td><td>Data protection agreement before any data access; production data per TISAX; no production data in public AI services; controls evidenced before first access</td><td><span class="tag part">partly met</span></td><td>We sign the data processing agreement before first access <span class="c">[C48]</span> and document our technical and organisational measures so that they can be demonstrated <span class="c">[C49]</span>; milestone M0 gates all data access. AI use is governed by release gates with named sign-off <span class="c">[C40][C41]</span>; production data is not sent to public AI services. Not documented here: the content of the controls evidence pack, which is compiled with your data protection officer and information security at M0.</td></tr>
+    <tr><td>R9 <span class="c">[C11]</span></td><td>State where AI and automation are used; no experiments on production; human sign-off; productivity gain stated and evidenced</td><td><span class="tag part">partly met</span></td><td><b>Where:</b> analysis (automated usage-based classification <span class="c">[C20]</span>), testing (test automation <span class="c">[C18][C22]</span>), documentation (searchable knowledge base <span class="c">[C81]</span>). <b>Governance:</b> evaluation thresholds agreed before testing, failed gates block release, named approver <span class="c">[C41]</span>; findings and release decisions signed off by named people <span class="c">[C40]</span>; no experiments on production <span class="c">[C51][C82]</span>. <b>Gain:</b> other customers' results are a 14-to-5-week regression cycle <span class="c">[C21]</span> and 30% less validation effort <span class="c">[C22]</span>; an expected gain for LogiCore is stated after the baseline, not before.</td></tr>
+    <tr><td>R10 <span class="c">[C12]</span></td><td>Round-the-clock; P1 response 15 min, restore 2 h; availability at least 99.95% per month</td><td><span class="tag part">partly met</span></td><td><b>Met sub-targets:</b> P1 response 15 min; 24/7 for P1 <span class="c">[C36]</span>. <b>Not met:</b> P1 restore 4 h against 2 h; availability 99.9% against 99.95% <span class="c">[C36]</span>. Priced option offered, see deviations.</td></tr>
+    <tr><td>R11 <span class="c">[C13]</span></td><td>Production on HANA by 2027-06-30; hypercare until 2027-09-30; no collision with provider cut-over</td><td><span class="tag part">partly met</span></td><td>Post-go-live stabilisation with defined exit criteria is part of the method <span class="c">[C18]</span>; hypercare handover playbook <span class="c">[C35]</span>. We accept both dates as plan targets and sequence production changes after the provider cut-over <span class="c">[C82]</span>. Not documented: a date commitment before the baseline exists; if the baseline shows a larger rebuild volume than planned, the effect on dates is handled at G1.</td></tr>
+  </table>
+  <p class="small">Evaluation weights used for our priorities: delivery certainty 30%, commercial attractiveness and risk sharing 25%, approach and innovation 20%, knowledge continuity and fit 15%, references 10%. <span class="c">[C16]</span></p>
+</section>
+
+<!-- 9. Team and knowledge -->
+<section class="slide" id="s9">
+  <h1>5. Team and knowledge concept</h1>
+  <p class="sub">No single point of knowledge: every critical area has a primary and a deputy, and what they learn is written down in a base Ferrostahl keeps. <span class="c">[C7][C81]</span></p>
+  <h2>Account leadership (existing)</h2>
+  <table>
+    <tr><th>Role</th><th>Name</th></tr>
+    <tr><td>Client Partner</td><td>Ingolf Sartorius <span class="c">[C53]</span></td></tr>
+    <tr><td>Delivery Executive</td><td>Florentin Quaglieri <span class="c">[C53]</span></td></tr>
+    <tr><td>Solution Architect for SAP and integration</td><td>Anouk Bellaviste <span class="c">[C53]</span></td></tr>
+    <tr><td>Service Delivery Manager</td><td>Kasimir Orlowski <span class="c">[C53]</span></td></tr>
+    <tr><td>Bid Manager</td><td>Delphine Achterberg <span class="c">[C53]</span></td></tr>
+  </table>
+  <p>3C has served Ferrostahl since 2026 and already works on SAP operations transition, integration support and the HANA migration contract <span class="c">[C54]</span>.</p>
+  <h2>Delivery team and the "two names per area" rule</h2>
+  <table>
+    <tr><th>Critical area</th><th>Primary / deputy</th></tr>
+    <tr><td>HANA platform and SAP Basis</td><td>2 named people, listed at award <span class="c">[C81]</span></td></tr>
+    <tr><td>CDS views and custom code (ABAP)</td><td>2 named people, listed at award <span class="c">[C81]</span></td></tr>
+    <tr><td>Interfaces: SEQ-Master file interface, IDoc flows, integration middleware</td><td>2 named people, listed at award <span class="c">[C81][C45]</span></td></tr>
+    <tr><td>Test automation and regression</td><td>2 named people, listed at award <span class="c">[C81]</span></td></tr>
+    <tr><td>Business processes: order processing, picking, shipping, MRP, invoice verification, payment run</td><td>2 named people, working with your key users, listed at award <span class="c">[C81][C4]</span></td></tr>
+  </table>
+  <h2>Knowledge concept</h2>
+  <ul>
+    <li><b>One knowledge base, owned by Ferrostahl:</b> findings, mappings, decisions and the per-view status register live in a searchable base that is handed over at exit, not locked in a 3C tool <span class="c">[C7][C81]</span>.</li>
+    <li><b>Evidence, not memory:</b> acceptance evidence and results sit in the shared repository <span class="c">[C25]</span>.</li>
+    <li><b>Transition discipline from run:</b> run documentation, hypercare exit criteria and a transition playbook let new teams ramp up within weeks <span class="c">[C35][C38]</span>.</li>
+    <li><b>Your experts:</b> structured knowledge capture sessions with your technical staff and key users are planned from kick-off week; their availability is a dependency <span class="c">[C26][C81]</span>.</li>
+  </ul>
+</section>
+
+<!-- 10. References -->
+<section class="slide" id="s10">
+  <h1>6. References</h1>
+  <p class="sub">Anonymised, as the RfP permits <span class="c">[C15]</span>. Scope note: none of them is a pure Oracle-to-HANA database migration; each is chosen for the element it proves.</p>
+  <table>
+    <tr><th>Reference</th><th>What it shows</th><th>Facts</th></tr>
+    <tr><td>Pharmaceutical manufacturer, Europe: brownfield S/4HANA conversion (140 3C staff, 2023-2025) <span class="c">[C22]</span></td><td>Test automation with electronic evidence, rehearsed cut-over, custom code reduction</td><td>Three full dress rehearsals; no findings in post-go-live audit; validation effort down 30%; custom objects from 1,900 to 640</td></tr>
+    <tr><td>Specialty chemicals group, Europe: custom code reduction (55 3C staff, 2021-2023) <span class="c">[C21]</span></td><td>Usage-based classification of every custom object, bulk remediation</td><td>38,000 custom objects classified; 62% retired; regression cycle from 14 to 5 weeks</td></tr>
+    <tr><td>Global automotive group: milestone-based fixed-price ERP transformation (380 3C staff, 2022-2025) <span class="c">[C28]</span></td><td>Fixed price with evidence-based acceptance gates before each cut-over</td><td>All eight cutovers within agreed windows; final cost within 1.5% of fixed price; change requests below 5% of contract value</td></tr>
+    <tr><td>Automotive supplier, global: one S/4HANA template (380 3C staff, 2022-2025) <span class="c">[C23]</span></td><td>Rehearsed cut-overs under tight plant downtime tolerance; method for Lot C</td><td>14 ECC instances consolidated into 1 template in six waves; cutover downtime under 40 hours per wave</td></tr>
+    <tr><td>Global chemicals group: SAP application management (180 3C staff, 2019-ongoing) <span class="c">[C38]</span></td><td>Lot B run model, knowledge base, vendor transition</td><td>One service desk for 120 SAP and adjacent applications; ticket volume down 34% since 2019; P1 incidents down 58%</td></tr>
+    <tr><td>Pharma group, North America: order-to-cash application support (95 3C staff, 2022-ongoing) <span class="c">[C39]</span></td><td>Interface monitoring and shared knowledge base</td><td>Interface incidents down 52%; shared knowledge base for 60 applications; audit findings on change control closed</td></tr>
+    <tr><td>Retail group, North America: wave-based S/4HANA transformation (95 3C staff, 2024-ongoing) <span class="c">[C24]</span></td><td>Reusable cutover runbooks and automated regression tests</td><td>Cutover downtime under 30 hours per wave; three of five waves live without sales impact</td></tr>
+  </table>
+</section>
+
+<!-- 11. Commercial proposal -->
+<section class="slide" id="s11">
+  <h1>7a. Commercial proposal</h1>
+  <p class="sub">EUR, net, excluding VAT. Payment terms and indexation as in the existing framework agreement. <span class="c">[C14]</span></p>
+  <div class="warn">All amounts in the tables below are placeholders marked <span class="ph">[Deal Desk]</span>. They are inserted by the 3C Deal Desk before submission; none is estimated in this draft. The day rates and the location mix behind each price are listed in the commercial annex, as the RfP requires <span class="c">[C14]</span>.</div>
+  <h2>Lot A - fixed price with milestones tied to evidence</h2>
+  <p><b>Model:</b> 3C.FixedScope: fixed price paid on accepted milestones against agreed acceptance criteria, with a structured change procedure <span class="c">[C25]</span>. <b>Why it fits:</b> you asked for price certainty and payments tied to evidence <span class="c">[C8]</span>; the same model carried a global automotive ERP programme to within 1.5% of the fixed price <span class="c">[C28]</span>. At least 20% of the Lot A fee is at risk across R1, R3 and R4 <span class="c">[C9]</span>.</p>
+  <table>
+    <tr><th>Phase</th><th>Milestone accepted when</th><th>Payment basis</th><th>Price (EUR)</th></tr>
+    <tr><td>M0 Security gate</td><td>Agreement signed, controls evidence accepted</td><td>Included in M1</td><td>included</td></tr>
+    <tr><td>M1 Verified baseline</td><td>R1 criteria met (100% of 40 views, at least 95% of objects, re-run)</td><td>Milestone payment, subject to R1 at-risk share</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>M2 Build and repair</td><td>Objects accepted per status register</td><td>Milestone payment(s)</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>M3 Regression and rehearsals</td><td>Coverage target met; three full dress rehearsals completed</td><td>Milestone payment</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>M4 Cut-over</td><td>Production on HANA; R3 and R4 figures met</td><td>Milestone payment, subject to R3 and R4 at-risk shares</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>M5 Hypercare</td><td>Exit criteria met, handover done</td><td>Milestone payment</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td><b>Total cap Lot A</b></td><td colspan="2">Re-baselining corridor at G1 stated up front: <span class="ph">[Deal Desk]</span></td><td><span class="ph">[Deal Desk]</span></td></tr>
+  </table>
+  <h2>Lot B - service packages with an availability-linked element</h2>
+  <p><b>Model:</b> 3C.AppRun multi-year service with standardised packages and ticket volume corridors <span class="c">[C35]</span>, combined with a share of the fee linked to availability, with an agreed baseline and capped bonus and malus bands, as piloted for a utility <span class="c">[C32][C33]</span>. <b>Why it fits:</b> risk sharing on run quality is part of how you evaluate Lot B <span class="c">[C16]</span>. The availability-linked element starts once a baseline has been agreed with Ferrostahl, so a fair measurement exists <span class="c">[C79]</span>.</p>
+  <table>
+    <tr><th>Component</th><th>Basis</th><th>Price (EUR)</th></tr>
+    <tr><td>Service package fee</td><td>Per month, per package, within the agreed ticket volume corridor</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>Availability-linked element</td><td>Share of fee, baseline, bonus and malus caps</td><td><span class="ph">[Deal Desk]</span></td></tr>
+    <tr><td>Option: P1 restore 2 h and availability 99.95%</td><td>Priced option, see deviations</td><td><span class="ph">[Deal Desk]</span></td></tr>
+  </table>
+  <h2>Lot C - time and materials with a cap</h2>
+  <p><b>Model:</b> exploratory assessments are delivered on time and materials in our transformation method <span class="c">[C18]</span>; we propose a cap per phase C1 to C4 <span class="c">[C80]</span>. <b>Why it fits:</b> the scope is exploratory and the outcome is a decision basis, not a build. Cap: <span class="ph">[Deal Desk]</span>.</p>
+</section>
+
+<!-- 12. Deviation table -->
+<section class="slide" id="s12">
+  <h1>7b. Deviation table</h1>
+  <p class="sub">Every requirement we do not fully meet, with reason and the effect on price or risk.</p>
+  <table>
+    <tr><th>Req.</th><th>Deviation</th><th>Reason</th><th>Effect on price or risk</th></tr>
+    <tr><td>R1 <span class="c">[C3]</span></td><td>Target accepted unchanged. Not yet evidenced: 15-working-day duration for this estate.</td><td>Method documented, duration for this estate not documented <span class="c">[C20][C21]</span></td><td>No price effect. Risk carried by 3C through the R1 at-risk fee share.</td></tr>
+    <tr><td>R2 <span class="c">[C4]</span></td><td>90% coverage is measured against the variant inventory agreed at M1.</td><td>Total number of process variants is not yet known; a coverage figure needs a denominator <span class="c">[C77]</span></td><td>No price effect. If the inventory is larger than planned, the effect is handled at G1.</td></tr>
+    <tr><td>R3 <span class="c">[C5]</span></td><td>Downtime at most 4 h and fallback within 2 h are not accepted as stated up front; binding figures are fixed at G1 after the first dress rehearsal and then apply to rehearsals 2 and 3 and the cut-over. Three dress rehearsals accepted.</td><td>No documented 3C result for database-migration downtime; our reference cutovers are conversion waves of a different scope <span class="c">[C23][C24]</span></td><td>R3 at-risk share is tied to the G1 figures. Price effect: none quoted; <span class="ph">[Deal Desk]</span>.</td></tr>
+    <tr><td>R4 <span class="c">[C6]</span></td><td>0 / 0 accepted as acceptance criteria. Not yet evidenced: a zero-defect result.</td><td>Documented result is a reduction of interface incidents, not zero <span class="c">[C39]</span></td><td>Risk carried by 3C through the R4 at-risk share. No price effect.</td></tr>
+    <tr><td>R5 <span class="c">[C7]</span></td><td>Named people are listed at award, not in this response.</td><td>Delivery team is composed after award <span class="c">[C81]</span></td><td>No price effect.</td></tr>
+    <tr><td>R6 <span class="c">[C8]</span></td><td>(a) One re-baselining at G1 inside a corridor; (b) no change requests for deficiencies in existing migration documentation, for everything in the M1 baseline inventory; objects found outside that inventory are handled at G1.</td><td>A fixed price needs a signed-off scope baseline and system inventory <span class="c">[C26]</span>; M1 creates it</td><td>Price locked at G1. Corridor and cap: <span class="ph">[Deal Desk]</span>.</td></tr>
+    <tr><td>R7 <span class="c">[C9]</span></td><td>At-risk share accepted at not less than 20% of the Lot A fee in total; split across R1, R3, R4 in the commercial annex.</td><td>Outcome-based mechanics of 3C are designed for multi-year services; Lot A uses a tailored form <span class="c">[C30][C78]</span></td><td>Share and amount: <span class="ph">[Deal Desk]</span>.</td></tr>
+    <tr><td>R8 <span class="c">[C10]</span></td><td>Controls evidence is compiled at M0 with your data protection officer; M0 completes before kick-off so the 15 working days are not used up.</td><td>Content of the evidence pack is defined together with you <span class="c">[C49][C77]</span></td><td>No price effect. Data access only after M0.</td></tr>
+    <tr><td>R9 <span class="c">[C11]</span></td><td>Expected productivity gain stated after the baseline, not before.</td><td>No documented 3C result for this scope; other customers' results are not forecasts <span class="c">[C21][C22]</span></td><td>No price effect.</td></tr>
+    <tr><td>R10 <span class="c">[C12]</span></td><td>P1 restore 4 h (target 2 h) and availability 99.9% (target 99.95%) in our standard service; P2 and P3 in local business hours with follow-the-sun.</td><td>Documented AppRun service levels <span class="c">[C36]</span>; the 99.95% in our managed cloud service is a different service class <span class="c">[C37]</span></td><td>Priced option for tighter targets; feasibility and price confirmed before contract: <span class="ph">[Deal Desk]</span> <span class="c">[C79]</span>.</td></tr>
+    <tr><td>R11 <span class="c">[C13]</span></td><td>Dates accepted as plan targets; a binding date commitment follows the baseline.</td><td>Rebuild volume is unknown until M1 <span class="c">[C17]</span></td><td>Date effects of a larger rebuild volume are handled at G1 inside the corridor.</td></tr>
+  </table>
+</section>
+
+<!-- 13. Risk register -->
+<section class="slide" id="s13">
+  <h1>8. Risk register - the five risks most critical for Ferrostahl</h1>
+  <table>
+    <tr><th>#</th><th>Risk</th><th>Why it matters to you</th><th>Mitigation</th><th>Owner (3C role)</th></tr>
+    <tr><td>1</td><td>The baseline shows more to repair or rebuild than expected</td><td>Your documentation describes the intended, not a verified state <span class="c">[C17]</span>; price and date depend on it</td><td>Automated, re-runnable classification in 15 working days; single evidence gate with a corridor stated up front; evidence-based acceptance gates as in our automotive fixed-price programme <span class="c">[C20][C28][C83]</span></td><td>Delivery Executive</td></tr>
+    <tr><td>2</td><td>The cut-over window or the way back to Oracle is longer than planned</td><td>Downtime of at most 4 h and fallback within 2 h are your targets; plants run around the clock <span class="c">[C5][C17]</span></td><td>At least three full dress rehearsals <span class="c">[C22]</span>; figures fixed at G1 and measured in every later rehearsal; the Oracle primary and standby stay available until go/no-go <span class="c">[C46][C82]</span></td><td>Solution Architect</td></tr>
+    <tr><td>3</td><td>The SEQ-Master interface or the IDoc flows to OEM customers are disturbed</td><td>0 lost or duplicated IDocs and 0 line stops are your targets <span class="c">[C6][C47]</span></td><td>Interfaces frozen; SEQ-Master not changed <span class="c">[C2]</span>; IDoc counts reconciled in each rehearsal and in the cut-over; proactive interface monitoring <span class="c">[C39][C45]</span></td><td>Solution Architect</td></tr>
+    <tr><td>4</td><td>Knowledge sits with too few people, or the schedule collides with the provider cut-over in early 2027</td><td>R5 and R11 <span class="c">[C7][C13]</span>; no production change before the provider cut-over has settled <span class="c">[C17]</span></td><td>Primary and deputy per critical area; Ferrostahl-owned knowledge base; production changes sequenced after the provider cut-over; knowledge capture sessions from kick-off week <span class="c">[C81][C82]</span></td><td>Service Delivery Manager</td></tr>
+    <tr><td>5</td><td>Data access is delayed or breaks your data protection and TISAX rules</td><td>Agreement and controls evidence are required before first access; no production data in public AI services <span class="c">[C10][C48]</span></td><td>M0 security gate before kick-off; documented and demonstrable measures <span class="c">[C49]</span>; AI release gates with named sign-off <span class="c">[C40][C41]</span></td><td>Client Partner with your data protection officer</td></tr>
+  </table>
+  <p class="small">Selection of the five risks and the owner roles are our own judgement <span class="c">[C83]</span>.</p>
+</section>
+
+<!-- 14. Clarifications -->
+<section class="slide" id="s14">
+  <h1>Clarifications and next steps</h1>
+  <p class="sub">Questions are open because the question period closed on 2026-12-04 <span class="c">[C1]</span>; we state the assumption we have used for each.</p>
+  <table>
+    <tr><th>Topic</th><th>Our assumption</th></tr>
+    <tr><td>Relation of Lot A to the running migration contract</td><td>To be clarified with Procurement; the commercial annex will show the relation explicitly. Until then no scope is assumed to be paid twice. <span class="c">[C1]</span></td></tr>
+    <tr><td>Kick-off date</td><td>Set at award; the 15 working days of R1 count from kick-off, and M0 is completed before kick-off <span class="c">[C3][C77]</span></td></tr>
+    <tr><td>Target infrastructure for HANA (development, quality, production)</td><td>Sizing and ownership confirmed in the baseline; Lot A covers the landscape build as stated in the scope <span class="c">[C2][C77]</span></td></tr>
+    <tr><td>SAP release and version of LogiCore</td><td>Taken from the baseline; used for the Lot C path options <span class="c">[C18][C80]</span></td></tr>
+  </table>
+  <p>Thank you for the clear, demanding RfP. We would rather be measured on evidence than on promises.</p>
+</section>
+
+<div class="nav" id="nav">1 / 14 - arrow keys or scroll</div>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var nav = document.getElementById('nav');
+  function current(){
+    var y = window.scrollY + window.innerHeight/3, idx = 0;
+    slides.forEach(function(s,i){ if (s.offsetTop <= y) idx = i; });
+    return idx;
+  }
+  function update(){ nav.textContent = (current()+1) + ' / ' + slides.length + ' - arrow keys or scroll'; }
+  function go(i){ i = Math.max(0, Math.min(slides.length-1, i)); slides[i].scrollIntoView({behavior:'smooth'}); }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(current()+1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(current()-1); }
+  });
+  window.addEventListener('scroll', update); update();
+})();
+</script>
+</body>
+</html>
