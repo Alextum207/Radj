@@ -7,7 +7,7 @@ Inputs are only what chat.py really sends and what retrieval can really pull for
 Everything is chars/4. Denied content is never an input, so the forecast is identical to the case where it did not exist.
 
 Calibration (measured usage.total_tokens, claude-sonnet-4.5, all 9 bundles selected,
-main 17987bd, uploads/1503-api-chat-live.md):
+main 17987bd, solution/evidence/T2/1503-api-chat-live.md):
   a narrow single-bundle question                                 21,066 tokens (prompt 20,767 + completion 299)
   a broad multi-bundle question                                   72,289 tokens (prompt 70,627 + completion 1,662)
 The broad run exhausted the retrieval cap (the pool of all bundles is far above it), so it anchors "pool >= cap".
