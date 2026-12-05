@@ -147,7 +147,9 @@ async def main():
         own = (await h.get("http://127.0.0.1:8000/log.json")).json()
     denied = [r for r in own if r["decision"] == "denied"]
     assert denied and not [k for k in conf_fs if f'"{k}"' in json.dumps(own)], denied[:3]
-    assert all(r["concept"] is None and r["reason"] == DENIED for r in denied), denied[:3]
+    # documented exception: "bundle … is not selected" keeps its ID, but only for content the persona MAY see
+    named = [r for r in denied if not (r["concept"] is None and r["reason"] == DENIED)]
+    assert all(r["reason"].endswith("is not selected") and P.check("teodoro", r["concept"])[0] for r in named), named[:3]
     assert any(r["concept"] in conf_fs for r in P.read_log("teodoro", P.session("teodoro"), audit=True))
     # /admin/reload must be indistinguishable from an unknown path (this server has no RADJ_ADMIN_TOKEN).
     # urllib, not httpx: httpx refuses the header value "Bearer " (empty token).
