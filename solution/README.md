@@ -18,6 +18,64 @@ Easier: copy `solution/.env.example` to `solution/.env` (git-ignored) and fill i
 `RADJ_CORS_ORIGIN=http://localhost:5173 python server.py` allows that origin for `/api/*` (default: CORS off).
 If `solution/web/index.html` exists at start, that build is served at `/` and the classic UI moves to `/classic`.
 `python platform/test_api.py` (server running) checks the API, denied == not found, CORS and the mock files.
+`python platform/test_login.py` checks username/password login against a temporary `RADJ_USERS_DB`.
+
+## Accounts and login
+
+A username maps to a persona in `platform/policy.yaml`. Login only selects that persona and then issues the same token and cookie as the demo login. Every later request still takes identity from the token or the cookie. `check()` and `redacted()` are unchanged. There is no registration endpoint and no request that creates a user or picks a persona for someone who is not already that user.
+
+Create accounts with the CLI. The password is prompted twice and is not stored in the shell history. The persona id must already exist in `policy.yaml`.
+
+```powershell
+cd solution\platform
+python users.py add <username> <persona>
+python users.py list
+python users.py remove <username>
+```
+
+`list` prints username, persona and created_at. It does not print the hash or the salt.
+
+Environment (see `solution/.env.example`). Do not commit real values:
+
+- `RADJ_USERS_DB` — sqlite file. Default `solution/data/users.db`, which is git-ignored.
+- `RADJ_DEMO_LOGIN` — `1` (default) keeps demo login working: `POST /api/login` with `{"persona": ...}` and the classic `POST /login` persona button. `0` rejects both with the same 401 as a bad password and sets no cookie. Password login stays available either way.
+- `RADJ_USERS_SEED` — optional, for a local demo only: `user:persona:password;user2:persona2:password2`. Missing usernames are inserted the next time the database is opened. **Never commit this value.**
+
+After 8 failed attempts from the same IP within 10 minutes, further attempts get that same 401 until the window passes, including a correct password. A successful login clears the count. Passwords are not written to the log.
+
+### POST /api/login
+
+Password login (the frontend can send this; the response shape is the demo login's shape):
+
+```http
+POST /api/login
+Content-Type: application/json
+
+{"username": "ada", "password": "the-password"}
+```
+
+Success `200`. The `token` cookie is HttpOnly and SameSite=Strict. `token` and `persona` are the persona's existing record in `policy.yaml`:
+
+```json
+{"token":"<persona token from policy.yaml>","persona":{"id":"delphine","name":"Delphine Achterberg","role":"Bid Manager, Ferrostahl account team","team":"account-ferrostahl"}}
+```
+
+Unknown user and wrong password are the same `401`, with no `message` and no other body:
+
+```json
+{"error":"invalid_credentials"}
+```
+
+Demo mode (`RADJ_DEMO_LOGIN` unset or `1`), which the current UI uses. Unknown persona stays `400` with `{"error":"unknown_persona","message":"Unknown persona. See GET /api/personas."}`:
+
+```http
+POST /api/login
+Content-Type: application/json
+
+{"persona": "delphine"}
+```
+
+The `200` body and the cookie are the same as for a password login of a user mapped to that persona. With `RADJ_DEMO_LOGIN=0` this body, and the classic `POST /login` form, is `401` `{"error":"invalid_credentials"}` with no cookie.
 
 ## Connect OpenCode
 ```powershell
@@ -46,6 +104,8 @@ Access rules and personas: `platform/policy.yaml` (data, reload the same way). R
 |---|---|
 | `platform/core.py` | Registry, OKF parsing, FTS5 search, link graph, access check, redaction, access log, CLI |
 | `platform/server.py` | MCP tools for the agent + web UI |
+| `platform/users.py` | Local username/password accounts mapped to a persona (CLI only) |
+| `platform/test_login.py` | Password-login checks (temporary `RADJ_USERS_DB`) |
 | `platform/registry.yaml` / `policy.yaml` | Registered bundles / personas and access rules |
 | `platform/test_access.py` | Leak and function tests |
 | `platform/chat.py` | Web-chat agent loop (OpenRouter, calls the same tool functions as MCP) |
