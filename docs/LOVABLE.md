@@ -80,6 +80,8 @@ CONFIGURATION (important)
   amber note), concept.json (for any id that appears in a citation; any other id returns the 404 body from errors.json
   "404_not_found_or_denied" to show the denied state), log.json, session-new.json, errors.json. Add an artificial 600-1200 ms
   delay (chat: 2.5 s) so the loading states are visible. Mock mode needs no network and no login token.
+  While mock mode is ON, show a clearly visible badge "DEMO DATA" in the top bar and on every answer card, so mock
+  content can never be mistaken for real backend data.
 - Build output must be static files: `vite build` to `dist/`, `base: "./"` in vite.config.ts (relative asset URLs), NO
   client-side routing (no react-router paths; use component state or the URL hash for tabs and drawers) so index.html works
   when served from any folder at `/`. No server-side code, no environment secrets, no external API keys, no CDN fonts
@@ -163,7 +165,9 @@ Errors: 400 `bad_request` / `unknown_persona`, 401 `not_logged_in`, 403 `bundle_
 - **No client-side routing.** The app is served at `/` next to server routes (`/chat`, `/log`, `/connect`, ...). Use hash or component state for tabs/drawers, never paths like `/chat`.
 - **Static build, relative assets.** `vite build` -> `dist/`, `base: "./"` in `vite.config.ts`. No server code, no secrets, no CDN fonts.
 - **Bearer token, not cookie, across origins.** The login cookie is `SameSite=Strict`, so a `*.lovable.app` preview never sends it. Keep the token in memory/`sessionStorage`, never in the URL.
-- **CORS is off by default.** For live mode the backend must be started with `RADJ_CORS_ORIGIN` set to your exact origin(s) (comma-separated). It only applies to `/api/*`.
+- **CORS is off by default.** For live mode the backend must be started with `RADJ_CORS_ORIGIN` set to your exact origin(s) (comma-separated). It only applies to `/api/*`. Set it **only to the real Lovable preview URL** (plus `http://localhost:5173` for local dev if needed), never `*` and never an origin you don't control: with credentials enabled, every listed origin may call the API as a logged-in persona.
+- **Demo login, not production auth.** `/api/login` hands out a token for *any* persona without a password. That is intended demo behaviour for localhost; do not build real auth around it and do not expose the backend publicly longer than needed.
+- **Mock mode must say so.** While mock mode is on, the UI shows a visible "DEMO DATA" label; never present mock answers as real.
 - **404 = missing or denied.** Same status and body on purpose; never try to explain or guess why something is not available.
 - **503 `llm_not_configured`** means the backend has no `OPENROUTER_API_KEY`; `GET /api/whoami` shows `chat_enabled`. Show a friendly card, not a crash.
 - Chat needs a long client timeout (180 s). Render API text as safe Markdown only (no raw HTML).
@@ -174,7 +178,7 @@ Errors: 400 `bad_request` / `unknown_persona`, 401 `not_logged_in`, 403 `bundle_
 2. **Run the backend** (key only via environment, never commit it):
    ```bash
    export OPENROUTER_API_KEY=<your key>
-   export RADJ_CORS_ORIGIN=<exact origin of your Lovable preview, e.g. https://<name>.lovable.app>
+   export RADJ_CORS_ORIGIN=<exact origin of your Lovable preview, e.g. https://<name>.lovable.app>   # real preview URL only
    python solution/platform/server.py     # http://localhost:8000
    ```
    Several origins: comma-separated (e.g. add `http://localhost:5173` for local Vite dev).
