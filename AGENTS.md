@@ -8,6 +8,13 @@ Read this first, as a human or a coding agent (Claude Code, OpenCode, Cursor, ..
   `gh issue comment 1 --repo Alextum207/Radj --body "<what changed, what's next, blockers>"`
 - Bigger separate topics: open a new issue and link it from #1.
 
+## Shared context (parallel chats)
+Several chats/agents work in parallel and cannot see each other's history. **`docs/context.md` is the shared state.**
+- Before starting a task: read `docs/context.md`.
+- After finishing (or deciding something): add the result there, newest first, as `HH:MM (who) – what`. Move outdated statements to "Ersetzt / veraltet" instead of deleting them.
+- If something contradicts `docs/context.md`, ask the user before assuming either version.
+- Keep it short: status, decisions and corrections only; details belong in the linked files.
+
 ## What we build
 A platform ("3C Knowledge Exchange") that lets an OpenCode agent use OKF knowledge bundles to go from an RfP to a bold, sourced bid, without leaking customer data across competing account teams. Task: `challenge/README.md`. Plan and reasoning: `docs/strategy.md`.
 
