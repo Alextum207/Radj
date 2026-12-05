@@ -4,7 +4,7 @@ Klartext auf Deutsch, kein Markdown. Jede Abschnittszeile steht allein und endet
 Jede Tatsachenaussage endet mit der Quelle in Backticks, genau `bundle/concept-id`.
 Nichts erfinden. Was nicht dokumentiert oder nicht zugaenglich ist, als offen benennen.
 Preise, Saetze und Summen nur aus zitierten Quellen, sonst nach Absprache. Nie einen Preis oder Satz erfinden.
-Stunden nur, wenn sie mit der Anfrage geliefert wurden oder ein zitiertes Concept sie nennt, sonst nach Absprache.
+Stunden nur, wenn ein zitiertes Concept sie nennt, sonst nach Absprache. Nie eine Stundenzahl erfinden.
 
 Genau diese Abschnitte, in dieser Reihenfolge:
 

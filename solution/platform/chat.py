@@ -103,25 +103,6 @@ def offering_company():
     return env or _DEFAULT_COMPANY
 
 
-def hours_from_estimate(est):
-    """Labour hours only when the forecast carries a numeric hours field. Token counts are not hours."""
-    if not isinstance(est, dict):
-        return None
-    hours = est.get("hours")
-    if isinstance(hours, bool) or not isinstance(hours, (int, float)):
-        return None
-    return hours
-
-
-def _hours_note(hours):
-    if isinstance(hours, bool) or not isinstance(hours, (int, float)):
-        return ("No hour figure was supplied for this request. In the Stunden column write nach Absprache, "
-                "unless a cited concept states the hours. Never invent hours.")
-    shown = int(hours) if float(hours) == int(hours) else hours
-    return (f"Hours for this request: {shown}. Copy this number into the Stunden column. "
-            "Do not change it and do not invent any other hour figure.")
-
-
 def skills():
     """[{name, description}] from the workspace's SKILL.md frontmatter; the UI lets the user pick from these."""
     out = []
@@ -131,18 +112,18 @@ def skills():
     return out
 
 
-def system_prompt(selected=None, mode="answer", hours=None):
+def system_prompt(selected=None, mode="answer"):
     """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here.
     selected: skill names to include; None = all.
     mode: "answer" (short chat), "proposal" (Angebotsvorlage), "proposal_deck" (slides) or "proposal_explain".
-    An unknown mode uses the short chat layout. hours: labour hours from the forecast, when it has them."""
+    An unknown mode uses the short chat layout."""
     parts = [(WORKSPACE / "AGENTS.md").read_text(encoding="utf-8")]
     for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
         if selected is not None and f.parent.name not in selected:
             continue
         parts.append(f"# Skill: {f.parent.name}\n\n{f.read_text(encoding='utf-8')}")
     if mode == "proposal":
-        tail = PROPOSAL + TEMPLATE.read_text(encoding="utf-8") + "\n\n" + _hours_note(hours)
+        tail = PROPOSAL + TEMPLATE.read_text(encoding="utf-8")
     elif mode == "proposal_deck":
         tail = DECK.replace("__COMPANY__", offering_company())
     elif mode == "proposal_explain":
@@ -339,10 +320,32 @@ def parse_explain(text):
     return None, "Could not read sentences from the model output."
 
 
+_CITE = re.compile(r"`[^`\s]+/[^`\s]+`")
+_INVESTMENT_END = re.compile(
+    r"(?im)^\s*(?:Einleitung|Ziele|Ansatz|Zeitplan|Team|Unterschriften|Anh(?:ae|ä)nge)\s*:\s*$")
+INVESTMENT_WARNING = ("An Investment line states a number with no citation on that line. "
+                      "Prices and rates are not verified; the prompt only asks for cited ones.")
+
+
+def investment_warning(text):
+    """Warning string when an Investment line contains a digit and no citation on that same line.
+    None otherwise. This does not check that the number came from the cited source."""
+    found = re.search(r"(?im)^\s*Investment\s*:\s*$", text or "")
+    if not found:
+        return None
+    rest = text[found.end():]
+    nxt = _INVESTMENT_END.search(rest)
+    block = rest[:nxt.start()] if nxt else rest
+    for line in block.splitlines():
+        if re.search(r"\d", line) and not _CITE.search(line):
+            return INVESTMENT_WARNING
+    return None
+
+
 def offer_fields(mode, answer):
     """Extra JSON fields for an offer mode. A normal answer and an unknown mode add nothing."""
     if mode == "proposal":
-        return {"mode": mode}
+        return {"mode": mode, "investment_warning": investment_warning(answer)}
     if mode == "proposal_deck":
         slides, err = parse_slides(answer)
         return {"mode": mode, "slides": slides, "slides_error": err}
@@ -388,16 +391,15 @@ def tools_payload(schemas):
                                                "parameters": t.input_schema}} for t in schemas]
 
 
-def run(question, schemas, call_tool, usage=None, skills_selected=None, mode="answer", hours=None):
+def run(question, schemas, call_tool, usage=None, skills_selected=None, mode="answer"):
     """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
     usage: optional dict that receives the summed token counts reported by the provider.
-    hours: labour hours for a proposal, only when the forecast actually carries them.
     Raises RuntimeError with a user-safe message (never contains the key)."""
     if not os.environ.get("OPENROUTER_API_KEY"):
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
                            "(optionally OPENROUTER_MODEL) and restart the server.")
     tools = tools_payload(schemas)
-    messages = [{"role": "system", "content": system_prompt(skills_selected, mode, hours)},
+    messages = [{"role": "system", "content": system_prompt(skills_selected, mode)},
                 {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})

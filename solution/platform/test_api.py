@@ -1,7 +1,7 @@
 """JSON API checks (docs/API.md) against a running server: auth, denied == not found, no concept IDs of denied
 reads in the log, CORS, and docs/mock/*.json matching the live response shapes. Run: python test_api.py
 For the CORS part, run it with the same RADJ_CORS_ORIGIN as the server (unset = CORS must be off)."""
-import json, os, urllib.error, urllib.request
+import json, os, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 from core import Platform
@@ -95,6 +95,29 @@ if not who["chat_enabled"]:
     for mode in ("proposal", "proposal_deck", "proposal_explain"):
         s, b, _ = call("POST", "/api/chat", {"question": "hello", "mode": mode}, TOK["claudia"])
         assert s == 503 and b["error"] == "llm_not_configured", (mode, s, b)
+# What this checks: the classic form must not disable its buttons in the submit handler's
+# synchronous turn. That drops the clicked button's name=mode, so Angebot, Folien and Kurz
+# all post as the default mode. The onsubmit defers the disable with setTimeout, and the
+# page still offers value=proposal_deck. POST /api/chat mode=proposal_deck is accepted
+# (503 when no key, asserted above); an unknown mode is 400 (asserted above).
+cookie = call("POST", "/api/login", {"persona": "claudia"})[2]["set-cookie"].split(";", 1)[0]
+with urllib.request.urlopen(urllib.request.Request(BASE + "/chat", headers={"Cookie": cookie})) as x:
+    page = x.read().decode()
+start = page.index('onsubmit="')
+handler = page[start + len('onsubmit="'):page.index('"', start + len('onsubmit="'))]
+assert handler.startswith("var f=this;setTimeout(") and handler.index("setTimeout") < handler.index("disabled"), handler
+assert "b=>b.disabled" not in handler and "value=proposal_deck" in page
+if not who["chat_enabled"]:
+    posted = urllib.request.Request(
+        BASE + "/chat", urllib.parse.urlencode({"q": "hello", "mode": "proposal_deck"}).encode(),
+        {"Cookie": cookie, "Content-Type": "application/x-www-form-urlencoded"}, method="POST")
+    try:
+        with urllib.request.urlopen(posted) as x:
+            form_status, form_page = x.status, x.read().decode()
+    except urllib.error.HTTPError as e:
+        form_status, form_page = e.code, e.read().decode()
+    assert form_status == 200 and "not configured" in form_page.lower(), (form_status, form_page[:300])
+print("chat form ok: disable is deferred, so mode=proposal_deck is submitted; API accepts that mode and rejects an unknown one")
 
 # ---- CORS: off unless RADJ_CORS_ORIGIN is set (run this test with the server's value), only for /api/*
 origins = [o.strip().rstrip("/") for o in os.environ.get("RADJ_CORS_ORIGIN", "").split(",") if o.strip()]

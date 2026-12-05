@@ -135,11 +135,8 @@ for name in chat.PROPOSAL_SECTIONS:
 proposal_prompt = chat.system_prompt(mode="proposal")
 label_at = [proposal_prompt.index(f"\n{name}:") for name in chat.PROPOSAL_SECTIONS]
 assert label_at == sorted(label_at)
-assert "No hour figure was supplied" in proposal_prompt
-assert "Hours for this request: 12" in chat.system_prompt(mode="proposal", hours=12)
-assert chat.hours_from_estimate({"hours": 12}) == 12
-assert chat.hours_from_estimate({"hours": True}) is None
-assert chat.hours_from_estimate({"tokens_low": 100}) is None
+assert "nach Absprache" in proposal_prompt and "Hours for this request" not in proposal_prompt
+assert not hasattr(chat, "hours_from_estimate")
 visible = next(k for k in P.concepts if P.check("delphine", k)[0])
 secret = conf_of("account/alutech")
 checked, removed = P.verify_citations("delphine", CANNED_PROPOSAL.replace("`bundle/concept-id`", f"`{secret}`", 1).replace(
@@ -147,7 +144,17 @@ checked, removed = P.verify_citations("delphine", CANNED_PROPOSAL.replace("`bund
 body = checked.split("\n\nCitation check:")[0]
 assert secret in removed and secret not in body and f"`{visible}`" in body and "[citation removed]" in body
 assert chat.proposal_sections(body) == list(chat.PROPOSAL_SECTIONS)
-assert chat.offer_fields("proposal", body) == {"mode": "proposal"}
+assert chat.offer_fields("proposal", body) == {"mode": "proposal", "investment_warning": None}
+priced = body.replace(
+    "Umsetzung | nach Absprache | nach Absprache | nach Absprache | nach Absprache",
+    "Umsetzung | 180 | 40 | 7200 | 7200")
+assert chat.investment_warning(priced) == chat.INVESTMENT_WARNING
+cited_price = body.replace(
+    "Umsetzung | nach Absprache | nach Absprache | nach Absprache | nach Absprache",
+    "Umsetzung | 180 | 40 | 7200 | 7200 `bundle/concept-id`")
+assert chat.investment_warning(cited_price) is None
+dated = body.replace("Auftakt | [Name] | [Start] | [Ende]", "Auftakt | [Name] | 2026-01 | 2026-06")
+assert chat.investment_warning(dated) is None
 print("proposal ok")
 
 company = chat.offering_company()

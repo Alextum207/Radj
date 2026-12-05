@@ -231,7 +231,7 @@ does not exist, is not allowed for the persona, or is not in the selection is re
 An offer mode uses the same object and adds the fields below. `"answer"` is unchanged and does not add them. Grounding, `verify_citations` and the persona filter are the same path for every mode. The classic UI at `/chat` has three buttons that send these modes: **Angebot**, **Folien**, **Kurz**.
 
 #### proposal
-Angebotsvorlage. German plain text in `answer`, no markdown. Each label is on its own line and ends with `:`, in this order: `Einleitung`, `Ziele` (exactly 3, each with how success is measured), `Ansatz`, `Zeitplan`, `Team`, `Investment`, `Unterschriften`, `Anhaenge`. `Zeitplan` rows are `Aktivitaet | Verantwortlich | Start | Ende`. `Investment` rows are `Aufgabe | Satz | Stunden | Preis | Summe`. `Team` uses placeholders `[Name], [Rolle]`. `Unterschriften` is three lines `[Name], [Titel]`. `Anhaenge` is `Anhang A`, `Anhang B`, ... citing concepts. A factual sentence keeps `` `bundle/concept-id` ``. Prices and rates are copied from cited sources, otherwise the text says `nach Absprache`. Hours are the numeric `hours` field of this response's `estimate` when that field exists; the token forecast does not have it, so the column says `nach Absprache` unless a cited concept states the hours. `facts` and `recommendation` are `null` when those chat labels are absent. `followups` is `[]` when the model gave none. No `slides` and no `sentences`.
+Angebotsvorlage. German plain text in `answer`, no markdown. Each label is on its own line and ends with `:`, in this order: `Einleitung`, `Ziele` (exactly 3, each with how success is measured), `Ansatz`, `Zeitplan`, `Team`, `Investment`, `Unterschriften`, `Anhaenge`. `Zeitplan` rows are `Aktivitaet | Verantwortlich | Start | Ende`. `Investment` rows are `Aufgabe | Satz | Stunden | Preis | Summe`. `Team` uses placeholders `[Name], [Rolle]`. `Unterschriften` is three lines `[Name], [Titel]`. `Anhaenge` is `Anhang A`, `Anhang B`, ... citing concepts. A factual sentence keeps `` `bundle/concept-id` ``. Investment prices and rates are enforced by the prompt only and are not verified: the model is told to copy them from a cited source and otherwise write `nach Absprache`. The token forecast has no hours field; Stunden are `nach Absprache` unless a cited concept states them. `investment_warning` is a string when a line inside the `Investment:` block contains a digit and no `` `bundle/concept-id` `` citation on that same line, and `null` otherwise. A cited number is not checked against the source. `facts` and `recommendation` are `null` when those chat labels are absent. `followups` is `[]` when the model gave none. No `slides` and no `sentences`.
 
 ```json
 {
@@ -247,12 +247,13 @@ Angebotsvorlage. German plain text in `answer`, no markdown. Each label is on it
   "usage": null,
   "model": "anthropic/claude-sonnet-4.5",
   "elapsed_ms": 0,
-  "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."}
+  "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."},
+  "investment_warning": null
 }
 ```
 
 #### proposal_deck
-Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<plain text>", "bullets": ["<plain text>", ...]}]`, 1 to 4 bullets per slide, German. Slide 1 names the offering company (`Absender:` / `Firma:` / `Company:` / `Sender:` in the proposal template, otherwise the env var `RADJ_OFFER_COMPANY`, otherwise `Radj`). The last slide title is `Investment` and states the next step; prices only from cited sources, otherwise `nach Absprache`. Citations inside bullets use the same `` `bundle/concept-id` `` form and go through `verify_citations` before parsing. If the model JSON is invalid, the server derives slides from lines `Folie 1: <title>` / `Slide 1: <title>`. If that also fails, `slides` is `null` and `slides_error` is a short string. The handler does not crash.
+Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<plain text>", "bullets": ["<plain text>", ...]}]`, 1 to 4 bullets per slide, German. Slide 1 names the offering company (`Absender:` / `Firma:` / `Company:` / `Sender:` in the proposal template, otherwise the env var `RADJ_OFFER_COMPANY`, otherwise `Radj`). The last slide title is `Investment` and states the next step. Prices there are also enforced by the prompt only and are not verified; otherwise the text says `nach Absprache`. Citations inside bullets use the same `` `bundle/concept-id` `` form and go through `verify_citations` before parsing. If the model JSON is invalid, the server derives slides from lines `Folie 1: <title>` / `Slide 1: <title>`. If that also fails, `slides` is `null` and `slides_error` is a short string. The handler does not crash.
 
 ```json
 {

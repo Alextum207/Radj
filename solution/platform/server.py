@@ -482,7 +482,10 @@ async def chat_page(req: Request) -> Response:
     rows = P.read_log(pid, P.session(pid))[-40:][::-1]
     tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"
                  f"<td class={r['decision']}>{r['decision']}</td></tr>" for r in rows)
-    form = (f"<form method=post action='/chat' onsubmit=\"this.querySelectorAll('button').forEach(b=>b.disabled=true)\">"
+    # Defer the disable: a sync disable drops the clicked button's name=mode, so every
+    # offer button would post as the default mode.
+    form = (f"<form method=post action='/chat' onsubmit=\"var f=this;setTimeout(function(){{"
+            f"f.querySelectorAll('button').forEach(function(b){{b.disabled=true}})}},0)\">"
             f"<textarea name=q rows=3 required "
             f"placeholder='Ask one question'></textarea><p>"
             f"<button name=mode value=proposal>Angebot</button> "
@@ -519,8 +522,7 @@ async def chat_ask(req: Request) -> Response:
         res = {"q": q, "removed": [], "estimate": estimate(P, pid, schemas), "mode": mode}
         usage = {}
         try:
-            raw = await asyncio.to_thread(
-                chat.run, q, schemas, call_tool, usage, None, mode, chat.hours_from_estimate(res["estimate"]))
+            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, None, mode)
             res["usage"] = usage
             res["answer"], removed = P.verify_citations(pid, raw, P.selection(pid))
             res["removed"] = len(removed)  # count only: the IDs themselves are never shown
@@ -766,8 +768,7 @@ async def api_chat(req: Request) -> Response:
     est = estimate(P, pid, schemas)  # forecast for the selection this question runs with
     usage, t0 = {}, time.monotonic()
     try:
-        raw = await asyncio.to_thread(
-            chat.run, q, schemas, call_tool, usage, picked, mode, chat.hours_from_estimate(est))
+        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, picked, mode)
     except RuntimeError as e:
         return err(502, "llm_error", str(e))
     sel = P.selection(pid)
