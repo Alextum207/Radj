@@ -27,7 +27,7 @@ export function fmtUpdated(v: string): string {
 }
 /** Free-form metadata value as safe plain text (rendered as text, never HTML). */
 export function metaText(v: unknown): string {
-  if (v === null || v === undefined) return "–";
+  if (v === null || v === undefined) return "-";
   if (typeof v === "string") return v;
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   if (Array.isArray(v) && v.every((x) => typeof x !== "object" || x === null)) return v.map(String).join(", ");

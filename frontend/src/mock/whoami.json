@@ -30,15 +30,5 @@
       }
     ],
     "basis": "Fixed prompt about 6,290 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 135,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
-  },
-  "skills": [
-    {
-      "name": "bid-strategy",
-      "description": "Combine customer (account) and 3C portfolio knowledge bundles into a sourced recommendation - which 3C items to offer, in which order, with which dependencies, under which operating and commercial model, why, our USPs, strategy and watch-outs. Use for \"what are our USPs / strategy for this RfP\", \"which services should we offer and how do we combine them\", any free-text client situation, and short factual questions about 3C items (owner, maturity, service levels)."
-    },
-    {
-      "name": "rfp-proposal",
-      "description": "Produce a complete bid for an RfP in rfp/ - A) customer-facing HTML bid presentation, B) 3C-internal bid note, C) source map, plus the reasoning log. Use when the user asks to answer, respond to or write a proposal for an RfP."
-    }
-  ]
+  }
 }

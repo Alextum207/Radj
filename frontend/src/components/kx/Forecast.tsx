@@ -15,7 +15,7 @@ export function ForecastChip({ estimate }: { estimate: Estimate | undefined }) {
       <TooltipTrigger asChild>
         <span tabIndex={0} className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs text-foreground">
           <Coins className="size-3.5 text-primary" />
-          ≈ {fmtK(low)}–{fmtK(high)} Tokens · ≈ {fmtUsd(cost(low, price))}–{fmtUsd(cost(high, price))} (Schätzung)
+          ≈ {fmtK(low)} bis {fmtK(high)} Tokens · ≈ {fmtUsd(cost(low, price))} bis {fmtUsd(cost(high, price))} (Schätzung)
         </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-sm">
@@ -38,7 +38,7 @@ export function ForecastVsActual({ r, small }: { r: ChatResponse; small?: boolea
     <div className={`flex flex-wrap items-center gap-1.5 ${small ? "text-[11px]" : "text-xs"} text-muted-foreground`}>
       {inRange === true && <CheckCircle2 className="size-3.5 text-success" />}
       {inRange === false && <AlertCircle className="size-3.5 text-warning" />}
-      {e && <span>Prognose {fmtInt(e.tokens_low)}–{fmtInt(e.tokens_high)}</span>}
+      {e && <span>Prognose {fmtInt(e.tokens_low)} bis {fmtInt(e.tokens_high)}</span>}
       {e && total !== undefined && <span>vs.</span>}
       {total !== undefined && (
         <span className={inRange === false ? "text-warning" : inRange ? "text-success" : ""}>

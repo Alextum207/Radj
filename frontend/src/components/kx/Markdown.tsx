@@ -12,7 +12,7 @@ export function CitationChip({ id, title, onOpen, className }: { id: string; tit
       type="button"
       onClick={() => onOpen(id)}
       className={cn(
-        "inline-flex max-w-full items-center rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 align-baseline text-[0.8em] text-primary transition-colors duration-200 hover:bg-primary/20",
+        "inline-flex max-w-full items-center rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 align-baseline font-mono text-[0.78em] text-primary transition-colors duration-200 hover:bg-primary/20",
         className,
       )}
     >

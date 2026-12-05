@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { motion } from "framer-motion";
-import { Search, Loader2, Users, CalendarDays, Layers, Sparkles, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Search, Loader2, Users, CalendarDays, Layers, Sparkles, ArrowUpRight, Check } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -201,6 +201,118 @@ function BundleCard({
   );
 }
 
+
+function BundleBubble({ b, suggested }: { b: Bundle; suggested: boolean }) {
+  const select = useSelect();
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const noAccess = b.access === "No access";
+  const toggle = async () => {
+    if (noAccess || busy) return;
+    setBusy(true);
+    try {
+      await select(b.id, b.selected ? "remove" : "add");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Fehler");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+      className={cn("min-w-0", open && "basis-full")}
+    >
+      <div
+        className={cn(
+          "inline-flex max-w-full items-center rounded-full border backdrop-blur-md transition-all duration-300",
+          b.selected
+            ? "border-primary bg-primary text-primary-foreground shadow-bubble"
+            : "border-border/80 bg-card/50 text-foreground hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card/80",
+          suggested && !b.selected && "ring-2 ring-primary/25",
+          noAccess && "opacity-50",
+        )}
+      >
+        <button
+          type="button"
+          aria-pressed={b.selected}
+          disabled={noAccess || busy}
+          onClick={() => void toggle()}
+          className="flex min-w-0 items-center gap-2 py-2.5 pl-5 pr-1 text-left text-sm font-medium disabled:cursor-not-allowed"
+        >
+          {busy ? (
+            <Loader2 className="size-3.5 shrink-0 animate-spin" />
+          ) : (
+            b.selected && <Check className="size-3.5 shrink-0" />
+          )}
+          <span className="truncate">{b.title}</span>
+        </button>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`Beschreibung von ${b.title} ${open ? "schließen" : "anzeigen"}`}
+          onClick={() => setOpen((v) => !v)}
+          className={cn(
+            "mr-1.5 grid size-7 shrink-0 place-items-center rounded-full text-base font-bold leading-none transition-colors",
+            b.selected ? "hover:bg-primary-foreground/20" : "text-primary hover:bg-accent",
+          )}
+        >
+          <motion.span animate={{ rotate: open ? 90 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+            :
+          </motion.span>
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-2 max-w-2xl rounded-3xl border border-border/70 bg-card/70 p-5 shadow-soft backdrop-blur-md">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-mono text-[11px] text-muted-foreground">{b.id}</p>
+                <AccessBadge b={b} />
+              </div>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{b.description}</p>
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1">
+                  <Users className="size-3" />
+                  {b.owner_team}
+                  {b.contact ? ` · ${b.contact}` : ""}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Layers className="size-3" />
+                  {b.concepts_visible} Konzepte
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <CalendarDays className="size-3" />
+                  aktualisiert {fmtUpdated(b.updated)}
+                </span>
+                {b.stale > 0 && (
+                  <span className="rounded bg-warning/10 px-1.5 text-warning">veraltet: {b.stale}</span>
+                )}
+              </div>
+              {b.matches.length > 0 && (
+                <ul className="mt-3 space-y-0.5 border-l-2 border-primary/30 pl-2 text-[12px]">
+                  {b.matches.slice(0, 3).map((m) => (
+                    <li key={m} className="truncate">{m}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
 export function BundlePicker({
   suggestions,
   onOpenAgent,
@@ -229,7 +341,14 @@ export function BundlePicker({
     return [...m.entries()];
   }, [res.data, dq]);
 
-  const cards = (list: Bundle[], showMatches: boolean) => (
+  const cards = (list: Bundle[], showMatches: boolean) =>
+    overview ? (
+      <div className="flex flex-wrap gap-3">
+        {list.map((b) => (
+          <BundleBubble key={b.id} b={b} suggested={suggestions.has(b.id)} />
+        ))}
+      </div>
+    ) : (
     <div className={overview ? "grid gap-4 md:grid-cols-2 2xl:grid-cols-3" : "space-y-3"}>
       {list.map((b) => (
         <BundleCard
@@ -268,9 +387,9 @@ export function BundlePicker({
         }
       >
         {res.isPending && (
-          <div className={overview ? "grid gap-4 md:grid-cols-2 2xl:grid-cols-3" : "space-y-3"}>
+          <div className={overview ? "flex flex-wrap gap-3" : "space-y-3"}>
             {Array.from({ length: overview ? 6 : 3 }).map((_, i) => (
-              <div key={i} className="glass shimmer h-64" />
+              <div key={i} className={cn("glass shimmer", overview ? "h-11 w-48 rounded-full" : "h-64")} />
             ))}
           </div>
         )}

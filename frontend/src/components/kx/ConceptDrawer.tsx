@@ -7,7 +7,7 @@ import { useSession } from "@/lib/session";
 import { ApiError } from "@/api/client";
 import type { Concept, SelectResponse } from "@/api/types";
 import { Markdown, CitationChip } from "./Markdown";
-import { bundleOfConcept } from "@/lib/format";
+import { bundleOfConcept, metaText } from "@/lib/format";
 import { toast } from "sonner";
 
 
@@ -62,13 +62,20 @@ export function ConceptBody({ id, onOpen }: { id: string; onOpen: (id: string) =
     <div className="space-y-5">
       <h3 className="text-xl font-semibold leading-snug">{c.title}</h3>
       <div className="flex flex-wrap gap-2">
+        <Badge variant="secondary">{c.type}</Badge>
+        <Badge variant="outline" className="font-mono">{c.bundle}</Badge>
         <Badge className={c.sensitivity === "confidential" ? "bg-danger/20 text-danger" : c.sensitivity === "public" ? "bg-success/20 text-success" : "bg-warning/20 text-warning"}>
-          {c.sensitivity === "confidential" ? "Vertraulich" : c.sensitivity === "public" ? "Öffentlich" : "Intern"}
+          {c.sensitivity}
         </Badge>
       </div>
       {c.description && <p className="text-sm text-muted-foreground">{c.description}</p>}
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+        {Object.entries(c.metadata ?? {}).map(([k, v]) => (
+          <div key={k} className="contents"><dt className="text-muted-foreground">{k}</dt><dd className="min-w-0 whitespace-pre-wrap break-words font-[inherit]">{metaText(v)}</dd></div>
+        ))}
+      </dl>
       <div className="glass p-4"><Markdown text={c.body} onOpen={onOpen} /></div>
-      {[["Hängt zusammen mit", c.links], ["Wird erwähnt in", c.backlinks]].map(([label, list]) => (
+      {[["Links", c.links], ["Backlinks", c.backlinks]].map(([label, list]) => (
         (list as Concept["links"]).length > 0 && (
           <div key={label as string}>
             <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label as string}</h4>
@@ -87,7 +94,7 @@ export function ConceptDrawer({ id, onOpen, onClose }: { id: string | null; onOp
     <Sheet open={!!id} onOpenChange={(o) => !o && onClose()}>
       <SheetContent className="w-full overflow-y-auto border-border bg-popover/95 backdrop-blur-xl sm:max-w-xl no-print">
         <SheetHeader>
-          <SheetTitle className="text-sm text-muted-foreground">Quelle</SheetTitle>
+          <SheetTitle className="font-mono text-sm break-all">{id}</SheetTitle>
           <SheetDescription className="sr-only">Konzeptdetails</SheetDescription>
         </SheetHeader>
         <div className="px-4 pb-6">{id && <ConceptBody key={id} id={id} onOpen={onOpen} />}</div>

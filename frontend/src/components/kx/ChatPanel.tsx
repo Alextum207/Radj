@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { useStickToBottomContext } from "use-stick-to-bottom";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -27,8 +26,10 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ApiError } from "@/api/client";
 import type { Bundle, ChatResponse } from "@/api/types";
+import { fmtInt, fmtSec } from "@/lib/format";
 import { Markdown, CitationChip } from "./Markdown";
-import { DemoBadge } from "./DemoBadge";
+import { CountUp } from "./CountUp";
+import { ForecastVsActual } from "./Forecast";
 
 export interface Turn {
   id: number;
@@ -37,12 +38,11 @@ export interface Turn {
   error?: unknown;
   pending?: boolean;
   cancelled?: boolean;
-  mode?: "proposal" | "answer";
 }
 
 export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   let icon = <WifiOff className="size-4" />,
-    text = "Netzwerkfehler – der Server ist nicht erreichbar.";
+    text = "Netzwerkfehler. Der Server ist nicht erreichbar.";
   if (error instanceof ApiError) {
     if (error.status === 503) {
       icon = <Lock className="size-4" />;
@@ -52,7 +52,7 @@ export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () 
       text =
         "Der Agent konnte nicht fertig werden. Versuche es erneut oder stelle eine konkretere Frage.";
     } else if (error.code === "timeout")
-      text = "Zeitüberschreitung – der Agent hat zu lange gebraucht.";
+      text = "Zeitüberschreitung. Der Agent hat zu lange gebraucht.";
     else if (error.status === 400) text = error.message;
     else if (error.status > 0) text = error.message;
   }
@@ -69,16 +69,37 @@ export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () 
   );
 }
 
+function CounterBar({ r }: { r: ChatResponse }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+      <span>
+        {r.usage ? (
+          <>
+            <CountUp value={r.usage.total_tokens} format={fmtInt} fromZero /> Tokens
+          </>
+        ) : (
+          "Tokens n/v"
+        )}
+      </span>
+      <span>
+        <CountUp value={r.sources} format={(n) => String(Math.round(n))} fromZero /> Quellen
+      </span>
+      <span>
+        <CountUp value={r.elapsed_ms} format={fmtSec} fromZero /> s
+      </span>
+      <span className="text-[11px]">{r.model}</span>
+    </div>
+  );
+}
+
 export function AnswerCard({
   r,
   onOpen,
   onOnePager,
-  onAsk,
 }: {
   r: ChatResponse;
   onOpen: (id: string) => void;
   onOnePager: () => void;
-  onAsk?: ((question: string) => void) | undefined;
 }) {
   const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
   return (
@@ -89,19 +110,18 @@ export function AnswerCard({
       className="w-full space-y-3"
     >
       <div className="flex items-center gap-2">
-        <DemoBadge />
       </div>
       {r.facts !== null ? (
-        <div className="space-y-3">
+        <div className="grid gap-3 xl:grid-cols-2">
           <div className="glass p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Was wir wissen
+              Fakten
             </h3>
             <Markdown text={r.facts} onOpen={onOpen} titles={titles} />
           </div>
           <div className="glass border-primary/20 p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
-              Mein Vorschlag
+              Empfehlung
             </h3>
             <Markdown text={r.recommendation ?? ""} onOpen={onOpen} titles={titles} />
           </div>
@@ -112,6 +132,13 @@ export function AnswerCard({
             Antwort
           </h3>
           <Markdown text={r.answer} onOpen={onOpen} titles={titles} />
+        </div>
+      )}
+      {r.citations.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {r.citations.map((c) => (
+            <CitationChip key={c.id} id={c.id} title={c.title} onOpen={onOpen} />
+          ))}
         </div>
       )}
       {r.citation_check.removed > 0 ? (
@@ -125,21 +152,11 @@ export function AnswerCard({
           Alle Zitate verifiziert
         </div>
       )}
-      {onAsk && r.followups && r.followups.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Mehr erfahren</p>
-          <div className="flex flex-wrap gap-2">
-            {r.followups.map((q) => (
-              <Button key={q} size="sm" variant="outline" className="h-auto whitespace-normal py-1.5 text-left" onClick={() => onAsk(q)}>
-                {q}
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
+      <CounterBar r={r} />
+      <ForecastVsActual r={r} />
       <Button size="sm" variant="secondary" onClick={onOnePager}>
         <FileText className="size-4" />
-        Als Dokument öffnen
+        Als One-Pager öffnen
       </Button>
     </motion.div>
   );
@@ -150,17 +167,14 @@ export function ChatTranscript({
   activeBundle,
   onOpen,
   onOnePager,
-  onAsk,
 }: {
   turns: Turn[];
   activeBundle: Bundle | undefined;
   onOpen: (id: string) => void;
   onOnePager: (id: number) => void;
-  onAsk?: (question: string) => void;
 }) {
   return (
     <Conversation className="min-h-0">
-      <ScrollOnChange signal={turns.map((t) => (t.response ? "r" : "p")).join("")} />
       <ConversationContent className="mx-auto h-full w-full max-w-3xl gap-6 px-1 pb-6 pt-2 sm:px-3">
         {turns.length === 0 && (
           <ConversationEmptyState className="min-h-full px-4 py-10 sm:px-8">
@@ -198,11 +212,11 @@ export function ChatTranscript({
                 {t.pending && <Thinking />}
                 {t.cancelled && (
                   <p className="text-xs text-muted-foreground">
-                    Abgebrochen – der Server kann die Anfrage noch zu Ende rechnen.
+                    Abgebrochen. Der Server kann die Anfrage noch zu Ende rechnen.
                   </p>
                 )}
                 {t.response && (
-                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} onAsk={onAsk} />
+                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} />
                 )}
               </MessageContent>
             </Message>
@@ -223,14 +237,12 @@ export function Composer({
   onSend,
   disabledReason,
   busy,
-  placeholder = "Frage stellen …",
 }: {
   value: string;
   onChange: (v: string) => void;
   onSend: () => void;
   disabledReason: string | null;
   busy: boolean;
-  placeholder?: string | undefined;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -257,7 +269,7 @@ export function Composer({
           value={value}
           rows={2}
           aria-label="Frage an den Agenten"
-          placeholder={placeholder}
+          placeholder="Kundenanfrage erklären oder Ausschreibungstext einfügen …"
           onChange={(e) => onChange(e.target.value)}
           disabled={!!disabledReason || busy}
           className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
@@ -278,14 +290,6 @@ export function Composer({
   );
 }
 
-function ScrollOnChange({ signal }: { signal: string }) {
-  const { scrollToBottom } = useStickToBottomContext();
-  useEffect(() => {
-    if (signal) void scrollToBottom();
-  }, [signal, scrollToBottom]);
-  return null;
-}
-
 export function Thinking() {
   const [secs, setSecs] = useState(0);
   useEffect(() => {
@@ -295,8 +299,8 @@ export function Thinking() {
   return (
     <div className="glass flex items-center gap-3 p-4 text-sm">
       <Loader2 className="size-4 animate-spin text-primary" />
-      <Shimmer as="span">Ich schaue in unserem Wissen nach …</Shimmer>
-      <span className="ml-auto text-xs text-muted-foreground">{secs} s</span>
+      <Shimmer as="span">Der Agent durchsucht die Bundles …</Shimmer>
+      <span className="ml-auto font-mono text-xs text-muted-foreground">{secs} s</span>
     </div>
   );
 }

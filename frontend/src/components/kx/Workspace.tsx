@@ -25,8 +25,9 @@ import { ConceptDrawer } from "./ConceptDrawer";
 import { ForecastChip } from "./Forecast";
 import { ResultOnePager } from "./ResultOnePager";
 import { SettingsPopover } from "./SettingsPopover";
-import { DemoBadge } from "./DemoBadge";
 import { BrandLogo, FloatingAgent } from "./Brand";
+import { BreadBuddy } from "./BreadBuddy";
+import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
 export function Workspace() {
@@ -94,8 +95,6 @@ export function Workspace() {
     if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
   }, [hash, resultFor]);
 
-  const [mode, setMode] = useState<"proposal" | "answer">("proposal"); // main task first: build a bid
-
   const openAgent = async (bundle: Bundle) => {
     if (bundle.access === "No access") return;
     if (!bundle.selected) await select(bundle.id, "add");
@@ -104,10 +103,10 @@ export function Workspace() {
     setHash("");
   };
 
-  const ask = async (question: string, m: "proposal" | "answer" = mode) => {
+  const ask = async (question: string) => {
     const id = ++idRef.current;
     setOverlayErr(null);
-    setTurns((t) => [...t, { id, question, mode: m, pending: true }]);
+    setTurns((t) => [...t, { id, question, pending: true }]);
     setDraft("");
     await who.refetch(); // fresh server-side selection right before sending
     try {
@@ -126,18 +125,15 @@ export function Workspace() {
     try {
       const r = await call<ChatResponse>("/api/chat", {
         method: "POST",
-        body: { question, mode: m },
+        body: { question },
         signal: ctrl.signal,
         timeoutMs: 300_000,
       });
-      setTurns((t) => t.map((x) => (x.id === id ? { id, question, mode: m, response: r } : x)));
-      if (m === "proposal") {
-        setResultFor(id);
-        setHash("ergebnis");
-      } else setHash("");
+      setTurns((t) => t.map((x) => (x.id === id ? { id, question, response: r } : x)));
+      setHash("");
     } catch (e) {
       if (e instanceof ApiError && e.code === "aborted") {
-        setTurns((t) => t.map((x) => (x.id === id ? { id, question, mode: m, cancelled: true } : x)));
+        setTurns((t) => t.map((x) => (x.id === id ? { id, question, cancelled: true } : x)));
       } else {
         setTurns((t) => t.filter((x) => x.id !== id));
         setOverlayErr({ error: e, q: question });
@@ -152,7 +148,7 @@ export function Workspace() {
   const cancel = () => {
     if (running) {
       abortRef.current?.abort();
-      toast("Abgebrochen – der Server kann die Anfrage noch zu Ende rechnen.");
+      toast("Abgebrochen. Der Server kann die Anfrage noch zu Ende rechnen.");
     }
     setOverlayErr(null);
     setHash("");
@@ -164,7 +160,7 @@ export function Workspace() {
     setResultFor(id);
     setHash("ergebnis");
   };
-  const showOverlay = !!overlayErr; // no tool-log overlay while answering: the chat shows a calm 'thinking' line
+  const showOverlay = running || !!overlayErr;
   const minimized = running && hash !== "arbeitet";
   const disabledReason =
     selected.length === 0
@@ -194,13 +190,7 @@ export function Workspace() {
             3C Knowledge Exchange
           </span>
         </button>
-        <DemoBadge />
         <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-          {persona && (
-            <span className="hidden rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground lg:inline">
-              {persona.name} · {persona.role}
-            </span>
-          )}
           <div className="flex items-center gap-1.5 px-1">
             <Label htmlFor="mock-top" className="text-xs text-muted-foreground">
               Mock
@@ -257,9 +247,9 @@ export function Workspace() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="min-h-0 flex-1 overflow-y-auto"
+            className="overview-wash min-h-0 flex-1 overflow-y-auto"
           >
-            <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-14 sm:px-8 sm:pt-20">
+            <div className="mx-auto w-full max-w-5xl px-4 pb-48 pt-14 sm:px-8 sm:pt-20">
               <div className="mx-auto mb-12 max-w-3xl text-center">
                 <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                   3C Wissensagenten
@@ -268,8 +258,8 @@ export function Workspace() {
                   Welches Problem möchtest du lösen?
                 </h1>
                 <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                  Wähle ein Wissens-Bundle. Der passende Agent öffnet seinen Chat und arbeitet
-                  ausschließlich mit den für dich freigegebenen Inhalten.
+                  Tippe auf die Themen, die dich interessieren. Der Doppelpunkt zeigt dir mehr. Danach
+                  öffnest du unten rechts den Chat.
                 </p>
               </div>
               {picker("overview")}
@@ -289,7 +279,7 @@ export function Workspace() {
                 : "xl:grid-cols-[18rem_minmax(0,1fr)]",
             )}
           >
-            <aside className="glass hidden min-h-0 p-3 xl:block">{picker("sidebar")}</aside>
+            <aside className="glass hidden min-h-0 p-3 pb-20 xl:block">{picker("sidebar")}</aside>
 
             <main className="relative flex min-h-0 flex-col overflow-hidden rounded-3xl border border-border bg-card/60 shadow-soft">
               <div className="z-10 border-b border-border bg-card/90 px-3 py-3 sm:px-5">
@@ -345,31 +335,16 @@ export function Workspace() {
                 </div>
               </div>
 
-              <div className="mx-auto grid w-full max-w-3xl grid-cols-2 gap-2 px-1 pt-3 sm:px-3">
-                {([
-                  ["proposal", "Angebot erstellen", "Komplettes Angebot aus Kundenanfrage oder Ausschreibung"],
-                  ["answer", "Frage stellen", "Kurze Antwort mit Quellen"],
-                ] as const).map(([m, label, hint]) => (
-                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
-                    className={cn("rounded-2xl border px-4 py-3 text-left transition-colors",
-                      mode === m ? "border-primary bg-primary/10" : "border-border hover:bg-muted")}>
-                    <div className="font-semibold">{label}</div>
-                    <div className="text-xs text-muted-foreground">{hint}</div>
-                  </button>
-                ))}
-              </div>
               <ChatTranscript
                 turns={turns}
                 activeBundle={activeBundle}
                 onOpen={openConcept}
                 onOnePager={openResult}
-                onAsk={(q) => void ask(q, "answer")}
               />
               <Composer
                 value={draft}
                 onChange={setDraft}
                 onSend={() => void ask(draft.trim())}
-                placeholder={mode === "proposal" ? "Kundenanfrage beschreiben oder Ausschreibungstext einfügen …" : "Frage stellen …"}
                 disabledReason={disabledReason}
                 busy={running}
               />
@@ -406,6 +381,27 @@ export function Workspace() {
         )}
       </AnimatePresence>
 
+      {!chatOpen && (
+        <ChatLauncher
+          count={selected.length}
+          onOpen={() => {
+            const b = all.data?.bundles.find((x) => x.id === selected[0]);
+            if (b) void openAgent(b);
+          }}
+        />
+      )}
+      {persona && (
+        <div className="fixed bottom-4 left-4 z-30 flex max-w-[calc(100vw-12rem)] items-center gap-3 rounded-2xl border border-border bg-card/80 py-2 pl-2 pr-4 shadow-soft backdrop-blur-md no-print">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+            {persona.name.slice(0, 1).toUpperCase()}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-semibold leading-tight">{persona.name}</span>
+            <span className="block truncate text-xs text-muted-foreground">{persona.role}</span>
+          </span>
+        </div>
+      )}
+
       {chatOpen && !result && <FloatingAgent title={activeBundle?.title ?? "Wissensagent"} />}
 
       <Sheet open={mobileBundlesOpen} onOpenChange={setMobileBundlesOpen}>
@@ -440,6 +436,53 @@ export function Workspace() {
         />
       )}
       <ConceptDrawer id={concept} onOpen={openConcept} onClose={() => setConcept(null)} />
+    </div>
+  );
+}
+
+function ChatLauncher({ count, onOpen }: { count: number; onOpen: () => void }) {
+  const ready = count > 0;
+  return (
+    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end no-print">
+      <AnimatePresence>
+        <motion.div
+          key={ready ? "ready" : "idle"}
+          initial={{ opacity: 0, y: 6, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
+          className="mb-1 mr-24 rounded-2xl rounded-br-sm border border-border bg-card px-3 py-2 text-xs font-medium shadow-soft"
+        >
+          {ready
+            ? `${count} ${count === 1 ? "Thema" : "Themen"} gewählt. Los geht's!`
+            : "Wähle ein Thema, dann helfe ich dir."}
+        </motion.div>
+      </AnimatePresence>
+      <div className="relative">
+        <motion.div
+          className="pointer-events-none absolute -top-[4.5rem] right-2"
+          animate={{ y: ready ? [0, -6, 0] : 0 }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <BreadBuddy closed={false} size={84} />
+        </motion.div>
+        <motion.div whileHover={{ scale: ready ? 1.04 : 1 }} whileTap={{ scale: 0.97 }}>
+          <Button
+            size="lg"
+            disabled={!ready}
+            onClick={onOpen}
+            className="relative h-14 rounded-full px-6 text-base shadow-bubble"
+          >
+            <MessageCircle className="size-5" />
+            Chat öffnen
+            {ready && (
+              <span className="ml-1 grid size-6 place-items-center rounded-full bg-primary-foreground text-xs font-bold text-primary">
+                {count}
+              </span>
+            )}
+          </Button>
+        </motion.div>
+      </div>
     </div>
   );
 }

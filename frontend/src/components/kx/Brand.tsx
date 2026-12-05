@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import logo from "@/assets/3c-knowledge-exchange-logo.png.asset.json";
+import logo from "@/assets/3c-logo.png.asset.json";
 import agent from "@/assets/kawaii-brot-agent.png.asset.json";
 import { cn } from "@/lib/utils";
 

@@ -43,7 +43,7 @@ export function AccessLogPanel({ paused, session }: { paused: boolean; session: 
             <RefreshCw className={`size-4 ${log.isFetching ? "animate-spin" : ""}`} />
           </Button>
         </div>
-        <p className="font-mono text-[11px] text-muted-foreground">Sitzung: {log.data?.session ?? session ?? "–"}</p>
+        <p className="font-mono text-[11px] text-muted-foreground">Sitzung: {log.data?.session ?? session ?? "-"}</p>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
             setBusy(true);

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
       { title: "3C Knowledge Exchange" },
       { name: "description", content: "Wissens-Bundles wählen, Ausschreibung erklären, belegte Antwort und Angebots-One-Pager erhalten." },
       { property: "og:title", content: "3C Knowledge Exchange" },
-      { property: "og:description", content: "Belegte Angebote aus Wissens-Bundles – für Bid-Manager von 3C." },
+      { property: "og:description", content: "Belegte Angebote aus Wissens-Bundles für Bid-Manager von 3C." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
