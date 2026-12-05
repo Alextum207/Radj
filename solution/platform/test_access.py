@@ -113,4 +113,11 @@ async def main():
     print("part 2 ok: no leaks across", len(probes), "AluTech probes; selection + reads work")
 
 
-asyncio.run(main())
+# the test changes live selections and sessions of the personas: put the users' state back afterwards
+saved = {f: f.read_bytes() for f in (P.sel_path, P.sess_path) if f.exists()}
+try:
+    asyncio.run(main())
+finally:
+    for f, data in saved.items():
+        f.write_bytes(data)
+    print("selections and sessions restored")

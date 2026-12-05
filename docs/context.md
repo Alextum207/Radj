@@ -20,6 +20,7 @@ Stand: 05.12.2026, 14:55
 - **Offene Frage:** Die Gewichte der Folie ergeben 90 %. Wofür stehen die fehlenden 10 %? → Kai fragen.
 
 ## Entscheidungen
+- 15:00 (Claude) – `test_access.py` sichert jetzt Bundle-Auswahl und Sitzungen und stellt sie danach wieder her. Vorher hat ein Testlauf um 14:45 Delphines Auswahl überschrieben. Trotzdem: Test nicht laufen lassen, während jemand live mit dem Agenten arbeitet.
 - 14:12 (Claude) – Der Agent darf keine Zahlen, Regeln oder Owner erfinden und ändert die Bundle-Auswahl nur auf ausdrücklichen Wunsch (`AGENTS.md` im Workspace, Skill `bid-strategy`, `select_bundles`).
 - 13:05 (Claude) – OpenCode erlaubt nur unsere 2 Skills. Start mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1`.
 - 13:00 (Claude) – Pitch: 5 Minuten Inhalt plus Puffer im 6-Minuten-Slot.
