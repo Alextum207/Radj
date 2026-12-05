@@ -4,7 +4,7 @@ Prepared: 2026-12-05 14:37 CET (Europe/Berlin) by Hermione Granger · Evidence &
 
 | File | What |
 |---|---|
-| `1434-pitch-draft.md` | Spoken script, scorecard, three weaknesses, backup-video plan. Drafted 14:34 CET, then revised against main. The simulated positive control is main `01dc5ea`, file `solution/evidence/T5/simulated-1340/T5-teodoro-negative-control/leak-check.txt`. |
+| `1434-pitch-draft.md` | Spoken script, scorecard, three weaknesses, backup-video plan. Drafted 14:34 CET, then revised against main. Simulated positive control: `01dc5ea`, `solution/evidence/T5/simulated-1340/T5-teodoro-negative-control/leak-check.txt`. Later live R1–R5 counts: `solution/evidence/T3/live-1508/README.md` and `solution/evidence/T5/live-1508/README.md` (PR #20, `5a5c686`). |
 | `scorecard.md` | Section b of that draft, with the Skills row and the positive-control count updated in loop 1. |
 
 ## Source freeze vs later main
