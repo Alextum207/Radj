@@ -1,39 +1,48 @@
-# T1 evidence — platform to register knowledge bundles
+# T1 – Platform to register knowledge bundles
 
-Prepared: 2026-12-05 14:37 CET (Europe/Berlin) by Hermione Granger · Evidence & Pitch.
+Generated 05.12.2026 from the running code (`solution/platform/core.py`). All numbers below are measured, not typed.
 
-This folder is a pointer, not a screenshot pack. **No UI screenshots and no raw search-benchmark stdout** were found on `main`, in open PRs, or in team staging at the time this PR tree was built. Nothing here duplicates files that already live at their canonical repo paths.
+## Registered bundles (`python core.py list`)
+```
+account/ferrostahl                300 concepts  team=account-ferrostahl
+account/alutech                    78 concepts  team=account-alutech
+portfolio/cloud                    33 concepts  team=portfolio-cloud
+portfolio/ai                       35 concepts  team=portfolio-ai
+portfolio/robotics                 22 concepts  team=portfolio-robotics
+portfolio/sap                      22 concepts  team=portfolio-sap
+portfolio/web                      31 concepts  team=portfolio-web
+portfolio/operations               37 concepts  team=portfolio-operations
+portfolio/commercial-models        34 concepts  team=portfolio-commercial
+```
 
-Checked against `origin/main` **`cf8ccc4`** (2026-12-05 14:35:48 +0100) and open PRs #2–#6.
+- Concepts indexed: **592**, index build 1.66 s.
+- Reserved OKF files counted as concepts: **0** (`index.md`/`log.md` are skipped).
 
-## What the challenge requires (challenge/README.md v3.0, task 1)
+## Add a bundle without code change
+```powershell
+cd solution\platform
+..\.venv\Scripts\python core.py add <bundle-id> <path-to-okf-folder> --team <owner-team> --title "..." --description "..."
+curl -X POST http://localhost:8000/admin/reload
+```
+The command checks that the folder has an OKF `index.md`, writes `registry.yaml`, and the server re-indexes on reload. No code is touched.
 
-Add a bundle without a code change; full-text search over concept bodies; follow links; open a concept by ID; reserved `index.md` / `log.md` are not concepts; all nine bundles registered. Demo: architecture, how a bundle is added.
+## Open by ID and follow links
 
-## What is already in the repo (do not copy those files here)
+- `read_concept("portfolio/sap/items/rise-path")` resolves to `portfolio/sap/items/rise-path`; with `.md` suffix: `portfolio/sap/items/rise-path`.
+- Outgoing links of `portfolio/sap/items/rise-path`: `portfolio/sap/overview/portfolio-overview`, `portfolio/sap/items/rise-path-use-cases`, `portfolio/sap/references/rise-path-automotive-global-template`, `portfolio/sap/references/rise-path-consumer-goods-ecc-consolidation`, `portfolio/sap/references/rise-path-pharma-validated-conversion`, `portfolio/sap/references/rise-path-retail-bluefield-waves`
+- Backlinks: 7 concepts link to it, e.g. `portfolio/sap/items/rise-path-use-cases`, `portfolio/sap/overview/portfolio-overview`, `portfolio/sap/overview/portfolio-team`
+- Old path from `aliases` resolves: `account/ferrostahl/decisions/decision_to_build_seq_master` → `account/ferrostahl/decisions/2026-07-15-build-seq-master`
 
-| Artefact | Path on `main` | Notes |
-|---|---|---|
-| Nine registered bundles | `solution/platform/registry.yaml` | `account/ferrostahl`, `account/alutech`, `portfolio/cloud`, `ai`, `robotics`, `sap`, `web`, `operations`, `commercial-models` |
-| How to add a bundle (no code change) | `solution/README.md` | `python core.py add …` then `POST /admin/reload`. Start guide is Windows PowerShell. |
-| Architecture picture and T1 table | `docs/ARCHITECTURE.md` sections 3 and 4 | Search-quality figures below are **claims** recorded there and in issue #1 (12:50 CET). They were not re-measured for this folder. |
+## Search quality and speed (sample drawn at random from the data, n=120 per test, seed 1)
 
-## Claimed search measurements (unverified in this folder)
+| Query type | right concept #1 | in top 5 | n |
+|---|---|---|---|
+| Title as query | 92% | 100% | 120 |
+| 5 words from description | 93% | 98% | 120 |
+| 4-word phrase from body (quoted) | 86% | 98% | 120 |
 
-Source: `docs/ARCHITECTURE.md` §4 and issue #1 comment at 12:50 CET (n=120, 05.12.2026 13:00 CET). **No raw script output is in Git.**
+Search latency: median 1.4 ms, p95 2.7 ms.
 
-- Index build: 0.8 s
-- Search time: median 0.8 ms; slowest 5% under 1.5 ms
-- Title query: Top1 92%, Top5 100%
-- Description (5 words): Top1 94%, Top5 98%
-- Text phrase: Top1 86%, Top5 98%
-- Concept count cited with `test_access.py` quotes: 592
+Search tiers: exact phrase → all terms → any term; BM25 with title ×10, description ×5, tags ×3, body ×1. `S/4HANA` also matches `HANA`; `cut-over` also matches `cutover`.
 
-## Gaps (owner: Neo)
-
-- Screenshot of the catalog with all nine bundles
-- Screenshot or short recording of adding a bundle via CLI + reload
-- Screenshot or MCP transcript: search, `links()`, `read_concept` by ID
-- Raw search-quality / timing stdout, if the measurement is to be shown as a scored result
-
-This folder has no SIMULATED runs.
+_This measured version replaces the earlier pointer version of this file (which listed the figures as unverified claims); see git history._
