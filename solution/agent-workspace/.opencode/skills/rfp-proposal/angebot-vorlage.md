@@ -1,5 +1,7 @@
 # Vorlage: Angebot (Web-Chat, Modus proposal)
 
+Absender: 3C
+
 Klartext auf Deutsch, kein Markdown. Jede Abschnittszeile steht allein und endet mit einem Doppelpunkt.
 Jede Tatsachenaussage endet mit der Quelle in Backticks, genau `bundle/concept-id`.
 Nichts erfinden. Was nicht dokumentiert oder nicht zugaenglich ist, als offen benennen.

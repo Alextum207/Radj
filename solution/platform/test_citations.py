@@ -93,7 +93,7 @@ assert "Facts:" in en and "Fakten:" in de and "## Facts" in hashed
 print("sections ok")
 
 # ---- offer modes: canned model text, no LLM. One check per mode, plus a rejected mode.
-import json, re
+import json, os, re
 
 CANNED_PROPOSAL = """Einleitung:
 Der Kunde und die Aufgabe in einem Satz. Wir stellen uns vor. Das Projekt in einem Satz. `bundle/concept-id`
@@ -157,7 +157,9 @@ dated = body.replace("Auftakt | [Name] | [Start] | [Ende]", "Auftakt | [Name] | 
 assert chat.investment_warning(dated) is None
 print("proposal ok")
 
+_saved_company = os.environ.pop("RADJ_OFFER_COMPANY", None)
 company = chat.offering_company()
+assert company == "3C", company
 deck = {"slides": [
     {"title": "Angebot", "bullets": ["Erster Punkt. `bundle/concept-id`", "Zweiter", "Dritter", "Vierter", "Fuenfter"]},
     {"title": "Ziele", "bullets": ["Ein Ziel"]},
@@ -197,6 +199,13 @@ assert secret in gone and secret not in json.dumps(deck_fields)
 assert deck_fields["slides_error"] is None and visible in deck_fields["slides"][0]["bullets"][0]
 assert "[citation removed]" in deck_fields["slides"][1]["bullets"][0]
 assert company in chat.system_prompt(mode="proposal_deck")
+os.environ["RADJ_OFFER_COMPANY"] = "Other Name"
+assert chat.offering_company() == "Other Name"
+if _saved_company is None:
+    os.environ.pop("RADJ_OFFER_COMPANY", None)
+else:
+    os.environ["RADJ_OFFER_COMPANY"] = _saved_company
+assert chat.offering_company() == "3C" and chat._DEFAULT_COMPANY == "Radj"
 print("proposal_deck ok")
 
 explained = "Wir liefern den Umbau `bundle/concept-id`. Der Nutzen ist dokumentiert. Der naechste Schritt ist ein Gespraech."

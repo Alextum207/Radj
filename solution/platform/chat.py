@@ -90,8 +90,12 @@ _DEFAULT_COMPANY = "Radj"
 
 
 def offering_company():
-    """Name on slide 1. An Absender/Firma/Company/Sender line in the proposal template wins.
-    Otherwise RADJ_OFFER_COMPANY, otherwise Radj. Nothing is hard-coded into the deck text."""
+    """Name on slide 1. RADJ_OFFER_COMPANY overrides the template.
+    Otherwise an Absender/Firma/Company/Sender line in the proposal template, otherwise Radj.
+    Nothing is hard-coded into the deck text."""
+    env = os.environ.get("RADJ_OFFER_COMPANY", "").strip()
+    if env:
+        return env
     try:
         text = TEMPLATE.read_text(encoding="utf-8")
     except OSError:
@@ -99,8 +103,7 @@ def offering_company():
     named = re.search(r"(?im)^(?:absender|firma|company|sender)\s*:\s*(\S(?:.*\S)?)\s*$", text)
     if named:
         return named.group(1).strip()
-    env = os.environ.get("RADJ_OFFER_COMPANY", "").strip()
-    return env or _DEFAULT_COMPANY
+    return _DEFAULT_COMPANY
 
 
 def skills():

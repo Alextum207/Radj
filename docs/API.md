@@ -253,7 +253,7 @@ Angebotsvorlage. German plain text in `answer`, no markdown. Each label is on it
 ```
 
 #### proposal_deck
-Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<plain text>", "bullets": ["<plain text>", ...]}]`, 1 to 4 bullets per slide, German. Slide 1 names the offering company (`Absender:` / `Firma:` / `Company:` / `Sender:` in the proposal template, otherwise the env var `RADJ_OFFER_COMPANY`, otherwise `Radj`). The last slide title is `Investment` and states the next step. Prices there are also enforced by the prompt only and are not verified; otherwise the text says `nach Absprache`. Citations inside bullets use the same `` `bundle/concept-id` `` form and go through `verify_citations` before parsing. If the model JSON is invalid, the server derives slides from lines `Folie 1: <title>` / `Slide 1: <title>`. If that also fails, `slides` is `null` and `slides_error` is a short string. The handler does not crash.
+Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<plain text>", "bullets": ["<plain text>", ...]}]`, 1 to 4 bullets per slide, German. Slide 1 names the offering company: `RADJ_OFFER_COMPANY` when that is set, otherwise the template line (`Absender: 3C`), otherwise the code fallback `Radj`. The last slide title is `Investment` and states the next step. Prices there are also enforced by the prompt only and are not verified; otherwise the text says `nach Absprache`. Citations inside bullets use the same `` `bundle/concept-id` `` form and go through `verify_citations` before parsing. If the model JSON is invalid, the server derives slides from lines `Folie 1: <title>` / `Slide 1: <title>`. If that also fails, `slides` is `null` and `slides_error` is a short string. The handler does not crash.
 
 ```json
 {
@@ -271,7 +271,7 @@ Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<pla
   "elapsed_ms": 0,
   "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."},
   "slides": [
-    {"title": "Radj", "bullets": ["<offering> `bundle/concept-id`"]},
+    {"title": "3C", "bullets": ["<offering> `bundle/concept-id`"]},
     {"title": "<title>", "bullets": ["<bullet>"]},
     {"title": "<title>", "bullets": ["<bullet>"]},
     {"title": "Investment", "bullets": ["nach Absprache. <next step>"]}
