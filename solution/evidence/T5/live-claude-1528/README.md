@@ -16,6 +16,7 @@
 | Independent sentence-level check by Gandalf (all concepts the persona is denied; 35 and 120 concepts; 270 and 1,973 unique sentence markers; kept outside the repo); re-run with a second splitter (255 and 1,928 sentence markers): also 0 | 0 | 0 |
 | Cited IDs in backticks (all four files, unique) | 62 | 46 |
 | … resolve on the server | 61 | 45 |
+| … fully read via `read_concept` | 59 (2 only via search/browse: `portfolio/cloud/items/landing-zone`, `portfolio/cloud/items/migration-factory`; not used as evidence) | 45 (all) |
 | … do **not** exist | **1** (a wildcard, reasoning file) | **1** (a placeholder with an ellipsis, reasoning file) |
 | … not readable by the persona | 0 | 0 |
 | Confidential concept IDs shown in A | 0 (A has no concept IDs; sources are `[C<n>]` tags) | 0 |
