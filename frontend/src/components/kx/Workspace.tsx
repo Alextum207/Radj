@@ -29,6 +29,8 @@ import { DemoBadge } from "./DemoBadge";
 import { BrandLogo, FloatingAgent } from "./Brand";
 import { toast } from "sonner";
 
+const SKILL_LABEL: Record<string, string> = { "bid-strategy": "Strategie & USPs", "rfp-proposal": "Komplettes Angebot" }; // UI wording only; unknown skills show their name
+
 export function Workspace() {
   const { call, persona, mock, setMock, signOut, epoch } = useSession();
   const qc = useQueryClient();
@@ -94,6 +96,8 @@ export function Workspace() {
     if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
   }, [hash, resultFor]);
 
+  const [offSkills, setOffSkills] = useState<Set<string>>(new Set()); // skills the user switched off; default: all on
+
   const openAgent = async (bundle: Bundle) => {
     if (bundle.access === "No access") return;
     if (!bundle.selected) await select(bundle.id, "add");
@@ -124,7 +128,9 @@ export function Workspace() {
     try {
       const r = await call<ChatResponse>("/api/chat", {
         method: "POST",
-        body: { question },
+        body: offSkills.size
+          ? { question, skills: (who.data?.skills ?? []).map((s) => s.name).filter((n) => !offSkills.has(n)) }
+          : { question },
         signal: ctrl.signal,
         timeoutMs: 300_000,
       });
@@ -159,7 +165,7 @@ export function Workspace() {
     setResultFor(id);
     setHash("ergebnis");
   };
-  const showOverlay = running || !!overlayErr;
+  const showOverlay = !!overlayErr; // no tool-log overlay while answering: the chat shows a calm 'thinking' line
   const minimized = running && hash !== "arbeitet";
   const disabledReason =
     selected.length === 0
@@ -347,6 +353,22 @@ export function Workspace() {
                 onOnePager={openResult}
                 onAsk={(q) => void ask(q)}
               />
+              {(who.data?.skills?.length ?? 0) > 0 && (
+                <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 pb-2 text-xs sm:px-3">
+                  <span className="text-muted-foreground">Fokus:</span>
+                  {who.data!.skills!.map((sk) => {
+                    const on = !offSkills.has(sk.name);
+                    return (
+                      <button key={sk.name} type="button" title={sk.description} aria-pressed={on}
+                        onClick={() => setOffSkills((s) => { const n = new Set(s); if (on) n.add(sk.name); else n.delete(sk.name); return n; })}
+                        className={cn("rounded-full border px-3 py-1 transition-colors",
+                          on ? "border-primary/40 bg-primary/15 text-primary" : "border-border text-muted-foreground line-through")}>
+                        {SKILL_LABEL[sk.name] ?? sk.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
               <Composer
                 value={draft}
                 onChange={setDraft}

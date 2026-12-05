@@ -1,6 +1,7 @@
 export interface Persona { id: string; name: string; role: string; team: string | null }
 export interface Estimate { tokens_low: number; tokens_high: number; bundles: { id: string; tokens: number }[]; basis: string }
-export interface WhoAmI { persona: Persona; session: string; selected: string[]; chat_enabled: boolean; estimate?: Estimate }
+export interface WhoAmI { persona: Persona; session: string; selected: string[]; chat_enabled: boolean; estimate?: Estimate; skills?: Skill[] }
+export interface Skill { name: string; description: string }
 export interface Bundle {
   id: string; title: string; description: string; owner_team: string; contact: string;
   concepts_visible: number; updated: string; stale: number; access: string; access_reason: string;

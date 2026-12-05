@@ -281,6 +281,8 @@ async def pairing_over_mcp():
 # the test changes live selections and sessions of the personas: put the users' state back afterwards
 saved = {f: f.read_bytes() for f in (P.sel_path, P.sess_path) if f.exists()}
 try:
+    for pid in P.personas:  # own sessions, so the probes never show up in a user's live log view
+        P.new_session(pid)
     asyncio.run(main())
 finally:
     for f, data in saved.items():

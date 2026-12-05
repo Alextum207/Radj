@@ -26,10 +26,7 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ApiError } from "@/api/client";
 import type { Bundle, ChatResponse } from "@/api/types";
-import { fmtInt, fmtSec } from "@/lib/format";
 import { Markdown, CitationChip } from "./Markdown";
-import { CountUp } from "./CountUp";
-import { ForecastVsActual } from "./Forecast";
 import { DemoBadge } from "./DemoBadge";
 
 export interface Turn {
@@ -70,29 +67,6 @@ export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () 
   );
 }
 
-function CounterBar({ r }: { r: ChatResponse }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-      <span>
-        {r.usage ? (
-          <>
-            <CountUp value={r.usage.total_tokens} format={fmtInt} fromZero /> Tokens
-          </>
-        ) : (
-          "Tokens n/v"
-        )}
-      </span>
-      <span>
-        <CountUp value={r.sources} format={(n) => String(Math.round(n))} fromZero /> Quellen
-      </span>
-      <span>
-        <CountUp value={r.elapsed_ms} format={fmtSec} fromZero /> s
-      </span>
-      <span className="text-[11px]">{r.model}</span>
-    </div>
-  );
-}
-
 export function AnswerCard({
   r,
   onOpen,
@@ -119,13 +93,13 @@ export function AnswerCard({
         <div className="grid gap-3 xl:grid-cols-2">
           <div className="glass p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Fakten
+              Was wir wissen
             </h3>
             <Markdown text={r.facts} onOpen={onOpen} titles={titles} />
           </div>
           <div className="glass border-primary/20 p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
-              Empfehlung
+              Mein Vorschlag
             </h3>
             <Markdown text={r.recommendation ?? ""} onOpen={onOpen} titles={titles} />
           </div>
@@ -168,8 +142,6 @@ export function AnswerCard({
           </div>
         </div>
       )}
-      <CounterBar r={r} />
-      <ForecastVsActual r={r} />
       <Button size="sm" variant="secondary" onClick={onOnePager}>
         <FileText className="size-4" />
         Als One-Pager öffnen
@@ -317,8 +289,8 @@ export function Thinking() {
   return (
     <div className="glass flex items-center gap-3 p-4 text-sm">
       <Loader2 className="size-4 animate-spin text-primary" />
-      <Shimmer as="span">Der Agent durchsucht die Bundles …</Shimmer>
-      <span className="ml-auto font-mono text-xs text-muted-foreground">{secs} s</span>
+      <Shimmer as="span">Ich schaue in unserem Wissen nach …</Shimmer>
+      <span className="ml-auto text-xs text-muted-foreground">{secs} s</span>
     </div>
   );
 }

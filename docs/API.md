@@ -169,7 +169,7 @@ Response `{"selected": [...], "unknown": [ids that are not registered, ignored],
 Errors: 400, 401. The selection only narrows what the agent sees; the policy decides. Logged as `select_bundles`.
 
 ### POST /api/chat
-Request `{"question": "<free text>"}`. Synchronous: the agent loop runs several tool calls, typically 10 to 60 seconds, so
+Request `{"question": "<free text>", "skills": ["bid-strategy"]}`; `skills` is optional (missing = all skills; names come from `GET /api/whoami` → `skills`, unknown names → 400). Synchronous: the agent loop runs several tool calls, typically 10 to 60 seconds, so
 show a busy state and use a long client timeout (180 s). The answer is verified server-side: every cited concept ID that
 does not exist, is not allowed for the persona, or is not in the selection is replaced by `[citation removed]` in the text.
 

@@ -32,10 +32,22 @@ Exactly 3 short questions (at most 10 words each) the user could ask next to go 
 IDs, in the language of the question."""
 
 
-def system_prompt():
-    """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here."""
+def skills():
+    """[{name, description}] from the workspace's SKILL.md frontmatter; the UI lets the user pick from these."""
+    out = []
+    for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
+        m = re.search(r"(?m)^description:\s*(.+)$", f.read_text(encoding="utf-8"))
+        out.append({"name": f.parent.name, "description": m.group(1).strip() if m else ""})
+    return out
+
+
+def system_prompt(selected=None):
+    """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here.
+    selected: skill names to include; None = all."""
     parts = [(WORKSPACE / "AGENTS.md").read_text(encoding="utf-8")]
     for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
+        if selected is not None and f.parent.name not in selected:
+            continue
         parts.append(f"# Skill: {f.parent.name}\n\n{f.read_text(encoding='utf-8')}")
     return "\n\n".join(parts + [FORMAT])
 
@@ -88,7 +100,7 @@ def tools_payload(schemas):
                                                "parameters": t.input_schema}} for t in schemas]
 
 
-def run(question, schemas, call_tool, usage=None):
+def run(question, schemas, call_tool, usage=None, skills_selected=None):
     """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
     usage: optional dict that receives the summed token counts reported by the provider.
     Raises RuntimeError with a user-safe message (never contains the key)."""
@@ -96,7 +108,7 @@ def run(question, schemas, call_tool, usage=None):
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
                            "(optionally OPENROUTER_MODEL) and restart the server.")
     tools = tools_payload(schemas)
-    messages = [{"role": "system", "content": system_prompt()}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system_prompt(skills_selected)}, {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})
         if "choices" not in data:

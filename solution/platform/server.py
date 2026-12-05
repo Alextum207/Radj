@@ -193,6 +193,8 @@ def _search_text(pid, session, sel, query, bundle="", limit=10):
         c = P.concepts[key]
         if bundle and c["bundle"] != bundle.strip("/"):
             continue
+        if c["bundle"] not in sel:
+            continue  # not selected: not searched at all, so no noise in the log (policy still applies below)
         ok, reason = P.check(pid, key, sel)
         if not ok:
             if not reason.endswith("not selected"):
@@ -685,7 +687,8 @@ async def api_whoami(req: Request) -> Response:
     if not pid:
         return err(401, *NOT_LOGGED_IN)
     return JSONResponse({"persona": persona_json(pid), "session": P.session(pid), "selected": P.selection(pid),
-                         "chat_enabled": bool(os.environ.get("OPENROUTER_API_KEY")), "estimate": await forecast(pid)})
+                         "chat_enabled": bool(os.environ.get("OPENROUTER_API_KEY")), "estimate": await forecast(pid),
+                         "skills": chat.skills()})
 
 
 @mcp.custom_route("/api/bundles", methods=["GET"])
@@ -721,9 +724,14 @@ async def api_chat(req: Request) -> Response:
     pid = api_pid(req)
     if not pid:
         return err(401, *NOT_LOGGED_IN)
-    q = str((await json_body(req)).get("question", "")).strip()
+    body = await json_body(req)
+    q = str(body.get("question", "")).strip()
     if not q:
         return err(400, "bad_request", "Send {\"question\": \"...\"}.")
+    picked = body.get("skills")  # optional list of skill names; missing = all skills
+    known = {s["name"] for s in chat.skills()}
+    if picked is not None and not (isinstance(picked, list) and set(map(str, picked)) <= known):
+        return err(400, "bad_request", f"skills must be a list of: {', '.join(sorted(known))}.")
     if not os.environ.get("OPENROUTER_API_KEY"):
         return err(503, "llm_not_configured", "The chat is not configured: no LLM key is set on the server.")
     schemas = await mcp.list_tools()
@@ -736,7 +744,7 @@ async def api_chat(req: Request) -> Response:
     est = estimate(P, pid, schemas)  # forecast for the selection this question runs with
     usage, t0 = {}, time.monotonic()
     try:
-        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage)
+        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, picked)
     except RuntimeError as e:
         return err(502, "llm_error", str(e))
     sel = P.selection(pid)
