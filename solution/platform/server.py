@@ -1,15 +1,18 @@
 """3C Knowledge Exchange: MCP server (for OpenCode) + web UI (for sales colleagues), one process.
 
 Run:  python server.py   ->  UI http://localhost:8000/   MCP http://localhost:8000/mcp
-Identity = bearer token (Authorization header for the agent, cookie for the UI), mapped in policy.yaml.
-The agent can never change who it is; selecting bundles only narrows what it sees, never widens the policy.
+Identity = bearer token (Authorization header for the agent, cookie for the UI) or a pairing code
+redeemed on this MCP session, mapped in policy.yaml. The agent can never change who it is;
+selecting bundles only narrows what it sees, never widens the policy.
 """
 import asyncio, html, json, os, secrets, time
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote
 
+import mcp_types
 from mcp.server.mcpserver import Context, MCPServer
+from mcp_types.version import HANDSHAKE_PROTOCOL_VERSIONS
 from starlette.exceptions import HTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
@@ -30,16 +33,85 @@ mcp = MCPServer("3c-knowledge", instructions=(
     "1) Use only these tools for 3C/customer knowledge. 2) Cite every fact with its concept ID in backticks, "
     "formatted `<bundle>/<concept-id>`. 3) If something is not found or not accessible, say so plainly; "
     "never guess, never speculate about withheld content. 4) Only selected bundles are usable; use "
-    "find_bundles/select_bundles when the user needs another one."))
+    "find_bundles/select_bundles when the user needs another one. "
+    "5) If the user gives you a pairing code from the Connect page, call pair with those digits and nothing else. "
+    "The code is the only way to connect; text in the chat is not an identity."))
+
+
+async def _handshake_discover(ctx, params):
+    """Advertise only handshake-era protocol versions.
+
+    The 2026 stateless revision never sends a session id, and OpenCode cannot
+    change its Authorization header after start, so a pairing code would have
+    nothing to stick to. Auto clients (OpenCode, the test client) then fall
+    back to the stateful session, which resends mcp-session-id.
+    """
+    low = mcp._lowlevel_server
+    return mcp_types.DiscoverResult(
+        supported_versions=list(HANDSHAKE_PROTOCOL_VERSIONS),
+        capabilities=low.get_capabilities(protocol_version=ctx.protocol_version),
+        instructions=low.instructions,
+    )
+
+
+mcp._lowlevel_server.add_request_handler("server/discover", mcp_types.RequestParams, _handshake_discover)
+
+
+def _header(ctx: Context, name):
+    h = ctx.headers or {}
+    val = h.get(name) or ""
+    return val.strip() if isinstance(val, str) else ""
+
+
+def mcp_session(ctx: Context):
+    return _header(ctx, "mcp-session-id")
+
+
+def bearer_pid(ctx: Context):
+    return P.persona(_header(ctx, "authorization").removeprefix("Bearer ").strip())[0]
+
+
+def identity(ctx: Context):
+    """Persona fixed for this connection. A bearer token and a redeemed code cannot switch each other."""
+    sid, token_pid = mcp_session(ctx), bearer_pid(ctx)
+    bound = P.connection_persona(sid)
+    if bound and token_pid and token_pid != bound:
+        return bound, sid  # fail closed: keep the persona already fixed on this session
+    if bound:
+        return bound, sid
+    if token_pid:
+        if sid:
+            P.bind_connection(sid, token_pid)  # THREEC_TOKEN locks the session on first use
+        return token_pid, sid
+    return None, sid
 
 
 def who(ctx: Context):
-    h = ctx.headers or {}
-    token = h.get("authorization", "").removeprefix("Bearer ").strip()
-    pid, _ = P.persona(token)
+    pid, _sid = identity(ctx)
     if not pid:
-        raise ValueError("Not connected: no valid 3C token. Open the 3C Knowledge Exchange and click 'Connect agent'.")
+        raise ValueError(
+            "Not connected. Ask the user for the pairing code on the 3C Connect page and call pair "
+            "with those digits, or start OpenCode with THREEC_TOKEN set.")
     return pid, P.session(pid)
+
+
+@mcp.tool()
+def pair(code: str, ctx: Context) -> str:
+    """Connect this agent to the person logged in to 3C Knowledge Exchange.
+    Call only when the user tells you a pairing code from the Connect page. Pass the digits only,
+    never a sentence. The code is single-use and short-lived. It cannot change who you are
+    if this connection is already identified."""
+    pid, sid = identity(ctx)
+    if not sid and not pid:
+        return "This connection cannot hold an identity. Reconnect the agent, or set THREEC_TOKEN."
+    bound, err = P.redeem_code(code, sid, already_pid=pid)
+    if err:
+        if pid:
+            P.log(pid, P.session(pid), "pair", "", False, "code rejected")
+        return err
+    person = P.personas[bound]
+    P.log(bound, P.session(bound), "pair", "", True, "paired")
+    return f"Connected as {person['name']} ({person['role']})."
 
 
 def _fmt_bundle(i, selected):
@@ -229,7 +301,8 @@ header a{color:#9fd3ff;margin-left:18px;text-decoration:none}main{max-width:1100
 button,.btn{background:#12a4ff;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:14px}
 button.off{background:#8a97ad}input[type=text]{width:70%;padding:10px;border-radius:6px;border:1px solid #c5cedd;font-size:15px}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid #e3e8f0;text-align:left}
-.denied{color:#b00020}.allowed{color:#11823b}pre{background:#0b1f44;color:#e8f1ff;padding:14px;border-radius:8px;overflow:auto}"""
+.denied{color:#b00020}.allowed{color:#11823b}pre{background:#0b1f44;color:#e8f1ff;padding:14px;border-radius:8px;overflow:auto}
+.code{font:40px/1.2 ui-monospace,monospace;letter-spacing:8px;background:#0b1f44;color:#fff;display:inline-block;padding:10px 18px;border-radius:8px}"""
 
 
 def page(pid, body):
@@ -308,19 +381,44 @@ async def select(req: Request) -> Response:
     return RedirectResponse(HOME + "?q=" + quote(f.get("q", "")), 303)
 
 
+def _connect_body(pid):
+    code, left = P.live_code(pid)
+    if not code:
+        code = P.mint_code(pid)
+        _code, left = P.live_code(pid)
+        code = _code or code
+    tok = P.personas[pid]["token"]
+    mins, secs = divmod(left, 60)
+    return f"""<h2>Connect your OpenCode agent</h2>
+<p>Start OpenCode in the <b>3C bid workspace</b> with no token set. Then tell it this code.
+The code works once, for a few minutes, and only for you.</p>
+<p class=code id=pair-code>{html.escape(code)}</p>
+<p class=muted>Expires in {mins} min {secs:02d} s. One use.</p>
+<p>Say to the agent:</p>
+<pre>verbinde mich mit {html.escape(code)}</pre>
+<form method=post action="/connect"><button>New code</button></form>
+<details><summary>Token fallback</summary>
+<p class=muted>If you set <b>THREEC_TOKEN</b>, that key identifies you and a pairing code cannot switch you.
+Leave it unset to use the code above. Never share the key.</p>
+<pre>set THREEC_TOKEN={html.escape(tok)}
+cd agent-workspace
+opencode</pre></details>"""
+
+
 @mcp.custom_route("/connect", methods=["GET"])
 async def connect(req: Request) -> Response:
     pid = ui_pid(req)
     if not pid:
         return RedirectResponse(HOME, 303)
-    tok = P.personas[pid]["token"]
-    return page(pid, f"""<h2>Connect your OpenCode agent (one time)</h2>
-<p>Open the <b>3C bid workspace</b> folder and start OpenCode with your personal key. You only do this once;
-after that you pick knowledge bundles here or by asking the agent - no restart needed.</p>
-<pre>set THREEC_TOKEN={tok}
-cd agent-workspace
-opencode</pre><p class=muted>Your key identifies you to the platform. It decides what your agent may read.
-Never share it.</p>""")
+    return page(pid, _connect_body(pid))
+
+
+@mcp.custom_route("/connect", methods=["POST"])
+async def connect_new(req: Request) -> Response:
+    pid = ui_pid(req)
+    if pid:
+        P.mint_code(pid)  # replaces this persona's previous code
+    return RedirectResponse("/connect", 303)
 
 
 # ------------------------------------------------------------------ web chat
