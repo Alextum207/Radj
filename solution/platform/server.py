@@ -17,10 +17,9 @@ from starlette.routing import Mount
 from starlette.staticfiles import StaticFiles
 
 import chat
-from core import CITATION_NOTE, Platform
+from core import CITATION_NOTE, DENIED, Platform
 
 P = Platform()
-DENIED = "Not found, or not accessible with your access rights."
 WEB = Path(__file__).resolve().parent.parent / "web"  # the Lovable build; served at / when it has an index.html
 HOME = "/classic" if (WEB / "index.html").is_file() else "/"  # where the built-in server-rendered UI lives
 

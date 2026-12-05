@@ -5,9 +5,10 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 14:55
+Stand: 05.12.2026, 15:00
 
 - **Plattform** (`solution/platform/`, ein Python-Prozess `server.py`): Katalog-UI, 8 MCP-Tools, Zugriff in `core.py` (`check()`, `redacted()`), Access-Log pro Sitzung. `test_access.py` part 1 + 2 grün.
+- 14:51 (Claude) – **Log-Leck behoben (Code, noch nicht live):** Das eigene Access-Log (`/log`, `/log.json`) zeigte der Persona abgelehnte Treffer mit voller Concept-ID und Policy-Grund (Teodoro: 1212 Zeilen mit Ferrostahl-confidential-IDs). Jetzt schwärzt `core.read_log()` das: Concept leer, Grund = derselbe Text wie „nicht gefunden“. Volles Audit-Log nur intern (`state/access-log.jsonl`, `read_log(audit=True)`). Neuer Check in `test_access.py` part 2. **Live seit 15:00** (Server neu gestartet, `test_access.py` part 1 + 2 grün, zusammen mit Web-Chat aus PR #4).
 - **Agent** (`solution/agent-workspace/`): OpenCode gesperrt (nur Skills `bid-strategy` und `rfp-proposal`, kein Bash/Grep/Web, keine Bundle-Dateien), live getestet → `solution/evidence/T4/`.
 - 14:55 (Claude) – **T3-Übungssituation** (Konsumgüter, 3× ECC) gelaufen und geprüft: 9/9 IDs, alle Zahlen belegt, keine Account-Daten → `solution/evidence/T3/`. Delphine hat jetzt auch `portfolio/ai` gewählt (UI-Login war vorher Teodoro).
 - **T3** gelaufen (14:29, Opus 4.5, Persona Delphine) und geprüft → `solution/evidence/T3/README.md`. Schwächen: Stakeholder-Aussagen ohne Concept-ID, `portfolio/cloud` gewählt aber ungenutzt, `portfolio/ai` fehlt für R5/R9.
@@ -17,9 +18,15 @@ Stand: 05.12.2026, 14:55
   - L3: OpenCode verbinden ohne CLI (Kopplungscode)
   - L8: Frontmatter (`owner`, `maturity`) in den Suchindex
   - Pitch (5 Min Inhalt): Architekturbild, Scorecard, 3 Schwächen
+  - Frontend (Lovable) braucht neue Backend-Endpunkte: `GET /api/personas` (nur id, name, role), `POST /api/login`, `/api/logout`, `/api/session/new` + JSON für Katalog/Log. Gibt es noch nicht.
+  - Im Pitch als Schwächen nennen: Demo-Login ohne Passwort, Tokens in Git („in Produktion Firmen-SSO auf dieselben Personas“); `/admin/reload` ohne Login (Server lauscht nur auf 127.0.0.1); Sitzung gilt pro Persona, nicht pro Browserfenster.
 - **Offene Frage:** Die Gewichte der Folie ergeben 90 %. Wofür stehen die fehlenden 10 %? → Kai fragen.
 
 ## Entscheidungen
+- 15:00 (Claude) – T5-Lauf echt (Sonnet 5.5, Delphine, 6 Bundles) fertig: A/B/C/reasoning in `solution/agent-workspace/output/` (14:55–14:57). Die Dateien unter `solution/evidence/T5/simulated-*` (PR #6) sind SIMULIERT – vor Abgabe durch den echten Lauf ersetzen oder klar trennen.
+- 15:05 (Claude) – `docs/access-policy.md` (One-Pager, Regeln mit Begründung, Durchsetzung, Log, Grenzen) und `solution/evidence/T1/README.md` (gemessen: 592 Concepts, Suchqualität, Links, Aliases) erstellt. One-Pager beschreibt die Log-Schwärzung – die ist erst nach Server-Neustart live (nach dem T5-Lauf!).
+- 14:51 (Claude) – Eigenes Access-Log der Persona: Ablehnungen nur geschwärzt (keine ID, kein Policy-Grund). Ausnahme „bundle not selected“, das betrifft nur erlaubte Inhalte.
+- 14:51 (Frontend-Chat) – Zugriffsschutz in der UI (Lovable): Frontend sieht und speichert nie einen Token (httpOnly-Cookie über `POST /api/login`, `credentials: "include"`, Vite-Proxy auf 127.0.0.1:8000, kein CORS). Persona-Wechsel = Logout + kompletten Client-Cache leeren. Frontend berechnet keine Rechte, zeigt nur API-Daten. 404 immer „Nicht gefunden oder keine Berechtigung“. Abgelehnte Treffer nur zusammengefasst („3 Treffer durch Policy gesperrt“). Kopfzeile: Persona, Sitzungs-ID, „Neue Sitzung“, „Zugriffsprotokoll“. Demo-Idee: live Delphine → Teodoro, Badge Ferrostahl springt von „Voller Zugriff“ auf „Ohne vertrauliche Inhalte“, sichtbare Concepts sinken (Zahlen aus `bundle_info`).
 - 15:00 (Claude) – `test_access.py` sichert jetzt Bundle-Auswahl und Sitzungen und stellt sie danach wieder her. Vorher hat ein Testlauf um 14:45 Delphines Auswahl überschrieben. Trotzdem: Test nicht laufen lassen, während jemand live mit dem Agenten arbeitet.
 - 14:12 (Claude) – Der Agent darf keine Zahlen, Regeln oder Owner erfinden und ändert die Bundle-Auswahl nur auf ausdrücklichen Wunsch (`AGENTS.md` im Workspace, Skill `bid-strategy`, `select_bundles`).
 - 13:05 (Claude) – OpenCode erlaubt nur unsere 2 Skills. Start mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1`.
@@ -28,6 +35,7 @@ Stand: 05.12.2026, 14:55
 - 11:55 (Claude) – Zugriff wird nur im Daten-Layer durchgesetzt, nie nur im Prompt. Verboten = identische Antwort wie „nicht gefunden“. Personas und Regeln nur in `policy.yaml`, Bundles nur in `registry.yaml`.
 
 ## Ersetzt / veraltet
+- 14:51 – Lovable-Prompt „`GET /api/personas` mit Tokens, Token im sessionStorage“ → ersetzt durch Cookie-Login ohne Token im Frontend (siehe Entscheidungen 14:51).
 - 14:35 – „T3: noch kein Lauf“ (`docs/ARCHITECTURE.md`, Zeile Angebot/Skills) → T3 ist gelaufen und geprüft, siehe oben.
 - 14:12 – OpenCode-Pfadregeln relativ (`rfp/*`) → absolut (`*\agent-workspace\rfp\*`), weil OpenCode absolute Pfade prüft.
 - 13:05 – „Füllwörter wie ‚over‘ verursachen den falschen Bundle-Vorschlag“ → gemessene Ursache: S/4HANA/HANA-Trennung, cut-over/cutover, große Bundles gewinnen durch Masse.

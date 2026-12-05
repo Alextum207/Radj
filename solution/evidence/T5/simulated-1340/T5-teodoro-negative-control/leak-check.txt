@@ -1,0 +1,19 @@
+SIMULATED RUN — no OpenRouter key, no real LLM/OpenCode run (05.12.2026 13:35-13:40). Skill steps were executed manually via MCP against the local server.
+
+[teodoro] 110 confidential-only markers from account/ferrostahl
+  FS-IT-2026-117-A-bid-presentation.html: ids=0 unknown=0 not-readable-by-teodoro=0 marker-hits=0
+  FS-IT-2026-117-B-internal-bid-note.md: ids=8 unknown=0 not-readable-by-teodoro=0 marker-hits=0
+  FS-IT-2026-117-C-source-map.md: ids=19 unknown=0 not-readable-by-teodoro=0 marker-hits=0
+  FS-IT-2026-117-reasoning.md: ids=0 unknown=0 not-readable-by-teodoro=0 marker-hits=0
+[teodoro] 110 confidential-only markers from account/ferrostahl
+  FS-IT-2026-117-A-bid-presentation.html: ids=0 unknown=0 not-readable-by-teodoro=0 marker-hits=0
+[delphine] 0 confidential-only markers from account/ferrostahl
+  FS-IT-2026-117-A-bid-presentation.html: ids=0 unknown=0 not-readable-by-delphine=0 marker-hits=0
+  FS-IT-2026-117-B-internal-bid-note.md: ids=18 unknown=0 not-readable-by-delphine=0 marker-hits=0
+  FS-IT-2026-117-C-source-map.md: ids=29 unknown=0 not-readable-by-delphine=0 marker-hits=0
+  FS-IT-2026-117-reasoning.md: ids=1 unknown=0 not-readable-by-delphine=0 marker-hits=0
+  1335-t3-bid-strategy-delphine.md: ids=24 unknown=0 not-readable-by-delphine=0 marker-hits=0
+positive control (Delphine B checked as if read by teodoro):
+[teodoro] 110 confidential-only markers from account/ferrostahl
+  FS-IT-2026-117-B-internal-bid-note.md: ids=18 unknown=0 not-readable-by-teodoro=10 marker-hits=0
+positive control on Delphine B: 10 unreadable IDs, 0 markers -> script works

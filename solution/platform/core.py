@@ -14,6 +14,7 @@ STATE = HERE / "state"
 RESERVED = {"index.md", "log.md"}
 LEVELS = ["public", "internal", "confidential"]
 CITATION_NOTE = "Citation check:"
+DENIED = "Not found, or not accessible with your access rights."  # agent answer and own log: forbidden = not found
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
 
 
@@ -231,11 +232,15 @@ class Platform:
         with self.lock, self.log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(e) + "\n")
 
-    def read_log(self, pid=None, session=None):
+    def read_log(self, pid=None, session=None, audit=False):
+        """audit=True: the full internal log (state/access-log.jsonl). Default: what a persona may see of its own log.
+        A denial there never names the concept or the policy reason, so 'forbidden' looks exactly like 'not found'."""
         if not self.log_path.exists():
             return []
         rows = [json.loads(l) for l in self.log_path.read_text(encoding="utf-8").splitlines() if l]
-        return [r for r in rows if (pid is None or r["persona"] == pid) and (session is None or r["session"] == session)]
+        rows = [r for r in rows if (pid is None or r["persona"] == pid) and (session is None or r["session"] == session)]
+        hide = lambda r: r["decision"] == "denied" and not r["reason"].endswith("not selected")
+        return rows if audit else [dict(r, concept=None, reason=DENIED) if hide(r) else r for r in rows]
 
     # ---------- search ----------
     def search(self, query, limit=10):
