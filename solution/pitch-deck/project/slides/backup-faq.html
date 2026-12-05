@@ -1,0 +1,16 @@
+<section id="backup-faq" class="light">
+<p class="eyebrow">Backup · Q&amp;A</p>
+<h2 style="margin-top:24px">Short answers</h2>
+<div class="spacer"></div>
+<table class="score">
+<tr><th style="width:30%">Question</th><th style="width:70%">Answer</th></tr>
+<tr><td>Why full-text, not embeddings?</td><td>It already finds the right concept: #1 in 92% of title queries, top 5 in 100%; median 1.4 ms</td></tr>
+<tr><td>Does it scale?</td><td>592 concepts index in 1.66 s; search stays in milliseconds</td></tr>
+<tr><td>Which model?</td><td>Any model via OpenRouter, set in the environment. Answer quality depends on it.</td></tr>
+<tr><td>What does a run cost?</td><td>The first live strategy run cost about $0.65</td></tr>
+<tr><td>Production login?</td><td>Company SSO mapped to the same personas; identity already comes only from the token</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="source">Sources: solution/evidence/T1/README.md · solution/platform/chat.py · solution/evidence/pitch/scorecard.md (issue #1)</p>
+<aside>Why no embeddings: lexical full-text search already puts the right concept first in 92 percent of title queries and in the top five in all of them, at a median of 1.4 milliseconds. Indexing all 592 concepts takes 1.66 seconds. The model is configurable through OpenRouter; quality depends on it, which is why every answer is checked. The first live strategy run cost about 65 cents. For production, company SSO replaces the demo login and maps to the same personas.</aside>
+</section>

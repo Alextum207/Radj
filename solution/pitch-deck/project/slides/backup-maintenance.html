@@ -1,0 +1,13 @@
+<section id="backup-maintenance" class="light">
+<p class="eyebrow">Backup · Q&amp;A</p>
+<h2 style="margin-top:24px">How is the knowledge base maintained?</h2>
+<div class="spacer"></div>
+<div class="grid3">
+<div class="card"><h3>Teams own it</h3><p class="label soft">Each team keeps its bundle as OKF files: one concept per file, a change log, an owner. The platform only reads.</p></div>
+<div class="card"><h3>Adding needs no code</h3><p class="label soft">One command registers a bundle, an admin-only reload picks it up. Rules for who sees what are a data file too.</p></div>
+<div class="card"><h3>Freshness is visible</h3><p class="label soft">The catalog shows when a bundle was last updated and how many concepts are past their review date.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="source">Source: bundles/README.md · solution/README.md · solution/platform/core.py (add, bundle_info) · server.py (/admin/reload)</p>
+<aside>Knowledge stays with the team that owns it: each bundle is a folder of OKF Markdown files with metadata and its own log.md. The platform never edits bundles. A new bundle is registered with core.py add and picked up by a reload that only an admin may trigger. Personas and rules live in policy.yaml. The catalog shows the latest verified or generated date and counts concepts past their stale_after date, so owners see what needs review.</aside>
+</section>

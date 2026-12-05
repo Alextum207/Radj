@@ -1,0 +1,19 @@
+<section id="backup-ai" class="dark">
+<p class="eyebrow">Backup · Q&amp;A</p>
+<h2 style="margin-top:24px">What runs deterministically, what with AI?</h2>
+<div class="spacer"></div>
+<div class="row" style="gap:48px; align-items:stretch">
+<div class="card" style="flex:1">
+<p class="pill ok" style="align-self:flex-start">Deterministic code</p>
+<p class="label">Bundle registry and OKF parsing · full-text index, search and link graph · policy check and redaction · bundle selection · access log · citation check · token forecast · tests</p>
+</div>
+<div class="card" style="flex:1">
+<p class="pill no" style="align-self:flex-start">AI (LLM)</p>
+<p class="label">Only inside the OpenCode agent and the web chat: read the RfP, choose and combine portfolio items, write the answer and the bid</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead soft">AI never decides access. It only sees what the lock already returned.</p>
+<p class="source" style="margin-top:16px">Source: solution/platform/core.py (check, redacted, verify_citations), chat.py, estimate.py</p>
+<aside>Everything that decides who sees what is plain code in core.py: the registry, the index, the policy check, redaction and the access log. The citation check after an answer is also code: it removes any cited concept ID that does not exist or that the persona may not see. The token forecast is a formula, not a model. The LLM only runs inside the agent and the web chat, and it only ever receives text the lock has already allowed.</aside>
+</section>

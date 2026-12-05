@@ -1,0 +1,13 @@
+<section id="backup-quality" class="dark">
+<p class="eyebrow">Backup · Q&amp;A</p>
+<h2 style="margin-top:24px">How do we secure data and answer quality?</h2>
+<div class="spacer"></div>
+<div class="grid3">
+<div class="card"><h3>At the source</h3><p class="label soft">Every concept carries sensitivity, sources and a verified date. Missing sensitivity is treated as confidential.</p></div>
+<div class="card"><h3>In every answer</h3><p class="label soft">Each fact cites its concept. Citations that do not exist or are not allowed are removed. Figures are copied, gaps are named.</p></div>
+<div class="card"><h3>In every change</h3><p class="label soft">Automated leak and API tests check all 155 confidential concepts; a live test with a model passed 13 of 13.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="source">Sources: solution/platform/core.py · test_access.py · test_api.py · evidence/T4/1453-l6-live-run.md · evidence/T5 source maps</p>
+<aside>Quality is secured in three places. At the source: OKF metadata – sensitivity, sources, verified, stale_after – and an unknown sensitivity counts as confidential. In every answer: facts carry concept IDs, the citation check removes any ID that does not exist or is not allowed, the skills copy figures instead of estimating, and the bid comes with a source map per claim. In every change: test_access.py and test_api.py check every confidential concept, and a live leak test with a model passed 13 of 13.</aside>
+</section>

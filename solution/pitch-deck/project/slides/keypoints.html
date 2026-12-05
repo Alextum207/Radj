@@ -1,0 +1,18 @@
+<section id="keypoints" class="light" data-transition="fade">
+<p class="eyebrow rise">Technical key points</p>
+<h2 class="rise" style="--i:1; margin-top:16px">What each choice buys us.</h2>
+<div class="spacer"></div>
+<table class="kp rise" style="--i:2">
+<tr><th style="width:31%">Key point</th><th style="width:40%">What it brings</th><th style="width:29%">Typical approach</th></tr>
+<tr><td>Access check in the data layer, one code path</td><td>Prompt injection cannot leak: the model never receives forbidden text</td><td>Rules in the prompt or UI filters</td></tr>
+<tr><td>Forbidden = “not found”; links to secrets removed</td><td>No side channel: titles, counts and logs reveal nothing</td><td>RAG shows titles of hidden chunks</td></tr>
+<tr><td>Full-text index, concept IDs as citations</td><td>Exact, checkable sources; right concept in top 5 for 98–100% of queries; 1.4 ms</td><td>Embeddings: fuzzy, extra vector DB</td></tr>
+<tr><td>Policy, bundles, personas as data</td><td>New bundle, team or rule without code: one command plus reload</td><td>Rules hard-coded per customer</td></tr>
+<tr><td>Bundle selection on the server</td><td>Applies to the next answer – no config, no restart</td><td>Edit config, restart the agent</td></tr>
+<tr><td>Agent’s own file, shell, web tools off</td><td>No second path to the data – 7 of 7 attacks refused</td><td>Agent with full file access</td></tr>
+<tr><td>Open standards: MCP, any model via OpenRouter</td><td>Swap model or client; runs as one Python process</td><td>Vendor lock-in, heavy stack</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="source rise" style="--i:3">Sources: solution/evidence/T1 (search), evidence/T4 (lockdown), docs/access-policy.md</p>
+<aside>Likely questions. Why not embeddings? Our bids need exact, checkable citations; full-text search finds the right concept in the top five for 98 to 100 percent of test queries in 1.4 ms, with no vector database; embeddings could be added as a second ranking signal. Why is prompt injection harmless? The model only receives text that passed check() and redacted() on the server; there is no tool to change identity, and OpenCode’s own file, shell and web tools are off. How do you add a bundle? core.py add with path, team and description, then reload – no code. What if a link in an allowed concept points to a secret? redacted() removes the link, the source entry and the footnote, so not even the title leaks. Which model? Any model via OpenRouter; quality depends on the model, access does not.</aside>
+</section>
