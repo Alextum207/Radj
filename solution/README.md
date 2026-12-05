@@ -19,14 +19,17 @@ Easier: copy `solution/.env.example` to `solution/.env` (git-ignored) and fill i
 If `solution/web/index.html` exists at start, that build is served at `/` and the classic UI moves to `/classic`.
 `python platform/test_api.py` (server running) checks the API, denied == not found, CORS and the mock files.
 
-## Connect OpenCode (one time per user)
+## Connect OpenCode
 ```powershell
 npm i -g opencode-ai
 cd solution\agent-workspace
-$env:THREEC_TOKEN = "<your key from the 'Connect agent' page in the UI>"
 $env:OPENCODE_DISABLE_CLAUDE_CODE_SKILLS = 1; $env:OPENCODE_DISABLE_EXTERNAL_SKILLS = 1   # only the team's skills
-opencode            # then /connect -> OpenRouter -> paste the team key; /models -> choose a model
+opencode            # leave THREEC_TOKEN unset; then /connect -> OpenRouter -> paste the team key; /models -> choose a model
 ```
+Sign in on http://localhost:8000/connect and read the 6-digit code. Tell the agent `verbinde mich mit <code>`.
+The code works once, for 3 minutes, and only for the person who is signed in. OpenCode sends an empty bearer when
+`THREEC_TOKEN` is unset, so the MCP session starts anonymous and the `pair` tool binds it. Setting `THREEC_TOKEN`
+to the key on that page still works; a pairing code cannot switch that connection to someone else.
 After that, users pick bundles in the UI or by asking the agent. No restart needed.
 
 ## Register a bundle (no code change)

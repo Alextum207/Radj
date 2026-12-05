@@ -4,7 +4,7 @@ Everything the agent can see goes through `Platform.check()`. MCP and UI code li
 CLI:  python core.py add <bundle-id> <path> --team <owner-team> --title "..." --description "..."
       python core.py list
 """
-import argparse, datetime as dt, fnmatch, json, posixpath, re, secrets, sqlite3, threading
+import argparse, datetime as dt, fnmatch, json, posixpath, re, secrets, sqlite3, threading, time
 from pathlib import Path
 
 import yaml
@@ -13,6 +13,9 @@ HERE = Path(__file__).parent
 STATE = HERE / "state"
 RESERVED = {"index.md", "log.md"}
 LEVELS = ["public", "internal", "confidential"]
+PAIR_TTL_S = 180  # a pairing code lives a few minutes
+PAIR_MAX_FAILS = 5  # then every outstanding code is burned
+PAIR_ERROR = "Code not valid."  # wrong, expired, reused, and foreign all look the same
 CITATION_NOTE = "Citation check:"
 DENIED = "Not found, or not accessible with your access rights."  # agent answer and own log: forbidden = not found
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
@@ -40,6 +43,9 @@ class Platform:
         self.sel_path = STATE / "selection.json"
         self.log_path = STATE / "access-log.jsonl"
         self.sess_path = STATE / "sessions.json"
+        self.pair_codes = {}  # code -> (persona id, monotonic expiry); memory only, restart clears them
+        self.pair_fails = 0
+        self.connections = {}  # MCP session id -> persona id, fixed once set
         self.reload()
 
     # ---------- loading ----------
@@ -234,6 +240,110 @@ class Platform:
             data[pid] = f"{pid}-{dt.datetime.now():%H%M%S}-{secrets.token_hex(2)}"
             self.sess_path.write_text(json.dumps(data, indent=1))
         return data[pid]
+
+    # ---------- pairing codes (one-time connect; identity is the redeemed code, never prompt text) ----------
+    def _purge_codes(self, now):
+        for code, (_, exp) in list(self.pair_codes.items()):
+            if exp <= now:
+                del self.pair_codes[code]
+
+    def _ascii_code(self, code):
+        """Six ASCII digits, or None. Unicode digits and any other value are not a code."""
+        if not isinstance(code, str):
+            return None
+        text = code.strip()
+        if len(text) == 6 and re.fullmatch(r"[0-9]{6}", text):
+            return text
+        return None
+
+    def _match_code(self, text):
+        if not isinstance(text, str):
+            return None
+        for code, (pid, _exp) in self.pair_codes.items():
+            try:
+                same = secrets.compare_digest(code, text)
+            except (TypeError, ValueError):
+                return None
+            if same:
+                return code, pid
+        return None
+
+    def _burn_if_exhausted(self):
+        self.pair_fails += 1
+        if self.pair_fails >= PAIR_MAX_FAILS:
+            self.pair_codes.clear()
+            self.pair_fails = PAIR_MAX_FAILS  # stays exhausted until a successful redeem, not a new code
+
+    def mint_code(self, pid, ttl=None, now=None):
+        """One live code per persona. Minting replaces that persona's previous code and does not refill the failure budget."""
+        if pid not in self.personas:
+            raise KeyError(pid)
+        ttl = PAIR_TTL_S if ttl is None else ttl
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            self._purge_codes(now)
+            self.pair_codes = {c: rec for c, rec in self.pair_codes.items() if rec[0] != pid}
+            code = f"{secrets.randbelow(1_000_000):06d}"
+            while code in self.pair_codes:
+                code = f"{secrets.randbelow(1_000_000):06d}"
+            self.pair_codes[code] = (pid, now + ttl)
+        return code
+
+    def live_code(self, pid, now=None):
+        """(code, seconds left) for this persona, or (None, 0)."""
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            self._purge_codes(now)
+            for code, (p, exp) in self.pair_codes.items():
+                if p == pid:
+                    return code, max(0, int(exp - now))
+        return None, 0
+
+    def connection_persona(self, connection_id):
+        if not connection_id:
+            return None
+        with self.lock:
+            pid = self.connections.get(connection_id)
+        return pid if pid in self.personas else None
+
+    def bind_connection(self, connection_id, pid):
+        """Fix this MCP session to one persona. A different persona does not replace it."""
+        if not connection_id or pid not in self.personas:
+            return False
+        with self.lock:
+            cur = self.connections.get(connection_id)
+            if cur and cur != pid:
+                return False
+            self.connections[connection_id] = pid
+        return True
+
+    def redeem_code(self, code, connection_id, already_pid=None, now=None):
+        """Exchange a code for the persona that minted it.
+
+        Returns (persona id, None) or (persona already fixed on this connection, PAIR_ERROR).
+        An identified connection never switches. Wrong, expired, reused and foreign codes
+        all return PAIR_ERROR. After PAIR_MAX_FAILS failures every outstanding code is burned.
+        """
+        now = time.monotonic() if now is None else now
+        text = self._ascii_code(code)
+        with self.lock:
+            self._purge_codes(now)
+            fixed = self.connections.get(connection_id) if connection_id else None
+            if fixed not in self.personas:
+                fixed = None
+            already = fixed or (already_pid if already_pid in self.personas else None)
+            rec = self._match_code(text) if text else None
+            if already and (not rec or rec[1] != already):
+                self._burn_if_exhausted()
+                return already, PAIR_ERROR
+            if not rec or rec[1] not in self.personas:
+                self._burn_if_exhausted()
+                return None, PAIR_ERROR
+            del self.pair_codes[rec[0]]  # single use, including a second code for the persona already connected
+            if connection_id:
+                self.connections[connection_id] = rec[1]
+            self.pair_fails = 0
+            return rec[1], None
 
     # ---------- access log ----------
     def log(self, pid, session, tool, key, ok, reason):
