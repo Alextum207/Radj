@@ -1,0 +1,108 @@
+{
+  "query": "",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "bundles": [
+    {
+      "id": "portfolio/cloud",
+      "title": "3C Cloud portfolio",
+      "description": "Cloud, sovereign and private infrastructure, migration, FinOps and carbon-aware cloud services, with customer references and platform partnerships.",
+      "owner_team": "portfolio-cloud",
+      "contact": "Zdenka Villaverde",
+      "concepts_visible": 33,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/ai",
+      "title": "3C AI portfolio",
+      "description": "Agent platforms, grounded assistants, AI-ready data, domain models and AI governance, with blueprints and customer references.",
+      "owner_team": "portfolio-ai",
+      "contact": "Priya Venkataraman",
+      "concepts_visible": 35,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/robotics",
+      "title": "3C Robotics portfolio",
+      "description": "Robot fleets, humanoids, physical AI, safety validation and simulation services.",
+      "owner_team": "portfolio-robotics",
+      "contact": "Matthias Oberreiter",
+      "concepts_visible": 22,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/sap",
+      "title": "3C SAP portfolio",
+      "description": "S/4HANA and RISE transformation, clean core, SAP data and autonomous SAP processes, with customer references.",
+      "owner_team": "portfolio-sap",
+      "contact": "Claudia Mertens",
+      "concepts_visible": 22,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    },
+    {
+      "id": "portfolio/web",
+      "title": "3C Web portfolio",
+      "description": "Composable commerce, content supply chain, accessibility, agentic commerce and AI search visibility.",
+      "owner_team": "portfolio-web",
+      "contact": "Chloé Marchand",
+      "concepts_visible": 31,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/operations",
+      "title": "3C Operations portfolio",
+      "description": "Running applications, cloud, security, AI and OT/robots under service levels (managed services, SLAs).",
+      "owner_team": "portfolio-operations",
+      "contact": "Grzegorz Nowicki",
+      "concepts_visible": 37,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    },
+    {
+      "id": "portfolio/commercial-models",
+      "title": "3C Commercial models",
+      "description": "How 3C prices and contracts - fixed price, capacity pools, pay per use, outcome-based, self-funding and per-unit pricing, including commercial principles and approval rules.",
+      "owner_team": "portfolio-commercial",
+      "contact": "Beatrice Whitmore",
+      "concepts_visible": 34,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    }
+  ]
+}

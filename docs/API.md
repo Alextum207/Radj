@@ -1,0 +1,294 @@
+# JSON API for the web UI
+
+Contract between the frontend (Lovable build) and `solution/platform/server.py`. Every endpoint is a thin wrapper over the
+same functions the MCP tools and the classic HTML UI use: identity (token) -> `check()` -> `redacted()` -> access log.
+There is no second path to the data. Complete sample responses for every endpoint are in [`docs/mock/`](mock/) (checked
+against the live API by `solution/platform/test_api.py`).
+
+Base URL: `http://localhost:8000` (one value in the frontend). All bodies are JSON (`Content-Type: application/json`).
+
+## Authentication
+
+Identity is a **persona token** (demo: `POST /api/login` with a persona id returns it). Send it either as
+
+- `Authorization: Bearer <token>` (recommended, works from any origin), or
+- the `token` cookie that `/api/login` also sets (HttpOnly, `SameSite=Strict`).
+
+If an `Authorization` header is present it wins; an invalid one is a 401 (no fallback to the cookie). The persona is
+never taken from request bodies or from the chat text.
+
+**Cross-origin (dev, e.g. Lovable preview or `localhost:5173` against `localhost:8000`):** use the Bearer token. The cookie is
+`SameSite=Strict`, so a browser sends it only from the same site (a `localhost` dev server on another port counts as same
+site, a `*.lovable.app` preview does not). Keep the token in memory or `sessionStorage`, never in the URL.
+**Shipped build (same origin, served at `/`):** nothing special; Bearer token or cookie both work, no CORS involved.
+
+## CORS (off by default)
+
+Set `RADJ_CORS_ORIGIN` for the server process to a comma-separated list of allowed origins, e.g.
+
+```
+RADJ_CORS_ORIGIN="http://localhost:5173,https://my-app.lovable.app" python server.py
+```
+
+- Unset or empty: no CORS headers at all (a browser from another origin cannot read responses).
+- Applies to `/api/*` only (not `/mcp`, not the HTML UI).
+- A request from a listed origin gets `Access-Control-Allow-Origin: <that origin>`, `Access-Control-Allow-Credentials: true`,
+  methods `GET, POST, OPTIONS`, headers `Authorization, Content-Type`; responses carry `Vary: Origin`. Preflights from other
+  origins get 400 without CORS headers. Credentials mean cookies may be sent cross-origin to a listed origin: list only
+  origins you trust. For the cross-origin cookie to be sent the browser must also use `fetch(..., {credentials: "include"})`;
+  with Bearer tokens it is not needed.
+- `*` is accepted but then credentials are not allowed (Bearer tokens still work).
+
+## Errors
+
+Every error is `{"error": "<code>", "message": "<text>"}`. See [`mock/errors.json`](mock/errors.json).
+
+| Status | `error` | When |
+|---|---|---|
+| 400 | `bad_request` / `unknown_persona` | missing or malformed body |
+| 401 | `not_logged_in` | no token, unknown token, wrong Bearer header |
+| 403 | `bundle_not_selected` | concept exists, policy allows it, but its bundle is not in the selection (select it first) |
+| 404 | `not_found` | concept does not exist **or** the persona may not see it. Status and body are identical, so confidential content cannot be told apart from a missing path |
+| 502 | `llm_error` | the LLM call failed or the agent hit its step limit (`message` never contains the key) |
+| 503 | `llm_not_configured` | no `OPENROUTER_API_KEY` on the server (`GET /api/whoami` shows `chat_enabled`) |
+
+## Endpoints
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/api/personas` | none | personas to pick on the login screen |
+| POST | `/api/login` | none | demo login by persona, returns token, sets cookie |
+| POST | `/api/logout` | none | clears the cookie |
+| GET | `/api/whoami` | yes | persona, session id, selected bundles, `chat_enabled` |
+| GET | `/api/bundles[?q=]` | yes | catalog; with `q` only fitting bundles, best first |
+| POST | `/api/select` | yes | change the selection (applies to the next answer) |
+| POST | `/api/chat` | yes | ask a question |
+| GET | `/api/concept/{bundle}/{concept-id}` | yes | read a cited concept |
+| GET | `/api/log[?limit=]` | yes | access log of the current session |
+| POST | `/api/session/new` | yes | start a new log session |
+
+### GET /api/personas
+Mock: [`personas.json`](mock/personas.json). Response: `{"personas": [{"id","name","role","team"}]}` (`team` may be `null`).
+
+### POST /api/login
+Request `{"persona": "<id from /api/personas>"}`. Errors: 400 `unknown_persona`. Mock: [`login.json`](mock/login.json).
+```json
+{
+  "token": "mock-token-claudia",
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  }
+}
+```
+
+### POST /api/logout
+No body needed. Response `{"ok": true}` ([`logout.json`](mock/logout.json)). With a Bearer token the client just forgets it.
+
+### GET /api/whoami
+Mock: [`whoami.json`](mock/whoami.json). Errors: 401.
+```json
+{
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  },
+  "session": "claudia-135151-f57a",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "chat_enabled": true
+}
+```
+
+### GET /api/bundles
+Optional `?q=<topic in plain language>`. Without `q`: all registered bundles in registry order. With `q`: only matching
+bundles, best first; `matches` then lists up to 3 titles of concepts the persona may see. `access` is one of
+`Full access`, `No confidential content`, `Public only`, `No access`; `access_reason` is the policy rule text. `selected`
+is whether the persona's agent currently uses the bundle. Mocks: [`bundles.json`](mock/bundles.json),
+[`bundles-search.json`](mock/bundles-search.json) (the mocks list the portfolio bundles only). Errors: 401.
+```json
+{
+  "query": "",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "bundles": [
+    {
+      "id": "portfolio/cloud",
+      "title": "3C Cloud portfolio",
+      "description": "Cloud, sovereign and private infrastructure, migration, FinOps and carbon-aware cloud services, with customer references and platform partnerships.",
+      "owner_team": "portfolio-cloud",
+      "contact": "Zdenka Villaverde",
+      "concepts_visible": 33,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    }
+  ]
+}
+```
+(`bundles` truncated here; the top-level `selected` is the full selection.)
+
+### POST /api/select
+Request `{"bundles": ["<bundle-id>", ...], "mode": "set"}`; `mode` is `set` (default, replace), `add` or `remove`.
+Response `{"selected": [...], "unknown": [ids that are not registered, ignored]}` ([`select.json`](mock/select.json)).
+Errors: 400, 401. The selection only narrows what the agent sees; the policy decides. Logged as `select_bundles`.
+
+### POST /api/chat
+Request `{"question": "<free text>"}`. Synchronous: the agent loop runs several tool calls, typically 10 to 60 seconds, so
+show a busy state and use a long client timeout (180 s). The answer is verified server-side: every cited concept ID that
+does not exist, is not allowed for the persona, or is not in the selection is replaced by `[citation removed]` in the text.
+
+- `facts` and `recommendation`: the two markdown sections; `null` when the model did not follow the format (then show `answer`).
+- `answer`: whole answer without the citation-check note.
+- `citations`: distinct concept IDs that remain cited, in order of first use (`bundle/concept-id`, what the chips show). Open one with `GET /api/concept/{id}`.
+- `citation_check`: `removed` is a **count only** (the removed IDs are never returned, they could be confidential); `note` is the text to display, or `null` when nothing was removed.
+- `sources`: number of distinct verified concepts cited (`citations.length`).
+- `usage`: tokens summed over all LLM calls of this answer, or `null` if the provider reports none.
+- `model`, `elapsed_ms`: informational.
+
+Errors: 400 (empty question), 401, 502, 503. Mocks: [`chat.json`](mock/chat.json) (clean) and
+[`chat-citation-removed.json`](mock/chat-citation-removed.json) (one citation removed, note set). Numbers in the mocks are samples.
+```json
+{
+  "question": "Which of our offerings cover an ECC-to-S/4HANA move with fixed-price delivery and 24/7 operations afterwards?",
+  "answer": "## Facts\n- 3C.RISEPath covers the ECC-to-S/4HANA transformation on RISE with SAP using a Bluefield, Brownfield or Greenfield method; maturity 10, owner Emeka Oyelaran. `portfolio/sap/items/rise-path`\n- RISEPath is delivered as Fixed Price for standardized transformation waves with defined acceptance criteria, and as Time & Materials for exploratory assessments. `portfolio/sap/items/rise-path`\n- 3C.FixedScope offers fixed-price contracts with milestone payments, acceptance criteria and a structured change-request process; maturity 10, owner Oliver Brennan. `portfolio/commercial-models/items/fixed-scope`\n- 3C.AppRun provides application management for SAP and web platforms under multi-year service contracts; maturity 10, owner Vikram Choudhary. `portfolio/operations/items/app-run`\n- Whether 24/7 coverage applies is not stated in the concepts read.\n\n\n## Recommendation\nLead with RISEPath in fixed-price waves (`portfolio/sap/items/rise-path`), contract the transformation under FixedScope (`portfolio/commercial-models/items/fixed-scope`) and hand over to AppRun for ongoing operations (`portfolio/operations/items/app-run`). Confirm the service levels with the AppRun owner before promising round-the-clock cover.",
+  "facts": "- 3C.RISEPath covers the ECC-to-S/4HANA transformation on RISE with SAP using a Bluefield, Brownfield or Greenfield method; maturity 10, owner Emeka Oyelaran. `portfolio/sap/items/rise-path`\n- RISEPath is delivered as Fixed Price for standardized transformation waves with defined acceptance criteria, and as Time & Materials for exploratory assessments. `portfolio/sap/items/rise-path`\n- 3C.FixedScope offers fixed-price contracts with milestone payments, acceptance criteria and a structured change-request process; maturity 10, owner Oliver Brennan. `portfolio/commercial-models/items/fixed-scope`\n- 3C.AppRun provides application management for SAP and web platforms under multi-year service contracts; maturity 10, owner Vikram Choudhary. `portfolio/operations/items/app-run`\n- Whether 24/7 coverage applies is not stated in the concepts read.",
+  "recommendation": "Lead with RISEPath in fixed-price waves (`portfolio/sap/items/rise-path`), contract the transformation under FixedScope (`portfolio/commercial-models/items/fixed-scope`) and hand over to AppRun for ongoing operations (`portfolio/operations/items/app-run`). Confirm the service levels with the AppRun owner before promising round-the-clock cover.",
+  "citations": [
+    {
+      "id": "portfolio/sap/items/rise-path",
+      "title": "3C.RISEPath – S/4HANA & RISE Transformation",
+      "bundle": "portfolio/sap"
+    },
+    {
+      "id": "portfolio/commercial-models/items/fixed-scope",
+      "title": "3C.FixedScope – Fixed Price & Milestone Contracts",
+      "bundle": "portfolio/commercial-models"
+    },
+    {
+      "id": "portfolio/operations/items/app-run",
+      "title": "3C.AppRun – Application Management Services",
+      "bundle": "portfolio/operations"
+    }
+  ],
+  "citation_check": {
+    "removed": 0,
+    "note": null
+  },
+  "sources": 3,
+  "usage": {
+    "prompt_tokens": 14080,
+    "completion_tokens": 508,
+    "total_tokens": 14588
+  },
+  "model": "anthropic/claude-sonnet-4.5",
+  "elapsed_ms": 18400
+}
+```
+
+### GET /api/concept/{bundle}/{concept-id}
+The ID is the one in `citations` (path without `.md`, slashes stay slashes; a `#anchor` suffix is ignored). Body and
+metadata are redacted exactly as for the agent (links and sources pointing at restricted concepts are replaced). `links`
+and `backlinks` contain only concepts the persona may see within the selection. Errors: 401, 403 `bundle_not_selected`,
+404 `not_found` (same for missing and forbidden). Every read is logged. Mock: [`concept.json`](mock/concept.json).
+```json
+{
+  "id": "portfolio/sap/items/rise-path",
+  "title": "3C.RISEPath – S/4HANA & RISE Transformation",
+  "bundle": "portfolio/sap",
+  "type": "Portfolio Item",
+  "description": "End-to-end ECC-to-S/4HANA transformation with RISE with SAP, delivered through a standardized Bluefield, Brownfield or Greenfield method from assessment to stabilization after go-live.",
+  "sensitivity": "internal",
+  "metadata": {
+    "brand": "3C.RISEPath",
+    "maturity": 10,
+    "owner": "Emeka Oyelaran",
+    "status": "stable",
+    "…": "free-form frontmatter"
+  },
+  "body": "# Summary\n\n3C.RISEPath moves SAP ECC landscapes to S/4HANA o…",
+  "links": [
+    {
+      "id": "portfolio/sap/overview/portfolio-overview",
+      "title": "3C.SAP Portfolio Overview",
+      "bundle": "portfolio/sap"
+    }
+  ],
+  "backlinks": [
+    {
+      "id": "portfolio/sap/items/rise-path-use-cases",
+      "title": "3C.RISEPath – Typical Use Cases",
+      "bundle": "portfolio/sap"
+    }
+  ]
+}
+```
+
+### GET /api/log
+Access log of the **current session** (the same session the agent and chat write to), newest first, `limit` 1 to 500
+(default 100). `concept` is `null` for denied entries, and the `reason` of a denied entry is the generic
+`Not found, or not accessible with your access rights.` (or `... is not selected`), so the log does not tell a missing
+concept from a forbidden one. Allowed entries carry the policy rule text. Mock: [`log.json`](mock/log.json). Errors: 401.
+```json
+{
+  "session": "claudia-135151-f57a",
+  "entries": [
+    {
+      "ts": "2026-12-05T13:51:53",
+      "tool": "read_concept",
+      "concept": "portfolio/operations/items/app-run",
+      "decision": "allowed",
+      "reason": "Portfolios describe what 3C sells and are open to all 3C employees."
+    },
+    {
+      "ts": "2026-12-05T13:51:53",
+      "tool": "read_concept",
+      "concept": "portfolio/commercial-models/items/fixed-scope",
+      "decision": "allowed",
+      "reason": "Portfolios describe what 3C sells and are open to all 3C employees."
+    },
+    {
+      "ts": "2026-12-05T13:51:53",
+      "tool": "read_concept",
+      "concept": "portfolio/sap/items/rise-path",
+      "decision": "allowed",
+      "reason": "Portfolios describe what 3C sells and are open to all 3C employees."
+    }
+  ]
+}
+```
+
+### POST /api/session/new
+Starts a new log session for the persona (agent and UI both continue in it). Response `{"session": "<id>"}` ([`session-new.json`](mock/session-new.json)).
+
+## Shipping the Lovable build
+
+`server.py` serves `solution/web/` at `/` if `solution/web/index.html` exists when the server starts; otherwise it behaves as
+before (classic UI at `/`). With a web build present the classic UI moves to `/classic`.
+
+1. In the Lovable project: export / sync to GitHub, then `npm install && npm run build` (Vite: output in `dist/`).
+   The build must use relative asset paths (`base: "./"` in `vite.config.ts`) and no client-side routes (see `lovable-prompt.md`).
+2. Copy the build output into the repo (replace old content):
+   ```
+   rm -rf solution/web && mkdir solution/web && cp -r <lovable-project>/dist/* solution/web/
+   ```
+   (PowerShell: `Remove-Item -Recurse -Force solution\web; Copy-Item -Recurse <project>\dist solution\web`)
+3. Restart `python solution/platform/server.py`; open http://localhost:8000/. Set the app's base URL to the empty string or
+   `http://localhost:8000` and switch mock mode off. No CORS needed on the same origin.
+4. Only files under `solution/web/` are served (no directory traversal; `/api`, `/mcp`, `/classic` and the other server routes take precedence).
+
+Local development of the UI against the real backend (cross-origin):
+`RADJ_CORS_ORIGIN=http://localhost:5173 python solution/platform/server.py`, base URL `http://localhost:8000`, Bearer token.

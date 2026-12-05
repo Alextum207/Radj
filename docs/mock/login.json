@@ -1,0 +1,9 @@
+{
+  "token": "mock-token-claudia",
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  }
+}

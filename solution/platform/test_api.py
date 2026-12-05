@@ -1,0 +1,142 @@
+"""JSON API checks (docs/API.md) against a running server: auth, denied == not found, no concept IDs of denied
+reads in the log, CORS, and docs/mock/*.json matching the live response shapes. Run: python test_api.py
+For the CORS part, run it with the same RADJ_CORS_ORIGIN as the server (unset = CORS must be off)."""
+import json, os, urllib.error, urllib.request
+from pathlib import Path
+
+from core import Platform
+
+P = Platform()
+BASE, MOCK = "http://127.0.0.1:8000", Path(__file__).resolve().parents[2] / "docs" / "mock"
+TOK = {pid: p["token"] for pid, p in P.personas.items()}
+
+
+def call(method, path, body=None, token=None, headers=None):
+    h = dict(headers or {}, **({"Authorization": f"Bearer {token}"} if token else {}))
+    data = json.dumps(body).encode() if body is not None else None
+    r = urllib.request.Request(BASE + path, data, dict(h, **{"Content-Type": "application/json"}) if data else h, method=method)
+    try:
+        with urllib.request.urlopen(r) as x:
+            return x.status, json.load(x), x.headers
+    except urllib.error.HTTPError as e:
+        return e.code, json.load(e), e.headers
+
+
+def shape(x):
+    if isinstance(x, dict):
+        return {k: shape(v) for k, v in sorted(x.items())}
+    return [shape(x[0])] if isinstance(x, list) and x else ([] if isinstance(x, list) else type(x).__name__ if x is not None else "null")
+
+
+def mock(name):
+    return json.loads((MOCK / f"{name}.json").read_text(encoding="utf-8"))
+
+
+# ---- auth: every endpoint except personas/login/logout needs a valid token (Bearer or cookie)
+guarded = [("GET", "/api/whoami"), ("GET", "/api/bundles"), ("POST", "/api/select"), ("POST", "/api/chat"),
+           ("GET", "/api/concept/" + next(iter(P.concepts))), ("GET", "/api/log"), ("POST", "/api/session/new")]
+for method, path in guarded:
+    for tok in (None, "not-a-token"):
+        s, b, _ = call(method, path, {} if method == "POST" else None, tok)
+        assert s == 401 and b["error"] == "not_logged_in", (method, path, s, b)
+s, b, h = call("POST", "/api/login", {"persona": "delphine"})
+assert s == 200 and b["token"] == TOK["delphine"] and b["persona"]["id"] == "delphine" and "token=" in h["set-cookie"]
+assert call("POST", "/api/login", {"persona": "nobody"})[0] == 400
+assert call("GET", "/api/whoami", headers={"Cookie": "token=" + TOK["delphine"]})[1]["persona"]["id"] == "delphine"
+assert [p["id"] for p in call("GET", "/api/personas")[1]["personas"]] == list(P.personas)
+
+# ---- denied == not found, for every confidential concept of the other account, in both directions
+for viewer, foreign, own in [("teodoro", "account/ferrostahl", "account/alutech"), ("delphine", "account/alutech", "account/ferrostahl")]:
+    conf = [k for k, c in P.concepts.items() if c["bundle"] == foreign and c["sensitivity"] == "confidential"]
+    call("POST", "/api/select", {"bundles": [foreign, own]}, TOK[viewer])
+    missing = call("GET", "/api/concept/" + foreign + "/no/such/concept", token=TOK[viewer])[:2]
+    assert missing[0] == 404
+    for k in conf:
+        assert call("GET", "/api/concept/" + k, token=TOK[viewer])[:2] == missing, k
+        assert call("GET", "/api/concept/" + k + ".md#x", token=TOK[viewer])[:2] == missing, k
+    entries = call("GET", "/api/log?limit=500", token=TOK[viewer])[1]["entries"]
+    assert all(e["concept"] is None and (e["reason"] == missing[1]["message"] or e["reason"].endswith("not selected"))
+               for e in entries if e["decision"] == "denied")
+    assert not any(k in json.dumps(entries) for k in conf), "denied concept ID in the log"
+    s, b, _ = call("GET", "/api/concept/" + next(k for k, c in P.concepts.items() if c["bundle"] == own and c["sensitivity"] == "confidential"),
+                   token=TOK[viewer])
+    assert s == 200 and b["body"] and b["id"].startswith(own)  # own account stays readable
+    other = [k for k in P.concepts if k.startswith("portfolio/")][0]
+    call("POST", "/api/select", {"bundles": [foreign]}, TOK[viewer])
+    s, b, _ = call("GET", "/api/concept/" + other, token=TOK[viewer])
+    assert s == 403 and b["error"] == "bundle_not_selected", (s, b)  # allowed by policy, just not selected
+
+# ---- selection, bundles, concept links respect it
+s, b, _ = call("POST", "/api/select", {"bundles": ["portfolio/sap", "nope"]}, TOK["claudia"])
+assert b == {"selected": ["portfolio/sap"], "unknown": ["nope"]}, b
+assert call("POST", "/api/select", {"bundles": "x"}, TOK["claudia"])[0] == 400
+cat = call("GET", "/api/bundles", token=TOK["claudia"])[1]
+assert [x["id"] for x in cat["bundles"]] == list(P.bundles) and [x["id"] for x in cat["bundles"] if x["selected"]] == ["portfolio/sap"]
+assert call("GET", "/api/bundles?q=zzzzqqqq", token=TOK["claudia"])[1]["bundles"] == []
+sap = next(k for k in P.concepts if k.startswith("portfolio/sap/items/") and P.concepts[k]["links"])
+c = call("GET", "/api/concept/" + sap, token=TOK["claudia"])[1]
+assert c["id"] == sap and c["links"] and all(x["id"].startswith("portfolio/sap/") for x in c["links"] + c["backlinks"])
+old = P.new_session("claudia")
+assert call("POST", "/api/session/new", {}, TOK["claudia"])[1]["session"] != old
+
+# ---- chat: validation always; 503 shape when the server has no LLM key
+who = call("GET", "/api/whoami", token=TOK["claudia"])[1]
+assert call("POST", "/api/chat", {"question": "  "}, TOK["claudia"])[0] == 400
+if not who["chat_enabled"]:
+    s, b, _ = call("POST", "/api/chat", {"question": "hello"}, TOK["claudia"])
+    assert s == 503 and b["error"] == "llm_not_configured", (s, b)
+
+# ---- CORS: off unless RADJ_CORS_ORIGIN is set (run this test with the server's value), only for /api/*
+origins = [o.strip().rstrip("/") for o in os.environ.get("RADJ_CORS_ORIGIN", "").split(",") if o.strip()]
+pre = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "authorization,content-type"}
+r = urllib.request.Request(BASE + "/api/chat", method="OPTIONS", headers=dict(pre, Origin=(origins or ["http://app.example"])[0]))
+try:
+    with urllib.request.urlopen(r) as x:
+        s, h = x.status, x.headers
+except urllib.error.HTTPError as e:
+    s, h = e.code, e.headers
+if origins and "*" not in origins:
+    assert s == 200 and h["access-control-allow-origin"] == origins[0] and h["access-control-allow-credentials"] == "true"
+    assert "authorization" in h["access-control-allow-headers"].lower()
+    r = urllib.request.Request(BASE + "/api/chat", method="OPTIONS", headers=dict(pre, Origin="http://evil.example"))
+    try:
+        urllib.request.urlopen(r)
+    except urllib.error.HTTPError as e:
+        assert e.code == 400 and not e.headers["access-control-allow-origin"]
+else:
+    assert not origins and s in (400, 405) and not h["access-control-allow-origin"], (s, dict(h))
+
+# ---- docs/mock/*.json: same shapes as the live API, public portfolio content only
+live = {"personas": call("GET", "/api/personas")[1], "whoami": who,
+        "bundles": cat, "bundles-search": call("GET", "/api/bundles?q=SAP", token=TOK["claudia"])[1],
+        "select": call("POST", "/api/select", {"bundles": ["portfolio/sap"]}, TOK["claudia"])[1],
+        "login": call("POST", "/api/login", {"persona": "claudia"})[1], "logout": call("POST", "/api/logout", {})[1],
+        "session-new": call("POST", "/api/session/new", {}, TOK["claudia"])[1],
+        "log": call("GET", "/api/log", token=TOK["claudia"])[1], "concept": c}
+for name, data in live.items():
+    m, d = mock(name), dict(data)
+    if name == "concept":
+        m, d = dict(m, metadata=None), dict(d, metadata=None)  # frontmatter is free-form
+    if name in ("bundles", "bundles-search"):
+        assert shape(m["bundles"]) == shape(d["bundles"]), name
+        m, d = {k: v for k, v in m.items() if k != "bundles"}, {k: v for k, v in d.items() if k != "bundles"}
+    if name == "log":
+        assert shape(m["entries"]) == shape(d["entries"]) or not d["entries"], name
+        m, d = {"session": m["session"]}, {"session": d["session"]}
+    assert shape(m) == shape(d), (name, shape(m), shape(d))
+chat_keys = {"question", "answer", "facts", "recommendation", "citations", "citation_check", "sources", "usage", "model", "elapsed_ms"}
+for name in ("chat", "chat-citation-removed"):
+    m = mock(name)
+    assert set(m) == chat_keys and m["sources"] == len(m["citations"]) and set(m["citation_check"]) == {"removed", "note"}
+    assert set(m["usage"]) == {"prompt_tokens", "completion_tokens", "total_tokens"}
+    assert m["facts"] and m["recommendation"] and m["answer"]
+    for cit in m["citations"]:
+        assert P.resolve(cit["id"]) == cit["id"] and P.concepts[cit["id"]]["title"] == cit["title"] and cit["id"].startswith("portfolio/")
+    assert (m["citation_check"]["removed"] > 0) == (name != "chat") and (m["citation_check"]["note"] is None) == (name == "chat")
+assert {e["error"] for e in (v["body"] for v in mock("errors").values())} == {
+    "not_logged_in", "bad_request", "bundle_not_selected", "not_found", "llm_error", "llm_not_configured"}
+text = "".join(f.read_text(encoding="utf-8") for f in MOCK.glob("*.json"))
+secret = [k for k, c in P.concepts.items() if c["sensitivity"] == "confidential" and c["bundle"].startswith("account/")]
+assert not [k for k in secret if k in text or P.concepts[k]["title"] in text], "confidential concept in docs/mock"
+print("api ok:", len(guarded), "guarded endpoints,", "denied == not found for", len(secret), "confidential concepts,",
+      "mock shapes match, CORS", "on" if origins else "off")

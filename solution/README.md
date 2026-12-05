@@ -12,6 +12,12 @@ Check that nothing leaks (with the server running, in a second terminal): `..\.v
 Set `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`, default `anthropic/claude-sonnet-4.5`) in the environment of the server process, then open **Chat** in the UI. Without the key the chat page shows a hint instead of an answer.
 `python platform/test_citations.py` tests `verify_citations` and needs neither server nor key.
 
+## JSON API, CORS and the Lovable web build
+`docs/API.md` documents the `/api/*` endpoints for the web UI (`docs/mock/*.json` = sample responses, `docs/lovable-prompt.md` = the Lovable prompt).
+`RADJ_CORS_ORIGIN=http://localhost:5173 python server.py` allows that origin for `/api/*` (default: CORS off).
+If `solution/web/index.html` exists at start, that build is served at `/` and the classic UI moves to `/classic`.
+`python platform/test_api.py` (server running) checks the API, denied == not found, CORS and the mock files.
+
 ## Connect OpenCode (one time per user)
 ```powershell
 npm i -g opencode-ai
@@ -38,6 +44,7 @@ Access rules and personas: `platform/policy.yaml` (data, reload the same way).
 | `platform/registry.yaml` / `policy.yaml` | Registered bundles / personas and access rules |
 | `platform/test_access.py` | Leak and function tests |
 | `platform/chat.py` | Web-chat agent loop (OpenRouter, calls the same tool functions as MCP) |
+| `platform/test_api.py` | JSON API, CORS and mock-file checks (server running) |
 | `platform/test_citations.py` | `verify_citations` test (no key needed) |
 | `agent-workspace/` | OpenCode workspace: MCP connection, locked-down permissions, skills `bid-strategy` and `rfp-proposal` |
 | `evidence/T1..T5/` | Hand-in evidence |
