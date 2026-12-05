@@ -13,10 +13,9 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 import chat
-from core import CITATION_NOTE, Platform
+from core import CITATION_NOTE, DENIED, Platform
 
 P = Platform()
-DENIED = "Not found, or not accessible with your access rights."
 
 mcp = MCPServer("3c-knowledge", instructions=(
     "3C Knowledge Exchange: the only source of 3C company knowledge. Rules: "
