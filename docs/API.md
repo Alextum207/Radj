@@ -9,7 +9,8 @@ Base URL: `http://localhost:8000` (one value in the frontend). All bodies are JS
 
 ## Authentication
 
-Identity is a **persona token** (demo: `POST /api/login` with a persona id returns it). Send it either as
+Identity is a **persona token** (demo: `POST /api/login` with a persona id returns it). `/api/login` hands out a token for
+any persona without a password: this is demo behaviour for localhost, not production auth. Send the token either as
 
 - `Authorization: Bearer <token>` (recommended, works from any origin), or
 - the `token` cookie that `/api/login` also sets (HttpOnly, `SameSite=Strict`).
@@ -38,6 +39,8 @@ RADJ_CORS_ORIGIN="http://localhost:5173,https://my-app.lovable.app" python serve
   origins you trust. For the cross-origin cookie to be sent the browser must also use `fetch(..., {credentials: "include"})`;
   with Bearer tokens it is not needed.
 - `*` is accepted but then credentials are not allowed (Bearer tokens still work).
+- Set `RADJ_CORS_ORIGIN` only to the real Lovable preview URL (plus `http://localhost:5173` for local dev), never `*`: every
+  listed origin may call the API as a logged-in persona.
 
 ## Errors
 

@@ -68,6 +68,9 @@ CONFIGURATION (important)
   amber note), concept.json (for any id that appears in a citation; any other id returns the 404 body from errors.json
   "404_not_found_or_denied" to show the denied state), log.json, session-new.json, errors.json. Add an artificial 600-1200 ms
   delay (chat: 2.5 s) so the loading states are visible. Mock mode needs no network and no login token.
+  While mock mode is ON, show a clearly visible badge "DEMO DATA" in the top bar and on every answer card (and keep it
+  on screen until mock mode is switched off), so mock content can never be mistaken for real backend data. Never present
+  a mock answer, citation or log entry as real.
 - Build output must be static files: `vite build` to `dist/`, `base: "./"` in vite.config.ts (relative asset URLs), NO
   client-side routing (no react-router paths; use component state or the URL hash for tabs and drawers) so index.html works
   when served from any folder at `/`. No server-side code, no environment secrets, no external API keys, no CDN fonts
