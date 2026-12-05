@@ -5,7 +5,7 @@ description: Combine customer (account) and 3C portfolio knowledge bundles into 
 
 # Bid strategy: from a situation to a combined, sourced offer
 
-Input: a free-text situation, an RfP in `rfp/`, or a question. Works with any combination of selected bundles and any persona. All knowledge comes from the `3c-knowledge` MCP tools; the platform decides what this user may see.
+Input: a free-text situation, an RfP in `rfp/`, or a question. Works with any combination of selected bundles and any persona. All knowledge comes from the `threec` MCP tools; the platform decides what this user may see.
 
 ## Ground rules (apply to every step)
 - **Cite or drop.** Every name, owner, number, service level, reference and customer fact carries its concept ID in backticks, exactly as the tools return it (`<bundle>/<concept-id>`). If you did not read it through a tool in this session, it does not go into the answer.
