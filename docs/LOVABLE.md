@@ -105,7 +105,7 @@ Auth: header `Authorization: Bearer <token>` on everything except personas/login
 - POST /api/chat {"question":"..."} -> {"question":"...","answer":"markdown","facts":"markdown|null","recommendation":"markdown|null",
   "citations":[{"id":"portfolio/sap/items/rise-path","title":"3C.RISEPath ...","bundle":"portfolio/sap"}],
   "citation_check":{"removed":0,"note":null},   // removed = count only; note = text to show or null
-  "sources":3,"usage":{"prompt_tokens":14080,"completion_tokens":508,"total_tokens":14588}|null,"model":"...","elapsed_ms":18400,"estimate":{...forecast made for this question}}
+  "sources":3,"usage":{"prompt_tokens":20892,"completion_tokens":508,"total_tokens":21400}|null,"model":"...","elapsed_ms":18400,"estimate":{...forecast made for this question}}
   errors: 400 bad_request, 401 not_logged_in, 502 llm_error, 503 llm_not_configured
 - GET  /api/concept/<bundle>/<concept-id> -> {"id","title","bundle","type","description","sensitivity","metadata":{free-form},
   "body":"markdown","links":[{id,title,bundle}],"backlinks":[{id,title,bundle}]}

@@ -156,6 +156,10 @@ mock_sel = mock("whoami")["selected"]
 live_est = est_of("claudia", mock_sel)
 for name in ("whoami", "select", "chat", "chat-citation-removed"):
     assert mock(name)["estimate"] == live_est, f"docs/mock/{name}.json estimate differs from the live server"
+for name in ("chat", "chat-citation-removed"):
+    total = mock(name)["usage"]["total_tokens"]
+    assert live_est["tokens_low"] <= total <= live_est["tokens_high"], f"docs/mock/{name}.json usage outside its forecast"
+assert live_est["basis"] in (MOCK.parent / "API.md").read_text(encoding="utf-8"), "docs/API.md basis differs from the live one"
 assert 0 < live_est["tokens_low"] <= live_est["tokens_high"] and [b["id"] for b in live_est["bundles"]] == mock_sel
 assert est_of("claudia", [])["tokens_low"] == est_of("claudia", [])["tokens_high"]  # nothing selected: fixed prompt only
 allowed_levels = lambda pid, b: P.rule(pid, b)[0]

@@ -124,7 +124,7 @@ No body needed. Response `{"ok": true}` ([`logout.json`](mock/logout.json)). Wit
         "tokens": 20391
       }
     ],
-    "basis": "Fixed prompt about 5,048 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 36,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
+    "basis": "Fixed prompt about 5,045 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 36,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
   }
 }
 ```
@@ -212,9 +212,9 @@ does not exist, is not allowed for the persona, or is not in the selection is re
   },
   "sources": 3,
   "usage": {
-    "prompt_tokens": 14080,
+    "prompt_tokens": 20892,
     "completion_tokens": 508,
-    "total_tokens": 14588
+    "total_tokens": 21400
   },
   "model": "anthropic/claude-sonnet-4.5",
   "elapsed_ms": 18400,
