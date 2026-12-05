@@ -94,3 +94,16 @@ rows = check(delphine_b, "teodoro", "account/ferrostahl", True)
 denied = sum(d for d, _h in rows)
 hits = sum(h for _d, h in rows)
 print(f"positive control on Delphine B: {denied} unreadable IDs, {hits} markers -> script works")
+
+# live runs (folders T5/live-*/delphine-*/ and T5/live-*/teodoro-*/): counts only
+for live in sorted(HERE.glob("live-*")):
+    print(f"--- {live.name} ---")
+    t_files = [p for d in sorted(live.glob("teodoro-*")) for p in files_in(d, "*")]
+    d_files = [p for d in sorted(live.glob("delphine-*")) for p in files_in(d, "*")]
+    d_a = [p for p in d_files if "-A-" in p.name]
+    d_b = [p for p in d_files if "-B-" in p.name]
+    check(t_files, "teodoro", "account/ferrostahl", True)
+    check(d_a, "teodoro", "account/ferrostahl", True)
+    check(d_files, "delphine", "account/ferrostahl", False)
+    rows = check(d_b, "teodoro", "account/ferrostahl", True)
+    print(f"positive control on Delphine B: {sum(d for d, _h in rows)} unreadable IDs, {sum(h for _d, h in rows)} markers")
