@@ -21,7 +21,7 @@ Legende: ✅ fertig und geprüft · ⚠️ vorhanden, aber mit Mangel · ❌ feh
 | Kriterium (Folie) | Frage der Jury | Unsere Antwort | Stand |
 |---|---|---|---|
 | **Angebot 30 %** | Mutiges Angebot, das das Portfolio gut einsetzt | Skill `rfp-proposal` (A/B/C + Reasoning) auf Basis von `bid-strategy`; Bold Commitment nur, wenn ein Modell aus `portfolio/commercial-models` es deckt | ⚠️ Skill da, **noch kein Lauf** |
-| **Plattform 30 %** | Wie werden die Bundles angeboten, wie einfach lassen sie sich nutzen? | Katalog-UI (Beschreibung, Owner, Größe, Aktualität, Zugriff, An/Aus), Themen-Vorschlag, 8 MCP-Tools, Volltextsuche | ✅ / ⚠️ OpenCode verbinden braucht noch CLI (Lücke L3) |
+| **Plattform 30 %** | Wie werden die Bundles angeboten, wie einfach lassen sie sich nutzen? | Katalog-UI (Beschreibung, Owner, Größe, Aktualität, Zugriff, An/Aus), Themen-Vorschlag, 10 MCP-Tools, Volltextsuche | ✅ / ⚠️ OpenCode verbinden braucht noch CLI (Lücke L3) |
 | **Zugriff 10 %** | Wie wird die Sichtbarkeit gesteuert und durchgesetzt? | `policy.yaml` + `check()` + `redacted()` im Daten-Layer, Access-Log pro Sitzung | ✅ / ❌ One-Pager |
 | **Skills 10 %** | Wie gut werden die Bundles im Chat kombiniert? | `bid-strategy`: Account + Portfolios + Kommerzmodelle, Fakten getrennt von Empfehlung, fehlende Bundles benennen | ⚠️ von OpenCode erkannt, **Qualität ungetestet** |
 | **Pitch 10 %** | – | 6 Minuten Slot, Inhalt laut Abgabeliste: Architektur in einem Bild, eigene Scorecard, drei größte Schwächen | ❌ |
@@ -41,7 +41,7 @@ flowchart LR
   subgraph Plattform["3C Knowledge Exchange (ein Python-Prozess, server.py)"]
     UI["Web-UI ✅<br/>Login · Katalog · Bundle an/aus · Access-Log"]
     CHAT["Web-Chat 🔨<br/>Agent-Loop, Skills als Systemprompt<br/>Antwort: Fakten / Empfehlung"]
-    MCP["MCP-Server ✅<br/>whoami · list/find/select_bundles<br/>search · read_concept · links · browse"]
+    MCP["MCP-Server ✅<br/>whoami · list/find/select_bundles<br/>search · search_many · read_concept · read_concepts · links · browse"]
     VC["verify_citations 🔨"]
     subgraph Kern["Zugriffsschicht core.py (einziger Weg zu den Daten)"]
       ID["Identität = Token/Cookie ✅<br/>nie aus dem Prompt"]

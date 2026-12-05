@@ -106,7 +106,11 @@ def search(query: str, ctx: Context, bundle: str = "", limit: int = 10) -> str:
     """Full-text search over concept bodies, titles, descriptions and tags in your selected bundles.
     Supports words, multi-word queries and "exact phrases". Optional bundle filter: a bundle ID from list_bundles."""
     pid, session = who(ctx)
-    sel = P.selection(pid)
+    return _search_text(pid, session, P.selection(pid), query, bundle, limit)
+
+
+def _search_text(pid, session, sel, query, bundle="", limit=10):
+    """Shared by search and search_many: same policy check, redaction, snippets and log entries."""
     if not sel:
         return "No bundles selected. Use find_bundles / select_bundles first."
     out = []
@@ -130,9 +134,15 @@ def read_concept(concept_id: str, ctx: Context) -> str:
     """Open a concept by ID: '<bundle>/<concept-path-without-.md>' as returned by search or browse.
     Returns metadata, body and its links (resolved to concept IDs)."""
     pid, session = who(ctx)
+    return _read_text(pid, session, concept_id)
+
+
+def _read_text(pid, session, concept_id, log=True):
+    """Shared by read_concept and read_concepts: same check, redaction and log entry (log=False: size probe only)."""
     key = P.resolve(concept_id)
     ok, reason = P.check(pid, key, P.selection(pid)) if key else (False, "not found")
-    P.log(pid, session, "read_concept", key or concept_id, ok, reason)
+    if log:
+        P.log(pid, session, "read_concept", key or concept_id, ok, reason)
     if not ok:
         return reason.capitalize() + " - select it first." if reason.endswith("not selected") else DENIED
     c = P.concepts[key]
@@ -140,6 +150,39 @@ def read_concept(concept_id: str, ctx: Context) -> str:
     meta.pop("title", None)
     return (f"# {c['title']}\nID: `{key}`\nMetadata: {json.dumps(meta, ensure_ascii=False)}\n\n{body}\n\n"
             + _links_text(pid, key))
+
+
+MAX_QUERIES, MAX_READS, MAX_BATCH_CHARS = 6, 5, 40000  # stay below OpenCode's ~50 KB tool-output cut
+
+
+@mcp.tool()
+def search_many(queries: list[str], ctx: Context, bundle: str = "", limit: int = 6) -> str:
+    """Run up to 6 full-text searches in one call (same rules and results as `search`). Use it to look up
+    several needs or requirements at once instead of many single searches."""
+    pid, session = who(ctx)
+    sel = P.selection(pid)
+    parts = [f"## Search: {q}\n{_search_text(pid, session, sel, q, bundle, limit)}" for q in queries[:MAX_QUERIES]]
+    if len(queries) > MAX_QUERIES:
+        parts.append(f"Not run (limit {MAX_QUERIES} per call), call again: {queries[MAX_QUERIES:]}")
+    return "\n\n".join(parts)
+
+
+@mcp.tool()
+def read_concepts(concept_ids: list[str], ctx: Context) -> str:
+    """Open up to 5 concepts in one call (same content and rules as `read_concept`). IDs that do not fit are
+    listed at the end as not included - call again for them; nothing is cut off silently."""
+    pid, session = who(ctx)
+    parts, size, rest = [], 0, list(concept_ids)
+    while rest and len(parts) < MAX_READS:
+        text = _read_text(pid, session, rest[0], log=False)
+        if parts and size + len(text) > MAX_BATCH_CHARS:
+            break  # the first concept is always returned whole; later ones only if they fit completely
+        _read_text(pid, session, rest[0])  # logged only when actually delivered
+        parts.append(f"===== {rest.pop(0)}\n{text}")
+        size += len(text)
+    if rest:
+        parts.append(f"Not included (size or count limit), call again: {rest}")
+    return "\n\n".join(parts)
 
 
 def _links_text(pid, key):

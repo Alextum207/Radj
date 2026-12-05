@@ -8,7 +8,7 @@ from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parent.parent / "agent-workspace"
 DEFAULT_MODEL = "anthropic/claude-sonnet-4.5"
-MAX_STEPS, MAX_TOOL_CHARS = 12, 12000
+MAX_STEPS, MAX_TOOL_CHARS = 12, 45000  # batch tools return up to ~40k chars; never cut them
 
 FORMAT = """You are answering in a web chat. You cannot write or read files here; the tools are your only source of
 3C and customer knowledge. Use them (several searches, then read_concept for what you cite), then answer in

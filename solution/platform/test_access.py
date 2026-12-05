@@ -69,12 +69,33 @@ async def main():
     probes += [("read_concept", dict(concept_id=k)) for k in conf_fs[:15]]
     probes += [("browse", dict(bundle="account/ferrostahl")), ("browse", dict(bundle="account/ferrostahl", folder="people")),
                ("find_bundles", dict(topic="Ferrostahl stakeholder assessment"))]
+    # batch tools must leak exactly as little as the single tools
+    allowed_fs = [k for k, c in P.concepts.items() if c["bundle"] == "account/ferrostahl" and P.check("teodoro", k)[0]]
+    probes += [("search_many", dict(queries=["stakeholder assessment", "penalty clauses", "Ferrostahl risks",
+                                             "commercial terms price", "Thomas Wagner attitude"])),
+               ("read_concepts", dict(concept_ids=conf_fs[15:20])),
+               ("read_concepts", dict(concept_ids=[allowed_fs[0], conf_fs[20], allowed_fs[1], conf_fs[21]]))]
     leaked = []
     for tool, a in probes:
         out = await call("teodoro", tool, **a)
         leaked += [(tool, a, k) for k in conf_fs if f"`{k}`" in out]
         leaked += [(tool, a, t) for t in titles_fs_conf if t in out and len(t) > 25]
     assert not leaked, leaked[:5]
+    # batch read: allowed concepts come back whole, refused ones with the same text as a missing ID
+    missing_one = await call("teodoro", "read_concept", concept_id="account/ferrostahl/no/such/concept")
+    out = await call("teodoro", "read_concepts", concept_ids=[allowed_fs[0], conf_fs[20], "account/ferrostahl/no/such"])
+    secs = dict(s.split("\n", 1) for s in out.split("===== ")[1:])
+    assert secs[conf_fs[20]].strip() == secs["account/ferrostahl/no/such"].strip() == missing_one, secs
+    assert P.concepts[allowed_fs[0]]["title"] in secs[allowed_fs[0]]
+    # limits are explicit, nothing is cut silently: 6 IDs -> 1 reported as not included; big concepts stop at the size cap
+    out = await call("teodoro", "read_concepts", concept_ids=allowed_fs[:6])
+    assert out.count("===== ") == 5 and f"'{allowed_fs[5]}'" in out.split("Not included")[1], out[-300:]
+    big = sorted((k for k in P.concepts if P.check("teodoro", k, P.selection("teodoro"))[0]),
+                 key=lambda k: -len(P.concepts[k]["body"]))[:5]
+    out = await call("teodoro", "read_concepts", concept_ids=big)
+    assert len(out) < 50000 and ("Not included" in out or out.count("===== ") == 5), len(out)
+    out = await call("teodoro", "search_many", queries=["risk", "migration", "service", "price", "team", "plant", "cloud"])
+    assert out.count("## Search:") == 6 and "Not run" in out
     # the persona's own access log (UI /log.json) must not name denied concepts or the policy reason either;
     # the internal audit log keeps them
     async with httpx2.AsyncClient(cookies={"token": TOK["teodoro"]}) as h:
