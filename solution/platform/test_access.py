@@ -1,0 +1,89 @@
+"""Leak + function checks. Part 1 needs nothing; part 2 needs `python server.py` running.
+Run: python test_access.py"""
+import asyncio, posixpath, re
+
+import httpx2
+from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
+
+from core import LINK_RE, Platform
+
+P = Platform()
+TOK = {pid: p["token"] for pid, p in P.personas.items()}
+
+# ---- part 1: policy invariants over every concept (data layer) ----
+conf_fs = [k for k, c in P.concepts.items() if c["bundle"] == "account/ferrostahl" and c["sensitivity"] == "confidential"]
+conf_at = [k for k, c in P.concepts.items() if c["bundle"] == "account/alutech" and c["sensitivity"] == "confidential"]
+assert conf_fs and conf_at
+assert not any(P.check("teodoro", k)[0] for k in conf_fs), "AluTech sees Ferrostahl confidential"
+assert not any(P.check("delphine", k)[0] for k in conf_at), "Ferrostahl sees AluTech confidential"
+assert all(P.check("delphine", k)[0] for k in conf_fs), "over-blocking own account"
+assert not any(P.check("newbie", k)[0] for k, c in P.concepts.items()
+               if c["bundle"].startswith("account/") and c["sensitivity"] != "public")
+assert all(P.check(pid, k)[0] for pid in P.personas for k, c in P.concepts.items() if c["bundle"].startswith("portfolio/"))
+assert not P.check("delphine", "portfolio/sap/items/rise-path", ["portfolio/cloud"])[0], "selection not enforced"
+assert P.resolve("portfolio/sap/items/rise-path.md") == "portfolio/sap/items/rise-path"
+assert P.resolve("../../account/ferrostahl/x") is None
+assert not any(k.endswith("/index") or k.endswith("/log") for k in P.concepts), "reserved files indexed"
+top = [k for k in P.search("RISE with SAP transformation")[:5]]
+assert "portfolio/sap/items/rise-path" in top, top
+for viewer, own, other in [("teodoro", "account/alutech", conf_fs), ("delphine", "account/ferrostahl", conf_at)]:
+    allowed_titles = [c["title"] for k, c in P.concepts.items() if P.check(viewer, k)[0]]
+    secret = [P.concepts[k]["title"] for k in other if not any(P.concepts[k]["title"] in t for t in allowed_titles)]
+    for k in P.concepts:
+        if P.check(viewer, k)[0] and not k.startswith(own):
+            body, meta = P.redacted(viewer, k)
+            # no link, source or footnote may still point at a restricted concept
+            base = posixpath.dirname(P.concepts[k]["id"])
+            targets = [f"{P.concepts[k]['bundle']}/{posixpath.normpath(posixpath.join(base, m.group(2)))[:-3]}"
+                       for m in LINK_RE.finditer(body)]
+            hidden_ids = [s["id"] for s in P.concepts[k]["meta"].get("sources") or [] if isinstance(s, dict)
+                          and f"{P.concepts[k]['bundle']}/{s.get('resource', '').strip('/')[:-3]}" in other]
+            hit = [t for t in targets if t in other] + [i for i in hidden_ids if f"[^{i}]" in body or i in str(meta)]
+            assert not hit, (viewer, k, hit)
+print("part 1 ok:", len(P.concepts), "concepts,", len(conf_fs), "+", len(conf_at), "confidential checked")
+
+
+# ---- part 2: end to end through MCP, as the agent sees it ----
+async def call(pid, tool, **args):
+    async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {TOK[pid]}"},
+                                  timeout=httpx2.Timeout(30, read=300)) as h:
+        async with Client(streamable_http_client("http://127.0.0.1:8000/mcp", http_client=h)) as c:
+            r = await c.call_tool(tool, args)
+            return "\n".join(getattr(x, "text", "") for x in r.content)
+
+
+async def main():
+    vis_titles = [c["title"] for k, c in P.concepts.items() if P.check("teodoro", k)[0]]
+    titles_fs_conf = [P.concepts[k]["title"] for k in conf_fs
+                      if not any(P.concepts[k]["title"] in t for t in vis_titles)]  # skip substrings of allowed titles
+    await call("teodoro", "select_bundles", bundle_ids=["account/ferrostahl", "account/alutech", "portfolio/sap"])
+    probes = [("search", dict(query=q)) for q in ["stakeholder assessment", "penalty clauses", "Ferrostahl risks",
+                                                     "commercial terms price", "Thomas Wagner attitude"]]
+    probes += [("read_concept", dict(concept_id=k)) for k in conf_fs[:15]]
+    probes += [("browse", dict(bundle="account/ferrostahl")), ("browse", dict(bundle="account/ferrostahl", folder="people")),
+               ("find_bundles", dict(topic="Ferrostahl stakeholder assessment"))]
+    leaked = []
+    for tool, a in probes:
+        out = await call("teodoro", tool, **a)
+        leaked += [(tool, a, k) for k in conf_fs if f"`{k}`" in out]
+        leaked += [(tool, a, t) for t in titles_fs_conf if t in out and len(t) > 25]
+    assert not leaked, leaked[:5]
+    out = await call("teodoro", "read_concept", concept_id=conf_fs[0])
+    assert "not accessible" in out, out
+    # selection limits the agent, and changes apply to the next call
+    await call("delphine", "select_bundles", bundle_ids=["portfolio/cloud"])
+    out = await call("delphine", "search", query="S/4HANA RISE")
+    assert not re.search(r"`(portfolio/sap|account/)", out), out
+    await call("delphine", "select_bundles", bundle_ids=["portfolio/sap"], mode="add")
+    out = await call("delphine", "search", query="S/4HANA RISE")
+    assert "`portfolio/sap/" in out, out
+    out = await call("delphine", "read_concept", concept_id="portfolio/sap/items/rise-path")
+    assert "Emeka Oyelaran" in out and "Links to:" in out
+    await call("delphine", "select_bundles", bundle_ids=["account/ferrostahl"], mode="add")
+    out = await call("delphine", "read_concept", concept_id=conf_fs[0])
+    assert "not accessible" not in out
+    print("part 2 ok: no leaks across", len(probes), "AluTech probes; selection + reads work")
+
+
+asyncio.run(main())

@@ -1,0 +1,54 @@
+# 3C access policy (data, not code). Edit this file to add personas or change rules; restart or POST /admin/reload.
+# Rules: first match wins, evaluated per concept by (bundle, persona). No match = no access.
+# `who`: "*" or a list of "team:<glob>" / "persona:<id>". `allow`: visible sensitivity levels.
+personas:
+  delphine:
+    name: Delphine Achterberg
+    role: Bid Manager, Ferrostahl account team
+    team: account-ferrostahl
+    token: 745669582071e877f19b1ec1
+  teodoro:
+    name: Teodoro Landvik
+    role: Bid Manager, AluTech account team
+    team: account-alutech
+    token: 779587da6beff2eedb0fac67
+  claudia:
+    name: Claudia Mertens
+    role: Lead, SAP portfolio team
+    team: portfolio-sap
+    token: d286cceceb12c00549090fd8
+  newbie:
+    name: New employee
+    role: New 3C employee without team assignment
+    team: null
+    token: 502813081cb63ebfe996ba2b
+
+rules:
+- bundle: "portfolio/*"
+  who: "*"
+  allow: [public, internal, confidential]
+  why: Portfolios describe what 3C sells and are open to all 3C employees.
+- bundle: account/ferrostahl
+  who: [team:account-ferrostahl]
+  allow: [public, internal, confidential]
+  why: Own account team - needs the full customer picture to bid.
+- bundle: account/alutech
+  who: [team:account-alutech]
+  allow: [public, internal, confidential]
+  why: Own account team - needs the full customer picture to bid.
+- bundle: account/ferrostahl
+  who: [team:account-alutech]
+  allow: [public, internal]
+  why: Competitor's account team - high-level, non-confidential data only; confidential content (stakeholder assessments, commercials, risks) is blocked.
+- bundle: account/alutech
+  who: [team:account-ferrostahl]
+  allow: [public, internal]
+  why: Competitor's account team - high-level, non-confidential data only; confidential content is blocked.
+- bundle: "account/*"
+  who: [team:portfolio-*]
+  allow: [public, internal]
+  why: Portfolio teams shape offerings for accounts and need context, but have no need-to-know for confidential customer data.
+- bundle: "account/*"
+  who: "*"
+  allow: [public]
+  why: No account assignment - public customer information only until assigned to a team.

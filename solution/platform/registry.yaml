@@ -1,0 +1,57 @@
+# Registered knowledge bundles. Add one with:  python core.py add <id> <path> --team ... --title ... --description ...
+# path is relative to this file. No code change needed; the server reloads on restart or POST /admin/reload.
+bundles:
+- id: account/ferrostahl
+  path: ../../bundles/account/ferrostahl
+  team: account-ferrostahl
+  title: Ferrostahl account
+  description: What 3C knows about Ferrostahl, a family-owned steel and metals group from Stuttgart - company profile, IT landscape, stakeholders, projects, requirements, risks, decisions, interviews and commercial context.
+  contact: Ferrostahl account team
+- id: account/alutech
+  path: ../../bundles/account/alutech
+  team: account-alutech
+  title: AluTech account
+  description: What 3C knows about AluTech, a global aluminium producer - company profile, IT landscape, stakeholders, projects, requirements, risks, decisions, interviews and commercial context.
+  contact: AluTech account team
+- id: portfolio/cloud
+  path: ../../bundles/portfolio/cloud
+  team: portfolio-cloud
+  title: 3C Cloud portfolio
+  description: Cloud, sovereign and private infrastructure, migration, FinOps and carbon-aware cloud services, with customer references and platform partnerships.
+  contact: Zdenka Villaverde
+- id: portfolio/ai
+  path: ../../bundles/portfolio/ai
+  team: portfolio-ai
+  title: 3C AI portfolio
+  description: Agent platforms, grounded assistants, AI-ready data, domain models and AI governance, with blueprints and customer references.
+  contact: Priya Venkataraman
+- id: portfolio/robotics
+  path: ../../bundles/portfolio/robotics
+  team: portfolio-robotics
+  title: 3C Robotics portfolio
+  description: Robot fleets, humanoids, physical AI, safety validation and simulation services.
+  contact: Matthias Oberreiter
+- id: portfolio/sap
+  path: ../../bundles/portfolio/sap
+  team: portfolio-sap
+  title: 3C SAP portfolio
+  description: S/4HANA and RISE transformation, clean core, SAP data and autonomous SAP processes, with customer references.
+  contact: Claudia Mertens
+- id: portfolio/web
+  path: ../../bundles/portfolio/web
+  team: portfolio-web
+  title: 3C Web portfolio
+  description: Composable commerce, content supply chain, accessibility, agentic commerce and AI search visibility.
+  contact: Chloé Marchand
+- id: portfolio/operations
+  path: ../../bundles/portfolio/operations
+  team: portfolio-operations
+  title: 3C Operations portfolio
+  description: Running applications, cloud, security, AI and OT/robots under service levels (managed services, SLAs).
+  contact: Grzegorz Nowicki
+- id: portfolio/commercial-models
+  path: ../../bundles/portfolio/commercial-models
+  team: portfolio-commercial
+  title: 3C Commercial models
+  description: How 3C prices and contracts - fixed price, capacity pools, pay per use, outcome-based, self-funding and per-unit pricing, including commercial principles and approval rules.
+  contact: Beatrice Whitmore

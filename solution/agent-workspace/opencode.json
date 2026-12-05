@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "3c-knowledge": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8000/mcp",
+      "enabled": true,
+      "oauth": false,
+      "headers": { "Authorization": "Bearer {env:THREEC_TOKEN}" }
+    }
+  },
+  "permission": {
+    "read": { "*": "deny", "rfp/*": "allow", "output/*": "allow" },
+    "edit": { "*": "deny", "output/*": "allow" },
+    "glob": "deny",
+    "grep": "deny",
+    "list": "deny",
+    "bash": "deny",
+    "task": "deny",
+    "external_directory": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "skill": "allow"
+  }
+}
