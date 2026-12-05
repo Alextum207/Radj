@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 16:27
+Stand: 05.12.2026, 16:28
 
+- 16:28 (Cursor) – **estimate.py Docstring:** Kalibrierung ohne Persona-Namen und ohne zitierte Fragen (enge Einzelfrage / breite Mehrfachfrage). Zahlen unverändert: 21.066 eng (Prompt 20.767 + Completion 299), 72.289 breit (Prompt 70.627 + Completion 1.662). Quelle: `solution/evidence/T2/1503-api-chat-live.md`. Nur Kommentar, keine Logik.
 - 16:27 (Cursor) – **T2.4 live** on `main` `b9e5c7b`: Delphine, Suche `S/4HANA cut-over`, `portfolio/sap` verbunden. UI-Prognose danach `approx. 21,100-21,100 tokens for this question`. `OPENROUTER_API_KEY` fehlte, `POST /api/chat` (Modell `google/gemini-3.5-flash-lite`, Frage „Who owns the S/4HANA cut-over offering?“) antwortete 503 `llm_not_configured`, kein Modellaufruf, keine Usage. Dateien: `solution/evidence/T2/live-1627/`, README neu. Kein Leck in den Dateien.
 - 16:25 (Cursor) – Doku only: `/admin/reload`-curl in `solution/README.md` und `solution/evidence/T1/README.md` mit `Authorization: Bearer $RADJ_ADMIN_TOKEN` (Header, Schema `Bearer`, Env `RADJ_ADMIN_TOKEN` wie `reload_allowed`). Leeres `RADJ_ADMIN_TOKEN=` in `solution/.env.example`. T4: Policy `solution/platform/policy.yaml` und One-Pager `docs/access-policy.md` sind auf main, ebenso die Kurzfassung `docs/access-policy-onepager.md`. Branch `docs/admin-reload-token`.
 - 15:55 (Thomas Shelby) – **T5 mit Claude** (Sonnet 5.5, main `9576b53`, gelaufen von Gandalf): Evidence in `solution/evidence/T5/live-claude-1528/` (Delphine R4 + Teodoro-Negativkontrolle R5, README mit Zahlen und bekannten Mängeln). Beide: 11/11 Anforderungen „partly met“ mit Abweichungstabelle (R3/R10 ehrlich), 0 vertrauliche IDs in A, 0 Marker-Treffer, je 1 Pseudo-ID (Wildcard/Platzhalter) im Reasoning. Skills: nur konkrete, vollständige IDs zitieren (keine Wildcards/Ellipsen); `search_many`/`read_concepts` in die Tool-Liste von `bid-strategy`.
