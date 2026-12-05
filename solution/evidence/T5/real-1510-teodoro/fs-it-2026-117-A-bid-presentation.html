@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ferrostahl SAP Core Completion - Bid Presentation (FS-IT-2026-117)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+  .deck { width: 90vw; max-width: 1200px; height: 75vh; max-height: 700px; background: #1e293b; border-radius: 12px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5); display: flex; flex-direction: column; justify-content: space-between; padding: 3rem; position: relative; border: 1px solid #334155; }
+  .slide { display: none; flex-direction: column; height: 100%; justify-content: flex-start; }
+  .slide.active { display: flex; }
+  h1 { font-size: 2.5rem; color: #38bdf8; margin-top: 0; margin-bottom: 1rem; }
+  h2 { font-size: 1.8rem; color: #7dd3fc; margin-top: 0; margin-bottom: 1rem; }
+  p, li { font-size: 1.1rem; line-height: 1.6; color: #cbd5e1; }
+  ul { margin-top: 0.5rem; padding-left: 1.5rem; }
+  .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; border-top: 1px solid #334155; padding-top: 1rem; }
+  button { background: #0284c7; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+  button:hover { background: #0369a1; }
+  button:disabled { background: #475569; cursor: not-allowed; }
+  .slide-counter { font-size: 1rem; color: #94a3b8; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+  th, td { border: 1px solid #475569; padding: 0.75rem; text-align: left; }
+  th { background: #334155; color: #e2e8f0; }
+  .badge { background: #0369a1; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem; }
+  .highlight { color: #38bdf8; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <!-- Slide 1: Executive Summary -->
+  <div class="slide active">
+    <h1>Executive Summary: One Database, One Truth</h1>
+    <p>Ferrostahl Group runs its core SAP ERP (LogiCore) on Oracle, having faced historical hurdles in moving to SAP HANA (`account/ferrostahl/processes/hana-migration`). As your trusted partner, 3C delivers a decisive solution: absolute predictability, zero silent regressions, and provable system integrity.</p>
+    <ul>
+      <li><span class="highlight">Central Promise:</span> A fully verified SAP HANA baseline, zero-downtime cut-over architecture, and absolute preservation of plant integration stability (`account/ferrostahl/it/it-landscape`).</li>
+      <li><span class="highlight">Approach:</span> Leveraging proven <span class="badge">3C.RISEPath</span> (`portfolio/sap/items/rise-path`) and <span class="badge">3C.CleanCore</span> (`portfolio/sap/items/clean-core`) methodologies tailored to automotive component manufacturing.</li>
+      <li><span class="highlight">Value Proposition:</span> Fixed-price certainty combined with 25% skin-in-the-game fee at risk.</li>
+    </ul>
+  </div>
+
+  <!-- Slide 2: Bold Commitment -->
+  <div class="slide">
+    <h1>Bold Financial Commitment (R7)</h1>
+    <p>We do not sell hours; we deliver verifiable results. 3C puts <span class="highlight">25% of the total Lot A fee at risk</span> (exceeding your 20% requirement) tied directly to three critical milestones:</p>
+    <ul>
+      <li><strong>R1 (Verified Baseline):</strong> 100% of 40 CDS views and >=95% of custom objects classified within 15 working days with automated evidence.</li>
+      <li><strong>R3 (Cut-Over):</strong> Production on HANA with <=4 hours downtime and verified fallback within 2 hours across 3 dress rehearsals.</li>
+      <li><strong>R4 (Interface Integrity):</strong> Zero lost/duplicated IDocs and zero interface-caused line stops on SEQ-Master and EDI/OEM channels (`account/ferrostahl/integrations/edi-to-sap`).</li>
+    </ul>
+    <p>Backed by <span class="badge">3C.OutcomeShare</span> (`portfolio/commercial-models/items/outcome-share`) contractual mechanics.</p>
+  </div>
+
+  <!-- Slide 3: Approach per Lot -->
+  <div class="slide">
+    <h1>Approach per Lot</h1>
+    <table>
+      <tr><th>Lot</th><th>Scope & Model</th><th>Key Methodology</th></tr>
+      <tr>
+        <td><strong>Lot A: HANA Completion</strong></td>
+        <td>Mandatory. Complete migration of LogiCore to SAP HANA, CDS views, custom code, Fiori apps, cut-over, hypercare.</td>
+        <td><span class="badge">3C.RISEPath</span> (`portfolio/sap/items/rise-path`) under <span class="badge">3C.FixedScope</span> (`portfolio/commercial-models/items/fixed-scope`).</td>
+      </tr>
+      <tr>
+        <td><strong>Lot B: Run on HANA</strong></td>
+        <td>Mandatory. 24/7 Application Management Services (AMS), incident/problem/change management, SAP Basis.</td>
+        <td><span class="badge">3C.AppRun</span> (`portfolio/operations/items/app-run`) with <span class="badge">3C.AppRun - Service Levels</span> (`portfolio/operations/items/app-run-service-levels`).</td>
+      </tr>
+      <tr>
+        <td><strong>Lot C: Path Beyond HANA</strong></td>
+        <td>Optional. Decision basis for S/4HANA conversion and 2028 template discussion.</td>
+        <td><span class="badge">3C.CapacityPool</span> (`portfolio/commercial-models/items/capacity-pool`).</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Slide 4: Compliance Matrix (R1 - R5) -->
+  <div class="slide">
+    <h1>Compliance Matrix (R1 – R5)</h1>
+    <table>
+      <tr><th>ID</th><th>Requirement</th><th>Position</th><th>Evidence</th></tr>
+      <tr><td>R1</td><td>Verified baseline</td><td><span class="badge">Met</span></td><td><span class="badge">3C.RISEPath</span> assessment framework (`portfolio/sap/items/rise-path`)</td></tr>
+      <tr><td>R2</td><td>No silent regressions</td><td><span class="badge">Met</span></td><td>Automated test coverage >=90% of critical process variants</td></tr>
+      <tr><td>R3</td><td>Cut-over & fallback</td><td><span class="badge">Met</span></td><td><=4h downtime, 3 full rehearsals (`portfolio/sap/items/rise-path`)</td></tr>
+      <tr><td>R4</td><td>Do not touch what works</td><td><span class="badge">Met</span></td><td>PI/PO & SEQ-Master isolation (`account/ferrostahl/integrations/edi-to-sap`)</td></tr>
+      <tr><td>R5</td><td>Knowledge continuity</td><td><span class="badge">Met</span></td><td>Dual ownership (>=2 people) & handover knowledge base</td></tr>
+    </table>
+  </div>
+
+  <!-- Slide 5: Compliance Matrix (R6 - R11) -->
+  <div class="slide">
+    <h1>Compliance Matrix (R6 – R11)</h1>
+    <table>
+      <tr><th>ID</th><th>Requirement</th><th>Position</th><th>Evidence</th></tr>
+      <tr><td>R6</td><td>Price certainty</td><td><span class="badge">Met</span></td><td><span class="badge">3C.FixedScope</span> milestone contracts (`portfolio/commercial-models/items/fixed-scope`)</td></tr>
+      <tr><td>R7</td><td>Skin in the game</td><td><span class="badge">Met</span></td><td>25% fee at risk via <span class="badge">3C.OutcomeShare</span> (`portfolio/commercial-models/items/outcome-share`)</td></tr>
+      <tr><td>R8</td><td>Security & TISAX</td><td><span class="badge">Met</span></td><td>TISAX compliance & segmentation (`account/ferrostahl/requirements/tisax-compliance`)</td></tr>
+      <tr><td>R9</td><td>Smart & safe delivery</td><td><span class="badge">Met</span></td><td>Human-in-the-loop AI governance (`portfolio/ai`)</td></tr>
+      <tr><td>R10</td><td>Run quality (Lot B)</td><td><span class="badge">Met</span></td><td>P1 15 min, 99.95% availability (`portfolio/operations/items/app-run-service-levels`)</td></tr>
+      <tr><td>R11</td><td>Timeline</td><td><span class="badge">Met</span></td><td>HANA prod by 2027-06-30, hypercare to 2027-09-30</td></tr>
+    </table>
+  </div>
+
+  <!-- Slide 6: Team & Knowledge Concept -->
+  <div class="slide">
+    <h1>Team & Knowledge Continuity</h1>
+    <p>Eliminating single points of failure through structured operational rigor:</p>
+    <ul>
+      <li><strong>Dual Assignment:</strong> Every critical system domain (SAP Basis, CDS views, EDI/PI-PO integration, SEQ-Master interfaces) is assigned to at least two senior 3C engineers from month 1 (satisfying R5).</li>
+      <li><strong>Searchable Knowledge Base:</strong> Continuous documentation in a live knowledge repository, ensuring complete intellectual property handover upon exit.</li>
+      <li><strong>Governance:</strong> Supervised by certified SAP transformation architects and AMS delivery leads (`portfolio/sap/overview/portfolio-team`).</li>
+    </ul>
+  </div>
+
+  <!-- Slide 7: Verifiable References -->
+  <div class="slide">
+    <h1>Proven Track Record: References</h1>
+    <ul>
+      <li>
+        <strong>Global Automotive Supplier S/4HANA Template:</strong><br>
+        Consolidated fourteen regional ECC instances into one S/4HANA template on RISE with SAP in six waves (`portfolio/sap/references/rise-path-automotive-global-template`).
+      </li>
+      <li>
+        <strong>Clean-Core Governance for Global Logistics:</strong><br>
+        Established clean-core governance, scorecards, and extension frameworks across multi-country rollouts (`portfolio/sap/references/clean-core-logistics-governance`).
+      </li>
+      <li>
+        <strong>Global Chemicals SAP AMS:</strong><br>
+        Managed SAP application management across 30 plants around the clock under multi-year service levels (`portfolio/operations/references/app-run-chemicals-sap-ams`).
+      </li>
+    </ul>
+  </div>
+
+  <!-- Slide 8: Risk Register -->
+  <div class="slide">
+    <h1>Top-5 Risk Register & Mitigation</h1>
+    <table>
+      <tr><th>#</th><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+      <tr><td>1</td><td>Undocumented legacy Z-objects & CDS gaps</td><td>High</td><td>R1 baseline audit within 15 working days</td></tr>
+      <tr><td>2</td><td>SEQ-Master / EDI interface disturbance</td><td>High</td><td>Strict interface isolation & 3 dress rehearsals (R3, R4)</td></tr>
+      <tr><td>3</td><td>TISAX & network segmentation compliance</td><td>Med</td><td>Pre-access security controls & VLAN audits (R8)</td></tr>
+      <tr><td>4</td><td>Key person dependency</td><td>Med</td><td>Dual-staffing model and structured knowledge base (R5)</td></tr>
+      <tr><td>5</td><td>Timeline overlap with provider cut-over</td><td>High</td><td>Synchronized transition planning with Transition Office</td></tr>
+    </table>
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="controls">
+    <button id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+    <span class="slide-counter" id="counter">Slide 1 of 8</span>
+    <button id="nextBtn" onclick="changeSlide(1)">Next</button>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function updateSlide() {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === currentSlide);
+    });
+    counter.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === slides.length - 1;
+  }
+
+  function changeSlide(direction) {
+    currentSlide += direction;
+    if (currentSlide < 0) currentSlide = 0;
+    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+    updateSlide();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+</script>
+
+</body>
+</html>
