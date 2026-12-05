@@ -300,8 +300,8 @@ async def chat_page(req: Request) -> Response:
             else:
                 out += f"<h3>Facts</h3><p class=txt>{esc(facts)}</p><h3>Recommendation</h3><p class=txt>{esc(rec)}</p>"
             if last["removed"]:
-                out += (f"<p class=note>{esc(CITATION_NOTE)} removed {len(last['removed'])} citation(s) that do not "
-                        f"exist or are not accessible to you: {esc(', '.join(last['removed']))}</p>")
+                n = last["removed"]
+                out += f"<p class=note>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
         out += "</div>"
     rows = P.read_log(pid, P.session(pid))[-40:][::-1]
     tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"
@@ -331,7 +331,8 @@ async def chat_ask(req: Request) -> Response:
         res = {"q": q, "removed": []}
         try:
             raw = await asyncio.to_thread(chat.run, q, schemas, call_tool)
-            res["answer"], res["removed"] = P.verify_citations(pid, raw, P.selection(pid))
+            res["answer"], removed = P.verify_citations(pid, raw, P.selection(pid))
+            res["removed"] = len(removed)  # count only: the IDs themselves are never shown
         except RuntimeError as e:
             res["error"] = str(e)
         LAST[pid] = res

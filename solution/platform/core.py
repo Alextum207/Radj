@@ -147,7 +147,7 @@ class Platform:
     def verify_citations(self, pid, text, selection=None):
         """Remove every cited concept ID that does not exist or that check() does not allow for this persona
         (and selection, if given). Both cases are treated alike. Returns (text, removed IDs); when something was
-        removed, a visible note listing the removed IDs is appended."""
+        removed, a visible note with only the count is appended (IDs must not be echoed: they could be confidential)."""
         groups = "|".join(sorted({re.escape(b.split("/")[0]) for b in self.bundles}))
         pat = re.compile(r"`([^`\s]+/[^`\s]+)`" + (rf"|\b((?:{groups})/[\w.-]+(?:/[\w.-]+)*[\w-])" if groups else ""))
         removed = []
@@ -165,11 +165,11 @@ class Platform:
             return "[citation removed]"
 
         text = pat.sub(verdict, text)
+        removed = list(dict.fromkeys(removed))
         if removed:
-            ids = ", ".join(f"`{r}`" for r in dict.fromkeys(removed))
-            text += (f"\n\n{CITATION_NOTE} removed {len(removed)} citation(s) that do not exist or are not "
-                     f"accessible to you: {ids}")
-        return text, list(dict.fromkeys(removed))
+            n = len(removed)
+            text += f"\n\n{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)"
+        return text, removed
 
     def snippet(self, pid, key, query, width=220):
         body = self.redacted(pid, key)[0]

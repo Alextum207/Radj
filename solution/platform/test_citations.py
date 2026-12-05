@@ -19,9 +19,8 @@ for pid, foreign in (ours, other):
     out, removed = P.verify_citations(pid, text)
     assert f"`{visible}`" in out and "[citation removed]" in out, out
     assert secret in removed and missing in removed and visible not in removed, removed
-    body = out.split("Citation check:")[0]
-    assert secret not in body and missing not in body, body  # gone from the answer itself
-    assert "Citation check:" in out and secret in out.split("Citation check:")[1]  # visible note lists them
+    assert secret not in out and missing not in out, out  # no removed ID anywhere, note included
+    assert out.endswith("Citation check: 2 citations removed (not found or not accessible)"), out  # secret + missing
 
     clean, none = P.verify_citations(pid, f"fine `{visible}` and `S/4HANA`")
     assert none == [] and "Citation check" not in clean, clean
