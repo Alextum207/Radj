@@ -12,8 +12,12 @@ main 17987bd, uploads/1503-api-chat-live.md, Gandalf's live run):
   broad question   "AluTech commercial terms, competitors, ..."     72,289 tokens (prompt 70,627 + completion 1,662)
 The broad run exhausted the retrieval cap (the pool of all bundles is far above it), so it anchors "pool >= cap".
   tokens_high = fixed + (BROAD - fixed) * min(pool, cap) / cap     (pool = 0 -> one step, only the fixed prompt)
+  tokens_high = max(tokens_high, NARROW) if pool > 0               (any retrieval costs at least the narrow run)
   tokens_low  = min(NARROW, tokens_high)                           (a narrow question reads a few concepts only)
-Two data points only: this is a forecast, not a guarantee. Values are rounded to 100 tokens.
+Limits (chat.MAX_STEPS, chat.MAX_TOOL_CHARS), the system prompt and the tool list are read from chat.py at call time, so
+changes on main move the forecast automatically; the two anchors were measured under the older limits and should be
+re-measured when the tools change much. Two data points only: this is a forecast, not a guarantee.
+Values are rounded to 100 tokens.
 """
 import json
 
@@ -39,9 +43,12 @@ def estimate(platform, pid, schemas):
     cap = tokens(chat.MAX_STEPS * chat.MAX_TOOL_CHARS)
     fixed = tokens(len(chat.system_prompt()) + len(json.dumps(chat.tools_payload(schemas))))
     high = fixed + max(0, BROAD_TOKENS - fixed) * min(pool, cap) / cap
+    if pool:
+        high = max(high, NARROW_TOKENS)  # any retrieval costs at least the measured narrow run
     low = min(NARROW_TOKENS, high)
     if not sel:
-        basis = (f"No bundle selected: the agent has nothing to retrieve, only the fixed prompt (about {fixed:,} tokens) is sent.")
+        basis = (f"Fixed prompt about {fixed:,} tokens (system prompt, skills, tools); no bundle selected, so the agent "
+                 f"has nothing to retrieve and only this prompt is sent.")
     else:
         basis = (f"Fixed prompt about {fixed:,} tokens (system prompt, skills, tools) per step + readable text of the "
                  f"selected bundles about {pool:,} tokens, of which at most {cap:,} can be pulled (loop limit). "

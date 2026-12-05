@@ -200,7 +200,7 @@ Auth: Header `Authorization: Bearer <token>` bei allem außer personas/login/log
 - GET  /api/personas -> {"personas":[{"id":"claudia","name":"Claudia Mertens","role":"Lead, SAP portfolio team","team":"portfolio-sap"}]}
 - POST /api/login {"persona":"<id>"} -> {"token":"...","persona":{id,name,role,team}}   (400 unknown_persona)
 - POST /api/logout -> {"ok":true}
-- Gemeinsames Objekt ESTIMATE = {"tokens_low":21100,"tokens_high":72300,"bundles":[{"id":"portfolio/sap","tokens":13219}],
+- Gemeinsames Objekt ESTIMATE = {"tokens_low":21100,"tokens_high":21100,"bundles":[{"id":"portfolio/sap","tokens":13219}],
   "basis":"<Erklärung der Schätzung als Text>"}
 - GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true,
   "estimate":ESTIMATE}

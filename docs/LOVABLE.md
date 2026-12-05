@@ -97,7 +97,7 @@ Auth: header `Authorization: Bearer <token>` on everything except personas/login
 - GET  /api/personas -> {"personas":[{"id":"claudia","name":"Claudia Mertens","role":"Lead, SAP portfolio team","team":"portfolio-sap"}]}
 - POST /api/login {"persona":"<id>"} -> {"token":"...","persona":{id,name,role,team}}   (400 unknown_persona)
 - POST /api/logout -> {"ok":true}
-- GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true,"estimate":{"tokens_low":21100,"tokens_high":72300,"bundles":[{"id":"portfolio/sap","tokens":13219}],"basis":"..."}}
+- GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true,"estimate":{"tokens_low":21100,"tokens_high":21100,"bundles":[{"id":"portfolio/sap","tokens":13219}],"basis":"..."}}
 - GET  /api/bundles?q=<optional> -> {"query":"","selected":[...],"bundles":[{"id":"portfolio/sap","title":"3C SAP portfolio",
   "description":"...","owner_team":"portfolio-sap","contact":"Claudia Mertens","concepts_visible":22,"updated":"2026-11-17",
   "stale":0,"access":"Full access","access_reason":"...","selected":true,"matches":["3C.RISEPath ..."]}]}
