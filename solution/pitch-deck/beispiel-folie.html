@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel Schichten</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE  Pitch-Folie: nur Schlüsselwörter, Icons tragen die Aussage
+   IDEA   ein Schichtmodell wie ein Gebäudeschnitt: 4 Etagen, links was von außen reinkommt, rechts was rauskommt
+   PICTURE 4 gestapelte Schichten mit Icon, Eingänge links, Ergebnis rechts, ein Pfeil Anfrage runter / Antwort hoch
+   COLOUR fast-weiß, Tinte #14213D, Blau führt, Orange nur für die Schloss-Schicht, Violett nur KI
+   TYPE   Inter
+   LAYOUT feste 16:9-Bühne (1600x900), auf jede Breite skaliert */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#E9EDF2}
+body{font-family:Inter,Arial,sans-serif;color:#14213D;display:grid;place-items:center;overflow:hidden}
+.stage{width:1600px;height:900px;background:#F7F8FA;position:relative;transform-origin:center;padding:56px 72px;display:flex;flex-direction:column}
+h1{font-size:46px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{font-size:22px;color:#6B7A90;margin:8px 0 0}
+.grid{flex:1;display:grid;grid-template-columns:300px 60px 1fr 60px 300px;align-items:center;margin-top:28px}
+.col{display:flex;flex-direction:column;gap:18px}
+.cap{font-size:15px;font-weight:700;letter-spacing:.02em;color:#6B7A90;margin-bottom:2px}
+.in{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #DDE3EC;border-radius:16px;padding:12px 16px;height:84px}
+.in .t{font-size:20px;font-weight:600;line-height:1.15}.in .s{font-size:15px;color:#6B7A90}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.layers{display:flex;flex-direction:column;gap:18px;position:relative}
+.ly{display:flex;align-items:center;gap:20px;border-radius:20px;padding:0 24px;height:84px;border:2px solid #BFD6F2;background:#EAF3FD}
+.ly .n{font-size:15px;font-weight:700;color:#2F7FD8;width:22px}
+.ly .t{font-size:26px;font-weight:700;width:190px}
+.ly .k{display:flex;gap:10px;flex-wrap:wrap}
+.k span{font-size:17px;font-weight:600;background:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.ly.ai{background:#F1EEFF;border-color:#CFC6FF}.ly.ai .n{color:#7B61FF}
+.ly.lock{background:#FDEBDD;border-color:#F1B27A}.ly.lock .n{color:#E07B24}
+.arr{display:flex;align-items:center;justify-content:center;height:100%}
+.out{display:flex;flex-direction:column;gap:18px}
+.big{background:#14213D;color:#F7F8FA;border-radius:20px;padding:22px}
+.big .v{font-size:56px;font-weight:700;line-height:1}
+.big .l{font-size:17px;color:#BFCBDB;margin-top:6px}
+.res{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #DDE3EC;border-radius:16px;padding:14px 16px}
+.res .t{font-size:20px;font-weight:600;line-height:1.15}.res .s{font-size:15px;color:#6B7A90}
+.flow{position:absolute;right:-46px;top:0;bottom:0;width:30px}
+.foot{font-size:16px;color:#6B7A90;margin:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<h1>Vier Schichten, ein Schloss</h1>
+<p class="sub">Was reinkommt, was drinsteckt, was rauskommt</p>
+<div class="grid">
+<div class="col">
+<div class="cap">VON AUSSEN</div>
+<div class="in"><div class="ic" style="background:#EAF3FD" id="i-user"></div><div><div class="t">Vertrieb + RfP</div><div class="s">Frage, Ausschreibung</div></div></div>
+<div class="in"><div class="ic" style="background:#F1EEFF" id="i-cloud"></div><div><div class="t">Sprachmodell</div><div class="s">beliebig, via OpenRouter</div></div></div>
+<div class="in"><div class="ic" style="background:#FDEBDD" id="i-key"></div><div><div class="t">Login + Regeln</div><div class="s">Token, policy.yaml</div></div></div>
+<div class="in"><div class="ic" style="background:#E5F4EC" id="i-team"></div><div><div class="t">Teams pflegen</div><div class="s">ihr Bundle (OKF)</div></div></div>
+</div>
+<div class="col" style="align-items:center"><div class="cap">&nbsp;</div><div class="arrow-cell" style="height:84px;display:grid;place-items:center"></div><div class="arrow-cell" style="height:84px;display:grid;place-items:center"></div><div class="arrow-cell" style="height:84px;display:grid;place-items:center"></div><div class="arrow-cell" style="height:84px;display:grid;place-items:center"></div></div>
+<div class="layers">
+<div class="cap">DIE PLATTFORM</div>
+<div class="ly"><span class="n">1</span><span class="t">Zugang</span><div class="k"><span>Web-App</span><span>OpenCode-Agent</span></div></div>
+<div class="ly ai"><span class="n">2</span><span class="t">KI</span><div class="k"><span>plant</span><span>kombiniert</span><span>schreibt</span></div></div>
+<div class="ly lock"><span class="n">3</span><span class="t">Schloss</span><div class="k"><span>Identität</span><span>Policy</span><span>Schwärzen</span><span>Log</span></div></div>
+<div class="ly"><span class="n">4</span><span class="t">Wissen</span><div class="k"><span>9 Bundles</span><span>592 Concepts</span><span>1,4 ms</span></div></div>
+</div>
+<div class="col arr" id="a-right"></div>
+<div class="out">
+<div class="cap">ERGEBNIS</div>
+<div class="res"><div class="ic" style="background:#EAF3FD" id="i-doc"></div><div><div class="t">Angebot</div><div class="s">jede Aussage mit Quelle</div></div></div>
+<div class="res"><div class="ic" style="background:#EAF3FD" id="i-log"></div><div><div class="t">Zugriffs-Log</div><div class="s">wer hat was gesehen</div></div></div>
+<div class="big"><div class="v">0</div><div class="l">Leaks an den Konkurrenten</div></div>
+</div>
+</div>
+<p class="foot">KI sieht nur, was das Schloss freigibt · gesperrt = „nicht vorhanden“</p>
+</div>
+<script>
+{
+const P={user:'<circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>',cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',team:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M21 21v-2a4 4 0 0 0-3-3.9"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',log:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',arrow:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'};
+const col={user:'#2F7FD8',cloud:'#7B61FF',key:'#E07B24',team:'#1E8C5A',doc:'#2F7FD8',log:'#2F7FD8'};
+const svg=(n,s,c)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+Object.keys(col).forEach(k=>{document.getElementById('i-'+k).innerHTML=svg(k,28,col[k]);});
+document.getElementById('a-right').innerHTML=svg('arrow',40,'#5A9BE8');document.querySelectorAll('.arrow-cell').forEach(c=>{c.innerHTML=svg('arrow',34,'#5A9BE8');});
+const st=document.getElementById('stage');
+const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${s})`;};
+addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>

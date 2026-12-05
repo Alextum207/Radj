@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel Kriterien</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE  Pitch-Folie im Stil gewinnender Hackathon-Decks: wenig Text, große Belege
+   IDEA   die Bewertungsmatrix der Jury als vier nummerierte Karten, jede mit ihrem Beleg
+   PICTURE vier Karten (Gewicht, Icon, was wir gebaut haben, große Beweis-Zahl), darunter ein Banner
+   COLOUR warmes Off-White, Tinte #1B2333, ein Akzent Blau #1F5BD6
+   TYPE   Inter, sehr fett für Zahlen
+   LAYOUT feste 16:9-Bühne 1600x900, skaliert */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#E8E4DD}
+body{font-family:Inter,Arial,sans-serif;color:#1B2333;display:grid;place-items:center;overflow:hidden}
+.stage{width:1600px;height:900px;background:#FBF8F3;position:relative;padding:70px 80px 56px;display:flex;flex-direction:column}
+.eb{font-size:15px;font-weight:700;letter-spacing:.08em;color:#1F5BD6;margin:0}
+h1{font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:auto}
+.card{background:#fff;border:1px solid #EAE3D8;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.w{background:#1F5BD6;color:#fff;font-weight:800;font-size:20px;border-radius:999px;padding:6px 14px}
+.ic{width:56px;height:56px;border-radius:16px;background:#EAF0FC;display:grid;place-items:center}
+.name{font-size:28px;font-weight:800;margin:6px 0 0}
+.what{font-size:18px;line-height:1.35;color:#5B6475;margin:0;min-height:50px}
+.proof{border-top:1px solid #EFE8DD;padding-top:16px;margin-top:auto}
+.v{font-size:52px;font-weight:800;line-height:1;color:#1F5BD6}
+.l{font-size:16px;color:#5B6475;margin-top:6px}
+.banner{margin-top:34px;background:#1F5BD6;color:#fff;border-radius:14px;padding:16px 22px;font-size:20px;font-weight:600;display:flex;gap:12px;align-items:center}
+.foot{margin-top:auto;font-size:14px;color:#8A8F99}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<p class="eb">EURE KRITERIEN</p>
+<h1>So haben wir jedes Kriterium umgesetzt</h1>
+<div class="cards">
+<div class="card"><div class="top"><span class="w">30 %</span><span class="ic" data-i="doc"></span></div><p class="name">Angebot</p><p class="what">Echtes Angebot: Kunden-Deck, interne Notiz, Quellen-Karte</p><div class="proof"><div class="v">11/11</div><div class="l">Anforderungen beantwortet</div></div></div>
+<div class="card"><div class="top"><span class="w">30 %</span><span class="ic" data-i="click"></span></div><p class="name">Plattform</p><p class="what">Bundle finden, anklicken, fragen. Kein Neustart</p><div class="proof"><div class="v">99 %</div><div class="l">richtiges Bundle unter den Top 3</div></div></div>
+<div class="card"><div class="top"><span class="w">10 %</span><span class="ic" data-i="shield"></span></div><p class="name">Zugriff</p><p class="what">Schloss im Code, nicht im Prompt</p><div class="proof"><div class="v">0</div><div class="l">Leaks bei 207 abgewiesenen Treffern</div></div></div>
+<div class="card"><div class="top"><span class="w">10 %</span><span class="ic" data-i="link"></span></div><p class="name">Skills</p><p class="what">Kombiniert 5 Bundles, jede Aussage mit Quelle</p><div class="proof"><div class="v">100 %</div><div class="l">der Quellen gültig</div></div></div>
+</div>
+<div class="banner"><span data-i="star"></span>Jede Zahl auf dieser Folie stammt aus einer Prüfdatei im Repo.</div>
+<p class="foot">Quellen: solution/evidence/T1–T5</p>
+</div>
+<script>
+{
+const P={doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
+click:'<path d="m9 9 5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>'};
+document.querySelectorAll('[data-i]').forEach(e=>{const n=e.dataset.i,c=n==='star'?'#fff':'#1F5BD6',s=n==='star'?22:30;e.innerHTML=`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${n==='star'?'#fff':'none'}" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;});
+const st=document.getElementById('stage');const fit=()=>{st.style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)})`;};addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>
