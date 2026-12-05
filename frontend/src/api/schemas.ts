@@ -31,6 +31,7 @@ export const schemas = {
     model: z.string(), elapsed_ms: z.number(), estimate: estimate.optional(),
     followups: z.array(z.string()),
     mode: z.string().optional(),
+    investment_warning: z.string().nullable().optional(),
     slides: z.array(z.looseObject({ title: z.string(), bullets: z.array(z.string()) })).nullable().optional(),
     slides_error: z.string().nullable().optional(),
     sentences: z.array(z.string()).nullable().optional(),

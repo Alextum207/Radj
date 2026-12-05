@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  AlertTriangle,
-  CheckCircle2,
-  FileText,
   Loader2,
   ServerCrash,
   WifiOff,
@@ -25,10 +22,11 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ApiError } from "@/api/client";
-import type { Bundle, ChatResponse } from "@/api/types";
+import type { Bundle, ChatResponse, Slide } from "@/api/types";
 import { bundleGroup, fmtInt, fmtSec } from "@/lib/format";
+import { OFFER_MODES, type OfferMode } from "@/lib/offerModes";
 import { RajSays } from "./Raj";
-import { Markdown, CitationChip } from "./Markdown";
+import { Markdown } from "./Markdown";
 import { CountUp } from "./CountUp";
 import { ForecastVsActual } from "./Forecast";
 
@@ -91,18 +89,73 @@ function CounterBar({ r }: { r: ChatResponse }) {
   );
 }
 
+function SlideDeck({ slides }: { slides: Slide[] }) {
+  const [index, setIndex] = useState(0);
+  const count = slides.length;
+  const i = count === 0 ? 0 : Math.min(index, count - 1);
+  const slide = slides[i];
+  if (!slide) return null;
+  return (
+    <div>
+      <h3 className="mb-3 text-base font-semibold">{slide.title}</h3>
+      <ul className="mb-4 list-disc space-y-1 pl-5 text-sm">
+        {slide.bullets.map((bullet, j) => (
+          <li key={j} className="whitespace-pre-wrap">{bullet}</li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-2">
+        <Button type="button" size="sm" variant="outline" disabled={i === 0} onClick={() => setIndex(i - 1)}>
+          Zurück
+        </Button>
+        <span className="text-xs text-muted-foreground">Folie {i + 1}/{count}</span>
+        <Button type="button" size="sm" variant="outline" disabled={i >= count - 1} onClick={() => setIndex(i + 1)}>
+          Weiter
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function OfferBody({ r }: { r: ChatResponse }) {
+  if (r.mode === "proposal") {
+    return (
+      <>
+        <p className="whitespace-pre-wrap text-sm leading-relaxed">{r.answer}</p>
+      </>
+    );
+  }
+  if (r.mode === "proposal_deck") {
+    if (r.slides == null || r.slides.length === 0) {
+      return (
+        <>
+          {r.slides_error ? <p className="text-sm">{r.slides_error}</p> : null}
+          {r.answer ? <p className="whitespace-pre-wrap text-sm leading-relaxed">{r.answer}</p> : null}
+        </>
+      );
+    }
+    return <SlideDeck slides={r.slides} />;
+  }
+  if (r.mode === "proposal_explain") {
+    return (
+      <>
+        {(r.sentences ?? []).map((sentence, i) => (
+          <p key={i} className="text-sm leading-relaxed">{sentence}</p>
+        ))}
+        {r.explain_error ? <p className="text-sm">{r.explain_error}</p> : null}
+      </>
+    );
+  }
+  return null;
+}
+
 export function AnswerCard({
   r,
-  onOpen,
-  onOnePager,
   onAsk,
 }: {
   r: ChatResponse;
-  onOpen: (id: string) => void;
-  onOnePager: () => void;
   onAsk?: (question: string) => void;
 }) {
-  const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
+  const offer = r.mode === "proposal" || r.mode === "proposal_deck" || r.mode === "proposal_explain";
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -110,84 +163,36 @@ export function AnswerCard({
       transition={{ duration: 0.25 }}
       className="w-full space-y-3"
     >
-      <div className="flex items-center gap-2">
-      </div>
-      {r.facts !== null ? (
+      {offer ? (
+        <OfferBody r={r} />
+      ) : r.facts !== null ? (
         <div className="grid gap-3 xl:grid-cols-2">
-          <div className="glass p-4">
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Fakten
-            </h3>
-            <Markdown text={r.facts} onOpen={onOpen} titles={titles} />
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold">Fakten</h3>
+            <Markdown text={r.facts} onOpen={() => undefined} plain />
           </div>
-          <div className="glass border-primary/20 p-4">
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
-              Empfehlung
-            </h3>
-            <Markdown text={r.recommendation ?? ""} onOpen={onOpen} titles={titles} />
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold">Empfehlung</h3>
+            <Markdown text={r.recommendation ?? ""} onOpen={() => undefined} plain />
           </div>
         </div>
       ) : (
-        <div className="glass p-4">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Antwort
-          </h3>
-          <Markdown text={r.answer} onOpen={onOpen} titles={titles} />
-        </div>
+        <Markdown text={r.answer} onOpen={() => undefined} plain />
       )}
-      {r.citations.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {r.citations.map((c) => (
-            <CitationChip key={c.id} id={c.id} title={`${c.title} · ${c.bundle}`} onOpen={onOpen} />
-          ))}
-        </div>
-      )}
-      {r.citation_check.removed > 0 ? (
-        <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
-          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
-          {r.citation_check.note}
-        </div>
-      ) : (
-        <div className="inline-flex items-center gap-1.5 text-xs text-success">
-          <CheckCircle2 className="size-3.5" />
-          Alle Zitate verifiziert
-        </div>
-      )}
-      {onAsk && r.followups.length > 0 && (
+      {r.citation_check.note ? <p className="text-sm">{r.citation_check.note}</p> : null}
+      {!offer && onAsk && r.followups.length > 0 && (
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">followups</p>
-          <div className="flex flex-wrap gap-2">
-            {r.followups.map((q) => (
-              <Button key={q} size="sm" variant="outline" className="h-auto whitespace-normal py-1.5 text-left" onClick={() => onAsk(q)}>
+          {r.followups.map((q) => (
+            <p key={q}>
+              <button type="button" className="text-left text-sm underline-offset-2 hover:underline" onClick={() => onAsk(q)}>
                 {q}
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
-      {Array.isArray(r.slides) && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {r.slides.map((s, i) => (
-            <div key={`${s.title}-${i}`} className="glass p-4">
-              <h3 className="mb-2 text-sm font-semibold">{s.title}</h3>
-              <ul className="space-y-1 text-sm">{s.bullets.map((b, j) => <li key={j}><Markdown text={b} onOpen={onOpen} titles={titles} /></li>)}</ul>
-            </div>
+              </button>
+            </p>
           ))}
         </div>
       )}
-      {r.slides === null && r.slides_error && <p className="text-sm">{r.slides_error}</p>}
-      {Array.isArray(r.sentences) && (
-        <ol className="glass list-decimal space-y-2 p-4 pl-8 text-sm">
-          {r.sentences.map((s, i) => <li key={i}><Markdown text={s} onOpen={onOpen} titles={titles} /></li>)}
-        </ol>
-      )}
-      {r.explain_error && <p className="text-sm">{r.explain_error}</p>}
-      <CounterBar r={r} />
-      <ForecastVsActual r={r} />
-      <Button size="sm" variant="secondary" onClick={onOnePager}>
-        <FileText className="size-4" />
-        Als One-Pager öffnen
-      </Button>
+      {!offer && <CounterBar r={r} />}
+      {!offer && <ForecastVsActual r={r} />}
     </motion.div>
   );
 }
@@ -195,14 +200,10 @@ export function AnswerCard({
 export function ChatTranscript({
   turns,
   bundles,
-  onOpen,
-  onOnePager,
   onAsk,
 }: {
   turns: Turn[];
   bundles: Bundle[];
-  onOpen: (id: string) => void;
-  onOnePager: (id: number) => void;
   onAsk?: (question: string) => void;
 }) {
   return (
@@ -251,7 +252,7 @@ export function ChatTranscript({
                   </p>
                 )}
                 {t.response && (
-                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} onAsk={onAsk} />
+                  <AnswerCard r={t.response} {...(onAsk ? { onAsk } : {})} />
                 )}
               </MessageContent>
             </Message>
@@ -275,7 +276,7 @@ export function Composer({
 }: {
   value: string;
   onChange: (v: string) => void;
-  onSend: () => void;
+  onSend: (mode: OfferMode) => void;
   disabledReason: string | null;
   busy: boolean;
 }) {
@@ -290,12 +291,14 @@ export function Composer({
     if (!busy) ref.current?.focus();
   }, [busy]);
   const disabled = !!disabledReason || busy || !value.trim();
+  const send = (mode: OfferMode) => {
+    if (disabled) return;
+    onSend(mode);
+  };
   return (
     <div className="mx-auto w-full max-w-3xl px-1 pb-1 pt-3 sm:px-3">
       <PromptInput
-        onSubmit={() => {
-          if (!disabled) onSend();
-        }}
+        onSubmit={() => send("answer")}
         className="[&>div]:rounded-xl [&>div]:border-border [&>div]:bg-card [&>div]:shadow-soft"
       >
         <PromptInputTextarea
@@ -309,16 +312,30 @@ export function Composer({
           disabled={!!disabledReason || busy}
           className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
         />
-        <PromptInputFooter className="px-2 pb-2">
+        <PromptInputFooter className="flex-wrap gap-2 px-2 pb-2">
           <span className="pl-2 text-[11px] text-muted-foreground sm:text-xs">
             {disabledReason ?? "Enter sendet · Umschalt+Enter neue Zeile"}
           </span>
-          <PromptInputSubmit
-            status={busy ? "submitted" : "ready"}
-            disabled={disabled}
-            aria-label="Frage senden"
-            className="size-9 shrink-0 rounded-full"
-          />
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+            {OFFER_MODES.map((m) => (
+              <Button
+                key={m.id}
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={disabled}
+                onClick={() => send(m.id)}
+              >
+                {m.label}
+              </Button>
+            ))}
+            <PromptInputSubmit
+              status={busy ? "submitted" : "ready"}
+              disabled={disabled}
+              aria-label="Frage senden"
+              className="size-9 shrink-0 rounded-full"
+            />
+          </div>
         </PromptInputFooter>
       </PromptInput>
     </div>

@@ -18,6 +18,7 @@ export interface ChatResponse {
   model: string; elapsed_ms: number; estimate?: Estimate;
   followups: string[];
   mode?: string;
+  investment_warning?: string | null;
   slides?: Slide[] | null;
   slides_error?: string | null;
   sentences?: string[] | null;

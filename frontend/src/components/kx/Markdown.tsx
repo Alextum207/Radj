@@ -41,19 +41,22 @@ export function RemovedPill() {
   );
 }
 
-export function Markdown({ text, onOpen, titles }: { text: string; onOpen: (id: string) => void; titles?: Record<string, string> }) {
-  const src = text.split(REMOVED).join("`" + REMOVED + "`");
+export function Markdown({ text, onOpen, titles, plain = false }: { text: string; onOpen: (id: string) => void; titles?: Record<string, string>; plain?: boolean }) {
+  const src = plain ? text : text.split(REMOVED).join("`" + REMOVED + "`");
   const components: Components = {
     code({ children, className }) {
-      const raw = String(children ?? "").trim();
-      if (!className && raw === REMOVED) return <RemovedPill />;
-      if (!className && CONCEPT_RE.test(raw)) {
-        const t = titles?.[raw];
-        return t ? <CitationChip id={raw} title={t} onOpen={onOpen} /> : <CitationChip id={raw} onOpen={onOpen} />;
+      const raw = String(children ?? "").replace(/\n$/, "");
+      if (plain) return <>{raw}</>;
+      const id = raw.trim();
+      if (!className && id === REMOVED) return <RemovedPill />;
+      if (!className && CONCEPT_RE.test(id)) {
+        const t = titles?.[id];
+        return t ? <CitationChip id={id} title={t} onOpen={onOpen} /> : <CitationChip id={id} onOpen={onOpen} />;
       }
       return <code className="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">{children}</code>;
     },
     a({ children, href }) {
+      if (plain) return <>{children}</>;
       return <a href={href} target="_blank" rel="noreferrer noopener">{children}</a>;
     },
   };
