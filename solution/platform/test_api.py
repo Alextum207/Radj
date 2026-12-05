@@ -68,7 +68,7 @@ for viewer, foreign, own in [("teodoro", "account/ferrostahl", "account/alutech"
 
 # ---- selection, bundles, concept links respect it
 s, b, _ = call("POST", "/api/select", {"bundles": ["portfolio/sap", "nope"]}, TOK["claudia"])
-assert b == {"selected": ["portfolio/sap"], "unknown": ["nope"]}, b
+assert {k: v for k, v in b.items() if k != "estimate"} == {"selected": ["portfolio/sap"], "unknown": ["nope"]}, b
 assert call("POST", "/api/select", {"bundles": "x"}, TOK["claudia"])[0] == 400
 cat = call("GET", "/api/bundles", token=TOK["claudia"])[1]
 assert [x["id"] for x in cat["bundles"]] == list(P.bundles) and [x["id"] for x in cat["bundles"] if x["selected"]] == ["portfolio/sap"]
@@ -124,7 +124,7 @@ for name, data in live.items():
         assert shape(m["entries"]) == shape(d["entries"]) or not d["entries"], name
         m, d = {"session": m["session"]}, {"session": d["session"]}
     assert shape(m) == shape(d), (name, shape(m), shape(d))
-chat_keys = {"question", "answer", "facts", "recommendation", "citations", "citation_check", "sources", "usage", "model", "elapsed_ms"}
+chat_keys = {"question", "answer", "facts", "recommendation", "citations", "citation_check", "sources", "usage", "model", "elapsed_ms", "estimate"}
 for name in ("chat", "chat-citation-removed"):
     m = mock(name)
     assert set(m) == chat_keys and m["sources"] == len(m["citations"]) and set(m["citation_check"]) == {"removed", "note"}
@@ -138,6 +138,51 @@ assert {e["error"] for e in (v["body"] for v in mock("errors").values())} == {
 text = "".join(f.read_text(encoding="utf-8") for f in MOCK.glob("*.json"))
 secret = [k for k, c in P.concepts.items() if c["sensitivity"] == "confidential" and c["bundle"].startswith("account/")]
 assert not [k for k in secret if k in text or P.concepts[k]["title"] in text], "confidential concept in docs/mock"
+
+# ---- token forecast (docs/API.md): shape, mocks = real values, and no oracle for denied content
+from estimate import estimate
+
+EST = {"tokens_low", "tokens_high", "bundles", "basis"}
+
+
+def est_of(pid, sel):
+    s, b, _ = call("POST", "/api/select", {"bundles": sel}, TOK[pid])
+    assert s == 200 and set(b["estimate"]) == EST, b
+    assert call("GET", "/api/whoami", token=TOK[pid])[1]["estimate"] == b["estimate"]  # one place, same value
+    return b["estimate"]
+
+
+mock_sel = mock("whoami")["selected"]
+live_est = est_of("claudia", mock_sel)
+for name in ("whoami", "select", "chat", "chat-citation-removed"):
+    assert mock(name)["estimate"] == live_est, f"docs/mock/{name}.json estimate differs from the live server"
+assert 0 < live_est["tokens_low"] <= live_est["tokens_high"] and [b["id"] for b in live_est["bundles"]] == mock_sel
+assert est_of("claudia", [])["tokens_low"] == est_of("claudia", [])["tokens_high"]  # nothing selected: fixed prompt only
+allowed_levels = lambda pid, b: P.rule(pid, b)[0]
+rich, poor, mixed = next((r, p, b) for r in P.personas for p in P.personas for b in P.bundles
+                         if "confidential" in allowed_levels(r, b) and "confidential" not in allowed_levels(p, b))
+shared = [b for b in P.bundles if allowed_levels(rich, b) == allowed_levels(poor, b)]  # same policy for both
+assert shared and est_of(rich, shared) == est_of(poor, shared), "estimate differs between personas with equal access"
+# a bundle with confidential concepts that only one of the two may read: the other's estimate counts allowed text only
+poor_est = est_of(poor, [mixed])
+levels = allowed_levels(poor, mixed)
+want = sum(len(c["title"]) + len(k) + len(json.dumps(c["meta"], ensure_ascii=False)) + len(c["body"])
+           for k, c in P.concepts.items() if c["bundle"] == mixed and c["sensitivity"] in levels)
+assert poor_est["bundles"] == [{"id": mixed, "tokens": -(-want // 4)}], "estimate counts text the persona may not read"
+assert est_of(rich, [mixed])["tokens_high"] >= poor_est["tokens_high"]
+# denied content may change or vanish: the estimate for a persona who cannot read it stays identical
+P.set_selection(poor, [mixed])
+before = estimate(P, poor, [])
+P2 = Platform()
+for k, c in list(P2.concepts.items()):
+    if c["bundle"] == mixed and c["sensitivity"] not in levels:
+        if len(k) % 2:
+            del P2.concepts[k]  # denied concept does not exist
+        else:
+            c["body"], c["meta"] = c["body"] * 20 + "x" * 100000, dict(c["meta"], extra="y" * 5000)  # denied text is huge
+assert estimate(P2, poor, []) == before, "estimate changed with denied content"
+assert "denied" not in json.dumps(before).lower()
+print("forecast ok:", live_est["tokens_low"], "-", live_est["tokens_high"], "tokens for the mock selection")
 for pid in P.personas:  # leave clean sessions behind: test_access.py asserts on the current session of teodoro
     P.new_session(pid)
 print("api ok:", len(guarded), "guarded endpoints,", "denied == not found for", len(secret), "confidential concepts,",

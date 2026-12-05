@@ -62,9 +62,9 @@ Every error is `{"error": "<code>", "message": "<text>"}`. See [`mock/errors.jso
 | GET | `/api/personas` | none | personas to pick on the login screen |
 | POST | `/api/login` | none | demo login by persona, returns token, sets cookie |
 | POST | `/api/logout` | none | clears the cookie |
-| GET | `/api/whoami` | yes | persona, session id, selected bundles, `chat_enabled` |
+| GET | `/api/whoami` | yes | persona, session id, selected bundles, `chat_enabled`, token `estimate` |
 | GET | `/api/bundles[?q=]` | yes | catalog; with `q` only fitting bundles, best first |
-| POST | `/api/select` | yes | change the selection (applies to the next answer) |
+| POST | `/api/select` | yes | change the selection (applies to the next answer); returns the new token `estimate` |
 | POST | `/api/chat` | yes | ask a question |
 | GET | `/api/concept/{bundle}/{concept-id}` | yes | read a cited concept |
 | GET | `/api/log[?limit=]` | yes | access log of the current session |
@@ -91,7 +91,7 @@ Request `{"persona": "<id from /api/personas>"}`. Errors: 400 `unknown_persona`.
 No body needed. Response `{"ok": true}` ([`logout.json`](mock/logout.json)). With a Bearer token the client just forgets it.
 
 ### GET /api/whoami
-Mock: [`whoami.json`](mock/whoami.json). Errors: 401.
+`estimate` is the [token forecast](#token-forecast) for the current selection. Mock: [`whoami.json`](mock/whoami.json). Errors: 401.
 ```json
 {
   "persona": {
@@ -106,7 +106,26 @@ Mock: [`whoami.json`](mock/whoami.json). Errors: 401.
     "portfolio/commercial-models",
     "portfolio/operations"
   ],
-  "chat_enabled": true
+  "chat_enabled": true,
+  "estimate": {
+    "tokens_low": 21100,
+    "tokens_high": 72300,
+    "bundles": [
+      {
+        "id": "portfolio/sap",
+        "tokens": 13219
+      },
+      {
+        "id": "portfolio/commercial-models",
+        "tokens": 19345
+      },
+      {
+        "id": "portfolio/operations",
+        "tokens": 20391
+      }
+    ],
+    "basis": "Fixed prompt about 5,048 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 36,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
+  }
 }
 ```
 
@@ -146,7 +165,7 @@ is whether the persona's agent currently uses the bundle. Mocks: [`bundles.json`
 
 ### POST /api/select
 Request `{"bundles": ["<bundle-id>", ...], "mode": "set"}`; `mode` is `set` (default, replace), `add` or `remove`.
-Response `{"selected": [...], "unknown": [ids that are not registered, ignored]}` ([`select.json`](mock/select.json)).
+Response `{"selected": [...], "unknown": [ids that are not registered, ignored], "estimate": {...}}` ([`select.json`](mock/select.json)); `estimate` is the [token forecast](#token-forecast) for the new selection, so the UI can update its chip from this response.
 Errors: 400, 401. The selection only narrows what the agent sees; the policy decides. Logged as `select_bundles`.
 
 ### POST /api/chat
@@ -162,7 +181,7 @@ does not exist, is not allowed for the persona, or is not in the selection is re
 - `usage`: tokens summed over all LLM calls of this answer, or `null` if the provider reports none.
 - `model`, `elapsed_ms`: informational.
 
-Errors: 400 (empty question), 401, 502, 503. Mocks: [`chat.json`](mock/chat.json) (clean) and
+`estimate` is the [token forecast](#token-forecast) made for this question (selection at the time it was asked); show it next to `usage.total_tokens` as "forecast vs actual". Errors: 400 (empty question), 401, 502, 503. Mocks: [`chat.json`](mock/chat.json) (clean) and
 [`chat-citation-removed.json`](mock/chat-citation-removed.json) (one citation removed, note set). Numbers in the mocks are samples.
 ```json
 {
@@ -198,7 +217,8 @@ Errors: 400 (empty question), 401, 502, 503. Mocks: [`chat.json`](mock/chat.json
     "total_tokens": 14588
   },
   "model": "anthropic/claude-sonnet-4.5",
-  "elapsed_ms": 18400
+  "elapsed_ms": 18400,
+  "estimate": {"tokens_low": 21100, "tokens_high": 72300, "bundles": ["... as in whoami"], "basis": "..."}
 }
 ```
 
@@ -276,6 +296,25 @@ concept from a forbidden one. Allowed entries carry the policy rule text. Mock: 
 
 ### POST /api/session/new
 Starts a new log session for the persona (agent and UI both continue in it). Response `{"session": "<id>"}` ([`session-new.json`](mock/session-new.json)).
+
+## Token forecast
+
+Before the user asks, the UI can show "approx. X tokens (low-high) for this question". There is no extra endpoint: the same
+object is in `GET /api/whoami` (current selection), in the `POST /api/select` response (new selection) and in the
+`POST /api/chat` response (the forecast for that question, to compare with `usage.total_tokens`).
+Shape (`estimate`, see [`whoami.json`](mock/whoami.json)): `tokens_low`, `tokens_high` (integers, rounded to 100),
+`bundles` (`[{"id", "tokens"}]`: text of that selected bundle the persona may read, chars/4), `basis` (one human-readable sentence).
+
+How it is computed (`solution/platform/estimate.py`, all chars/4): the fixed prompt that `chat.py` sends on every step
+(system prompt + skills + tool list) plus the readable text of the selected bundles, capped by the retrieval/loop limits of
+`chat.py` (`MAX_STEPS` x `MAX_TOOL_CHARS`), calibrated on two measured runs (claude-sonnet-4.5, persona Delphine, all bundles):
+21,066 tokens for a narrow question, 72,289 tokens for a broad one. With no bundle selected, low = high = the fixed prompt.
+It is a forecast, not a guarantee; the real value depends on the model and on how many tool calls it makes.
+
+Access rule: only concepts that `check()` allows for the persona (and that are selected) are counted. Denied content is never an
+input, so the value is identical to the case where it did not exist (no existence oracle), and the estimate writes nothing to
+the access log. `bundles[].tokens` can differ between personas only for bundles where their policy rights differ, which the
+catalog (`access`, `concepts_visible`) already shows.
 
 ## Shipping the Lovable build
 

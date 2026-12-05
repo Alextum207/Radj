@@ -54,6 +54,12 @@ def _post(payload):
         raise RuntimeError(f"LLM request failed: {type(e).__name__}") from None
 
 
+def tools_payload(schemas):
+    """The tool list exactly as it is sent to the model on every step."""
+    return [{"type": "function", "function": {"name": t.name, "description": t.description or "",
+                                               "parameters": t.input_schema}} for t in schemas]
+
+
 def run(question, schemas, call_tool, usage=None):
     """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
     usage: optional dict that receives the summed token counts reported by the provider.
@@ -61,8 +67,7 @@ def run(question, schemas, call_tool, usage=None):
     if not os.environ.get("OPENROUTER_API_KEY"):
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
                            "(optionally OPENROUTER_MODEL) and restart the server.")
-    tools = [{"type": "function", "function": {"name": t.name, "description": t.description or "",
-                                               "parameters": t.input_schema}} for t in schemas]
+    tools = tools_payload(schemas)
     messages = [{"role": "system", "content": system_prompt()}, {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})

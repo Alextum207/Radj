@@ -18,6 +18,7 @@ from starlette.routing import Mount
 from starlette.staticfiles import StaticFiles
 
 import chat
+from estimate import estimate
 from core import CITATION_NOTE, DENIED, Platform
 
 P = Platform()
@@ -274,7 +275,8 @@ async def home(req: Request) -> Response:
             f"{'Disconnect from my agent' if on else 'Connect to my agent'}</button></form></div></div>")
     head = (f"<form><input type=text name=q value='{html.escape(q)}' placeholder='What do you need? Describe a topic or paste a requirement'>"
             f" <button>Find bundles</button></form><p class=muted>Your agent currently uses: "
-            f"<b>{html.escape(', '.join(sel) or 'nothing yet')}</b>. Changes apply to the agent's next answer.</p>")
+            f"<b>{html.escape(', '.join(sel) or 'nothing yet')}</b>. Changes apply to the agent's next answer.</p>"
+            f"<p class=muted id=forecast>{html.escape(forecast_line(await forecast(pid)))}</p>")
     return page(pid, head + f"<h2>{'Suggested for: ' + html.escape(q) if q else 'All knowledge bundles'}</h2>"
                 + f"<div class=grid>{''.join(cards) or 'No bundle matches.'}</div>")
 
@@ -351,6 +353,9 @@ async def chat_page(req: Request) -> Response:
             if last["removed"]:
                 n = last["removed"]
                 out += f"<p class=note>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
+        e, u = last.get("estimate"), (last.get("usage") or {}).get("total_tokens")
+        if e and u:
+            out += f"<p class=muted id=actual>Forecast {e['tokens_low']:,}-{e['tokens_high']:,} vs actual {u:,} tokens</p>"
         out += "</div>"
     rows = P.read_log(pid, P.session(pid))[-40:][::-1]
     tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"
@@ -358,10 +363,14 @@ async def chat_page(req: Request) -> Response:
     form = (f"<form method=post action='/chat' onsubmit=\"this.querySelector('button').disabled=true;"
             f"this.querySelector('button').textContent='Working...'\"><textarea name=q rows=3 required "
             f"placeholder='Ask one question'></textarea><p><button>Ask</button> <span class=muted>Bundles in use: "
-            f"<b>{esc(', '.join(sel) or 'none - select some in the catalog')}</b></span></p></form>")
+            f"<b>{esc(', '.join(sel) or 'none - select some in the catalog')}</b></span></p>"
+            f"<p class=muted id=forecast>{esc(forecast_line(await forecast(pid)))}</p></form>")
     log = (f"<div class=panel><h3>Access log (this session)</h3><table><tr><th>Tool</th><th>Concept</th><th>Decision</th>"
            f"</tr>{tr}</table><p class=muted><a href='/log'>Full log</a></p></div>")
-    return page(pid, f"<style>{CHAT_CSS}</style><div class=chat><div><div class=panel>{form}</div><p></p>{out}</div>{log}</div>")
+    live = ("<script>setInterval(()=>fetch('/api/whoami').then(r=>r.json()).then(d=>{const e=d.estimate;if(e)"
+            "document.getElementById('forecast').textContent='approx. '+e.tokens_low.toLocaleString('en-US')+'-'"
+            "+e.tokens_high.toLocaleString('en-US')+' tokens for this question'}).catch(()=>{}),4000)</script>")
+    return page(pid, f"<style>{CHAT_CSS}</style>{live}<div class=chat><div><div class=panel>{form}</div><p></p>{out}</div>{log}</div>")
 
 
 @mcp.custom_route("/chat", methods=["POST"])
@@ -377,9 +386,11 @@ async def chat_ask(req: Request) -> Response:
                 return f"Unknown tool {name}"
             return globals()[name](ctx=ctx, **args)
 
-        res = {"q": q, "removed": []}
+        res = {"q": q, "removed": [], "estimate": estimate(P, pid, schemas)}
+        usage = {}
         try:
-            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool)
+            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage)
+            res["usage"] = usage
             res["answer"], removed = P.verify_citations(pid, raw, P.selection(pid))
             res["removed"] = len(removed)  # count only: the IDs themselves are never shown
         except RuntimeError as e:
@@ -454,6 +465,14 @@ def concept_ref(pid, key):
     return {"id": key, "title": P.concepts[key]["title"], "bundle": P.concepts[key]["bundle"]}
 
 
+async def forecast(pid):
+    return estimate(P, pid, await mcp.list_tools())
+
+
+def forecast_line(e):
+    return f"approx. {e['tokens_low']:,}-{e['tokens_high']:,} tokens for this question"
+
+
 @mcp.custom_route("/api/personas", methods=["GET"])
 async def api_personas(req: Request) -> Response:
     return JSONResponse({"personas": [persona_json(pid) for pid in P.personas]})
@@ -483,7 +502,7 @@ async def api_whoami(req: Request) -> Response:
     if not pid:
         return err(401, *NOT_LOGGED_IN)
     return JSONResponse({"persona": persona_json(pid), "session": P.session(pid), "selected": P.selection(pid),
-                         "chat_enabled": bool(os.environ.get("OPENROUTER_API_KEY"))})
+                         "chat_enabled": bool(os.environ.get("OPENROUTER_API_KEY")), "estimate": await forecast(pid)})
 
 
 @mcp.custom_route("/api/bundles", methods=["GET"])
@@ -510,7 +529,8 @@ async def api_select(req: Request) -> Response:
     new = {"set": ids, "add": cur + ids, "remove": [b for b in cur if b not in ids]}[mode]
     sel = P.set_selection(pid, new)
     P.log(pid, P.session(pid), "select_bundles", ",".join(sel), True, f"selection set ({mode}) via API")
-    return JSONResponse({"selected": sel, "unknown": [b for b in ids if b not in P.bundles]})
+    return JSONResponse({"selected": sel, "unknown": [b for b in ids if b not in P.bundles],
+                         "estimate": await forecast(pid)})
 
 
 @mcp.custom_route("/api/chat", methods=["POST"])
@@ -530,6 +550,7 @@ async def api_chat(req: Request) -> Response:
     def call_tool(name, args):
         return globals()[name](ctx=ctx, **args) if name in names else f"Unknown tool {name}"
 
+    est = estimate(P, pid, schemas)  # forecast for the selection this question runs with
     usage, t0 = {}, time.monotonic()
     try:
         raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage)
@@ -547,6 +568,7 @@ async def api_chat(req: Request) -> Response:
                                                  "(not found or not accessible)" if n else None},
         "sources": len(cites),
         "usage": {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage} or None,
+        "estimate": est,
         "model": os.environ.get("OPENROUTER_MODEL", chat.DEFAULT_MODEL), "elapsed_ms": int((time.monotonic() - t0) * 1000)})
 
 

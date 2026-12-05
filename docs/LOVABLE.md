@@ -38,6 +38,9 @@ SCREENS AND BEHAVIOUR
    content" amber, "Public only"/"No access" red, tooltip = access_reason), the top `matches` titles when searching, and a
    switch "Use in my chat" bound to `selected`. Toggling calls POST /api/select {bundles:[id], mode:"add"|"remove"} and
    updates from the response; show a small toast "Applies to the next answer". Show the current selection as chips above the chat.
+   Token forecast chip next to the selection chips ("approx. <tokens_low/1000>k-<tokens_high/1000>k tokens for this question",
+   tooltip = estimate.basis). Fill it from GET /api/whoami and update it from the `estimate` in every POST /api/select response,
+   so it changes live when bundles are toggled. Show it before the user types; never compute it in the browser.
 3. Chat (centre): composer with textarea, Ask button (Enter sends, Shift+Enter newline), example prompts are NOT hard-coded:
    show an empty state with the text "Select bundles on the left, then ask one question." Disable Ask when no bundle is
    selected. POST /api/chat {question}; it takes 10-60 s, so show an animated "Agent is searching the bundles..." state
@@ -52,6 +55,8 @@ SCREENS AND BEHAVIOUR
      with a tooltip "This citation could not be verified".
    - Counter bar under each answer (live feel: count-up animation when the answer arrives): "<usage.total_tokens> tokens"
      (if usage is null show "tokens n/a"), "<sources> sources", "<elapsed_ms/1000> s", model name small and muted.
+   - Forecast vs actual on each answer card: "Forecast <estimate.tokens_low>-<estimate.tokens_high> vs actual <usage.total_tokens>
+     tokens" (estimate comes with the chat response; if usage is null show only the forecast).
    - Citation-check note: if citation_check.removed > 0 show an amber alert with citation_check.note (exactly that text, never
      try to show which IDs were removed; the API does not return them). If 0, show a small green "All citations verified".
    - Keep the conversation history of this browser session (question + answer cards), newest at the bottom. After every answer
@@ -92,15 +97,15 @@ Auth: header `Authorization: Bearer <token>` on everything except personas/login
 - GET  /api/personas -> {"personas":[{"id":"claudia","name":"Claudia Mertens","role":"Lead, SAP portfolio team","team":"portfolio-sap"}]}
 - POST /api/login {"persona":"<id>"} -> {"token":"...","persona":{id,name,role,team}}   (400 unknown_persona)
 - POST /api/logout -> {"ok":true}
-- GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true}
+- GET  /api/whoami -> {"persona":{...},"session":"claudia-135151-f57a","selected":["portfolio/sap"],"chat_enabled":true,"estimate":{"tokens_low":21100,"tokens_high":72300,"bundles":[{"id":"portfolio/sap","tokens":13219}],"basis":"..."}}
 - GET  /api/bundles?q=<optional> -> {"query":"","selected":[...],"bundles":[{"id":"portfolio/sap","title":"3C SAP portfolio",
   "description":"...","owner_team":"portfolio-sap","contact":"Claudia Mertens","concepts_visible":22,"updated":"2026-11-17",
   "stale":0,"access":"Full access","access_reason":"...","selected":true,"matches":["3C.RISEPath ..."]}]}
-- POST /api/select {"bundles":["portfolio/sap"],"mode":"set"|"add"|"remove"} -> {"selected":[...],"unknown":[]}
+- POST /api/select {"bundles":["portfolio/sap"],"mode":"set"|"add"|"remove"} -> {"selected":[...],"unknown":[],"estimate":{...same shape as in whoami}}
 - POST /api/chat {"question":"..."} -> {"question":"...","answer":"markdown","facts":"markdown|null","recommendation":"markdown|null",
   "citations":[{"id":"portfolio/sap/items/rise-path","title":"3C.RISEPath ...","bundle":"portfolio/sap"}],
   "citation_check":{"removed":0,"note":null},   // removed = count only; note = text to show or null
-  "sources":3,"usage":{"prompt_tokens":14080,"completion_tokens":508,"total_tokens":14588}|null,"model":"...","elapsed_ms":18400}
+  "sources":3,"usage":{"prompt_tokens":14080,"completion_tokens":508,"total_tokens":14588}|null,"model":"...","elapsed_ms":18400,"estimate":{...forecast made for this question}}
   errors: 400 bad_request, 401 not_logged_in, 502 llm_error, 503 llm_not_configured
 - GET  /api/concept/<bundle>/<concept-id> -> {"id","title","bundle","type","description","sensitivity","metadata":{free-form},
   "body":"markdown","links":[{id,title,bundle}],"backlinks":[{id,title,bundle}]}
@@ -208,3 +213,18 @@ Wow/shiny, but clear.
 - **Bundle picker** with search, access badge and a "use in my chat" switch.
 - **Session access-log panel** (allowed/denied rows, session id, refresh, new session).
 - Colors: electric blue accent, green allowed, amber notes, red denied. Good contrast, keyboard accessible, usable down to tablet width.
+
+## Follow-up prompt: token forecast (paste into Lovable on an existing build)
+
+```
+Add a token forecast to the existing chat UI. The backend already returns it; do not compute anything in the browser.
+1. Next to the selection chips above the chat, add a small chip "Token forecast: approx. <tokens_low/1000>k-<tokens_high/1000>k
+   tokens for this question" with `estimate.basis` as tooltip. Load it from GET /api/whoami -> estimate on start and replace it
+   with `estimate` from every POST /api/select response (toggling a bundle must update the chip at once, with a short fade).
+   With no bundle selected the chip still shows (low = high = the fixed prompt only).
+2. On every answer card add the line "Forecast <estimate.tokens_low>-<estimate.tokens_high> vs actual <usage.total_tokens> tokens"
+   using `estimate` and `usage` from the POST /api/chat response (if usage is null show only the forecast). Highlight the actual
+   number green when it lies inside the forecast range, amber otherwise.
+3. Mock mode: take `estimate` from whoami.json, select.json and chat.json. Do not show per-bundle token counts or any text that
+   the API did not return.
+```
