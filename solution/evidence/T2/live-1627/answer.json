@@ -1,0 +1,7 @@
+{
+  "http_status": 503,
+  "body": {
+    "error": "llm_not_configured",
+    "message": "The chat is not configured: no LLM key is set on the server."
+  }
+}
