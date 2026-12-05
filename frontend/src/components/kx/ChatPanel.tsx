@@ -25,8 +25,9 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ApiError } from "@/api/client";
-import type { Bundle, ChatResponse } from "@/api/types";
+import type { Bundle, ChatResponse, Slide } from "@/api/types";
 import { bundleGroup, fmtInt, fmtSec } from "@/lib/format";
+import { OFFER_MODES, type OfferMode } from "@/lib/offerModes";
 import { RajSays } from "./Raj";
 import { Markdown, CitationChip } from "./Markdown";
 import { CountUp } from "./CountUp";
@@ -91,6 +92,72 @@ function CounterBar({ r }: { r: ChatResponse }) {
   );
 }
 
+function SlideDeck({ slides }: { slides: Slide[] }) {
+  const [index, setIndex] = useState(0);
+  const count = slides.length;
+  const i = count === 0 ? 0 : Math.min(index, count - 1);
+  const slide = slides[i];
+  if (!slide) return null;
+  return (
+    <div className="glass p-4">
+      <h3 className="mb-3 text-base font-semibold">{slide.title}</h3>
+      <ul className="mb-4 list-disc space-y-1 pl-5 text-sm">
+        {slide.bullets.map((bullet, j) => (
+          <li key={j} className="whitespace-pre-wrap">{bullet}</li>
+        ))}
+      </ul>
+      <div className="flex items-center gap-2">
+        <Button type="button" size="sm" variant="outline" disabled={i === 0} onClick={() => setIndex(i - 1)}>
+          Zurück
+        </Button>
+        <span className="text-xs text-muted-foreground">Folie {i + 1}/{count}</span>
+        <Button type="button" size="sm" variant="outline" disabled={i >= count - 1} onClick={() => setIndex(i + 1)}>
+          Weiter
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function OfferBody({ r }: { r: ChatResponse }) {
+  if (r.mode === "proposal") {
+    return (
+      <>
+        <div className="glass p-4">
+          <p className="whitespace-pre-wrap text-sm leading-relaxed">{r.answer}</p>
+        </div>
+        {r.investment_warning ? (
+          <p className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-foreground">
+            {r.investment_warning}
+          </p>
+        ) : null}
+      </>
+    );
+  }
+  if (r.mode === "proposal_deck") {
+    if (r.slides == null || r.slides.length === 0) {
+      return (
+        <div className="glass space-y-2 p-4">
+          {r.slides_error ? <p className="text-sm">{r.slides_error}</p> : null}
+          {r.answer ? <p className="whitespace-pre-wrap text-sm leading-relaxed">{r.answer}</p> : null}
+        </div>
+      );
+    }
+    return <SlideDeck slides={r.slides} />;
+  }
+  if (r.mode === "proposal_explain") {
+    return (
+      <div className="glass space-y-3 p-4">
+        {(r.sentences ?? []).map((sentence, i) => (
+          <p key={i} className="text-sm leading-relaxed">{sentence}</p>
+        ))}
+        {r.explain_error ? <p className="text-sm">{r.explain_error}</p> : null}
+      </div>
+    );
+  }
+  return null;
+}
+
 export function AnswerCard({
   r,
   onOpen,
@@ -103,6 +170,7 @@ export function AnswerCard({
   onAsk?: (question: string) => void;
 }) {
   const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
+  const offer = r.mode === "proposal" || r.mode === "proposal_deck" || r.mode === "proposal_explain";
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -112,7 +180,9 @@ export function AnswerCard({
     >
       <div className="flex items-center gap-2">
       </div>
-      {r.facts !== null ? (
+      {offer ? (
+        <OfferBody r={r} />
+      ) : r.facts !== null ? (
         <div className="grid gap-3 xl:grid-cols-2">
           <div className="glass p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -165,23 +235,6 @@ export function AnswerCard({
           </div>
         </div>
       )}
-      {Array.isArray(r.slides) && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {r.slides.map((s, i) => (
-            <div key={`${s.title}-${i}`} className="glass p-4">
-              <h3 className="mb-2 text-sm font-semibold">{s.title}</h3>
-              <ul className="space-y-1 text-sm">{s.bullets.map((b, j) => <li key={j}><Markdown text={b} onOpen={onOpen} titles={titles} /></li>)}</ul>
-            </div>
-          ))}
-        </div>
-      )}
-      {r.slides === null && r.slides_error && <p className="text-sm">{r.slides_error}</p>}
-      {Array.isArray(r.sentences) && (
-        <ol className="glass list-decimal space-y-2 p-4 pl-8 text-sm">
-          {r.sentences.map((s, i) => <li key={i}><Markdown text={s} onOpen={onOpen} titles={titles} /></li>)}
-        </ol>
-      )}
-      {r.explain_error && <p className="text-sm">{r.explain_error}</p>}
       <CounterBar r={r} />
       <ForecastVsActual r={r} />
       <Button size="sm" variant="secondary" onClick={onOnePager}>
@@ -251,7 +304,12 @@ export function ChatTranscript({
                   </p>
                 )}
                 {t.response && (
-                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} onAsk={onAsk} />
+                  <AnswerCard
+                    r={t.response}
+                    onOpen={onOpen}
+                    onOnePager={() => onOnePager(t.id)}
+                    {...(onAsk ? { onAsk } : {})}
+                  />
                 )}
               </MessageContent>
             </Message>
@@ -275,7 +333,7 @@ export function Composer({
 }: {
   value: string;
   onChange: (v: string) => void;
-  onSend: () => void;
+  onSend: (mode: OfferMode) => void;
   disabledReason: string | null;
   busy: boolean;
 }) {
@@ -290,12 +348,14 @@ export function Composer({
     if (!busy) ref.current?.focus();
   }, [busy]);
   const disabled = !!disabledReason || busy || !value.trim();
+  const send = (mode: OfferMode) => {
+    if (disabled) return;
+    onSend(mode);
+  };
   return (
     <div className="mx-auto w-full max-w-3xl px-1 pb-1 pt-3 sm:px-3">
       <PromptInput
-        onSubmit={() => {
-          if (!disabled) onSend();
-        }}
+        onSubmit={() => send("answer")}
         className="[&>div]:rounded-xl [&>div]:border-border [&>div]:bg-card [&>div]:shadow-soft"
       >
         <PromptInputTextarea
@@ -309,16 +369,30 @@ export function Composer({
           disabled={!!disabledReason || busy}
           className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
         />
-        <PromptInputFooter className="px-2 pb-2">
+        <PromptInputFooter className="flex-wrap gap-2 px-2 pb-2">
           <span className="pl-2 text-[11px] text-muted-foreground sm:text-xs">
             {disabledReason ?? "Enter sendet · Umschalt+Enter neue Zeile"}
           </span>
-          <PromptInputSubmit
-            status={busy ? "submitted" : "ready"}
-            disabled={disabled}
-            aria-label="Frage senden"
-            className="size-9 shrink-0 rounded-full"
-          />
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+            {OFFER_MODES.map((m) => (
+              <Button
+                key={m.id}
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={disabled}
+                onClick={() => send(m.id)}
+              >
+                {m.label}
+              </Button>
+            ))}
+            <PromptInputSubmit
+              status={busy ? "submitted" : "ready"}
+              disabled={disabled}
+              aria-label="Frage senden"
+              className="size-9 shrink-0 rounded-full"
+            />
+          </div>
         </PromptInputFooter>
       </PromptInput>
     </div>

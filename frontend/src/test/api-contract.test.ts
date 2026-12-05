@@ -26,6 +26,8 @@ describe("response shapes match the backend", () => {
     ["/api/bundles", { query: "", selected: [], bundles: [bundle] }],
     ["/api/select", { selected: [], unknown: [], estimate }],
     ["/api/chat", chat],
+    ["/api/chat", { ...chat, mode: "proposal", investment_warning: null }],
+    ["/api/chat", { ...chat, mode: "proposal", investment_warning: "Zahl ohne Beleg" }],
     ["/api/chat", { ...chat, slides: [{ title: "Investment", bullets: ["nach Absprache"] }], slides_error: null, mode: "proposal_deck" }],
     ["/api/chat", { ...chat, slides: null, slides_error: "unreadable" }],
     ["/api/chat", { ...chat, sentences: ["Ein Satz."], explain_error: null, mode: "proposal_explain" }],
@@ -43,9 +45,11 @@ describe("response shapes match the backend", () => {
 });
 
 describe("offer mode request", () => {
-  it("sends answer or proposal, the modes this server accepts", () => {
+  it("sends the same chat body plus the chosen mode", () => {
     expect(chatBody("q", "answer")).toEqual({ question: "q", mode: "answer" });
     expect(chatBody("q", "proposal", ["bid-strategy"])).toEqual({ question: "q", mode: "proposal", skills: ["bid-strategy"] });
+    expect(chatBody("q", "proposal_deck")).toEqual({ question: "q", mode: "proposal_deck" });
+    expect(chatBody("q", "proposal_explain")).toEqual({ question: "q", mode: "proposal_explain" });
   });
 });
 

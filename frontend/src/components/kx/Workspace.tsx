@@ -28,7 +28,7 @@ import { RajSays } from "./Raj";
 import { OverviewHero } from "./OverviewHero";
 import { BreadBuddy } from "./BreadBuddy";
 import { MessageCircle } from "lucide-react";
-import { chatBody, OFFER_MODES, type OfferMode } from "@/lib/offerModes";
+import { chatBody, type OfferMode } from "@/lib/offerModes";
 import { toast } from "sonner";
 
 export function Workspace() {
@@ -42,11 +42,10 @@ export function Workspace() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [running, setRunning] = useState(false);
-  const [overlayErr, setOverlayErr] = useState<{ error: unknown; q: string } | null>(null);
+  const [overlayErr, setOverlayErr] = useState<{ error: unknown; q: string; mode: OfferMode } | null>(null);
   const [baseline, setBaseline] = useState<Set<string>>(new Set());
   const [resultFor, setResultFor] = useState<number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
-  const [offerMode, setOfferMode] = useState<OfferMode>("answer");
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
   const select = useSelect();
@@ -103,29 +102,26 @@ export function Workspace() {
     setHash("");
   };
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, mode: OfferMode = "answer") => {
     const id = ++idRef.current;
     setOverlayErr(null);
     setTurns((t) => [...t, { id, question, pending: true }]);
     setDraft("");
-    await who.refetch(); // fresh server-side selection right before sending
-    try {
-      const snap = await call<LogResponse>("/api/log?limit=60").catch(() => ({
-        entries: [] as LogResponse["entries"],
-      }));
-      setBaseline(new Set(snap.entries.map(logKey)));
-    } catch {
-      /* ignore */
-    }
-    qc.removeQueries({ queryKey: ["log-live"] });
+    // Mode is the argument of this call. Disabling the buttons must not change it.
     setRunning(true);
     setHash("arbeitet");
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
+      await who.refetch(); // fresh server-side selection right before sending
+      const snap = await call<LogResponse>("/api/log?limit=60", { signal: ctrl.signal }).catch(() => ({
+        entries: [] as LogResponse["entries"],
+      }));
+      setBaseline(new Set(snap.entries.map(logKey)));
+      qc.removeQueries({ queryKey: ["log-live"] });
       const r = await call<ChatResponse>("/api/chat", {
         method: "POST",
-        body: chatBody(question, offerMode),
+        body: chatBody(question, mode),
         signal: ctrl.signal,
         timeoutMs: 300_000,
       });
@@ -136,7 +132,7 @@ export function Workspace() {
         setTurns((t) => t.map((x) => (x.id === id ? { id, question, cancelled: true } : x)));
       } else {
         setTurns((t) => t.filter((x) => x.id !== id));
-        setOverlayErr({ error: e, q: question });
+        setOverlayErr({ error: e, q: question, mode });
       }
     } finally {
       setRunning(false);
@@ -330,29 +326,20 @@ export function Workspace() {
                 bundles={selectedBundles}
                 onOpen={openConcept}
                 onOnePager={openResult}
-                onAsk={(q) => void ask(q)}
+                onAsk={(q) => void ask(q, "answer")}
               />
               {forecast && (
                 <div className="mx-auto w-full max-w-3xl px-1 pt-2 sm:px-3">
                   <RajSays size={48} text={forecast} />
                 </div>
               )}
-              <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 pt-2 text-xs sm:px-3">
-                <span className="text-muted-foreground">Modus:</span>
-                {OFFER_MODES.map((m) => (
-                  <button key={m.id} type="button" aria-pressed={offerMode === m.id}
-                    onClick={() => setOfferMode(m.id)}
-                    className={cn("rounded-full border px-3 py-1 transition-colors",
-                      offerMode === m.id ? "border-primary/40 bg-primary/15 text-primary" : "border-border text-muted-foreground")}>
-                    {m.label}
-                  </button>
-                ))}
-                {who.data?.chat_enabled === false && <span className="text-muted-foreground">chat_enabled: false</span>}
-              </div>
+              {who.data?.chat_enabled === false && (
+                <p className="mx-auto w-full max-w-3xl px-1 pt-2 text-xs text-muted-foreground sm:px-3">chat_enabled: false</p>
+              )}
               <Composer
                 value={draft}
                 onChange={setDraft}
-                onSend={() => void ask(draft.trim())}
+                onSend={(mode) => void ask(draft.trim(), mode)}
                 disabledReason={disabledReason}
                 busy={running}
               />
@@ -370,8 +357,9 @@ export function Workspace() {
                         error={overlayErr.error}
                         onRetry={() => {
                           const q = overlayErr.q;
+                          const mode = overlayErr.mode;
                           setOverlayErr(null);
-                          void ask(q);
+                          void ask(q, mode);
                         }}
                       />
                     ) : null
