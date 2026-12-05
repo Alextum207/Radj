@@ -1,5 +1,6 @@
 # 3C access policy for knowledge bundles (one page)
-n_Short version for the hand-in. The detailed, code-level description is [`access-policy.md`](access-policy.md); `policy.yaml` is the source of truth._
+
+_Short version for the hand-in. The detailed, code-level description is [`access-policy.md`](access-policy.md); `policy.yaml` is the source of truth._
 
 Source of truth: `solution/platform/policy.yaml`. This page explains it. Changing a rule or adding a persona is a data change in that file plus `POST /admin/reload`, no code.
 
