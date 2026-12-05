@@ -1,12 +1,12 @@
 """Leak + function checks. Part 1 needs nothing; part 2 needs `python server.py` running.
 Run: python test_access.py"""
-import asyncio, posixpath, re
+import asyncio, json, posixpath, re
 
 import httpx2
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
 
-from core import LINK_RE, Platform
+from core import DENIED, LINK_RE, Platform
 
 P = Platform()
 TOK = {pid: p["token"] for pid, p in P.personas.items()}
@@ -75,6 +75,14 @@ async def main():
         leaked += [(tool, a, k) for k in conf_fs if f"`{k}`" in out]
         leaked += [(tool, a, t) for t in titles_fs_conf if t in out and len(t) > 25]
     assert not leaked, leaked[:5]
+    # the persona's own access log (UI /log.json) must not name denied concepts or the policy reason either;
+    # the internal audit log keeps them
+    async with httpx2.AsyncClient(cookies={"token": TOK["teodoro"]}) as h:
+        own = (await h.get("http://127.0.0.1:8000/log.json")).json()
+    denied = [r for r in own if r["decision"] == "denied"]
+    assert denied and not [k for k in conf_fs if f'"{k}"' in json.dumps(own)], denied[:3]
+    assert all(r["concept"] is None and r["reason"] == DENIED for r in denied), denied[:3]
+    assert any(r["concept"] in conf_fs for r in P.read_log("teodoro", P.session("teodoro"), audit=True))
     out = await call("teodoro", "read_concept", concept_id=conf_fs[0])
     assert "not accessible" in out, out
     # old paths (aliases) of confidential concepts are refused exactly like a path that does not exist
