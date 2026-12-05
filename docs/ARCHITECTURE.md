@@ -21,7 +21,7 @@ Legende: ✅ fertig und geprüft · ⚠️ vorhanden, aber mit Mangel · ❌ feh
 | Kriterium (Folie) | Frage der Jury | Unsere Antwort | Stand |
 |---|---|---|---|
 | **Angebot 30 %** | Mutiges Angebot, das das Portfolio gut einsetzt | Skill `rfp-proposal` (A/B/C + Reasoning) auf Basis von `bid-strategy`; Bold Commitment nur, wenn ein Modell aus `portfolio/commercial-models` es deckt | ⚠️ Skill da, **noch kein Lauf** |
-| **Plattform 30 %** | Wie werden die Bundles angeboten, wie einfach lassen sie sich nutzen? | Katalog-UI (Beschreibung, Owner, Größe, Aktualität, Zugriff, An/Aus), Themen-Vorschlag, 10 MCP-Tools, Volltextsuche | ✅ / ⚠️ OpenCode verbinden braucht noch CLI (Lücke L3) |
+| **Plattform 30 %** | Wie werden die Bundles angeboten, wie einfach lassen sie sich nutzen? | Katalog-UI (Beschreibung, Owner, Größe, Aktualität, Zugriff, An/Aus), Themen-Vorschlag, 11 MCP-Tools inkl. `pair`, Volltextsuche | ✅ Kopplungscode auf `/connect` (L3) |
 | **Zugriff 10 %** | Wie wird die Sichtbarkeit gesteuert und durchgesetzt? | `policy.yaml` + `check()` + `redacted()` im Daten-Layer, Access-Log pro Sitzung | ✅ / ❌ One-Pager |
 | **Skills 10 %** | Wie gut werden die Bundles im Chat kombiniert? | `bid-strategy`: Account + Portfolios + Kommerzmodelle, Fakten getrennt von Empfehlung, fehlende Bundles benennen | ⚠️ von OpenCode erkannt, **Qualität ungetestet** |
 | **Pitch 10 %** | – | 6 Minuten Slot, Inhalt laut Abgabeliste: Architektur in einem Bild, eigene Scorecard, drei größte Schwächen | ❌ |
@@ -41,10 +41,10 @@ flowchart LR
   subgraph Plattform["3C Knowledge Exchange (ein Python-Prozess, server.py)"]
     UI["Web-UI ✅<br/>Login · Katalog · Bundle an/aus · Access-Log"]
     CHAT["Web-Chat 🔨<br/>Agent-Loop, Skills als Systemprompt<br/>Antwort: Fakten / Empfehlung"]
-    MCP["MCP-Server ✅<br/>whoami · list/find/select_bundles<br/>search · search_many · read_concept · read_concepts · links · browse"]
+    MCP["MCP-Server ✅<br/>pair · whoami · list/find/select_bundles<br/>search · search_many · read_concept · read_concepts · links · browse"]
     VC["verify_citations 🔨"]
     subgraph Kern["Zugriffsschicht core.py (einziger Weg zu den Daten)"]
-      ID["Identität = Token/Cookie ✅<br/>nie aus dem Prompt"]
+      ID["Identität = Token/Cookie/Code ✅<br/>nie aus dem Prompt"]
       CHK["check() ✅: Policy × Auswahl<br/>verboten = nicht gefunden"]
       RED["redacted() ✅: Links, Quellen, Fußnoten<br/>auf Verbotenes entfernt"]
       LOG["Access-Log pro Sitzung ✅"]
@@ -120,7 +120,7 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 | Anforderung | Umsetzung | Stand |
 |---|---|---|
 | Nutzung ohne CLI, Config oder Neustart | Auswahl in der UI oder per Chat (`select_bundles`), wirkt beim nächsten Tool-Call | ✅ |
-| Das **erste Verbinden** von OpenCode | Umgebungsvariable `THREEC_TOKEN` setzen und `opencode` starten | ⚠️ CLI nötig (L3) |
+| Das **erste Verbinden** von OpenCode | 6-stelliger Code auf `/connect`, einmalig, 3 Minuten, Tool `pair` bindet die MCP-Sitzung. `THREEC_TOKEN` bleibt Fallback | ✅ (L3) |
 | Beschreibung, Owner, Größe, Aktualität | Katalogkarte und `list_bundles` | ✅ |
 | Passende Bundles zu einem Thema vorschlagen | `find_bundles` / Suchfeld der UI; bester Treffer pro Bundle zählt; richtiges Bundle auf Platz 1 in 95 %, unter den ersten 3 in 99 % (n=150) | ✅ |
 | Auswahl begrenzt den Agenten wirklich | `check()` prüft die Auswahl bei jedem Zugriff; durch Test belegt | ✅ `find_bundles` nennt nur Bundles und Trefferzahlen, keine Concept-Titel (Test) |
@@ -171,7 +171,7 @@ Messung vom 05.12., 13:00, Stichprobe aus den Daten (n=120). Die Suchbegriffe si
 |---|---|---|---|
 | L1 ✅ | Access-Log ohne Sitzungen (Test-Client nutzt das neuere MCP-Protokoll ohne Sitzungs-Header) | Behoben: Sitzung serverseitig pro Persona, Button in der UI, Test | – |
 | L2 ✅ | Bundle-Vorschlag verfehlte das SAP-Portfolio. Gemessene Ursachen: „S/4HANA“ wurde nicht unter „HANA“ gefunden, „cut-over“ nicht unter „cutover“, große Bundles gewannen durch Masse (Füllwörter waren es nicht) | Behoben: Ziffer-Buchstabe-Trennung im Index und in der Anfrage, Bindestrich-Wörter zusätzlich zusammengezogen, bester Treffer pro Bundle zählt, Tests | – |
-| L3 | Erstes Verbinden von OpenCode braucht Umgebungsvariable + CLI | Kopplungscode aus der UI („verbinde mich mit 482913“), einmalig und kurz gültig | 45 min |
+| L3 ✅ | Erstes Verbinden von OpenCode braucht Umgebungsvariable + CLI | Behoben: Code auf `/connect`, einmalig, 3 Minuten, nur `pair` löst ihn ein und bindet die MCP-Sitzung. Falscher/abgelaufener/wiederholter Code dieselbe Antwort. Nach 5 Fehlversuchen werden alle offenen Codes ungültig. `THREEC_TOKEN` bleibt und kann die Sitzung nicht wechseln | – |
 | L4 ✅ | `find_bundles` zeigte Concept-Titel aus nicht gewählten Bundles | Behoben: nur Bundle-Infos und Trefferzahl, Titel nur in der UI, Test | – |
 | L5 ✅ | OpenCode lädt automatisch private Skills aus `~/.claude/skills` des Rechners | Behoben: `skill`-Permission erlaubt nur `bid-strategy` und `rfp-proposal` (geprüft mit `opencode debug agent build`). Damit sie gar nicht erst gelistet werden: OpenCode mit `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1` und `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` starten (siehe `solution/README.md`) | – |
 | L6 ⚠️ | Erster T3-Lauf (Opus 4.5 über OpenRouter) zeigte: (a) die Pfadregeln für `rfp/` und `output/` griffen nie, weil OpenCode absolute Pfade prüft (meine frühere Prüfung mit relativen Pfaden war falsch), (b) der Agent erfand Details (eine Freigaberegel, Maturity-Werte, Owner) und ordnete eine Zahl dem falschen Item zu, (c) er änderte die Bundle-Auswahl ungefragt | (a) behoben: Muster `*\agent-workspace\rfp\*` usw., live getestet. (b) + (c): strengere Regeln in `AGENTS.md`, im Skill `bid-strategy` und in der Beschreibung von `select_bundles`. **T3-Lauf wiederholen** und prüfen | 15 min + Lauf |
