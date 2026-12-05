@@ -3,8 +3,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, FileText, Layers3, LogOut, PanelRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import {
   Sheet,
   SheetContent,
@@ -30,10 +28,11 @@ import { RajSays } from "./Raj";
 import { OverviewHero } from "./OverviewHero";
 import { BreadBuddy } from "./BreadBuddy";
 import { MessageCircle } from "lucide-react";
+import { chatBody, OFFER_MODES, type OfferMode } from "@/lib/offerModes";
 import { toast } from "sonner";
 
 export function Workspace() {
-  const { call, persona, mock, setMock, signOut, epoch } = useSession();
+  const { call, persona, signOut, epoch } = useSession();
   const qc = useQueryClient();
   const [hash, setHash] = useHash();
   const [logOpen, setLogOpen] = useState(false);
@@ -47,6 +46,7 @@ export function Workspace() {
   const [baseline, setBaseline] = useState<Set<string>>(new Set());
   const [resultFor, setResultFor] = useState<number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
+  const [offerMode, setOfferMode] = useState<OfferMode>("answer");
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
   const select = useSelect();
@@ -125,7 +125,7 @@ export function Workspace() {
     try {
       const r = await call<ChatResponse>("/api/chat", {
         method: "POST",
-        body: { question },
+        body: chatBody(question, offerMode),
         signal: ctrl.signal,
         timeoutMs: 300_000,
       });
@@ -162,12 +162,7 @@ export function Workspace() {
   };
   const showOverlay = running || !!overlayErr;
   const minimized = running && hash !== "arbeitet";
-  const disabledReason =
-    selected.length === 0
-      ? "Wähle mindestens ein Bundle aus."
-      : who.data?.chat_enabled === false
-        ? "Der Chat ist auf diesem Server nicht eingerichtet (kein LLM-Schlüssel)."
-        : null;
+  const disabledReason = selected.length === 0 ? "Wähle mindestens ein Bundle aus." : null;
 
   const picker = (mode: "overview" | "sidebar") => (
     <BundlePicker mode={mode} suggestions={suggestions} />
@@ -191,12 +186,6 @@ export function Workspace() {
           </span>
         </button>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-1.5 px-1">
-            <Label htmlFor="mock-top" className="text-xs text-muted-foreground">
-              Mock
-            </Label>
-            <Switch id="mock-top" checked={mock} onCheckedChange={setMock} />
-          </div>
           <SettingsPopover />
           {chatOpen && (
             <>
@@ -341,12 +330,25 @@ export function Workspace() {
                 bundles={selectedBundles}
                 onOpen={openConcept}
                 onOnePager={openResult}
+                onAsk={(q) => void ask(q)}
               />
               {forecast && (
                 <div className="mx-auto w-full max-w-3xl px-1 pt-2 sm:px-3">
                   <RajSays size={48} text={forecast} />
                 </div>
               )}
+              <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 pt-2 text-xs sm:px-3">
+                <span className="text-muted-foreground">Modus:</span>
+                {OFFER_MODES.map((m) => (
+                  <button key={m.id} type="button" aria-pressed={offerMode === m.id}
+                    onClick={() => setOfferMode(m.id)}
+                    className={cn("rounded-full border px-3 py-1 transition-colors",
+                      offerMode === m.id ? "border-primary/40 bg-primary/15 text-primary" : "border-border text-muted-foreground")}>
+                    {m.label}
+                  </button>
+                ))}
+                {who.data?.chat_enabled === false && <span className="text-muted-foreground">chat_enabled: false</span>}
+              </div>
               <Composer
                 value={draft}
                 onChange={setDraft}

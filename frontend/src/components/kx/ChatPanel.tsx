@@ -45,17 +45,15 @@ export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () 
   let icon = <WifiOff className="size-4" />,
     text = "Netzwerkfehler. Der Server ist nicht erreichbar.";
   if (error instanceof ApiError) {
+    const detail = error.message && error.message !== error.code ? `${error.message} (${error.code})` : error.code;
     if (error.status === 503) {
       icon = <Lock className="size-4" />;
-      text = "Der Chat ist auf diesem Server nicht eingerichtet (kein LLM-Schlüssel).";
+      text = detail;
     } else if (error.status === 502) {
       icon = <ServerCrash className="size-4" />;
-      text =
-        "Raj konnte nicht fertig werden. Versuche es erneut oder stelle eine konkretere Frage.";
-    } else if (error.code === "timeout")
-      text = "Zeitüberschreitung. Raj hat zu lange gebraucht.";
-    else if (error.status === 400) text = error.message;
-    else if (error.status > 0) text = error.message;
+      text = detail;
+    } else if (error.code === "timeout") text = detail;
+    else text = detail;
   }
   return (
     <div className="glass mb-4 border-danger/30 p-4">
@@ -76,10 +74,10 @@ function CounterBar({ r }: { r: ChatResponse }) {
       <span>
         {r.usage ? (
           <>
-            <CountUp value={r.usage.total_tokens} format={fmtInt} fromZero /> Tokens
+            prompt_tokens {fmtInt(r.usage.prompt_tokens)} · completion_tokens {fmtInt(r.usage.completion_tokens)} · total_tokens <CountUp value={r.usage.total_tokens} format={fmtInt} fromZero />
           </>
         ) : (
-          "Tokens n/v"
+          "usage: null"
         )}
       </span>
       <span>
@@ -97,10 +95,12 @@ export function AnswerCard({
   r,
   onOpen,
   onOnePager,
+  onAsk,
 }: {
   r: ChatResponse;
   onOpen: (id: string) => void;
   onOnePager: () => void;
+  onAsk?: (question: string) => void;
 }) {
   const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
   return (
@@ -138,7 +138,7 @@ export function AnswerCard({
       {r.citations.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {r.citations.map((c) => (
-            <CitationChip key={c.id} id={c.id} title={c.title} onOpen={onOpen} />
+            <CitationChip key={c.id} id={c.id} title={`${c.title} · ${c.bundle}`} onOpen={onOpen} />
           ))}
         </div>
       )}
@@ -153,6 +153,35 @@ export function AnswerCard({
           Alle Zitate verifiziert
         </div>
       )}
+      {onAsk && r.followups.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">followups</p>
+          <div className="flex flex-wrap gap-2">
+            {r.followups.map((q) => (
+              <Button key={q} size="sm" variant="outline" className="h-auto whitespace-normal py-1.5 text-left" onClick={() => onAsk(q)}>
+                {q}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+      {Array.isArray(r.slides) && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {r.slides.map((s, i) => (
+            <div key={`${s.title}-${i}`} className="glass p-4">
+              <h3 className="mb-2 text-sm font-semibold">{s.title}</h3>
+              <ul className="space-y-1 text-sm">{s.bullets.map((b, j) => <li key={j}><Markdown text={b} onOpen={onOpen} titles={titles} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      )}
+      {r.slides === null && r.slides_error && <p className="text-sm">{r.slides_error}</p>}
+      {Array.isArray(r.sentences) && (
+        <ol className="glass list-decimal space-y-2 p-4 pl-8 text-sm">
+          {r.sentences.map((s, i) => <li key={i}><Markdown text={s} onOpen={onOpen} titles={titles} /></li>)}
+        </ol>
+      )}
+      {r.explain_error && <p className="text-sm">{r.explain_error}</p>}
       <CounterBar r={r} />
       <ForecastVsActual r={r} />
       <Button size="sm" variant="secondary" onClick={onOnePager}>
@@ -168,11 +197,13 @@ export function ChatTranscript({
   bundles,
   onOpen,
   onOnePager,
+  onAsk,
 }: {
   turns: Turn[];
   bundles: Bundle[];
   onOpen: (id: string) => void;
   onOnePager: (id: number) => void;
+  onAsk?: (question: string) => void;
 }) {
   return (
     <Conversation className="min-h-0">
@@ -220,7 +251,7 @@ export function ChatTranscript({
                   </p>
                 )}
                 {t.response && (
-                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} />
+                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} onAsk={onAsk} />
                 )}
               </MessageContent>
             </Message>

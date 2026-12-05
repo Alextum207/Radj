@@ -17,7 +17,10 @@ export const schemas = {
   personas: z.looseObject({ personas: z.array(persona) }),
   login: z.looseObject({ token: z.string(), persona }),
   logout: z.looseObject({ ok: z.boolean() }),
-  whoami: z.looseObject({ persona, session: z.string(), selected: z.array(z.string()), chat_enabled: z.boolean(), estimate: estimate.optional() }),
+  whoami: z.looseObject({
+    persona, session: z.string(), selected: z.array(z.string()), chat_enabled: z.boolean(), estimate: estimate.optional(),
+    skills: z.array(z.looseObject({ name: z.string(), description: z.string() })).optional(),
+  }),
   bundles: z.looseObject({ query: z.string(), selected: z.array(z.string()), bundles: z.array(bundle) }),
   select: z.looseObject({ selected: z.array(z.string()), unknown: z.array(z.string()), estimate: estimate.optional() }),
   chat: z.looseObject({
@@ -26,6 +29,12 @@ export const schemas = {
     sources: z.number(),
     usage: z.looseObject({ prompt_tokens: z.number(), completion_tokens: z.number(), total_tokens: z.number() }).nullable(),
     model: z.string(), elapsed_ms: z.number(), estimate: estimate.optional(),
+    followups: z.array(z.string()),
+    mode: z.string().optional(),
+    slides: z.array(z.looseObject({ title: z.string(), bullets: z.array(z.string()) })).nullable().optional(),
+    slides_error: z.string().nullable().optional(),
+    sentences: z.array(z.string()).nullable().optional(),
+    explain_error: z.string().nullable().optional(),
   }),
   concept: z.looseObject({
     id: z.string(), title: z.string(), bundle: z.string(), type: z.string(), description: z.string(),

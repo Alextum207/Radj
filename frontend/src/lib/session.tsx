@@ -2,17 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, type ApiOpts } from "@/api/client";
 import type { Persona } from "@/api/types";
-import { getMockPref, setMockPref, getPrice } from "@/config";
 
 interface SessionCtx {
   token: string | null;
   persona: Persona | null;
-  mock: boolean;
-  price: number;
-  setPriceState: (n: number) => void;
-  setMock: (v: boolean) => void;
   call: <T>(path: string, opts?: ApiOpts) => Promise<T>;
   signIn: (personaId: string) => Promise<void>;
+  signInPassword: (username: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   epoch: number;
 }
@@ -23,11 +19,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   // Token lives only in memory: never in storage, URL or logs.
   const [token, setToken] = useState<string | null>(null);
   const [persona, setPersona] = useState<Persona | null>(null);
-  const [mock, setMockState] = useState(false);
-  const [price, setPriceState] = useState(3);
   const [epoch, setEpoch] = useState(0);
-
-  useEffect(() => { setMockState(getMockPref()); setPriceState(getPrice()); }, []);
 
   const clearAll = useCallback(() => {
     setToken(null);
@@ -39,34 +31,35 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const call = useCallback(async <T,>(path: string, opts?: ApiOpts) => {
     try {
-      return await api<T>({ token, mock }, path, opts);
+      return await api<T>({ token }, path, opts);
     } catch (e) {
-      if (e instanceof ApiError && e.status === 401 && !path.startsWith("/api/log")) clearAll();
-      else if (e instanceof ApiError && e.status === 401) clearAll();
+      if (e instanceof ApiError && e.status === 401 && token) clearAll();
       throw e;
     }
-  }, [token, mock, clearAll]);
+  }, [token, clearAll]);
 
-  const signIn = useCallback(async (pid: string) => {
-    const r = await api<{ token: string; persona: Persona }>({ token: null, mock }, "/api/login", { method: "POST", body: { persona: pid } });
+  const finishLogin = useCallback(async (body: { persona: string } | { username: string; password: string }) => {
+    const r = await api<{ token: string; persona: Persona }>({ token: null }, "/api/login", { method: "POST", body });
     qc.clear();
     setToken(r.token);
     setPersona(r.persona);
-  }, [mock, qc]);
+  }, [qc]);
+
+  const signIn = useCallback(async (pid: string) => {
+    await finishLogin({ persona: pid });
+  }, [finishLogin]);
+
+  const signInPassword = useCallback(async (username: string, password: string) => {
+    await finishLogin({ username, password });
+  }, [finishLogin]);
 
   const signOut = useCallback(async () => {
-    try { await api({ token, mock }, "/api/logout", { method: "POST" }); } catch { /* ignore */ }
+    try { await api({ token }, "/api/logout", { method: "POST" }); } catch { /* ignore */ }
     clearAll();
-  }, [token, mock, clearAll]);
+  }, [token, clearAll]);
 
-  const setMock = useCallback((v: boolean) => {
-    setMockPref(v);
-    setMockState(v);
-    clearAll();
-  }, [clearAll]);
-
-  const value = useMemo(() => ({ token, persona, mock, price, setPriceState, setMock, call, signIn, signOut, epoch }),
-    [token, persona, mock, price, setMock, call, signIn, signOut, epoch]);
+  const value = useMemo(() => ({ token, persona, call, signIn, signInPassword, signOut, epoch }),
+    [token, persona, call, signIn, signInPassword, signOut, epoch]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
