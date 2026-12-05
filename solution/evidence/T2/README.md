@@ -1,30 +1,55 @@
-# T2 evidence — choose a bundle and connect the agent
+# T2 evidence — choose a bundle and connect it
 
-Prepared: 2026-12-05 14:37 CET (Europe/Berlin) by Hermione Granger · Evidence & Pitch.
+Run: 2026-12-05 16:27:06 CET (Europe/Berlin).
+Server: `python solution/platform/server.py` on `http://127.0.0.1:8000/`.
+Git: `main` `b9e5c7b88f0f6b2706a23149f123a9863e947c57`, 0 behind `origin/main` when the run started.
+Persona: Delphine Achterberg, Bid Manager, Ferrostahl account team. Signed in on the catalog page with the button that shows her name.
 
-**No UI or OpenCode-connect screenshots** were found on `main`, in open PRs, or in team staging. This folder does not commit runtime `selection.json` (gitignored state, not a facilitator demo).
+Headless Chrome, viewport 1400×1100. These files contain no token, cookie, or pairing code.
 
-Checked against `origin/main` **`cf8ccc4`** and open PRs #2–#6.
+## Steps
 
-## What the challenge requires (challenge/README.md v3.0, task 2)
+1. Opened `http://127.0.0.1:8000/` and signed in as Delphine Achterberg.
+2. Entered `S/4HANA cut-over` and chose Find bundles.
+3. Saved `live-1627/search-suggestions.png`. The page heading was `Suggested for: S/4HANA cut-over`. Cards, in order:
+   - Ferrostahl account (`account/ferrostahl`) — Connect to my agent
+   - 3C SAP portfolio (`portfolio/sap`) — Connect to my agent
+   - AluTech account (`account/alutech`) — Connect to my agent
+   - 3C Operations portfolio (`portfolio/operations`) — Connect to my agent
+   - 3C AI portfolio (`portfolio/ai`) — Connect to my agent
+   Status line: `Your agent currently uses: nothing yet. Changes apply to the agent's next answer.`
+   Forecast line: `approx. 6,700-6,700 tokens for this question`
+4. Chose Connect to my agent on the `portfolio/sap` card.
+5. Saved `live-1627/connected-bundle-forecast.png`. The page stayed on `/?q=S/4HANA cut-over`. The SAP card was marked selected and its button read `Disconnect from my agent`.
+   Status line: `Your agent currently uses: portfolio/sap. Changes apply to the agent's next answer.`
+   Forecast line: `approx. 21,100-21,100 tokens for this question`
+6. Posted one question to `/api/chat`: `Who owns the S/4HANA cut-over offering?`
+   The server process had `OPENROUTER_MODEL=google/gemini-3.5-flash-lite`.
+   `OPENROUTER_API_KEY` was unset in the environment. The response was HTTP 503. The model was not called.
 
-A non-technical user finds a bundle and connects it to OpenCode without a manual. Using a bundle must not need CLI, config, or a restart. Help choosing (description, owner, size, freshness, topic suggestion). Selection must actually limit the agent. Demo: topic from the Ferrostahl RfP → right bundle → connect → a question.
+## Files
 
-## What is already in the repo or in an open PR
+| File | What it is |
+|---|---|
+| `live-1627/search-suggestions.png` | Search suggestions, nothing connected yet |
+| `live-1627/connected-bundle-forecast.png` | `portfolio/sap` connected, forecast line visible |
+| `live-1627/answer.json` | HTTP status and body of that `/api/chat` call |
 
-| Artefact | Where | Notes |
-|---|---|---|
-| Catalog UI, `select_bundles`, `find_bundles` | `main` (`solution/platform/server.py`, `core.py`) | Selection is server-side per persona and applies to the next tool call. Encoded in `test_access.py` part 2. |
-| Connect instructions | `solution/README.md` on `main` | First OpenCode connect still needs `THREEC_TOKEN` + CLI + `/connect`. This is **L3**, still open. No PR among #2–#6 implements the pairing-code fix. |
-| Claimed bundle-suggestion quality | `docs/ARCHITECTURE.md` §4; issue #1 (13:05 CET) | After the L2 fix: Top1 95%, Top3 99% (n=150). **No raw ranking output in Git.** |
-| Web-Chat in the same UI | **open PR #4, not on main** | `/chat` + `verify_citations`. Live LLM run **not done**. A scripted stand-in screenshot is mentioned in the PR body and is **not committed**. Do not present it as a real-model demo. |
+`1503-api-chat-live.md` is an earlier chat log. It is not this run.
 
-## Gaps (owner: Neo)
+## Forecast vs actual
 
-- Screenshot of a catalog card (description, owner, size, freshness, on/off)
-- Screenshot of topic search suggesting the right bundle for an RfP topic
-- Screenshot or recording: change the selection, next answer changes
-- OpenCode connect demo (ideally after an L3 fix)
-- If PR #4 merges: a **live** (not stand-in) Web-Chat screenshot
+`answer.json` body, verbatim:
 
-This folder has no SIMULATED runs.
+```json
+{
+  "error": "llm_not_configured",
+  "message": "The chat is not configured: no LLM key is set on the server."
+}
+```
+
+HTTP status recorded in the same file: `503`.
+
+That body has no `estimate` and no `usage`. This run has no actual token count. The forecast shown after `portfolio/sap` was connected is the line in `connected-bundle-forecast.png`: `approx. 21,100-21,100 tokens for this question`.
+
+LLM step: blocked. No `OPENROUTER_API_KEY` in the environment, so no answer was produced.

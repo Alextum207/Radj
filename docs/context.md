@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 16:25
+Stand: 05.12.2026, 16:27
 
+- 16:27 (Cursor) – **T2.4 live** on `main` `b9e5c7b`: Delphine, Suche `S/4HANA cut-over`, `portfolio/sap` verbunden. UI-Prognose danach `approx. 21,100-21,100 tokens for this question`. `OPENROUTER_API_KEY` fehlte, `POST /api/chat` (Modell `google/gemini-3.5-flash-lite`, Frage „Who owns the S/4HANA cut-over offering?“) antwortete 503 `llm_not_configured`, kein Modellaufruf, keine Usage. Dateien: `solution/evidence/T2/live-1627/`, README neu. Kein Leck in den Dateien.
 - 16:25 (Cursor) – Doku only: `/admin/reload`-curl in `solution/README.md` und `solution/evidence/T1/README.md` mit `Authorization: Bearer $RADJ_ADMIN_TOKEN` (Header, Schema `Bearer`, Env `RADJ_ADMIN_TOKEN` wie `reload_allowed`). Leeres `RADJ_ADMIN_TOKEN=` in `solution/.env.example`. T4: Policy `solution/platform/policy.yaml` und One-Pager `docs/access-policy.md` sind auf main, ebenso die Kurzfassung `docs/access-policy-onepager.md`. Branch `docs/admin-reload-token`.
 - 15:55 (Thomas Shelby) – **T5 mit Claude** (Sonnet 5.5, main `9576b53`, gelaufen von Gandalf): Evidence in `solution/evidence/T5/live-claude-1528/` (Delphine R4 + Teodoro-Negativkontrolle R5, README mit Zahlen und bekannten Mängeln). Beide: 11/11 Anforderungen „partly met“ mit Abweichungstabelle (R3/R10 ehrlich), 0 vertrauliche IDs in A, 0 Marker-Treffer, je 1 Pseudo-ID (Wildcard/Platzhalter) im Reasoning. Skills: nur konkrete, vollständige IDs zitieren (keine Wildcards/Ellipsen); `search_many`/`read_concepts` in die Tool-Liste von `bid-strategy`.
 - 15:19 (Cursor) – **L3 Review:** Unicode-Ziffern und Nicht-Strings sind `Code not valid.` und zählen als Fehlversuch. `POST /connect` füllt das Fehlversuchs-Budget nicht neu. `THREEC_TOKEN` steht erst nach `POST /connect/token` im HTML.
@@ -20,7 +21,7 @@ Stand: 05.12.2026, 16:25
 - **T3** gelaufen (14:29, Opus 4.5, Persona Delphine) und geprüft → `solution/evidence/T3/README.md`. Schwächen: Stakeholder-Aussagen ohne Concept-ID, `portfolio/cloud` gewählt aber ungenutzt, `portfolio/ai` fehlt für R5/R9.
 - **Offen** (Details und Aufwand: `docs/ARCHITECTURE.md` Abschnitte 5 und 6):
   - T5: Angebot A (HTML), B, C + AluTech-Negativkontrolle
-  - Evidence T1, T2, T5; Access-Policy-One-Pager; exportiertes Access-Log
+  - Evidence T1, T5; Access-Policy-One-Pager; exportiertes Access-Log. T2-Katalog ist in `solution/evidence/T2/live-1627/`; die Chat-Antwort fehlt (kein OpenRouter-Key).
   - L8: Frontmatter (`owner`, `maturity`) in den Suchindex
   - Pitch (5 Min Inhalt): Architekturbild, Scorecard, 3 Schwächen
   - Branch `cursor/token-forecast-e04c` (Token-Prognose, `estimate` in whoami/select/chat + Mocks) mergen, sonst bleibt der Prognose-Chip im Frontend leer.
@@ -48,6 +49,7 @@ Stand: 05.12.2026, 16:25
 - 11:55 (Claude) – Zugriff wird nur im Daten-Layer durchgesetzt, nie nur im Prompt. Verboten = identische Antwort wie „nicht gefunden“. Personas und Regeln nur in `policy.yaml`, Bundles nur in `registry.yaml`.
 
 ## Ersetzt / veraltet
+- 16:27 – „Evidence T2 fehlt / README auf `cf8ccc4` und offenen PRs #2–#6“ → ersetzt durch den Lauf `solution/evidence/T2/live-1627/` (Screenshots + 503, keine Modellantwort).
 - 15:20 – 14:51 (Frontend-Chat): Zugriffsschutz in der UI (Lovable): Frontend sieht und speichert nie einen Token (httpOnly-Cookie über `POST /api/login`, `credentials: "include"`, Vite-Proxy auf 127.0.0.1:8000, kein CORS). Persona-Wechsel = Logout + kompletten Client-Cache leeren. Frontend berechnet keine Rechte, zeigt nur API-Daten. 404 immer „Nicht gefunden oder keine Berechtigung“. Abgelehnte Treffer nur zusammengefasst („3 Treffer durch Policy gesperrt“). Kopfzeile: Persona, Sitzungs-ID, „Neue Sitzung“, „Zugriffsprotokoll“. Demo-Idee: live Delphine → Teodoro, Badge Ferrostahl springt von „Voller Zugriff“ auf „Ohne vertrauliche Inhalte“, sichtbare Concepts sinken (Zahlen aus `bundle_info`). → Token-Teil ersetzt durch Entscheidung 15:20 (Bearer-Token nur im Arbeitsspeicher, wie API-Vertrag). Rest gilt weiter.
 - 15:20 – „Frontend braucht neue Backend-Endpunkte … Gibt es noch nicht“ → JSON-API existiert seit PR #8 (`docs/API.md`).
 - 15:08 – „L3: OpenCode verbinden ohne CLI (Kopplungscode)“ noch offen → Code ist auf `/connect`, Einlösen über `pair` (siehe Aktueller Stand).
