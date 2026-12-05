@@ -138,5 +138,7 @@ assert {e["error"] for e in (v["body"] for v in mock("errors").values())} == {
 text = "".join(f.read_text(encoding="utf-8") for f in MOCK.glob("*.json"))
 secret = [k for k, c in P.concepts.items() if c["sensitivity"] == "confidential" and c["bundle"].startswith("account/")]
 assert not [k for k in secret if k in text or P.concepts[k]["title"] in text], "confidential concept in docs/mock"
+for pid in P.personas:  # leave clean sessions behind: test_access.py asserts on the current session of teodoro
+    P.new_session(pid)
 print("api ok:", len(guarded), "guarded endpoints,", "denied == not found for", len(secret), "confidential concepts,",
       "mock shapes match, CORS", "on" if origins else "off")
