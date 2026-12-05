@@ -7,6 +7,9 @@ from pathlib import Path
 from core import Platform
 
 P = Platform()
+import atexit  # the test changes live selections and sessions: give the users their state back, also on failure
+_saved = {f: f.read_bytes() for f in (P.sel_path, P.sess_path) if f.exists()}
+atexit.register(lambda: [f.write_bytes(b) for f, b in _saved.items()])
 BASE, MOCK = "http://127.0.0.1:8000", Path(__file__).resolve().parents[2] / "docs" / "mock"
 TOK = {pid: p["token"] for pid, p in P.personas.items()}
 

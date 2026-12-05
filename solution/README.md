@@ -9,7 +9,8 @@ cd platform; ..\.venv\Scripts\python server.py      # UI http://localhost:8000  
 Check that nothing leaks (with the server running, in a second terminal): `..\.venv\Scripts\python test_access.py`
 
 ## Web chat (optional, needs an LLM key)
-Set `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`, default `anthropic/claude-sonnet-4.5`) in the environment of the server process, then open **Chat** in the UI. Without the key the chat page shows a hint instead of an answer.
+Set `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`, default `anthropic/claude-sonnet-4.5`) in the environment of the server process, then open **Chat** in the UI.
+Easier: copy `solution/.env.example` to `solution/.env` (git-ignored) and fill in the key; `server.py` reads it at start. `RADJ_CORS_ORIGIN` can go there too. Real environment variables win over `.env`. Without the key the chat page shows a hint instead of an answer.
 `python platform/test_citations.py` tests `verify_citations` and needs neither server nor key.
 
 ## JSON API, CORS and the Lovable web build
