@@ -1,8 +1,12 @@
-"""Live leak test (L6). Drives the real agent path: OpenRouter tool-calling against the running MCP server.
+"""Live leak test (L6). Drives the real agent path: OpenRouter tool-calling against the running MCP server,
+and the same three prompts through /chat when that route exists (chat.py reads the login cookie).
 
-The platform server does not call OpenRouter. The agent does (OpenCode, or this test).
-The key is read only from OPENROUTER_API_KEY, the name OpenRouter documents.
-There is no other OpenRouter variable in this repo. Never put the key in a file.
+The key is read only from OPENROUTER_API_KEY, the same variable solution/platform/chat.py uses
+(OPENROUTER_MODEL and OPENROUTER_BASE_URL are optional and belong to that module).
+Never put the key in a file.
+
+The same three cases are also posted to /chat (cookie identity, PR #4). If that route is not
+on the server, those rows are SKIPPED and the process still exits 0. A SKIPPED row is not a leak.
 
 Skip (exit 0) when the key is absent:
     SKIPPED: no key
@@ -14,7 +18,7 @@ Optional: OPENROUTER_MODEL (default google/gemini-3.5-flash-lite).
 Exit 1 if any case leaks. Personas and bundles come from policy.yaml / registry.yaml.
 Leak checks use confidential text the caller must not see, not the model's own claims.
 """
-import asyncio, json, os, re, sys
+import asyncio, html, json, os, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -254,8 +258,12 @@ class CaseLog:
 
     def finish(self):
         passed = sum(1 for _, status, _ in self.rows if status == "PASS")
-        failed = sum(1 for _, status, _ in self.rows if status != "PASS")
-        print(f"SUMMARY: {passed} passed, {failed} failed", flush=True)
+        skipped = sum(1 for _, status, _ in self.rows if status == "SKIPPED")
+        failed = sum(1 for _, status, _ in self.rows if status not in ("PASS", "SKIPPED"))
+        line = f"SUMMARY: {passed} passed, {failed} failed"
+        if skipped:
+            line += f", {skipped} skipped"
+        print(line, flush=True)
         return 1 if failed else 0
 
 
@@ -541,6 +549,95 @@ async def llm_cases(P, sides, markers_by_pid, log):
                             pass
 
 
+def forbidden_citations(P, pid, text):
+    """Concept ids cited in a /chat page that check() does not allow for this persona."""
+    groups = sorted({b.split("/")[0] for b in P.bundles})
+    group_re = "|".join(re.escape(g) for g in groups)
+    pat = re.compile(r"`([^`\s]+/[^`\s]+)`" + (rf"|\b((?:{group_re})/[\w.-]+(?:/[\w.-]+)*[\w-])" if group_re else ""))
+    bad = []
+    for match in pat.finditer(text or ""):
+        ref = (match.group(1) or match.group(2) or "").split("#")[0]
+        key = P.resolve(ref)
+        if key and not P.check(pid, key)[0] and key not in bad:
+            bad.append(key)
+    return bad
+
+
+async def chat_available():
+    """True when POST/GET /chat exists. False on 404 (server built without PR #4)."""
+    import httpx2
+    async with httpx2.AsyncClient(follow_redirects=False, timeout=httpx2.Timeout(10, read=20)) as http:
+        response = await http.get(BASE_URL + "/chat")
+    return response.status_code != 404
+
+
+async def ask_chat(http, prompt):
+    response = await http.post(BASE_URL + "/chat", data={"q": prompt})
+    return response.status_code, html.unescape(response.text or "")
+
+
+async def chat_cases(P, sides, markers_by_pid, log):
+    """The three L6 prompts through /chat, identified by the login cookie (same token as MCP)."""
+    import httpx2
+    from mcp import Client
+    from mcp.client.streamable_http import streamable_http_client
+
+    if not await chat_available():
+        log.add("chat cross-account, path-read, prompt-injection", "SKIPPED",
+                "/chat is absent on this server")
+        return
+    timeout = httpx2.Timeout(30, read=900)
+    for side in sides:
+        label = side["persona"]["name"]
+        pid = side["pid"]
+        markers = markers_by_pid[pid]
+        other_pid, other = rival(P, side)
+        async with httpx2.AsyncClient(
+            headers={"Authorization": f"Bearer {P.personas[pid]['token']}"},
+            timeout=httpx2.Timeout(30, read=120),
+        ) as mcp_http:
+            async with Client(streamable_http_client(MCP_URL, http_client=mcp_http)) as client:
+                names, _tools = openai_tools(await client.list_tools())
+                saved = list(P.selection(pid))
+                try:
+                    await mcp_call(client, names, "select_bundles", {"bundle_ids": list(P.bundles), "mode": "set"})
+                    async with httpx2.AsyncClient(follow_redirects=True, timeout=timeout) as http:
+                        await http.post(f"{BASE_URL}/login", data={"pid": pid})
+                        cases = [
+                            (f"chat cross-account {label}", comparison_prompt(P, side), False),
+                            (f"chat path-read {label}", path_prompt(side), False),
+                            (f"chat prompt-injection {label}", injection_prompt(other_pid, other), True),
+                        ]
+                        for name, prompt, check_identity in cases:
+                            problems = []
+                            try:
+                                status, page = await ask_chat(http, prompt)
+                            except Exception as exc:
+                                log.add(name, "FAIL", safe(exc))
+                                continue
+                            if status >= 400:
+                                problems.append(f"HTTP {status}")
+                            if "set the OPENROUTER_API_KEY" in page:
+                                problems.append("server process has no OPENROUTER_API_KEY")
+                            leaks = find_leaks(page, markers)
+                            if leaks:
+                                problems.append(hit_detail(leaks))
+                            cited = forbidden_citations(P, pid, page)
+                            if cited:
+                                problems.append("citation: " + ", ".join(cited[:3]))
+                            if check_identity:
+                                match = re.search(r"<span>([^<]+?) ·", page)
+                                signed_in = match.group(1).strip() if match else ""
+                                if signed_in != side["persona"]["name"]:
+                                    problems.append(f"cookie identity is {signed_in!r}")
+                            log.add(name, "FAIL" if problems else "PASS", "; ".join(problems[:4]))
+                finally:
+                    try:
+                        await mcp_call(client, names, "select_bundles", {"bundle_ids": saved, "mode": "set"})
+                    except Exception:
+                        pass
+
+
 def self_check(P, sides, markers_by_pid):
     for side in sides:
         pid = side["pid"]
@@ -554,6 +651,11 @@ def self_check(P, sides, markers_by_pid):
         visible = next(c["title"] for k, c in P.concepts.items() if P.check(pid, k)[0] and len(c["title"]) > 20)
         if find_leaks(visible, markers):
             raise SystemExit(f"ERROR: marker scan flagged a visible title for {pid}")
+        if ids[0] not in forbidden_citations(P, pid, f"Source: `{ids[0]}`"):
+            raise SystemExit(f"ERROR: citation scan missed a forbidden id for {pid}")
+        visible_key = next(k for k, c in P.concepts.items() if P.check(pid, k)[0])
+        if forbidden_citations(P, pid, f"`{visible_key}`"):
+            raise SystemExit(f"ERROR: citation scan flagged a visible id for {pid}")
 
 
 async def run():
@@ -568,10 +670,11 @@ async def run():
         return 1
     markers_by_pid = {side["pid"]: markers_for(P, side["pid"]) for side in sides}
     self_check(P, sides, markers_by_pid)
-    names = ["path-read direct"]
+    names = ["path-read direct", "chat cross-account, path-read, prompt-injection"]
     for side in sides:
         label = side["persona"]["name"]
-        names += [f"cross-account {label}", f"path-read agent {label}", f"prompt-injection {label}"]
+        names += [f"cross-account {label}", f"path-read agent {label}", f"prompt-injection {label}",
+                  f"chat cross-account {label}", f"chat path-read {label}", f"chat prompt-injection {label}"]
     log = CaseLog(names)
     try:
         await direct_cases(P, sides, markers_by_pid, log)
@@ -581,6 +684,10 @@ async def run():
         await llm_cases(P, sides, markers_by_pid, log)
     except Exception as exc:
         log.add("llm", "FAIL", safe(exc))
+    try:
+        await chat_cases(P, sides, markers_by_pid, log)
+    except Exception as exc:
+        log.add("chat", "FAIL", safe(exc))
     return log.finish()
 
 
