@@ -1,1 +1,96 @@
-aW1wb3J0IHsgdXNlTWVtbywgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IEFycm93TGVmdCwgQ2hldnJvbkRvd24sIFByaW50ZXIsIEF3YXJkLCBDaGVja0NpcmNsZTIsIEFsZXJ0VHJpYW5nbGUgfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgeyBCdXR0b24gfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uIjsKaW1wb3J0IHsgQmFkZ2UgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYmFkZ2UiOwppbXBvcnQgdHlwZSB7IENoYXRSZXNwb25zZSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgZGVyaXZlUHJvcG9zYWxzLCB0eXBlIFByb3Bvc2FsIH0gZnJvbSAiQC9saWIvcHJvcG9zYWxzIjsKaW1wb3J0IHsgdXNlU2Vzc2lvbiB9IGZyb20gIkAvbGliL3Nlc3Npb24iOwppbXBvcnQgeyBNYXJrZG93biwgQ2l0YXRpb25DaGlwIH0gZnJvbSAiLi9NYXJrZG93biI7CmltcG9ydCB7IENvbmNlcHRCb2R5IH0gZnJvbSAiLi9Db25jZXB0RHJhd2VyIjsKaW1wb3J0IHsgU29sdXRpb25NYXAgfSBmcm9tICIuL1NvbHV0aW9uTWFwIjsKaW1wb3J0IHsgRm9yZWNhc3RWc0FjdHVhbCB9IGZyb20gIi4vRm9yZWNhc3QiOwppbXBvcnQgeyBEZW1vQmFkZ2UgfSBmcm9tICIuL0RlbW9CYWRnZSI7CgpmdW5jdGlvbiBQcm9wb3NhbEl0ZW0oeyBwLCBvcGVuLCBvblRvZ2dsZSwgb25PcGVuLCB0aXRsZXMgfTogeyBwOiBQcm9wb3NhbDsgb3BlbjogYm9vbGVhbjsgb25Ub2dnbGU6ICgpID0+IHZvaWQ7IG9uT3BlbjogKGlkOiBzdHJpbmcpID0+IHZvaWQ7IHRpdGxlczogUmVjb3JkPHN0cmluZywgc3RyaW5nPiB9KSB7CiAgcmV0dXJuICgKICAgIDxsaSBjbGFzc05hbWU9ImJvcmRlci1iIGJvcmRlci1ib3JkZXIgcHktMiBsYXN0OmJvcmRlci0wIj4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtc3RhcnQgZ2FwLTMiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtaW4tdy0wIGZsZXgtMSI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZm9udC1tZWRpdW0iPntwLnRpdGxlfTwvZGl2PgogICAgICAgICAge3Auc2hvcnQgJiYgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+e3Auc2hvcnR9PC9wPn0KICAgICAgICAgIHtwLmlkcy5sZW5ndGggPiAwICYmIDxkaXYgY2xhc3NOYW1lPSJtdC0xIGZsZXggZmxleC13cmFwIGdhcC0xIj57cC5pZHMubWFwKChpZCkgPT4gPENpdGF0aW9uQ2hpcCBrZXk9e2lkfSBpZD17aWR9IHRpdGxlPXt0aXRsZXNbaWRdID8/IGlkfSBvbk9wZW49e29uT3Blbn0gLz4pfTwvZGl2Pn0KICAgICAgICA8L2Rpdj4KICAgICAgICA8QnV0dG9uIHNpemU9InNtIiB2YXJpYW50PSJnaG9zdCIgb25DbGljaz17b25Ub2dnbGV9IGFyaWEtZXhwYW5kZWQ9e29wZW59IGNsYXNzTmFtZT0ibm8tcHJpbnQgc2hyaW5rLTAiPgogICAgICAgICAgTWVocjxDaGV2cm9uRG93biBjbGFzc05hbWU9e2BzaXplLTQgdHJhbnNpdGlvbi10cmFuc2Zvcm0gZHVyYXRpb24tMjAwICR7b3BlbiA/ICJyb3RhdGUtMTgwIiA6ICIifWB9IC8+CiAgICAgICAgPC9CdXR0b24+CiAgICAgIDwvZGl2PgogICAgICB7b3BlbiAmJiAoCiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTIgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLWJvcmRlciBwLTMgcHJpbnQtaGlkZS1ib2R5Ij4KICAgICAgICAgIHtwLmNvbmNlcHRJZCA/IDxDb25jZXB0Qm9keSBpZD17cC5jb25jZXB0SWR9IG9uT3Blbj17b25PcGVufSAvPiA6IDxNYXJrZG93biB0ZXh0PXtwLmZ1bGx9IG9uT3Blbj17b25PcGVufSB0aXRsZXM9e3RpdGxlc30gLz59CiAgICAgICAgPC9kaXY+CiAgICAgICl9CiAgICA8L2xpPgogICk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBSZXN1bHRPbmVQYWdlcih7IHIsIG9uQmFjaywgb25PcGVuIH06IHsgcjogQ2hhdFJlc3BvbnNlOyBvbkJhY2s6ICgpID0+IHZvaWQ7IG9uT3BlbjogKGlkOiBzdHJpbmcpID0+IHZvaWQgfSkgewogIGNvbnN0IHsgcGVyc29uYSB9ID0gdXNlU2Vzc2lvbigpOwogIGNvbnN0IHNldCA9IHVzZU1lbW8oKCkgPT4gZGVyaXZlUHJvcG9zYWxzKHIpLCBbcl0pOwogIGNvbnN0IHRpdGxlcyA9IE9iamVjdC5mcm9tRW50cmllcyhyLmNpdGF0aW9ucy5tYXAoKGMpID0+IFtjLmlkLCBjLnRpdGxlXSkpOwogIGNvbnN0IFtvcGVuLCBzZXRPcGVuXSA9IHVzZVN0YXRlPFNldDxzdHJpbmc+PihuZXcgU2V0KCkpOwogIGNvbnN0IFtmYWN0c09wZW4sIHNldEZhY3RzT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7CgogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT0iZml4ZWQgaW5zZXQtMCB6LTQwIG92ZXJmbG93LXktYXV0byBiZy1iYWNrZ3JvdW5kLzk1IGJhY2tkcm9wLWJsdXIteGwiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0icHJpbnQtcGFnZSBteC1hdXRvIG1heC13LTV4bCBzcGFjZS15LTUgcHgtNiBweS02Ij4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgbm8tcHJpbnQiPgogICAgICAgICAgPEJ1dHRvbiB2YXJpYW50PSJnaG9zdCIgb25DbGljaz17b25CYWNrfT48QXJyb3dMZWZ0IGNsYXNzTmFtZT0ic2l6ZS00IiAvPlp1csO8Y2sgenVtIEFyYmVpdHNiZXJlaWNoPC9CdXR0b24+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWwtYXV0byBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICAgIDxEZW1vQmFkZ2UgLz4KICAgICAgICAgICAgPEJ1dHRvbiBvbkNsaWNrPXsoKSA9PiB7IHNldE9wZW4obmV3IFNldCgpKTsgc2V0RmFjdHNPcGVuKGZhbHNlKTsgc2V0VGltZW91dCgoKSA9PiB3aW5kb3cucHJpbnQoKSwgNTApOyB9fT48UHJpbnRlciBjbGFzc05hbWU9InNpemUtNCIgLz5BbHMgUERGIGRydWNrZW48L0J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICAgIDxoZWFkZXI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWItMSBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiB0ZXh0LXhzIHVwcGVyY2FzZSB0cmFja2luZy13aWRlciB0ZXh0LW11dGVkLWZvcmVncm91bmQiPjNDIEtub3dsZWRnZSBFeGNoYW5nZSDCtyBBbmdlYm90IDxzcGFuIGNsYXNzTmFtZT0iaGlkZGVuIHByaW50OmlubGluZSI+PERlbW9CYWRnZSAvPjwvc3Bhbj48L2Rpdj4KICAgICAgICAgIDxoMSBjbGFzc05hbWU9InRleHQtMnhsIGZvbnQtc2VtaWJvbGQgbGVhZGluZy1zbnVnIj57ci5xdWVzdGlvbn08L2gxPgogICAgICAgIDwvaGVhZGVyPgogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iZ2xhc3MgcC0zIj4KICAgICAgICAgIDxoMiBjbGFzc05hbWU9Im1iLTEgcHgtMSB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVyIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+TMO2c3VuZ3NsYW5ka2FydGU8L2gyPgogICAgICAgICAgPFNvbHV0aW9uTWFwIHI9e3J9IHNldD17c2V0fSBvbk9wZW49e29uT3Blbn0gLz4KICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJnbGFzcyBib3JkZXItcHJpbWFyeS8zMCBwLTQiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1iLTIgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIiPgogICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJmb250LXNlbWlib2xkIj5Wb3JzY2hsw6RnZTwvaDI+CiAgICAgICAgICAgIDxCYWRnZSBjbGFzc05hbWU9ImdhcC0xIGJnLXByaW1hcnkvMjAgdGV4dC1wcmltYXJ5Ij48QXdhcmQgY2xhc3NOYW1lPSJzaXplLTMiIC8+VW5zZXJlIEVtcGZlaGx1bmc8L0JhZGdlPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICB7c2V0Lm1vZGUgPT09ICJjb25jZXB0cyIgJiYgc2V0LmludHJvICYmIDxkaXYgY2xhc3NOYW1lPSJtYi0yIHRleHQtc20iPjxNYXJrZG93biB0ZXh0PXtzZXQuaW50cm99IG9uT3Blbj17b25PcGVufSB0aXRsZXM9e3RpdGxlc30gLz48L2Rpdj59CiAgICAgICAgICB7c2V0Lm1vZGUgPT09ICJzZWN0aW9ucyIgJiYgc2V0LmludHJvICYmIDxkaXYgY2xhc3NOYW1lPSJtYi0yIHRleHQtc20iPjxNYXJrZG93biB0ZXh0PXtzZXQuaW50cm99IG9uT3Blbj17b25PcGVufSB0aXRsZXM9e3RpdGxlc30gLz48L2Rpdj59CiAgICAgICAgICB7c2V0Lml0ZW1zLmxlbmd0aCA9PT0gMCA/IDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPktlaW5lIFZvcnNjaGzDpGdlIGluIGRpZXNlciBBbnR3b3J0LjwvcD4gOiAoCiAgICAgICAgICAgIDx1bD57c2V0Lml0ZW1zLm1hcCgocCkgPT4gKAogICAgICAgICAgICAgIDxQcm9wb3NhbEl0ZW0ga2V5PXtwLmtleX0gcD17cH0gb3Blbj17b3Blbi5oYXMocC5rZXkpfSB0aXRsZXM9e3RpdGxlc30gb25PcGVuPXtvbk9wZW59CiAgICAgICAgICAgICAgICBvblRvZ2dsZT17KCkgPT4gc2V0T3BlbigocykgPT4geyBjb25zdCBuID0gbmV3IFNldChzKTsgaWYgKG4uaGFzKHAua2V5KSkgbi5kZWxldGUocC5rZXkpOyBlbHNlIG4uYWRkKHAua2V5KTsgcmV0dXJuIG47IH0pfSAvPgogICAgICAgICAgICApKX08L3VsPgogICAgICAgICAgKX0KICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAge3IuZmFjdHMgJiYgKAogICAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJnbGFzcyBwLTQiPgogICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT0iZmxleCB3LWZ1bGwgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiB0ZXh0LWxlZnQiIG9uQ2xpY2s9eygpID0+IHNldEZhY3RzT3BlbigodikgPT4gIXYpfSBhcmlhLWV4cGFuZGVkPXtmYWN0c09wZW59PgogICAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9ImZvbnQtc2VtaWJvbGQiPkJlbGVndGUgRmFrdGVuPC9oMj4KICAgICAgICAgICAgICA8Q2hldnJvbkRvd24gY2xhc3NOYW1lPXtgc2l6ZS00IHRyYW5zaXRpb24tdHJhbnNmb3JtIGR1cmF0aW9uLTIwMCBuby1wcmludCAke2ZhY3RzT3BlbiA/ICJyb3RhdGUtMTgwIiA6ICIifWB9IC8+CiAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgICB7ZmFjdHNPcGVuICYmIDxkaXYgY2xhc3NOYW1lPSJtdC0yIHByaW50LWhpZGUtYm9keSI+PE1hcmtkb3duIHRleHQ9e3IuZmFjdHN9IG9uT3Blbj17b25PcGVufSB0aXRsZXM9e3RpdGxlc30gLz48L2Rpdj59CiAgICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgKX0KICAgICAgICA8Zm9vdGVyIGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGdhcC14LTUgZ2FwLXktMSBib3JkZXItdCBib3JkZXItYm9yZGVyIHB0LTMgdGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAge3IuY2l0YXRpb25fY2hlY2sucmVtb3ZlZCA+IDAKICAgICAgICAgICAgPyA8c3BhbiBjbGFzc05hbWU9ImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMSB0ZXh0LXdhcm5pbmciPjxBbGVydFRyaWFuZ2xlIGNsYXNzTmFtZT0ic2l6ZS0zLjUiIC8+e3IuY2l0YXRpb25fY2hlY2subm90ZX08L3NwYW4+CiAgICAgICAgICAgIDogPHNwYW4gY2xhc3NOYW1lPSJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEgdGV4dC1zdWNjZXNzIj48Q2hlY2tDaXJjbGUyIGNsYXNzTmFtZT0ic2l6ZS0zLjUiIC8+QWxsZSBaaXRhdGUgdmVyaWZpemllcnQ8L3NwYW4+fQogICAgICAgICAgPHNwYW4+e3Iuc291cmNlc30gUXVlbGxlbjwvc3Bhbj4KICAgICAgICAgIDxzcGFuPntyLm1vZGVsfTwvc3Bhbj4KICAgICAgICAgIHtwZXJzb25hICYmIDxzcGFuPntwZXJzb25hLm5hbWV9PC9zcGFuPn0KICAgICAgICAgIDxGb3JlY2FzdFZzQWN0dWFsIHI9e3J9IHNtYWxsIC8+CiAgICAgICAgPC9mb290ZXI+CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CiAgKTsKfQo=
+import { useMemo, useState } from "react";
+import { ArrowLeft, ChevronDown, Printer, Award, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import type { ChatResponse } from "@/api/types";
+import { deriveProposals, type Proposal } from "@/lib/proposals";
+import { useSession } from "@/lib/session";
+import { Markdown, CitationChip } from "./Markdown";
+import { ConceptBody } from "./ConceptDrawer";
+import { SolutionMap } from "./SolutionMap";
+import { ForecastVsActual } from "./Forecast";
+import { DemoBadge } from "./DemoBadge";
+
+function ProposalItem({ p, open, onToggle, onOpen, titles }: { p: Proposal; open: boolean; onToggle: () => void; onOpen: (id: string) => void; titles: Record<string, string> }) {
+  return (
+    <li className="border-b border-border py-2 last:border-0">
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="font-medium">{p.title}</div>
+          {p.short && <p className="text-sm text-muted-foreground">{p.short}</p>}
+          {p.ids.length > 0 && <div className="mt-1 flex flex-wrap gap-1">{p.ids.map((id) => <CitationChip key={id} id={id} title={titles[id] ?? id} onOpen={onOpen} />)}</div>}
+        </div>
+        <Button size="sm" variant="ghost" onClick={onToggle} aria-expanded={open} className="no-print shrink-0">
+          Mehr<ChevronDown className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        </Button>
+      </div>
+      {open && (
+        <div className="mt-2 rounded-xl border border-border p-3 print-hide-body">
+          {p.conceptId ? <ConceptBody id={p.conceptId} onOpen={onOpen} /> : <Markdown text={p.full} onOpen={onOpen} titles={titles} />}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function ResultOnePager({ r, onBack, onOpen }: { r: ChatResponse; onBack: () => void; onOpen: (id: string) => void }) {
+  const { persona } = useSession();
+  const set = useMemo(() => deriveProposals(r), [r]);
+  const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [factsOpen, setFactsOpen] = useState(false);
+
+  return (
+    <div className="fixed inset-0 z-40 overflow-y-auto bg-background/95 backdrop-blur-xl">
+      <div className="print-page mx-auto max-w-5xl space-y-5 px-6 py-6">
+        <div className="flex items-center gap-2 no-print">
+          <Button variant="ghost" onClick={onBack}><ArrowLeft className="size-4" />Zurück zum Arbeitsbereich</Button>
+          <div className="ml-auto flex items-center gap-2">
+            <DemoBadge />
+            <Button onClick={() => { setOpen(new Set()); setFactsOpen(false); setTimeout(() => window.print(), 50); }}><Printer className="size-4" />Als PDF drucken</Button>
+          </div>
+        </div>
+        <header>
+          <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">3C Knowledge Exchange · Angebot <span className="hidden print:inline"><DemoBadge /></span></div>
+          <h1 className="text-2xl font-semibold leading-snug">{r.question}</h1>
+        </header>
+        <section className="glass p-3">
+          <h2 className="mb-1 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Lösungslandkarte</h2>
+          <SolutionMap r={r} set={set} onOpen={onOpen} />
+        </section>
+        <section className="glass border-primary/30 p-4">
+          <div className="mb-2 flex items-center gap-2">
+            <h2 className="font-semibold">Vorschläge</h2>
+            <Badge className="gap-1 bg-primary/20 text-primary"><Award className="size-3" />Unsere Empfehlung</Badge>
+          </div>
+          {set.mode === "concepts" && set.intro && <div className="mb-2 text-sm"><Markdown text={set.intro} onOpen={onOpen} titles={titles} /></div>}
+          {set.mode === "sections" && set.intro && <div className="mb-2 text-sm"><Markdown text={set.intro} onOpen={onOpen} titles={titles} /></div>}
+          {set.items.length === 0 ? <p className="text-sm text-muted-foreground">Keine Vorschläge in dieser Antwort.</p> : (
+            <ul>{set.items.map((p) => (
+              <ProposalItem key={p.key} p={p} open={open.has(p.key)} titles={titles} onOpen={onOpen}
+                onToggle={() => setOpen((s) => { const n = new Set(s); if (n.has(p.key)) n.delete(p.key); else n.add(p.key); return n; })} />
+            ))}</ul>
+          )}
+        </section>
+        {r.facts && (
+          <section className="glass p-4">
+            <button className="flex w-full items-center justify-between text-left" onClick={() => setFactsOpen((v) => !v)} aria-expanded={factsOpen}>
+              <h2 className="font-semibold">Belegte Fakten</h2>
+              <ChevronDown className={`size-4 transition-transform duration-200 no-print ${factsOpen ? "rotate-180" : ""}`} />
+            </button>
+            {factsOpen && <div className="mt-2 print-hide-body"><Markdown text={r.facts} onOpen={onOpen} titles={titles} /></div>}
+          </section>
+        )}
+        <footer className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-3 text-xs text-muted-foreground">
+          {r.citation_check.removed > 0
+            ? <span className="inline-flex items-center gap-1 text-warning"><AlertTriangle className="size-3.5" />{r.citation_check.note}</span>
+            : <span className="inline-flex items-center gap-1 text-success"><CheckCircle2 className="size-3.5" />Alle Zitate verifiziert</span>}
+          <span>{r.sources} Quellen</span>
+          <span>{r.model}</span>
+          {persona && <span>{persona.name}</span>}
+          <ForecastVsActual r={r} small />
+        </footer>
+      </div>
+    </div>
+  );
+}

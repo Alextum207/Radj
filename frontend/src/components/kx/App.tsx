@@ -1,1 +1,21 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgVG9vbHRpcFByb3ZpZGVyIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL3Rvb2x0aXAiOwppbXBvcnQgeyBTZXNzaW9uUHJvdmlkZXIsIHVzZVNlc3Npb24gfSBmcm9tICJAL2xpYi9zZXNzaW9uIjsKaW1wb3J0IHsgTG9naW5TY3JlZW4gfSBmcm9tICIuL0xvZ2luU2NyZWVuIjsKaW1wb3J0IHsgV29ya3NwYWNlIH0gZnJvbSAiLi9Xb3Jrc3BhY2UiOwoKZnVuY3Rpb24gSW5uZXIoKSB7CiAgY29uc3QgeyBwZXJzb25hLCBlcG9jaCB9ID0gdXNlU2Vzc2lvbigpOwogIGNvbnN0IFtyZWFkeSwgc2V0UmVhZHldID0gdXNlU3RhdGUoZmFsc2UpOwogIHVzZUVmZmVjdCgoKSA9PiBzZXRSZWFkeSh0cnVlKSwgW10pOwogIGlmICghcmVhZHkpIHJldHVybiBudWxsOwogIHJldHVybiBwZXJzb25hID8gPFdvcmtzcGFjZSBrZXk9e2Ake2Vwb2NofS0ke3BlcnNvbmEuaWR9YH0gLz4gOiA8TG9naW5TY3JlZW4gLz47Cn0KCmV4cG9ydCBmdW5jdGlvbiBLbm93bGVkZ2VFeGNoYW5nZUFwcCgpIHsKICByZXR1cm4gKAogICAgPFNlc3Npb25Qcm92aWRlcj4KICAgICAgPFRvb2x0aXBQcm92aWRlciBkZWxheUR1cmF0aW9uPXsyMDB9PjxJbm5lciAvPjwvVG9vbHRpcFByb3ZpZGVyPgogICAgPC9TZXNzaW9uUHJvdmlkZXI+CiAgKTsKfQo=
+import { useEffect, useState } from "react";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { SessionProvider, useSession } from "@/lib/session";
+import { LoginScreen } from "./LoginScreen";
+import { Workspace } from "./Workspace";
+
+function Inner() {
+  const { persona, epoch } = useSession();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  if (!ready) return null;
+  return persona ? <Workspace key={`${epoch}-${persona.id}`} /> : <LoginScreen />;
+}
+
+export function KnowledgeExchangeApp() {
+  return (
+    <SessionProvider>
+      <TooltipProvider delayDuration={200}><Inner /></TooltipProvider>
+    </SessionProvider>
+  );
+}

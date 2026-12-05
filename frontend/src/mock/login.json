@@ -1,1 +1,9 @@
-ewogICJ0b2tlbiI6ICJtb2NrLXRva2VuLWNsYXVkaWEiLAogICJwZXJzb25hIjogewogICAgImlkIjogImNsYXVkaWEiLAogICAgIm5hbWUiOiAiQ2xhdWRpYSBNZXJ0ZW5zIiwKICAgICJyb2xlIjogIkxlYWQsIFNBUCBwb3J0Zm9saW8gdGVhbSIsCiAgICAidGVhbSI6ICJwb3J0Zm9saW8tc2FwIgogIH0KfQo=
+{
+  "token": "mock-token-claudia",
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  }
+}

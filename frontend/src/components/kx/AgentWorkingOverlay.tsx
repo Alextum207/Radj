@@ -1,1 +1,184 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VNZW1vLCB1c2VSZWYgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IHVzZVF1ZXJ5IH0gZnJvbSAiQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5IjsKaW1wb3J0IHsgQW5pbWF0ZVByZXNlbmNlLCBtb3Rpb24gfSBmcm9tICJmcmFtZXItbW90aW9uIjsKaW1wb3J0IHsgTWluaW1pemUyLCBNYXhpbWl6ZTIsIFgsIExvYWRlcjIsIENoZWNrQ2lyY2xlMiwgQ2lyY2xlLCBCb3QgfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgeyBCdXR0b24gfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uIjsKaW1wb3J0IHsgdXNlU2Vzc2lvbiB9IGZyb20gIkAvbGliL3Nlc3Npb24iOwppbXBvcnQgdHlwZSB7IExvZ0VudHJ5LCBMb2dSZXNwb25zZSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgYnVuZGxlT2ZDb25jZXB0LCBmbXRUaW1lLCBsb2dLZXkgfSBmcm9tICJAL2xpYi9mb3JtYXQiOwppbXBvcnQgeyBEZWNpc2lvblBpbGwsIFRvb2xCYWRnZSB9IGZyb20gIi4vTG9nUm93cyI7Cgp0eXBlIFBoYXNlID0gIndhcnRldCIgfCAibMOkdWZ0IiB8ICJlcmxlZGlndCI7CmNvbnN0IFBIQVNFUzogeyBuYW1lOiBzdHJpbmc7IHRvb2xzOiBzdHJpbmdbXSB9W10gPSBbCiAgeyBuYW1lOiAiQnVuZGxlcyBmaW5kZW4iLCB0b29sczogWyJsaXN0X2J1bmRsZXMiLCAiZmluZF9idW5kbGVzIiwgIndob2FtaSJdIH0sCiAgeyBuYW1lOiAiU3VjaGVuIiwgdG9vbHM6IFsic2VhcmNoIiwgImJyb3dzZSJdIH0sCiAgeyBuYW1lOiAiTGVzZW4iLCB0b29sczogWyJyZWFkX2NvbmNlcHQiLCAibGlua3MiXSB9LApdOwoKZnVuY3Rpb24gUGhhc2VDYXJkKHsgbmFtZSwgc3RhdHVzIH06IHsgbmFtZTogc3RyaW5nOyBzdGF0dXM6IFBoYXNlIH0pIHsKICByZXR1cm4gKAogICAgPGRpdgogICAgICBjbGFzc05hbWU9e2BnbGFzcyBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMyBwLTMgdHJhbnNpdGlvbi1jb2xvcnMgZHVyYXRpb24tMjAwICR7c3RhdHVzID09PSAibMOkdWZ0IiA/ICJib3JkZXItcHJpbWFyeS82MCIgOiAiIn1gfQogICAgPgogICAgICB7c3RhdHVzID09PSAiZXJsZWRpZ3QiID8gKAogICAgICAgIDxDaGVja0NpcmNsZTIgY2xhc3NOYW1lPSJzaXplLTUgdGV4dC1zdWNjZXNzIiAvPgogICAgICApIDogc3RhdHVzID09PSAibMOkdWZ0IiA/ICgKICAgICAgICA8TG9hZGVyMiBjbGFzc05hbWU9InNpemUtNSBhbmltYXRlLXNwaW4gdGV4dC1wcmltYXJ5IiAvPgogICAgICApIDogKAogICAgICAgIDxDaXJjbGUgY2xhc3NOYW1lPSJzaXplLTUgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIiAvPgogICAgICApfQogICAgICA8ZGl2PgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtbWVkaXVtIj57bmFtZX08L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGV4dC1bMTFweF0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57c3RhdHVzfTwvZGl2PgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogICk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBBZ2VudFdvcmtpbmdPdmVybGF5KHsKICBydW5uaW5nLAogIGJhc2VsaW5lLAogIG1pbmltaXplZCwKICBvbk1pbmltaXplLAogIG9uQ2FuY2VsLAogIGVycm9yU2xvdCwKfTogewogIHJ1bm5pbmc6IGJvb2xlYW47CiAgYmFzZWxpbmU6IFNldDxzdHJpbmc+OwogIG1pbmltaXplZDogYm9vbGVhbjsKICBvbk1pbmltaXplOiAobTogYm9vbGVhbikgPT4gdm9pZDsKICBvbkNhbmNlbDogKCkgPT4gdm9pZDsKICBlcnJvclNsb3Q6IFJlYWN0LlJlYWN0Tm9kZTsKfSkgewogIGNvbnN0IHsgY2FsbCwgZXBvY2gsIHBlcnNvbmEgfSA9IHVzZVNlc3Npb24oKTsKICBjb25zdCBxID0gdXNlUXVlcnkoewogICAgcXVlcnlLZXk6IFsibG9nLWxpdmUiLCBlcG9jaCwgcGVyc29uYT8uaWRdLAogICAgcXVlcnlGbjogKCkgPT4gY2FsbDxMb2dSZXNwb25zZT4oIi9hcGkvbG9nP2xpbWl0PTYwIiksCiAgICByZWZldGNoSW50ZXJ2YWw6IHJ1bm5pbmcgPyAxNTAwIDogZmFsc2UsCiAgICBlbmFibGVkOiBydW5uaW5nLAogIH0pOwogIGNvbnN0IGZyZXNoID0gdXNlTWVtbzxMb2dFbnRyeVtdPigoKSA9PiB7CiAgICBjb25zdCBsaXN0ID0gKHEuZGF0YT8uZW50cmllcyA/PyBbXSkuZmlsdGVyKChlKSA9PiAhYmFzZWxpbmUuaGFzKGxvZ0tleShlKSkpOwogICAgcmV0dXJuIFsuLi5saXN0XS5yZXZlcnNlKCk7CiAgfSwgW3EuZGF0YSwgYmFzZWxpbmVdKTsKCiAgY29uc3QgdG9vbHMgPSBmcmVzaC5tYXAoKGUpID0+IGUudG9vbCk7CiAgY29uc3QgbGFzdElkeCA9ICh0czogc3RyaW5nW10pID0+IE1hdGgubWF4KC0xLCAuLi50b29scy5tYXAoKHQsIGkpID0+ICh0cy5pbmNsdWRlcyh0KSA/IGkgOiAtMSkpKTsKICBjb25zdCBpZHggPSBQSEFTRVMubWFwKChwKSA9PiBsYXN0SWR4KHAudG9vbHMpKTsKICBjb25zdCBtYXhJZHggPSBNYXRoLm1heCguLi5pZHgpOwogIGNvbnN0IHN0YXR1c2VzOiBQaGFzZVtdID0gUEhBU0VTLm1hcCgoXywgaSkgPT4gewogICAgY29uc3QgdiA9IGlkeFtpXSA/PyAtMTsKICAgIGlmICh2IDwgMCkgcmV0dXJuICJ3YXJ0ZXQiOwogICAgaWYgKCFydW5uaW5nICYmICFlcnJvclNsb3QpIHJldHVybiAiZXJsZWRpZ3QiOwogICAgcmV0dXJuIHYgPT09IG1heElkeCA/ICJsw6R1ZnQiIDogImVybGVkaWd0IjsKICB9KTsKICBjb25zdCByZWFkQW55ID0gZnJlc2guc29tZSgoZSkgPT4gZS50b29sID09PSAicmVhZF9jb25jZXB0Iik7CiAgY29uc3QgY2hlY2s6IFBoYXNlID0gIXJ1bm5pbmcgJiYgIWVycm9yU2xvdCA/ICJlcmxlZGlndCIgOiByZWFkQW55ID8gImzDpHVmdCIgOiAid2FydGV0IjsKCiAgY29uc3QgcmVhZHMgPSBuZXcgU2V0KAogICAgZnJlc2gKICAgICAgLmZpbHRlcigoZSkgPT4gZS50b29sID09PSAicmVhZF9jb25jZXB0IiAmJiBlLmRlY2lzaW9uID09PSAiYWxsb3dlZCIgJiYgZS5jb25jZXB0KQogICAgICAubWFwKChlKSA9PiBlLmNvbmNlcHQpLAogICk7CiAgY29uc3QgYnVuZGxlcyA9IG5ldyBTZXQoCiAgICBmcmVzaC5maWx0ZXIoKGUpID0+IGUuY29uY2VwdCkubWFwKChlKSA9PiBidW5kbGVPZkNvbmNlcHQoZS5jb25jZXB0ID8/ICIiKSksCiAgKTsKICBjb25zdCBkZW5pZWQgPSBmcmVzaC5maWx0ZXIoKGUpID0+IGUuZGVjaXNpb24gPT09ICJkZW5pZWQiKS5sZW5ndGg7CgogIGNvbnN0IHNjcm9sbGVyID0gdXNlUmVmPEhUTUxEaXZFbGVtZW50PihudWxsKTsKICB1c2VFZmZlY3QoKCkgPT4gewogICAgc2Nyb2xsZXIuY3VycmVudD8uc2Nyb2xsVG8oeyB0b3A6IHNjcm9sbGVyLmN1cnJlbnQuc2Nyb2xsSGVpZ2h0LCBiZWhhdmlvcjogInNtb290aCIgfSk7CiAgfSwgW2ZyZXNoLmxlbmd0aF0pOwoKICBpZiAobWluaW1pemVkKSB7CiAgICByZXR1cm4gKAogICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgYWJzb2x1dGUgaW5zZXQteC00IHRvcC0zIHotMjAgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMgcHgtNCBweS0yIG5vLXByaW50Ij4KICAgICAgICA8TG9hZGVyMiBjbGFzc05hbWU9InNpemUtNCBhbmltYXRlLXNwaW4gdGV4dC1wcmltYXJ5IiAvPgogICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC1zbSI+QWdlbnQgYXJiZWl0ZXQg4oCmIHtmcmVzaC5sZW5ndGh9IFNjaHJpdHRlPC9zcGFuPgogICAgICAgIDxCdXR0b24gc2l6ZT0ic20iIHZhcmlhbnQ9Imdob3N0IiBjbGFzc05hbWU9Im1sLWF1dG8iIG9uQ2xpY2s9eygpID0+IG9uTWluaW1pemUoZmFsc2UpfT4KICAgICAgICAgIDxNYXhpbWl6ZTIgY2xhc3NOYW1lPSJzaXplLTQiIC8+CiAgICAgICAgICDDlmZmbmVuCiAgICAgICAgPC9CdXR0b24+CiAgICAgIDwvZGl2PgogICAgKTsKICB9CiAgcmV0dXJuICgKICAgIDxtb3Rpb24uZGl2CiAgICAgIGluaXRpYWw9e3sgb3BhY2l0eTogMCwgc2NhbGU6IDAuOTggfX0KICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCBzY2FsZTogMSB9fQogICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjIgfX0KICAgICAgY2xhc3NOYW1lPSJnbGFzcyBhYnNvbHV0ZSBpbnNldC0yIHotMjAgZmxleCBmbGV4LWNvbCBiZy1wb3BvdmVyLzkwIHAtMyBuby1wcmludCBzbTpwLTUiCiAgICAgIHJvbGU9ImRpYWxvZyIKICAgICAgYXJpYS1sYWJlbD0iQWdlbnQgYXJiZWl0ZXQiCiAgICA+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi00IGZsZXggaXRlbXMtY2VudGVyIGdhcC0zIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBzaXplLTkgcGxhY2UtaXRlbXMtY2VudGVyIHJvdW5kZWQteGwgYmctcHJpbWFyeS8xNSB0ZXh0LXByaW1hcnkiPgogICAgICAgICAgPEJvdCBjbGFzc05hbWU9InNpemUtNSIgLz4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGgyIGNsYXNzTmFtZT0iZm9udC1zZW1pYm9sZCI+QWdlbnQgYXJiZWl0ZXQ8L2gyPgogICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXhzIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+TGl2ZSBhdXMgZGVtIFp1Z3JpZmZzcHJvdG9rb2xsPC9wPgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtbC1hdXRvIGZsZXggZ2FwLTIiPgogICAgICAgICAge3J1bm5pbmcgJiYgKAogICAgICAgICAgICA8QnV0dG9uIHNpemU9InNtIiB2YXJpYW50PSJnaG9zdCIgb25DbGljaz17KCkgPT4gb25NaW5pbWl6ZSh0cnVlKX0+CiAgICAgICAgICAgICAgPE1pbmltaXplMiBjbGFzc05hbWU9InNpemUtNCIgLz4KICAgICAgICAgICAgICBNaW5pbWllcmVuCiAgICAgICAgICAgIDwvQnV0dG9uPgogICAgICAgICAgKX0KICAgICAgICAgIDxCdXR0b24gc2l6ZT0ic20iIHZhcmlhbnQ9InNlY29uZGFyeSIgb25DbGljaz17b25DYW5jZWx9PgogICAgICAgICAgICA8WCBjbGFzc05hbWU9InNpemUtNCIgLz4KICAgICAgICAgICAge3J1bm5pbmcgPyAiQWJicmVjaGVuIiA6ICJTY2hsaWXDn2VuIn0KICAgICAgICAgIDwvQnV0dG9uPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KICAgICAge2Vycm9yU2xvdH0KICAgICAgPGRpdiBjbGFzc05hbWU9Im1iLTQgZ3JpZCBncmlkLWNvbHMtMiBnYXAtMyBsZzpncmlkLWNvbHMtNCI+CiAgICAgICAge1BIQVNFUy5tYXAoKHAsIGkpID0+ICgKICAgICAgICAgIDxQaGFzZUNhcmQga2V5PXtwLm5hbWV9IG5hbWU9e3AubmFtZX0gc3RhdHVzPXtzdGF0dXNlc1tpXSA/PyAid2FydGV0In0gLz4KICAgICAgICApKX0KICAgICAgICA8UGhhc2VDYXJkIG5hbWU9IkFudHdvcnQgcHLDvGZlbiIgc3RhdHVzPXtjaGVja30gLz4KICAgICAgPC9kaXY+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIG1pbi1oLTAgZmxleC0xIGdyaWQtY29scy0xIGdhcC00IGxnOmdyaWQtY29scy1bbWlubWF4KDAsMWZyKV8xMHJlbV0iPgogICAgICAgIDxkaXYgcmVmPXtzY3JvbGxlcn0gY2xhc3NOYW1lPSJtaW4taC0wIG92ZXJmbG93LXktYXV0byByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItYm9yZGVyIHAtMiI+CiAgICAgICAgICB7ZnJlc2gubGVuZ3RoID09PSAwICYmICgKICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJwLTMgdGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPldhcnRlIGF1ZiBkaWUgZXJzdGVuIFNjaHJpdHRlIOKApjwvcD4KICAgICAgICAgICl9CiAgICAgICAgICA8QW5pbWF0ZVByZXNlbmNlIGluaXRpYWw9e2ZhbHNlfT4KICAgICAgICAgICAge2ZyZXNoLm1hcCgoZSwgaSkgPT4gKAogICAgICAgICAgICAgIDxtb3Rpb24uZGl2CiAgICAgICAgICAgICAgICBrZXk9e2xvZ0tleShlKSArICIjIiArIGl9CiAgICAgICAgICAgICAgICBpbml0aWFsPXt7IG9wYWNpdHk6IDAsIHk6IDYgfX0KICAgICAgICAgICAgICAgIGFuaW1hdGU9e3sgb3BhY2l0eTogMSwgeTogMCB9fQogICAgICAgICAgICAgICAgdHJhbnNpdGlvbj17eyBkdXJhdGlvbjogMC4xOCB9fQogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy1bNC41cmVtX2F1dG9fbWlubWF4KDAsMWZyKV9hdXRvXSBpdGVtcy1jZW50ZXIgZ2FwLTIgYm9yZGVyLWIgYm9yZGVyLWJvcmRlciBweC0yIHB5LTEuNSB0ZXh0LXNtIGxhc3Q6Ym9yZGVyLTAiCiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJmb250LW1vbm8gdGV4dC1bMTFweF0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57Zm10VGltZShlLnRzKX08L3NwYW4+CiAgICAgICAgICAgICAgICA8VG9vbEJhZGdlIHRvb2w9e2UudG9vbH0gLz4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtaW4tdy0wIj4KICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRydW5jYXRlIGZvbnQtbW9ubyB0ZXh0LVsxMnB4XSI+CiAgICAgICAgICAgICAgICAgICAge2UuY29uY2VwdCA/PyA8c3BhbiBjbGFzc05hbWU9Iml0YWxpYyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPmdlc3BlcnJ0PC9zcGFuPn0KICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0cnVuY2F0ZSB0ZXh0LVsxMXB4XSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntlLnJlYXNvbn08L2Rpdj4KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPERlY2lzaW9uUGlsbCBkPXtlLmRlY2lzaW9ufSAvPgogICAgICAgICAgICAgIDwvbW90aW9uLmRpdj4KICAgICAgICAgICAgKSl9CiAgICAgICAgICA8L0FuaW1hdGVQcmVzZW5jZT4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBncmlkLWNvbHMtMyBnYXAtMiBsZzpibG9jayBsZzpzcGFjZS15LTMiPgogICAgICAgICAge1sKICAgICAgICAgICAgWyJHZWxlc2VuZSBLb256ZXB0ZSIsIHJlYWRzLnNpemVdLAogICAgICAgICAgICBbIkJldGVpbGlndGUgQnVuZGxlcyIsIGJ1bmRsZXMuc2l6ZV0sCiAgICAgICAgICAgIFsiVmVyd2VpZ2VydGUgWnVncmlmZmUiLCBkZW5pZWRdLAogICAgICAgICAgXS5tYXAoKFtsLCB2XSkgPT4gKAogICAgICAgICAgICA8ZGl2IGtleT17bCBhcyBzdHJpbmd9IGNsYXNzTmFtZT0iZ2xhc3MgcC0zIj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGV4dC0yeGwgZm9udC1zZW1pYm9sZCI+e3YgYXMgbnVtYmVyfTwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LVsxMXB4XSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntsIGFzIHN0cmluZ308L2Rpdj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICApKX0KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CiAgICA8L21vdGlvbi5kaXY+CiAgKTsKfQo=
+import { useEffect, useMemo, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
+import { Minimize2, Maximize2, X, Loader2, CheckCircle2, Circle, Bot } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/session";
+import type { LogEntry, LogResponse } from "@/api/types";
+import { bundleOfConcept, fmtTime, logKey } from "@/lib/format";
+import { DecisionPill, ToolBadge } from "./LogRows";
+
+type Phase = "wartet" | "läuft" | "erledigt";
+const PHASES: { name: string; tools: string[] }[] = [
+  { name: "Bundles finden", tools: ["list_bundles", "find_bundles", "whoami"] },
+  { name: "Suchen", tools: ["search", "browse"] },
+  { name: "Lesen", tools: ["read_concept", "links"] },
+];
+
+function PhaseCard({ name, status }: { name: string; status: Phase }) {
+  return (
+    <div
+      className={`glass flex items-center gap-3 p-3 transition-colors duration-200 ${status === "läuft" ? "border-primary/60" : ""}`}
+    >
+      {status === "erledigt" ? (
+        <CheckCircle2 className="size-5 text-success" />
+      ) : status === "läuft" ? (
+        <Loader2 className="size-5 animate-spin text-primary" />
+      ) : (
+        <Circle className="size-5 text-muted-foreground" />
+      )}
+      <div>
+        <div className="text-sm font-medium">{name}</div>
+        <div className="text-[11px] text-muted-foreground">{status}</div>
+      </div>
+    </div>
+  );
+}
+
+export function AgentWorkingOverlay({
+  running,
+  baseline,
+  minimized,
+  onMinimize,
+  onCancel,
+  errorSlot,
+}: {
+  running: boolean;
+  baseline: Set<string>;
+  minimized: boolean;
+  onMinimize: (m: boolean) => void;
+  onCancel: () => void;
+  errorSlot: React.ReactNode;
+}) {
+  const { call, epoch, persona } = useSession();
+  const q = useQuery({
+    queryKey: ["log-live", epoch, persona?.id],
+    queryFn: () => call<LogResponse>("/api/log?limit=60"),
+    refetchInterval: running ? 1500 : false,
+    enabled: running,
+  });
+  const fresh = useMemo<LogEntry[]>(() => {
+    const list = (q.data?.entries ?? []).filter((e) => !baseline.has(logKey(e)));
+    return [...list].reverse();
+  }, [q.data, baseline]);
+
+  const tools = fresh.map((e) => e.tool);
+  const lastIdx = (ts: string[]) => Math.max(-1, ...tools.map((t, i) => (ts.includes(t) ? i : -1)));
+  const idx = PHASES.map((p) => lastIdx(p.tools));
+  const maxIdx = Math.max(...idx);
+  const statuses: Phase[] = PHASES.map((_, i) => {
+    const v = idx[i] ?? -1;
+    if (v < 0) return "wartet";
+    if (!running && !errorSlot) return "erledigt";
+    return v === maxIdx ? "läuft" : "erledigt";
+  });
+  const readAny = fresh.some((e) => e.tool === "read_concept");
+  const check: Phase = !running && !errorSlot ? "erledigt" : readAny ? "läuft" : "wartet";
+
+  const reads = new Set(
+    fresh
+      .filter((e) => e.tool === "read_concept" && e.decision === "allowed" && e.concept)
+      .map((e) => e.concept),
+  );
+  const bundles = new Set(
+    fresh.filter((e) => e.concept).map((e) => bundleOfConcept(e.concept ?? "")),
+  );
+  const denied = fresh.filter((e) => e.decision === "denied").length;
+
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+  }, [fresh.length]);
+
+  if (minimized) {
+    return (
+      <div className="glass absolute inset-x-4 top-3 z-20 flex items-center gap-3 px-4 py-2 no-print">
+        <Loader2 className="size-4 animate-spin text-primary" />
+        <span className="text-sm">Agent arbeitet … {fresh.length} Schritte</span>
+        <Button size="sm" variant="ghost" className="ml-auto" onClick={() => onMinimize(false)}>
+          <Maximize2 className="size-4" />
+          Öffnen
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.2 }}
+      className="glass absolute inset-2 z-20 flex flex-col bg-popover/90 p-3 no-print sm:p-5"
+      role="dialog"
+      aria-label="Agent arbeitet"
+    >
+      <div className="mb-4 flex items-center gap-3">
+        <div className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
+          <Bot className="size-5" />
+        </div>
+        <div>
+          <h2 className="font-semibold">Agent arbeitet</h2>
+          <p className="text-xs text-muted-foreground">Live aus dem Zugriffsprotokoll</p>
+        </div>
+        <div className="ml-auto flex gap-2">
+          {running && (
+            <Button size="sm" variant="ghost" onClick={() => onMinimize(true)}>
+              <Minimize2 className="size-4" />
+              Minimieren
+            </Button>
+          )}
+          <Button size="sm" variant="secondary" onClick={onCancel}>
+            <X className="size-4" />
+            {running ? "Abbrechen" : "Schließen"}
+          </Button>
+        </div>
+      </div>
+      {errorSlot}
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {PHASES.map((p, i) => (
+          <PhaseCard key={p.name} name={p.name} status={statuses[i] ?? "wartet"} />
+        ))}
+        <PhaseCard name="Antwort prüfen" status={check} />
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_10rem]">
+        <div ref={scroller} className="min-h-0 overflow-y-auto rounded-xl border border-border p-2">
+          {fresh.length === 0 && (
+            <p className="p-3 text-sm text-muted-foreground">Warte auf die ersten Schritte …</p>
+          )}
+          <AnimatePresence initial={false}>
+            {fresh.map((e, i) => (
+              <motion.div
+                key={logKey(e) + "#" + i}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18 }}
+                className="grid grid-cols-[4.5rem_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border px-2 py-1.5 text-sm last:border-0"
+              >
+                <span className="font-mono text-[11px] text-muted-foreground">{fmtTime(e.ts)}</span>
+                <ToolBadge tool={e.tool} />
+                <div className="min-w-0">
+                  <div className="truncate font-mono text-[12px]">
+                    {e.concept ?? <span className="italic text-muted-foreground">gesperrt</span>}
+                  </div>
+                  <div className="truncate text-[11px] text-muted-foreground">{e.reason}</div>
+                </div>
+                <DecisionPill d={e.decision} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+        <div className="grid grid-cols-3 gap-2 lg:block lg:space-y-3">
+          {[
+            ["Gelesene Konzepte", reads.size],
+            ["Beteiligte Bundles", bundles.size],
+            ["Verweigerte Zugriffe", denied],
+          ].map(([l, v]) => (
+            <div key={l as string} className="glass p-3">
+              <div className="text-2xl font-semibold">{v as number}</div>
+              <div className="text-[11px] text-muted-foreground">{l as string}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+}

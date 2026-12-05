@@ -1,1 +1,108 @@
-ewogICJxdWVyeSI6ICIiLAogICJzZWxlY3RlZCI6IFsKICAgICJwb3J0Zm9saW8vc2FwIiwKICAgICJwb3J0Zm9saW8vY29tbWVyY2lhbC1tb2RlbHMiLAogICAgInBvcnRmb2xpby9vcGVyYXRpb25zIgogIF0sCiAgImJ1bmRsZXMiOiBbCiAgICB7CiAgICAgICJpZCI6ICJwb3J0Zm9saW8vY2xvdWQiLAogICAgICAidGl0bGUiOiAiM0MgQ2xvdWQgcG9ydGZvbGlvIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkNsb3VkLCBzb3ZlcmVpZ24gYW5kIHByaXZhdGUgaW5mcmFzdHJ1Y3R1cmUsIG1pZ3JhdGlvbiwgRmluT3BzIGFuZCBjYXJib24tYXdhcmUgY2xvdWQgc2VydmljZXMsIHdpdGggY3VzdG9tZXIgcmVmZXJlbmNlcyBhbmQgcGxhdGZvcm0gcGFydG5lcnNoaXBzLiIsCiAgICAgICJvd25lcl90ZWFtIjogInBvcnRmb2xpby1jbG91ZCIsCiAgICAgICJjb250YWN0IjogIlpkZW5rYSBWaWxsYXZlcmRlIiwKICAgICAgImNvbmNlcHRzX3Zpc2libGUiOiAzMywKICAgICAgInVwZGF0ZWQiOiAiMjAyNi0xMS0xNyIsCiAgICAgICJzdGFsZSI6IDAsCiAgICAgICJhY2Nlc3MiOiAiRnVsbCBhY2Nlc3MiLAogICAgICAiYWNjZXNzX3JlYXNvbiI6ICJQb3J0Zm9saW9zIGRlc2NyaWJlIHdoYXQgM0Mgc2VsbHMgYW5kIGFyZSBvcGVuIHRvIGFsbCAzQyBlbXBsb3llZXMuIiwKICAgICAgInNlbGVjdGVkIjogZmFsc2UsCiAgICAgICJtYXRjaGVzIjogW10KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJwb3J0Zm9saW8vYWkiLAogICAgICAidGl0bGUiOiAiM0MgQUkgcG9ydGZvbGlvIiwKICAgICAgImRlc2NyaXB0aW9uIjogIkFnZW50IHBsYXRmb3JtcywgZ3JvdW5kZWQgYXNzaXN0YW50cywgQUktcmVhZHkgZGF0YSwgZG9tYWluIG1vZGVscyBhbmQgQUkgZ292ZXJuYW5jZSwgd2l0aCBibHVlcHJpbnRzIGFuZCBjdXN0b21lciByZWZlcmVuY2VzLiIsCiAgICAgICJvd25lcl90ZWFtIjogInBvcnRmb2xpby1haSIsCiAgICAgICJjb250YWN0IjogIlByaXlhIFZlbmthdGFyYW1hbiIsCiAgICAgICJjb25jZXB0c192aXNpYmxlIjogMzUsCiAgICAgICJ1cGRhdGVkIjogIjIwMjYtMTEtMTciLAogICAgICAic3RhbGUiOiAwLAogICAgICAiYWNjZXNzIjogIkZ1bGwgYWNjZXNzIiwKICAgICAgImFjY2Vzc19yZWFzb24iOiAiUG9ydGZvbGlvcyBkZXNjcmliZSB3aGF0IDNDIHNlbGxzIGFuZCBhcmUgb3BlbiB0byBhbGwgM0MgZW1wbG95ZWVzLiIsCiAgICAgICJzZWxlY3RlZCI6IGZhbHNlLAogICAgICAibWF0Y2hlcyI6IFtdCiAgICB9LAogICAgewogICAgICAiaWQiOiAicG9ydGZvbGlvL3JvYm90aWNzIiwKICAgICAgInRpdGxlIjogIjNDIFJvYm90aWNzIHBvcnRmb2xpbyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJSb2JvdCBmbGVldHMsIGh1bWFub2lkcywgcGh5c2ljYWwgQUksIHNhZmV0eSB2YWxpZGF0aW9uIGFuZCBzaW11bGF0aW9uIHNlcnZpY2VzLiIsCiAgICAgICJvd25lcl90ZWFtIjogInBvcnRmb2xpby1yb2JvdGljcyIsCiAgICAgICJjb250YWN0IjogIk1hdHRoaWFzIE9iZXJyZWl0ZXIiLAogICAgICAiY29uY2VwdHNfdmlzaWJsZSI6IDIyLAogICAgICAidXBkYXRlZCI6ICIyMDI2LTExLTE3IiwKICAgICAgInN0YWxlIjogMCwKICAgICAgImFjY2VzcyI6ICJGdWxsIGFjY2VzcyIsCiAgICAgICJhY2Nlc3NfcmVhc29uIjogIlBvcnRmb2xpb3MgZGVzY3JpYmUgd2hhdCAzQyBzZWxscyBhbmQgYXJlIG9wZW4gdG8gYWxsIDNDIGVtcGxveWVlcy4iLAogICAgICAic2VsZWN0ZWQiOiBmYWxzZSwKICAgICAgIm1hdGNoZXMiOiBbXQogICAgfSwKICAgIHsKICAgICAgImlkIjogInBvcnRmb2xpby9zYXAiLAogICAgICAidGl0bGUiOiAiM0MgU0FQIHBvcnRmb2xpbyIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJTLzRIQU5BIGFuZCBSSVNFIHRyYW5zZm9ybWF0aW9uLCBjbGVhbiBjb3JlLCBTQVAgZGF0YSBhbmQgYXV0b25vbW91cyBTQVAgcHJvY2Vzc2VzLCB3aXRoIGN1c3RvbWVyIHJlZmVyZW5jZXMuIiwKICAgICAgIm93bmVyX3RlYW0iOiAicG9ydGZvbGlvLXNhcCIsCiAgICAgICJjb250YWN0IjogIkNsYXVkaWEgTWVydGVucyIsCiAgICAgICJjb25jZXB0c192aXNpYmxlIjogMjIsCiAgICAgICJ1cGRhdGVkIjogIjIwMjYtMTEtMTciLAogICAgICAic3RhbGUiOiAwLAogICAgICAiYWNjZXNzIjogIkZ1bGwgYWNjZXNzIiwKICAgICAgImFjY2Vzc19yZWFzb24iOiAiUG9ydGZvbGlvcyBkZXNjcmliZSB3aGF0IDNDIHNlbGxzIGFuZCBhcmUgb3BlbiB0byBhbGwgM0MgZW1wbG95ZWVzLiIsCiAgICAgICJzZWxlY3RlZCI6IHRydWUsCiAgICAgICJtYXRjaGVzIjogW10KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJwb3J0Zm9saW8vd2ViIiwKICAgICAgInRpdGxlIjogIjNDIFdlYiBwb3J0Zm9saW8iLAogICAgICAiZGVzY3JpcHRpb24iOiAiQ29tcG9zYWJsZSBjb21tZXJjZSwgY29udGVudCBzdXBwbHkgY2hhaW4sIGFjY2Vzc2liaWxpdHksIGFnZW50aWMgY29tbWVyY2UgYW5kIEFJIHNlYXJjaCB2aXNpYmlsaXR5LiIsCiAgICAgICJvd25lcl90ZWFtIjogInBvcnRmb2xpby13ZWIiLAogICAgICAiY29udGFjdCI6ICJDaGxvw6kgTWFyY2hhbmQiLAogICAgICAiY29uY2VwdHNfdmlzaWJsZSI6IDMxLAogICAgICAidXBkYXRlZCI6ICIyMDI2LTExLTE3IiwKICAgICAgInN0YWxlIjogMCwKICAgICAgImFjY2VzcyI6ICJGdWxsIGFjY2VzcyIsCiAgICAgICJhY2Nlc3NfcmVhc29uIjogIlBvcnRmb2xpb3MgZGVzY3JpYmUgd2hhdCAzQyBzZWxscyBhbmQgYXJlIG9wZW4gdG8gYWxsIDNDIGVtcGxveWVlcy4iLAogICAgICAic2VsZWN0ZWQiOiBmYWxzZSwKICAgICAgIm1hdGNoZXMiOiBbXQogICAgfSwKICAgIHsKICAgICAgImlkIjogInBvcnRmb2xpby9vcGVyYXRpb25zIiwKICAgICAgInRpdGxlIjogIjNDIE9wZXJhdGlvbnMgcG9ydGZvbGlvIiwKICAgICAgImRlc2NyaXB0aW9uIjogIlJ1bm5pbmcgYXBwbGljYXRpb25zLCBjbG91ZCwgc2VjdXJpdHksIEFJIGFuZCBPVC9yb2JvdHMgdW5kZXIgc2VydmljZSBsZXZlbHMgKG1hbmFnZWQgc2VydmljZXMsIFNMQXMpLiIsCiAgICAgICJvd25lcl90ZWFtIjogInBvcnRmb2xpby1vcGVyYXRpb25zIiwKICAgICAgImNvbnRhY3QiOiAiR3J6ZWdvcnogTm93aWNraSIsCiAgICAgICJjb25jZXB0c192aXNpYmxlIjogMzcsCiAgICAgICJ1cGRhdGVkIjogIjIwMjYtMTEtMTciLAogICAgICAic3RhbGUiOiAwLAogICAgICAiYWNjZXNzIjogIkZ1bGwgYWNjZXNzIiwKICAgICAgImFjY2Vzc19yZWFzb24iOiAiUG9ydGZvbGlvcyBkZXNjcmliZSB3aGF0IDNDIHNlbGxzIGFuZCBhcmUgb3BlbiB0byBhbGwgM0MgZW1wbG95ZWVzLiIsCiAgICAgICJzZWxlY3RlZCI6IHRydWUsCiAgICAgICJtYXRjaGVzIjogW10KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJwb3J0Zm9saW8vY29tbWVyY2lhbC1tb2RlbHMiLAogICAgICAidGl0bGUiOiAiM0MgQ29tbWVyY2lhbCBtb2RlbHMiLAogICAgICAiZGVzY3JpcHRpb24iOiAiSG93IDNDIHByaWNlcyBhbmQgY29udHJhY3RzIC0gZml4ZWQgcHJpY2UsIGNhcGFjaXR5IHBvb2xzLCBwYXkgcGVyIHVzZSwgb3V0Y29tZS1iYXNlZCwgc2VsZi1mdW5kaW5nIGFuZCBwZXItdW5pdCBwcmljaW5nLCBpbmNsdWRpbmcgY29tbWVyY2lhbCBwcmluY2lwbGVzIGFuZCBhcHByb3ZhbCBydWxlcy4iLAogICAgICAib3duZXJfdGVhbSI6ICJwb3J0Zm9saW8tY29tbWVyY2lhbCIsCiAgICAgICJjb250YWN0IjogIkJlYXRyaWNlIFdoaXRtb3JlIiwKICAgICAgImNvbmNlcHRzX3Zpc2libGUiOiAzNCwKICAgICAgInVwZGF0ZWQiOiAiMjAyNi0xMS0xNyIsCiAgICAgICJzdGFsZSI6IDAsCiAgICAgICJhY2Nlc3MiOiAiRnVsbCBhY2Nlc3MiLAogICAgICAiYWNjZXNzX3JlYXNvbiI6ICJQb3J0Zm9saW9zIGRlc2NyaWJlIHdoYXQgM0Mgc2VsbHMgYW5kIGFyZSBvcGVuIHRvIGFsbCAzQyBlbXBsb3llZXMuIiwKICAgICAgInNlbGVjdGVkIjogdHJ1ZSwKICAgICAgIm1hdGNoZXMiOiBbXQogICAgfQogIF0KfQo=
+{
+  "query": "",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "bundles": [
+    {
+      "id": "portfolio/cloud",
+      "title": "3C Cloud portfolio",
+      "description": "Cloud, sovereign and private infrastructure, migration, FinOps and carbon-aware cloud services, with customer references and platform partnerships.",
+      "owner_team": "portfolio-cloud",
+      "contact": "Zdenka Villaverde",
+      "concepts_visible": 33,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/ai",
+      "title": "3C AI portfolio",
+      "description": "Agent platforms, grounded assistants, AI-ready data, domain models and AI governance, with blueprints and customer references.",
+      "owner_team": "portfolio-ai",
+      "contact": "Priya Venkataraman",
+      "concepts_visible": 35,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/robotics",
+      "title": "3C Robotics portfolio",
+      "description": "Robot fleets, humanoids, physical AI, safety validation and simulation services.",
+      "owner_team": "portfolio-robotics",
+      "contact": "Matthias Oberreiter",
+      "concepts_visible": 22,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/sap",
+      "title": "3C SAP portfolio",
+      "description": "S/4HANA and RISE transformation, clean core, SAP data and autonomous SAP processes, with customer references.",
+      "owner_team": "portfolio-sap",
+      "contact": "Claudia Mertens",
+      "concepts_visible": 22,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    },
+    {
+      "id": "portfolio/web",
+      "title": "3C Web portfolio",
+      "description": "Composable commerce, content supply chain, accessibility, agentic commerce and AI search visibility.",
+      "owner_team": "portfolio-web",
+      "contact": "Chloé Marchand",
+      "concepts_visible": 31,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": false,
+      "matches": []
+    },
+    {
+      "id": "portfolio/operations",
+      "title": "3C Operations portfolio",
+      "description": "Running applications, cloud, security, AI and OT/robots under service levels (managed services, SLAs).",
+      "owner_team": "portfolio-operations",
+      "contact": "Grzegorz Nowicki",
+      "concepts_visible": 37,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    },
+    {
+      "id": "portfolio/commercial-models",
+      "title": "3C Commercial models",
+      "description": "How 3C prices and contracts - fixed price, capacity pools, pay per use, outcome-based, self-funding and per-unit pricing, including commercial principles and approval rules.",
+      "owner_team": "portfolio-commercial",
+      "contact": "Beatrice Whitmore",
+      "concepts_visible": 34,
+      "updated": "2026-11-17",
+      "stale": 0,
+      "access": "Full access",
+      "access_reason": "Portfolios describe what 3C sells and are open to all 3C employees.",
+      "selected": true,
+      "matches": []
+    }
+  ]
+}

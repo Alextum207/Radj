@@ -1,1 +1,65 @@
-aW1wb3J0IFJlYWN0TWFya2Rvd24sIHsgdHlwZSBDb21wb25lbnRzIH0gZnJvbSAicmVhY3QtbWFya2Rvd24iOwppbXBvcnQgcmVtYXJrR2ZtIGZyb20gInJlbWFyay1nZm0iOwppbXBvcnQgeyBUb29sdGlwLCBUb29sdGlwQ29udGVudCwgVG9vbHRpcFRyaWdnZXIgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvdG9vbHRpcCI7CmltcG9ydCB7IGNuIH0gZnJvbSAiQC9saWIvdXRpbHMiOwoKY29uc3QgQ09OQ0VQVF9SRSA9IC9eW2EtejAtOV1bXHcuLV0qXC9bXHcuLV0rXC9bXHcuLy1dKyQvaTsKY29uc3QgUkVNT1ZFRCA9ICJbY2l0YXRpb24gcmVtb3ZlZF0iOwoKZXhwb3J0IGZ1bmN0aW9uIENpdGF0aW9uQ2hpcCh7IGlkLCB0aXRsZSwgb25PcGVuLCBjbGFzc05hbWUgfTogeyBpZDogc3RyaW5nOyB0aXRsZT86IHN0cmluZzsgb25PcGVuOiAoaWQ6IHN0cmluZykgPT4gdm9pZDsgY2xhc3NOYW1lPzogc3RyaW5nIH0pIHsKICBjb25zdCBjaGlwID0gKAogICAgPGJ1dHRvbgogICAgICB0eXBlPSJidXR0b24iCiAgICAgIG9uQ2xpY2s9eygpID0+IG9uT3BlbihpZCl9CiAgICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICAgImlubGluZS1mbGV4IG1heC13LWZ1bGwgaXRlbXMtY2VudGVyIHJvdW5kZWQtbWQgYm9yZGVyIGJvcmRlci1wcmltYXJ5LzMwIGJnLXByaW1hcnkvMTAgcHgtMS41IHB5LTAuNSBhbGlnbi1iYXNlbGluZSBmb250LW1vbm8gdGV4dC1bMC43OGVtXSB0ZXh0LXByaW1hcnkgdHJhbnNpdGlvbi1jb2xvcnMgZHVyYXRpb24tMjAwIGhvdmVyOmJnLXByaW1hcnkvMjAiLAogICAgICAgIGNsYXNzTmFtZSwKICAgICAgKX0KICAgID4KICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0cnVuY2F0ZSI+e2lkfTwvc3Bhbj4KICAgIDwvYnV0dG9uPgogICk7CiAgaWYgKCF0aXRsZSkgcmV0dXJuIGNoaXA7CiAgcmV0dXJuICgKICAgIDxUb29sdGlwPgogICAgICA8VG9vbHRpcFRyaWdnZXIgYXNDaGlsZD57Y2hpcH08L1Rvb2x0aXBUcmlnZ2VyPgogICAgICA8VG9vbHRpcENvbnRlbnQ+e3RpdGxlfTwvVG9vbHRpcENvbnRlbnQ+CiAgICA8L1Rvb2x0aXA+CiAgKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIFJlbW92ZWRQaWxsKCkgewogIHJldHVybiAoCiAgICA8VG9vbHRpcD4KICAgICAgPFRvb2x0aXBUcmlnZ2VyIGFzQ2hpbGQ+CiAgICAgICAgPHNwYW4gdGFiSW5kZXg9ezB9IGNsYXNzTmFtZT0iaW5saW5lLWZsZXggcm91bmRlZC1mdWxsIGJnLW11dGVkIHB4LTIgcHktMC41IHRleHQtWzAuNzhlbV0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGxpbmUtdGhyb3VnaCI+CiAgICAgICAgICBjaXRhdGlvbiByZW1vdmVkCiAgICAgICAgPC9zcGFuPgogICAgICA8L1Rvb2x0aXBUcmlnZ2VyPgogICAgICA8VG9vbHRpcENvbnRlbnQ+RGllc2VzIFppdGF0IGtvbm50ZSBuaWNodCB2ZXJpZml6aWVydCB3ZXJkZW48L1Rvb2x0aXBDb250ZW50PgogICAgPC9Ub29sdGlwPgogICk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBNYXJrZG93bih7IHRleHQsIG9uT3BlbiwgdGl0bGVzIH06IHsgdGV4dDogc3RyaW5nOyBvbk9wZW46IChpZDogc3RyaW5nKSA9PiB2b2lkOyB0aXRsZXM/OiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+IH0pIHsKICBjb25zdCBzcmMgPSB0ZXh0LnNwbGl0KFJFTU9WRUQpLmpvaW4oImAiICsgUkVNT1ZFRCArICJgIik7CiAgY29uc3QgY29tcG9uZW50czogQ29tcG9uZW50cyA9IHsKICAgIGNvZGUoeyBjaGlsZHJlbiwgY2xhc3NOYW1lIH0pIHsKICAgICAgY29uc3QgcmF3ID0gU3RyaW5nKGNoaWxkcmVuID8/ICIiKS50cmltKCk7CiAgICAgIGlmICghY2xhc3NOYW1lICYmIHJhdyA9PT0gUkVNT1ZFRCkgcmV0dXJuIDxSZW1vdmVkUGlsbCAvPjsKICAgICAgaWYgKCFjbGFzc05hbWUgJiYgQ09OQ0VQVF9SRS50ZXN0KHJhdykpIHsKICAgICAgICBjb25zdCB0ID0gdGl0bGVzPy5bcmF3XTsKICAgICAgICByZXR1cm4gdCA/IDxDaXRhdGlvbkNoaXAgaWQ9e3Jhd30gdGl0bGU9e3R9IG9uT3Blbj17b25PcGVufSAvPiA6IDxDaXRhdGlvbkNoaXAgaWQ9e3Jhd30gb25PcGVuPXtvbk9wZW59IC8+OwogICAgICB9CiAgICAgIHJldHVybiA8Y29kZSBjbGFzc05hbWU9InJvdW5kZWQgYmctbXV0ZWQgcHgtMSBweS0wLjUgZm9udC1tb25vIHRleHQtWzAuODVlbV0iPntjaGlsZHJlbn08L2NvZGU+OwogICAgfSwKICAgIGEoeyBjaGlsZHJlbiwgaHJlZiB9KSB7CiAgICAgIHJldHVybiA8YSBocmVmPXtocmVmfSB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub3JlZmVycmVyIG5vb3BlbmVyIj57Y2hpbGRyZW59PC9hPjsKICAgIH0sCiAgfTsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9InByb3NlLWt4Ij4KICAgICAgPFJlYWN0TWFya2Rvd24gcmVtYXJrUGx1Z2lucz17W3JlbWFya0dmbV19IHNraXBIdG1sIGNvbXBvbmVudHM9e2NvbXBvbmVudHN9PntzcmN9PC9SZWFjdE1hcmtkb3duPgogICAgPC9kaXY+CiAgKTsKfQo=
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+
+const CONCEPT_RE = /^[a-z0-9][\w.-]*\/[\w.-]+\/[\w./-]+$/i;
+const REMOVED = "[citation removed]";
+
+export function CitationChip({ id, title, onOpen, className }: { id: string; title?: string; onOpen: (id: string) => void; className?: string }) {
+  const chip = (
+    <button
+      type="button"
+      onClick={() => onOpen(id)}
+      className={cn(
+        "inline-flex max-w-full items-center rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 align-baseline font-mono text-[0.78em] text-primary transition-colors duration-200 hover:bg-primary/20",
+        className,
+      )}
+    >
+      <span className="truncate">{id}</span>
+    </button>
+  );
+  if (!title) return chip;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{chip}</TooltipTrigger>
+      <TooltipContent>{title}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function RemovedPill() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span tabIndex={0} className="inline-flex rounded-full bg-muted px-2 py-0.5 text-[0.78em] text-muted-foreground line-through">
+          citation removed
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>Dieses Zitat konnte nicht verifiziert werden</TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function Markdown({ text, onOpen, titles }: { text: string; onOpen: (id: string) => void; titles?: Record<string, string> }) {
+  const src = text.split(REMOVED).join("`" + REMOVED + "`");
+  const components: Components = {
+    code({ children, className }) {
+      const raw = String(children ?? "").trim();
+      if (!className && raw === REMOVED) return <RemovedPill />;
+      if (!className && CONCEPT_RE.test(raw)) {
+        const t = titles?.[raw];
+        return t ? <CitationChip id={raw} title={t} onOpen={onOpen} /> : <CitationChip id={raw} onOpen={onOpen} />;
+      }
+      return <code className="rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]">{children}</code>;
+    },
+    a({ children, href }) {
+      return <a href={href} target="_blank" rel="noreferrer noopener">{children}</a>;
+    },
+  };
+  return (
+    <div className="prose-kx">
+      <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml components={components}>{src}</ReactMarkdown>
+    </div>
+  );
+}

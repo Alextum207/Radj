@@ -1,1 +1,7 @@
-IyBSZWRlc2lnbgoKLSBbeF0gSGVsbGVzLCBtaW5pbWFsaXN0aXNjaGVzIERlc2lnbnN5c3RlbSB1bmQgbmV1ZXMgTG9nbyBlaW5zZXR6ZW4KLSBbeF0gU3RhcnTDvGJlcnNpY2h0IG1pdCBCdW5kbGUtQXVzd2FobCB2b3IgZGVtIENoYXQgYW56ZWlnZW4KLSBbeF0gWmVudHJhbGUgVGhlbWVuYmVzY2hyZWlidW5nIHVuZCBzY2h3ZWJlbmRlbiBBZ2VudGVuIGltIENoYXQgZXJnw6RuemVuCi0gW3hdIERlc2t0b3AtLCBUYWJsZXQtIHVuZCBTbWFydHBob25lLUxheW91dHMgcHLDvGZlbgotIFt4XSBCZXJlaXRnZXN0ZWxsdGVzIEJyb3QtSWNvbiBhbHMgc2Nod2ViZW5kZW4gQWdlbnRlbiBpbnRlZ3JpZXJlbgo=
+# Redesign
+
+- [x] Helles, minimalistisches Designsystem und neues Logo einsetzen
+- [x] Startübersicht mit Bundle-Auswahl vor dem Chat anzeigen
+- [x] Zentrale Themenbeschreibung und schwebenden Agenten im Chat ergänzen
+- [x] Desktop-, Tablet- und Smartphone-Layouts prüfen
+- [x] Bereitgestelltes Brot-Icon als schwebenden Agenten integrieren

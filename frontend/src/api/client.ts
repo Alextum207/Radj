@@ -1,1 +1,40 @@
-aW1wb3J0IHsgZ2V0QmFzZVVybCB9IGZyb20gIkAvY29uZmlnIjsKaW1wb3J0IHsgbW9ja0FwaSB9IGZyb20gIi4vbW9jayI7CgppbXBvcnQgeyBBcGlFcnJvciB9IGZyb20gIi4vZXJyb3JzIjsKZXhwb3J0IHsgQXBpRXJyb3IgfTsKCmV4cG9ydCBpbnRlcmZhY2UgQXBpQ3R4IHsgdG9rZW46IHN0cmluZyB8IG51bGw7IG1vY2s6IGJvb2xlYW4gfQpleHBvcnQgaW50ZXJmYWNlIEFwaU9wdHMgeyBtZXRob2Q/OiAiR0VUIiB8ICJQT1NUIjsgYm9keT86IHVua25vd247IHNpZ25hbD86IEFib3J0U2lnbmFsOyB0aW1lb3V0TXM/OiBudW1iZXIgfQoKLyoqIFRoZSBzaW5nbGUgZW50cnkgcG9pbnQgZm9yIGV2ZXJ5IGJhY2tlbmQgY2FsbC4gTmV2ZXIgbG9ncyB0aGUgdG9rZW4uICovCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBhcGk8VD4oY3R4OiBBcGlDdHgsIHBhdGg6IHN0cmluZywgb3B0czogQXBpT3B0cyA9IHt9KTogUHJvbWlzZTxUPiB7CiAgaWYgKGN0eC5tb2NrKSByZXR1cm4gbW9ja0FwaTxUPihwYXRoLCBvcHRzKTsKICBjb25zdCBoZWFkZXJzOiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+ID0geyBBY2NlcHQ6ICJhcHBsaWNhdGlvbi9qc29uIiB9OwogIGlmIChvcHRzLmJvZHkgIT09IHVuZGVmaW5lZCkgaGVhZGVyc1siQ29udGVudC1UeXBlIl0gPSAiYXBwbGljYXRpb24vanNvbiI7CiAgaWYgKGN0eC50b2tlbikgaGVhZGVyc1siQXV0aG9yaXphdGlvbiJdID0gYEJlYXJlciAke2N0eC50b2tlbn1gOwogIGNvbnN0IGN0cmwgPSBuZXcgQWJvcnRDb250cm9sbGVyKCk7CiAgY29uc3Qgb25BYm9ydCA9ICgpID0+IGN0cmwuYWJvcnQob3B0cy5zaWduYWw/LnJlYXNvbik7CiAgb3B0cy5zaWduYWw/LmFkZEV2ZW50TGlzdGVuZXIoImFib3J0Iiwgb25BYm9ydCk7CiAgY29uc3QgdGltZXIgPSBvcHRzLnRpbWVvdXRNcyA/IHNldFRpbWVvdXQoKCkgPT4gY3RybC5hYm9ydCgidGltZW91dCIpLCBvcHRzLnRpbWVvdXRNcykgOiBudWxsOwogIGxldCByZXM6IFJlc3BvbnNlOwogIHRyeSB7CiAgICBjb25zdCBpbml0OiBSZXF1ZXN0SW5pdCA9IHsgbWV0aG9kOiBvcHRzLm1ldGhvZCA/PyAiR0VUIiwgaGVhZGVycywgc2lnbmFsOiBjdHJsLnNpZ25hbCB9OwogICAgaWYgKG9wdHMuYm9keSAhPT0gdW5kZWZpbmVkKSBpbml0LmJvZHkgPSBKU09OLnN0cmluZ2lmeShvcHRzLmJvZHkpOwogICAgcmVzID0gYXdhaXQgZmV0Y2goZ2V0QmFzZVVybCgpICsgcGF0aCwgaW5pdCk7CiAgfSBjYXRjaCAoZSkgewogICAgaWYgKGN0cmwuc2lnbmFsLmFib3J0ZWQgJiYgY3RybC5zaWduYWwucmVhc29uID09PSAidGltZW91dCIpIHRocm93IG5ldyBBcGlFcnJvcigwLCAidGltZW91dCIsICJaZWl0w7xiZXJzY2hyZWl0dW5nIik7CiAgICBpZiAob3B0cy5zaWduYWw/LmFib3J0ZWQpIHRocm93IG5ldyBBcGlFcnJvcigwLCAiYWJvcnRlZCIsICJBYmdlYnJvY2hlbiIpOwogICAgdGhyb3cgbmV3IEFwaUVycm9yKDAsICJuZXR3b3JrIiwgZSBpbnN0YW5jZW9mIEVycm9yID8gZS5tZXNzYWdlIDogIk5ldHp3ZXJrZmVobGVyIik7CiAgfSBmaW5hbGx5IHsKICAgIGlmICh0aW1lcikgY2xlYXJUaW1lb3V0KHRpbWVyKTsKICAgIG9wdHMuc2lnbmFsPy5yZW1vdmVFdmVudExpc3RlbmVyKCJhYm9ydCIsIG9uQWJvcnQpOwogIH0KICBsZXQgZGF0YTogdW5rbm93biA9IG51bGw7CiAgdHJ5IHsgZGF0YSA9IGF3YWl0IHJlcy5qc29uKCk7IH0gY2F0Y2ggeyAvKiBlbXB0eSBib2R5ICovIH0KICBpZiAoIXJlcy5vaykgewogICAgY29uc3QgZCA9IChkYXRhID8/IHt9KSBhcyB7IGVycm9yPzogc3RyaW5nOyBtZXNzYWdlPzogc3RyaW5nIH07CiAgICB0aHJvdyBuZXcgQXBpRXJyb3IocmVzLnN0YXR1cywgZC5lcnJvciA/PyAiaHR0cF8iICsgcmVzLnN0YXR1cywgZC5tZXNzYWdlID8/IHJlcy5zdGF0dXNUZXh0KTsKICB9CiAgcmV0dXJuIGRhdGEgYXMgVDsKfQo=
+import { getBaseUrl } from "@/config";
+import { mockApi } from "./mock";
+
+import { ApiError } from "./errors";
+export { ApiError };
+
+export interface ApiCtx { token: string | null; mock: boolean }
+export interface ApiOpts { method?: "GET" | "POST"; body?: unknown; signal?: AbortSignal; timeoutMs?: number }
+
+/** The single entry point for every backend call. Never logs the token. */
+export async function api<T>(ctx: ApiCtx, path: string, opts: ApiOpts = {}): Promise<T> {
+  if (ctx.mock) return mockApi<T>(path, opts);
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+  if (ctx.token) headers["Authorization"] = `Bearer ${ctx.token}`;
+  const ctrl = new AbortController();
+  const onAbort = () => ctrl.abort(opts.signal?.reason);
+  opts.signal?.addEventListener("abort", onAbort);
+  const timer = opts.timeoutMs ? setTimeout(() => ctrl.abort("timeout"), opts.timeoutMs) : null;
+  let res: Response;
+  try {
+    const init: RequestInit = { method: opts.method ?? "GET", headers, signal: ctrl.signal };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    res = await fetch(getBaseUrl() + path, init);
+  } catch (e) {
+    if (ctrl.signal.aborted && ctrl.signal.reason === "timeout") throw new ApiError(0, "timeout", "Zeitüberschreitung");
+    if (opts.signal?.aborted) throw new ApiError(0, "aborted", "Abgebrochen");
+    throw new ApiError(0, "network", e instanceof Error ? e.message : "Netzwerkfehler");
+  } finally {
+    if (timer) clearTimeout(timer);
+    opts.signal?.removeEventListener("abort", onAbort);
+  }
+  let data: unknown = null;
+  try { data = await res.json(); } catch { /* empty body */ }
+  if (!res.ok) {
+    const d = (data ?? {}) as { error?: string; message?: string };
+    throw new ApiError(res.status, d.error ?? "http_" + res.status, d.message ?? res.statusText);
+  }
+  return data as T;
+}

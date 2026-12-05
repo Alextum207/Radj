@@ -1,1 +1,75 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgdXNlUXVlcnksIHVzZVF1ZXJ5Q2xpZW50IH0gZnJvbSAiQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5IjsKaW1wb3J0IHsgUmVmcmVzaEN3LCBEb3dubG9hZCwgUm90YXRlQ2N3LCBMb2FkZXIyIH0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IHVzZVNlc3Npb24gfSBmcm9tICJAL2xpYi9zZXNzaW9uIjsKaW1wb3J0IHR5cGUgeyBMb2dSZXNwb25zZSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgTG9nUm93IH0gZnJvbSAiLi9Mb2dSb3dzIjsKCmZ1bmN0aW9uIHVzZVZpc2libGUoKSB7CiAgY29uc3QgW3YsIHNldFZdID0gdXNlU3RhdGUodHJ1ZSk7CiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGNvbnN0IG9uID0gKCkgPT4gc2V0Vihkb2N1bWVudC52aXNpYmlsaXR5U3RhdGUgPT09ICJ2aXNpYmxlIik7CiAgICBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJ2aXNpYmlsaXR5Y2hhbmdlIiwgb24pOwogICAgcmV0dXJuICgpID0+IGRvY3VtZW50LnJlbW92ZUV2ZW50TGlzdGVuZXIoInZpc2liaWxpdHljaGFuZ2UiLCBvbik7CiAgfSwgW10pOwogIHJldHVybiB2Owp9CgpleHBvcnQgZnVuY3Rpb24gdXNlTG9nKHBhdXNlZDogYm9vbGVhbikgewogIGNvbnN0IHsgY2FsbCwgZXBvY2gsIHBlcnNvbmEgfSA9IHVzZVNlc3Npb24oKTsKICBjb25zdCB2aXNpYmxlID0gdXNlVmlzaWJsZSgpOwogIHJldHVybiB1c2VRdWVyeSh7CiAgICBxdWVyeUtleTogWyJsb2ciLCBlcG9jaCwgcGVyc29uYT8uaWRdLAogICAgcXVlcnlGbjogKCkgPT4gY2FsbDxMb2dSZXNwb25zZT4oIi9hcGkvbG9nP2xpbWl0PTYwIiksCiAgICByZWZldGNoSW50ZXJ2YWw6ICFwYXVzZWQgJiYgdmlzaWJsZSA/IDEwXzAwMCA6IGZhbHNlLAogIH0pOwp9CgpleHBvcnQgZnVuY3Rpb24gQWNjZXNzTG9nUGFuZWwoeyBwYXVzZWQsIHNlc3Npb24gfTogeyBwYXVzZWQ6IGJvb2xlYW47IHNlc3Npb246IHN0cmluZyB8IHVuZGVmaW5lZCB9KSB7CiAgY29uc3QgeyBjYWxsIH0gPSB1c2VTZXNzaW9uKCk7CiAgY29uc3QgcWMgPSB1c2VRdWVyeUNsaWVudCgpOwogIGNvbnN0IGxvZyA9IHVzZUxvZyhwYXVzZWQpOwogIGNvbnN0IGVudHJpZXMgPSBsb2cuZGF0YT8uZW50cmllcyA/PyBbXTsKICBjb25zdCBhbGxvd2VkID0gZW50cmllcy5maWx0ZXIoKGUpID0+IGUuZGVjaXNpb24gPT09ICJhbGxvd2VkIikubGVuZ3RoOwogIGNvbnN0IFtidXN5LCBzZXRCdXN5XSA9IHVzZVN0YXRlKGZhbHNlKTsKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGgtZnVsbCBtaW4taC0wIGZsZXgtY29sIj4KICAgICAgPGRpdiBjbGFzc05hbWU9Im1iLTMgc3BhY2UteS0yIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIj4KICAgICAgICAgIDxoMiBjbGFzc05hbWU9ImZvbnQtc2VtaWJvbGQiPlp1Z3JpZmZzcHJvdG9rb2xsPC9oMj4KICAgICAgICAgIDxCdXR0b24gdmFyaWFudD0iZ2hvc3QiIHNpemU9Imljb24iIGFyaWEtbGFiZWw9IkFrdHVhbGlzaWVyZW4iIG9uQ2xpY2s9eygpID0+IHZvaWQgbG9nLnJlZmV0Y2goKX0+CiAgICAgICAgICAgIDxSZWZyZXNoQ3cgY2xhc3NOYW1lPXtgc2l6ZS00ICR7bG9nLmlzRmV0Y2hpbmcgPyAiYW5pbWF0ZS1zcGluIiA6ICIifWB9IC8+CiAgICAgICAgICA8L0J1dHRvbj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8cCBjbGFzc05hbWU9ImZvbnQtbW9ubyB0ZXh0LVsxMXB4XSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPlNpdHp1bmc6IHtsb2cuZGF0YT8uc2Vzc2lvbiA/PyBzZXNzaW9uID8/ICLigJMifTwvcD4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgZ2FwLTIiPgogICAgICAgICAgPEJ1dHRvbiBzaXplPSJzbSIgdmFyaWFudD0ic2Vjb25kYXJ5IiBkaXNhYmxlZD17YnVzeX0gb25DbGljaz17YXN5bmMgKCkgPT4gewogICAgICAgICAgICBzZXRCdXN5KHRydWUpOwogICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgIGF3YWl0IGNhbGw8eyBzZXNzaW9uOiBzdHJpbmcgfT4oIi9hcGkvc2Vzc2lvbi9uZXciLCB7IG1ldGhvZDogIlBPU1QiIH0pOwogICAgICAgICAgICAgIGF3YWl0IHFjLmludmFsaWRhdGVRdWVyaWVzKHsgcXVlcnlLZXk6IFsid2hvYW1pIl0gfSk7CiAgICAgICAgICAgICAgYXdhaXQgcWMuaW52YWxpZGF0ZVF1ZXJpZXMoeyBxdWVyeUtleTogWyJsb2ciXSB9KTsKICAgICAgICAgICAgfSBmaW5hbGx5IHsgc2V0QnVzeShmYWxzZSk7IH0KICAgICAgICAgIH19PntidXN5ID8gPExvYWRlcjIgY2xhc3NOYW1lPSJzaXplLTMuNSBhbmltYXRlLXNwaW4iIC8+IDogPFJvdGF0ZUNjdyBjbGFzc05hbWU9InNpemUtMy41IiAvPn1OZXVlIFNpdHp1bmcgc3RhcnRlbjwvQnV0dG9uPgogICAgICAgICAgPEJ1dHRvbiBzaXplPSJzbSIgdmFyaWFudD0ic2Vjb25kYXJ5IiBkaXNhYmxlZD17IWVudHJpZXMubGVuZ3RofSBvbkNsaWNrPXsoKSA9PiB7CiAgICAgICAgICAgIGNvbnN0IGJsb2IgPSBuZXcgQmxvYihbSlNPTi5zdHJpbmdpZnkoeyBzZXNzaW9uOiBsb2cuZGF0YT8uc2Vzc2lvbiwgZW50cmllcyB9LCBudWxsLCAyKV0sIHsgdHlwZTogImFwcGxpY2F0aW9uL2pzb24iIH0pOwogICAgICAgICAgICBjb25zdCBhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOwogICAgICAgICAgICBhLmhyZWYgPSBVUkwuY3JlYXRlT2JqZWN0VVJMKGJsb2IpOwogICAgICAgICAgICBhLmRvd25sb2FkID0gYHp1Z3JpZmZzcHJvdG9rb2xsLSR7bG9nLmRhdGE/LnNlc3Npb24gPz8gInNpdHp1bmcifS5qc29uYDsKICAgICAgICAgICAgYS5jbGljaygpOwogICAgICAgICAgICBVUkwucmV2b2tlT2JqZWN0VVJMKGEuaHJlZik7CiAgICAgICAgICB9fT48RG93bmxvYWQgY2xhc3NOYW1lPSJzaXplLTMuNSIgLz5BbHMgSlNPTiBleHBvcnRpZXJlbjwvQnV0dG9uPgogICAgICAgIDwvZGl2PgogICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSI+PHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXN1Y2Nlc3MiPnthbGxvd2VkfSBlcmxhdWJ0PC9zcGFuPiwgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LWRhbmdlciI+e2VudHJpZXMubGVuZ3RoIC0gYWxsb3dlZH0gdmVyd2VpZ2VydDwvc3Bhbj48L3A+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLWgtMCBmbGV4LTEgb3ZlcmZsb3cteS1hdXRvIHBiLTI0Ij4KICAgICAgICB7bG9nLmlzUGVuZGluZyAmJiA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3Mgc2hpbW1lciBoLTI0IiAvPn0KICAgICAgICB7bG9nLmVycm9yICYmIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPlByb3Rva29sbCBrb25udGUgbmljaHQgZ2VsYWRlbiB3ZXJkZW4uPC9wPn0KICAgICAgICB7bG9nLmRhdGEgJiYgZW50cmllcy5sZW5ndGggPT09IDAgJiYgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+Tm9jaCBrZWluZSBadWdyaWZmZSBpbiBkaWVzZXIgU2l0enVuZy48L3A+fQogICAgICAgIHtlbnRyaWVzLm1hcCgoZSwgaSkgPT4gPExvZ1JvdyBrZXk9e2kgKyBlLnRzICsgZS50b29sfSBlPXtlfSAvPil9CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CiAgKTsKfQo=
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { RefreshCw, Download, RotateCcw, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useSession } from "@/lib/session";
+import type { LogResponse } from "@/api/types";
+import { LogRow } from "./LogRows";
+
+function useVisible() {
+  const [v, setV] = useState(true);
+  useEffect(() => {
+    const on = () => setV(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", on);
+    return () => document.removeEventListener("visibilitychange", on);
+  }, []);
+  return v;
+}
+
+export function useLog(paused: boolean) {
+  const { call, epoch, persona } = useSession();
+  const visible = useVisible();
+  return useQuery({
+    queryKey: ["log", epoch, persona?.id],
+    queryFn: () => call<LogResponse>("/api/log?limit=60"),
+    refetchInterval: !paused && visible ? 10_000 : false,
+  });
+}
+
+export function AccessLogPanel({ paused, session }: { paused: boolean; session: string | undefined }) {
+  const { call } = useSession();
+  const qc = useQueryClient();
+  const log = useLog(paused);
+  const entries = log.data?.entries ?? [];
+  const allowed = entries.filter((e) => e.decision === "allowed").length;
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="mb-3 space-y-2">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold">Zugriffsprotokoll</h2>
+          <Button variant="ghost" size="icon" aria-label="Aktualisieren" onClick={() => void log.refetch()}>
+            <RefreshCw className={`size-4 ${log.isFetching ? "animate-spin" : ""}`} />
+          </Button>
+        </div>
+        <p className="font-mono text-[11px] text-muted-foreground">Sitzung: {log.data?.session ?? session ?? "–"}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" disabled={busy} onClick={async () => {
+            setBusy(true);
+            try {
+              await call<{ session: string }>("/api/session/new", { method: "POST" });
+              await qc.invalidateQueries({ queryKey: ["whoami"] });
+              await qc.invalidateQueries({ queryKey: ["log"] });
+            } finally { setBusy(false); }
+          }}>{busy ? <Loader2 className="size-3.5 animate-spin" /> : <RotateCcw className="size-3.5" />}Neue Sitzung starten</Button>
+          <Button size="sm" variant="secondary" disabled={!entries.length} onClick={() => {
+            const blob = new Blob([JSON.stringify({ session: log.data?.session, entries }, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `zugriffsprotokoll-${log.data?.session ?? "sitzung"}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+          }}><Download className="size-3.5" />Als JSON exportieren</Button>
+        </div>
+        <p className="text-sm"><span className="text-success">{allowed} erlaubt</span>, <span className="text-danger">{entries.length - allowed} verweigert</span></p>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto pb-24">
+        {log.isPending && <div className="glass shimmer h-24" />}
+        {log.error && <p className="text-sm text-muted-foreground">Protokoll konnte nicht geladen werden.</p>}
+        {log.data && entries.length === 0 && <p className="text-sm text-muted-foreground">Noch keine Zugriffe in dieser Sitzung.</p>}
+        {entries.map((e, i) => <LogRow key={i + e.ts + e.tool} e={e} />)}
+      </div>
+    </div>
+  );
+}

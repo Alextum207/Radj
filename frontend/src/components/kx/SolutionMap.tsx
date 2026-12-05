@@ -1,1 +1,71 @@
-aW1wb3J0IHR5cGUgeyBDaGF0UmVzcG9uc2UgfSBmcm9tICJAL2FwaS90eXBlcyI7CmltcG9ydCB0eXBlIHsgUHJvcG9zYWxTZXQgfSBmcm9tICJAL2xpYi9wcm9wb3NhbHMiOwoKY29uc3QgQ09MT1JTID0gWyJ2YXIoLS1jaGFydC0xKSIsICJ2YXIoLS1jaGFydC0yKSIsICJ2YXIoLS1jaGFydC0zKSIsICJ2YXIoLS1jaGFydC00KSIsICJ2YXIoLS1jaGFydC01KSJdOwpjb25zdCBjbGlwID0gKHM6IHN0cmluZywgbjogbnVtYmVyKSA9PiAocy5sZW5ndGggPiBuID8gcy5zbGljZSgwLCBuIC0gMSkgKyAi4oCmIiA6IHMpOwoKZXhwb3J0IGZ1bmN0aW9uIFNvbHV0aW9uTWFwKHsgciwgc2V0LCBvbk9wZW4gfTogeyByOiBDaGF0UmVzcG9uc2U7IHNldDogUHJvcG9zYWxTZXQ7IG9uT3BlbjogKGlkOiBzdHJpbmcpID0+IHZvaWQgfSkgewogIGNvbnN0IGJ1bmRsZXMgPSBbLi4ubmV3IFNldChyLmNpdGF0aW9ucy5tYXAoKGMpID0+IGMuYnVuZGxlKSldOwogIGNvbnN0IGNvbG9yID0gKGI6IHN0cmluZykgPT4gQ09MT1JTW2J1bmRsZXMuaW5kZXhPZihiKSAlIENPTE9SUy5sZW5ndGhdID8/IENPTE9SU1swXTsKICBjb25zdCBXID0gOTYwLCByb3dIID0gMzQ7CgogIGlmIChzZXQubW9kZSA9PT0gInNlY3Rpb25zIikgewogICAgY29uc3QgTCA9IHNldC5pdGVtcywgUiA9IHIuY2l0YXRpb25zOwogICAgY29uc3QgSCA9IE1hdGgubWF4KEwubGVuZ3RoLCBSLmxlbmd0aCkgKiByb3dIICsgMjQ7CiAgICBjb25zdCBseSA9IChpOiBudW1iZXIpID0+IDEyICsgaSAqIHJvd0ggKyAoSCAtIDI0IC0gTC5sZW5ndGggKiByb3dIKSAvIDI7CiAgICBjb25zdCByeSA9IChpOiBudW1iZXIpID0+IDEyICsgaSAqIHJvd0ggKyAoSCAtIDI0IC0gUi5sZW5ndGggKiByb3dIKSAvIDI7CiAgICByZXR1cm4gKAogICAgICA8c3ZnIHZpZXdCb3g9e2AwIDAgJHtXfSAke0h9YH0gY2xhc3NOYW1lPSJ3LWZ1bGwiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTMO2c3VuZ3NsYW5ka2FydGUiPgogICAgICAgIHtMLm1hcCgocCwgaSkgPT4gcC5pZHMubWFwKChpZCkgPT4gewogICAgICAgICAgY29uc3QgaiA9IFIuZmluZEluZGV4KChjKSA9PiBjLmlkID09PSBpZCk7CiAgICAgICAgICBpZiAoaiA8IDApIHJldHVybiBudWxsOwogICAgICAgICAgY29uc3QgeTEgPSBseShpKSArIDEzLCB5MiA9IHJ5KGopICsgMTM7CiAgICAgICAgICByZXR1cm4gPHBhdGgga2V5PXtwLmtleSArIGlkfSBkPXtgTSAzNzAgJHt5MX0gQyA0NzAgJHt5MX0sIDQ5MCAke3kyfSwgNTkwICR7eTJ9YH0gZmlsbD0ibm9uZSIgc3Ryb2tlPXtjb2xvcihSW2pdPy5idW5kbGUgPz8gIiIpfSBzdHJva2VPcGFjaXR5PXswLjZ9IHN0cm9rZVdpZHRoPXsxLjV9IC8+OwogICAgICAgIH0pKX0KICAgICAgICB7TC5tYXAoKHAsIGkpID0+ICgKICAgICAgICAgIDxnIGtleT17cC5rZXl9IHRyYW5zZm9ybT17YHRyYW5zbGF0ZSgxMCAke2x5KGkpfSlgfT4KICAgICAgICAgICAgPHJlY3Qgd2lkdGg9ezM2MH0gaGVpZ2h0PXsyNn0gcng9ezh9IGZpbGw9InZhcigtLXByaW1hcnkpIiBmaWxsT3BhY2l0eT17MC4xNX0gc3Ryb2tlPSJ2YXIoLS1wcmltYXJ5KSIgc3Ryb2tlT3BhY2l0eT17MC41fSAvPgogICAgICAgICAgICA8dGV4dCB4PXsxMH0geT17MTd9IGZvbnRTaXplPXsxMn0gZmlsbD0idmFyKC0tZm9yZWdyb3VuZCkiPntjbGlwKHAudGl0bGUsIDUyKX08L3RleHQ+CiAgICAgICAgICA8L2c+CiAgICAgICAgKSl9CiAgICAgICAge1IubWFwKChjLCBqKSA9PiAoCiAgICAgICAgICA8ZyBrZXk9e2MuaWR9IHRyYW5zZm9ybT17YHRyYW5zbGF0ZSg1OTAgJHtyeShqKX0pYH0gY2xhc3NOYW1lPSJjdXJzb3ItcG9pbnRlciIgb25DbGljaz17KCkgPT4gb25PcGVuKGMuaWQpfSB0YWJJbmRleD17MH0gcm9sZT0iYnV0dG9uIiBhcmlhLWxhYmVsPXtjLnRpdGxlfQogICAgICAgICAgICBvbktleURvd249eyhlKSA9PiB7IGlmIChlLmtleSA9PT0gIkVudGVyIiB8fCBlLmtleSA9PT0gIiAiKSBvbk9wZW4oYy5pZCk7IH19PgogICAgICAgICAgICA8cmVjdCB3aWR0aD17MzYwfSBoZWlnaHQ9ezI2fSByeD17OH0gZmlsbD17Y29sb3IoYy5idW5kbGUpfSBmaWxsT3BhY2l0eT17MC4xOH0gc3Ryb2tlPXtjb2xvcihjLmJ1bmRsZSl9IC8+CiAgICAgICAgICAgIDx0ZXh0IHg9ezEwfSB5PXsxN30gZm9udFNpemU9ezEyfSBmaWxsPSJ2YXIoLS1mb3JlZ3JvdW5kKSI+e2NsaXAoYy50aXRsZSwgNTApfTwvdGV4dD4KICAgICAgICAgIDwvZz4KICAgICAgICApKX0KICAgICAgPC9zdmc+CiAgICApOwogIH0KICAvLyBiKSBxdWVzdGlvbiBpbiB0aGUgY2VudHJlLCBidW5kbGVzIGFzIGdyb3VwcyB3aXRoIGNvbmNlcHQgbm9kZXMKICBjb25zdCBncm91cHMgPSBidW5kbGVzLm1hcCgoYikgPT4gKHsgYiwgaXRlbXM6IHIuY2l0YXRpb25zLmZpbHRlcigoYykgPT4gYy5idW5kbGUgPT09IGIpIH0pKTsKICBjb25zdCBjb2xXID0gVyAvIE1hdGgubWF4KDEsIGdyb3Vwcy5sZW5ndGgpOwogIGNvbnN0IG1heE4gPSBNYXRoLm1heCgxLCAuLi5ncm91cHMubWFwKChnKSA9PiBnLml0ZW1zLmxlbmd0aCkpOwogIGNvbnN0IEggPSA5MCArIG1heE4gKiByb3dIICsgMzA7CiAgcmV0dXJuICgKICAgIDxzdmcgdmlld0JveD17YDAgMCAke1d9ICR7SH1gfSBjbGFzc05hbWU9InctZnVsbCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMw7ZzdW5nc2xhbmRrYXJ0ZSI+CiAgICAgIDxnIHRyYW5zZm9ybT17YHRyYW5zbGF0ZSgke1cgLyAyIC0gMjMwfSA4KWB9PgogICAgICAgIDxyZWN0IHdpZHRoPXs0NjB9IGhlaWdodD17MzR9IHJ4PXsxN30gZmlsbD0idmFyKC0tcHJpbWFyeSkiIGZpbGxPcGFjaXR5PXswLjJ9IHN0cm9rZT0idmFyKC0tcHJpbWFyeSkiIC8+CiAgICAgICAgPHRleHQgeD17MjMwfSB5PXsyMn0gZm9udFNpemU9ezEyLjV9IHRleHRBbmNob3I9Im1pZGRsZSIgZmlsbD0idmFyKC0tZm9yZWdyb3VuZCkiPntjbGlwKHIucXVlc3Rpb24sIDcyKX08L3RleHQ+CiAgICAgIDwvZz4KICAgICAge2dyb3Vwcy5tYXAoKGcsIGdpKSA9PiB7CiAgICAgICAgY29uc3QgeCA9IGdpICogY29sVyArIDEwOwogICAgICAgIHJldHVybiAoCiAgICAgICAgICA8ZyBrZXk9e2cuYn0+CiAgICAgICAgICAgIDxwYXRoIGQ9e2BNICR7VyAvIDJ9IDQyIEMgJHtXIC8gMn0gNjIsICR7eCArIGNvbFcgLyAyIC0gMTB9IDU2LCAke3ggKyBjb2xXIC8gMiAtIDEwfSA3NGB9IGZpbGw9Im5vbmUiIHN0cm9rZT17Y29sb3IoZy5iKX0gc3Ryb2tlT3BhY2l0eT17MC42fSAvPgogICAgICAgICAgICA8cmVjdCB4PXt4fSB5PXs3NH0gd2lkdGg9e2NvbFcgLSAyMH0gaGVpZ2h0PXtnLml0ZW1zLmxlbmd0aCAqIHJvd0ggKyAzMH0gcng9ezEyfSBmaWxsPXtjb2xvcihnLmIpfSBmaWxsT3BhY2l0eT17MC4wN30gc3Ryb2tlPXtjb2xvcihnLmIpfSBzdHJva2VPcGFjaXR5PXswLjV9IC8+CiAgICAgICAgICAgIDx0ZXh0IHg9e3ggKyAxMH0geT17OTJ9IGZvbnRTaXplPXsxMX0gZm9udEZhbWlseT0idmFyKC0tZm9udC1tb25vKSIgZmlsbD0idmFyKC0tbXV0ZWQtZm9yZWdyb3VuZCkiPntnLmJ9PC90ZXh0PgogICAgICAgICAgICB7Zy5pdGVtcy5tYXAoKGMsIGkpID0+ICgKICAgICAgICAgICAgICA8ZyBrZXk9e2MuaWR9IHRyYW5zZm9ybT17YHRyYW5zbGF0ZSgke3ggKyA4fSAkezEwMCArIGkgKiByb3dIfSlgfSBjbGFzc05hbWU9ImN1cnNvci1wb2ludGVyIiBvbkNsaWNrPXsoKSA9PiBvbk9wZW4oYy5pZCl9IHRhYkluZGV4PXswfSByb2xlPSJidXR0b24iIGFyaWEtbGFiZWw9e2MudGl0bGV9CiAgICAgICAgICAgICAgICBvbktleURvd249eyhlKSA9PiB7IGlmIChlLmtleSA9PT0gIkVudGVyIiB8fCBlLmtleSA9PT0gIiAiKSBvbk9wZW4oYy5pZCk7IH19PgogICAgICAgICAgICAgICAgPHJlY3Qgd2lkdGg9e2NvbFcgLSAzNn0gaGVpZ2h0PXsyNn0gcng9ezh9IGZpbGw9e2NvbG9yKGcuYil9IGZpbGxPcGFjaXR5PXswLjJ9IHN0cm9rZT17Y29sb3IoZy5iKX0gLz4KICAgICAgICAgICAgICAgIDx0ZXh0IHg9ezh9IHk9ezE3fSBmb250U2l6ZT17MTEuNX0gZmlsbD0idmFyKC0tZm9yZWdyb3VuZCkiPntjbGlwKGMudGl0bGUsIE1hdGguZmxvb3IoKGNvbFcgLSA1MCkgLyA2LjUpKX08L3RleHQ+CiAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICApKX0KICAgICAgICAgIDwvZz4KICAgICAgICApOwogICAgICB9KX0KICAgIDwvc3ZnPgogICk7Cn0K
+import type { ChatResponse } from "@/api/types";
+import type { ProposalSet } from "@/lib/proposals";
+
+const COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
+const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+export function SolutionMap({ r, set, onOpen }: { r: ChatResponse; set: ProposalSet; onOpen: (id: string) => void }) {
+  const bundles = [...new Set(r.citations.map((c) => c.bundle))];
+  const color = (b: string) => COLORS[bundles.indexOf(b) % COLORS.length] ?? COLORS[0];
+  const W = 960, rowH = 34;
+
+  if (set.mode === "sections") {
+    const L = set.items, R = r.citations;
+    const H = Math.max(L.length, R.length) * rowH + 24;
+    const ly = (i: number) => 12 + i * rowH + (H - 24 - L.length * rowH) / 2;
+    const ry = (i: number) => 12 + i * rowH + (H - 24 - R.length * rowH) / 2;
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Lösungslandkarte">
+        {L.map((p, i) => p.ids.map((id) => {
+          const j = R.findIndex((c) => c.id === id);
+          if (j < 0) return null;
+          const y1 = ly(i) + 13, y2 = ry(j) + 13;
+          return <path key={p.key + id} d={`M 370 ${y1} C 470 ${y1}, 490 ${y2}, 590 ${y2}`} fill="none" stroke={color(R[j]?.bundle ?? "")} strokeOpacity={0.6} strokeWidth={1.5} />;
+        }))}
+        {L.map((p, i) => (
+          <g key={p.key} transform={`translate(10 ${ly(i)})`}>
+            <rect width={360} height={26} rx={8} fill="var(--primary)" fillOpacity={0.15} stroke="var(--primary)" strokeOpacity={0.5} />
+            <text x={10} y={17} fontSize={12} fill="var(--foreground)">{clip(p.title, 52)}</text>
+          </g>
+        ))}
+        {R.map((c, j) => (
+          <g key={c.id} transform={`translate(590 ${ry(j)})`} className="cursor-pointer" onClick={() => onOpen(c.id)} tabIndex={0} role="button" aria-label={c.title}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onOpen(c.id); }}>
+            <rect width={360} height={26} rx={8} fill={color(c.bundle)} fillOpacity={0.18} stroke={color(c.bundle)} />
+            <text x={10} y={17} fontSize={12} fill="var(--foreground)">{clip(c.title, 50)}</text>
+          </g>
+        ))}
+      </svg>
+    );
+  }
+  // b) question in the centre, bundles as groups with concept nodes
+  const groups = bundles.map((b) => ({ b, items: r.citations.filter((c) => c.bundle === b) }));
+  const colW = W / Math.max(1, groups.length);
+  const maxN = Math.max(1, ...groups.map((g) => g.items.length));
+  const H = 90 + maxN * rowH + 30;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Lösungslandkarte">
+      <g transform={`translate(${W / 2 - 230} 8)`}>
+        <rect width={460} height={34} rx={17} fill="var(--primary)" fillOpacity={0.2} stroke="var(--primary)" />
+        <text x={230} y={22} fontSize={12.5} textAnchor="middle" fill="var(--foreground)">{clip(r.question, 72)}</text>
+      </g>
+      {groups.map((g, gi) => {
+        const x = gi * colW + 10;
+        return (
+          <g key={g.b}>
+            <path d={`M ${W / 2} 42 C ${W / 2} 62, ${x + colW / 2 - 10} 56, ${x + colW / 2 - 10} 74`} fill="none" stroke={color(g.b)} strokeOpacity={0.6} />
+            <rect x={x} y={74} width={colW - 20} height={g.items.length * rowH + 30} rx={12} fill={color(g.b)} fillOpacity={0.07} stroke={color(g.b)} strokeOpacity={0.5} />
+            <text x={x + 10} y={92} fontSize={11} fontFamily="var(--font-mono)" fill="var(--muted-foreground)">{g.b}</text>
+            {g.items.map((c, i) => (
+              <g key={c.id} transform={`translate(${x + 8} ${100 + i * rowH})`} className="cursor-pointer" onClick={() => onOpen(c.id)} tabIndex={0} role="button" aria-label={c.title}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onOpen(c.id); }}>
+                <rect width={colW - 36} height={26} rx={8} fill={color(g.b)} fillOpacity={0.2} stroke={color(g.b)} />
+                <text x={8} y={17} fontSize={11.5} fill="var(--foreground)">{clip(c.title, Math.floor((colW - 50) / 6.5))}</text>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}

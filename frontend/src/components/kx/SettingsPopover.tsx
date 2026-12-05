@@ -1,1 +1,41 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IFNldHRpbmdzIH0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHsgUG9wb3ZlciwgUG9wb3ZlckNvbnRlbnQsIFBvcG92ZXJUcmlnZ2VyIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL3BvcG92ZXIiOwppbXBvcnQgeyBCdXR0b24gfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uIjsKaW1wb3J0IHsgSW5wdXQgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvaW5wdXQiOwppbXBvcnQgeyBMYWJlbCB9IGZyb20gIkAvY29tcG9uZW50cy91aS9sYWJlbCI7CmltcG9ydCB7IEJBU0VfVVJMLCBQUklDRV9QRVJfMU1fVE9LRU5TX1VTRCwgZ2V0QmFzZVVybCwgc2V0QmFzZVVybCwgc2V0UHJpY2UgfSBmcm9tICJAL2NvbmZpZyI7CmltcG9ydCB7IHVzZVNlc3Npb24gfSBmcm9tICJAL2xpYi9zZXNzaW9uIjsKCmV4cG9ydCBmdW5jdGlvbiBTZXR0aW5nc1BvcG92ZXIoKSB7CiAgY29uc3QgeyBwcmljZSwgc2V0UHJpY2VTdGF0ZSB9ID0gdXNlU2Vzc2lvbigpOwogIGNvbnN0IFt1cmwsIHNldFVybF0gPSB1c2VTdGF0ZSgiIik7CiAgY29uc3QgW3AsIHNldFBdID0gdXNlU3RhdGUoIiIpOwogIHJldHVybiAoCiAgICA8UG9wb3ZlciBvbk9wZW5DaGFuZ2U9eyhvKSA9PiB7IGlmIChvKSB7IHNldFVybChnZXRCYXNlVXJsKCkpOyBzZXRQKFN0cmluZyhwcmljZSkpOyB9IH19PgogICAgICA8UG9wb3ZlclRyaWdnZXIgYXNDaGlsZD4KICAgICAgICA8QnV0dG9uIHZhcmlhbnQ9Imdob3N0IiBzaXplPSJpY29uIiBhcmlhLWxhYmVsPSJFaW5zdGVsbHVuZ2VuIj48U2V0dGluZ3MgY2xhc3NOYW1lPSJzaXplLTQiIC8+PC9CdXR0b24+CiAgICAgIDwvUG9wb3ZlclRyaWdnZXI+CiAgICAgIDxQb3BvdmVyQ29udGVudCBjbGFzc05hbWU9InctODAgc3BhY2UteS00IGJnLXBvcG92ZXIvOTUgYmFja2Ryb3AtYmx1ci14bCI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9InNwYWNlLXktMS41Ij4KICAgICAgICAgIDxMYWJlbCBodG1sRm9yPSJreC1iYXNlIj5CYWNrZW5kLUFkcmVzc2U8L0xhYmVsPgogICAgICAgICAgPElucHV0IGlkPSJreC1iYXNlIiB2YWx1ZT17dXJsfSBwbGFjZWhvbGRlcj0iKGdsZWljaGVyIE9yaWdpbikiIG9uQ2hhbmdlPXsoZSkgPT4gc2V0VXJsKGUudGFyZ2V0LnZhbHVlKX0gLz4KICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPlN0YW5kYXJkOiB7QkFTRV9VUkwgfHwgImdsZWljaGVyIE9yaWdpbiJ9PC9wPgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJzcGFjZS15LTEuNSI+CiAgICAgICAgICA8TGFiZWwgaHRtbEZvcj0ia3gtcHJpY2UiPlByZWlzIHBybyAxIE1pby4gVG9rZW5zIChVU0QpPC9MYWJlbD4KICAgICAgICAgIDxJbnB1dCBpZD0ia3gtcHJpY2UiIHR5cGU9Im51bWJlciIgbWluPXswfSBzdGVwPSIwLjEiIHZhbHVlPXtwfSBvbkNoYW5nZT17KGUpID0+IHNldFAoZS50YXJnZXQudmFsdWUpfSAvPgogICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXhzIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+U3RhbmRhcmQ6IHtQUklDRV9QRVJfMU1fVE9LRU5TX1VTRH08L3A+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXgganVzdGlmeS1iZXR3ZWVuIGdhcC0yIj4KICAgICAgICAgIDxCdXR0b24gdmFyaWFudD0iZ2hvc3QiIHNpemU9InNtIiBvbkNsaWNrPXsoKSA9PiB7IHNldEJhc2VVcmwobnVsbCk7IHNldFByaWNlKG51bGwpOyBzZXRVcmwoQkFTRV9VUkwpOyBzZXRQKFN0cmluZyhQUklDRV9QRVJfMU1fVE9LRU5TX1VTRCkpOyBzZXRQcmljZVN0YXRlKFBSSUNFX1BFUl8xTV9UT0tFTlNfVVNEKTsgfX0+WnVyw7xja3NldHplbjwvQnV0dG9uPgogICAgICAgICAgPEJ1dHRvbiBzaXplPSJzbSIgb25DbGljaz17KCkgPT4gewogICAgICAgICAgICBzZXRCYXNlVXJsKHVybC50cmltKCkucmVwbGFjZSgvXC8kLywgIiIpKTsKICAgICAgICAgICAgY29uc3QgbiA9IE51bWJlcihwKTsKICAgICAgICAgICAgaWYgKE51bWJlci5pc0Zpbml0ZShuKSAmJiBuID49IDApIHsgc2V0UHJpY2Uobik7IHNldFByaWNlU3RhdGUobik7IH0KICAgICAgICAgIH19PlNwZWljaGVybjwvQnV0dG9uPgogICAgICAgIDwvZGl2PgogICAgICA8L1BvcG92ZXJDb250ZW50PgogICAgPC9Qb3BvdmVyPgogICk7Cn0K
+import { useState } from "react";
+import { Settings } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { BASE_URL, PRICE_PER_1M_TOKENS_USD, getBaseUrl, setBaseUrl, setPrice } from "@/config";
+import { useSession } from "@/lib/session";
+
+export function SettingsPopover() {
+  const { price, setPriceState } = useSession();
+  const [url, setUrl] = useState("");
+  const [p, setP] = useState("");
+  return (
+    <Popover onOpenChange={(o) => { if (o) { setUrl(getBaseUrl()); setP(String(price)); } }}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Einstellungen"><Settings className="size-4" /></Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 space-y-4 bg-popover/95 backdrop-blur-xl">
+        <div className="space-y-1.5">
+          <Label htmlFor="kx-base">Backend-Adresse</Label>
+          <Input id="kx-base" value={url} placeholder="(gleicher Origin)" onChange={(e) => setUrl(e.target.value)} />
+          <p className="text-xs text-muted-foreground">Standard: {BASE_URL || "gleicher Origin"}</p>
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="kx-price">Preis pro 1 Mio. Tokens (USD)</Label>
+          <Input id="kx-price" type="number" min={0} step="0.1" value={p} onChange={(e) => setP(e.target.value)} />
+          <p className="text-xs text-muted-foreground">Standard: {PRICE_PER_1M_TOKENS_USD}</p>
+        </div>
+        <div className="flex justify-between gap-2">
+          <Button variant="ghost" size="sm" onClick={() => { setBaseUrl(null); setPrice(null); setUrl(BASE_URL); setP(String(PRICE_PER_1M_TOKENS_USD)); setPriceState(PRICE_PER_1M_TOKENS_USD); }}>Zurücksetzen</Button>
+          <Button size="sm" onClick={() => {
+            setBaseUrl(url.trim().replace(/\/$/, ""));
+            const n = Number(p);
+            if (Number.isFinite(n) && n >= 0) { setPrice(n); setPriceState(n); }
+          }}>Speichern</Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}

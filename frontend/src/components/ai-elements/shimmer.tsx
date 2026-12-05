@@ -1,1 +1,72 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgY24gfSBmcm9tICJAL2xpYi91dGlscyI7CmltcG9ydCB0eXBlIHsgTW90aW9uUHJvcHMsIE1vdGlvblN0eWxlIH0gZnJvbSAibW90aW9uL3JlYWN0IjsKaW1wb3J0IHsgbW90aW9uIH0gZnJvbSAibW90aW9uL3JlYWN0IjsKaW1wb3J0IHR5cGUgeyBFbGVtZW50VHlwZSwgSlNYIH0gZnJvbSAicmVhY3QiOwppbXBvcnQgeyBtZW1vLCB1c2VNZW1vIH0gZnJvbSAicmVhY3QiOwoKdHlwZSBNb3Rpb25IVE1MUHJvcHMgPSBNb3Rpb25Qcm9wcyAmIFJlY29yZDxzdHJpbmcsIHVua25vd24+OwoKLy8gQ2FjaGUgbW90aW9uIGNvbXBvbmVudHMgYXQgbW9kdWxlIGxldmVsIHRvIGF2b2lkIGNyZWF0aW5nIGR1cmluZyByZW5kZXIKY29uc3QgbW90aW9uQ29tcG9uZW50Q2FjaGUgPSBuZXcgTWFwPAogIGtleW9mIEpTWC5JbnRyaW5zaWNFbGVtZW50cywKICBSZWFjdC5Db21wb25lbnRUeXBlPE1vdGlvbkhUTUxQcm9wcz4KPigpOwoKY29uc3QgZ2V0TW90aW9uQ29tcG9uZW50ID0gKGVsZW1lbnQ6IGtleW9mIEpTWC5JbnRyaW5zaWNFbGVtZW50cykgPT4gewogIGxldCBjb21wb25lbnQgPSBtb3Rpb25Db21wb25lbnRDYWNoZS5nZXQoZWxlbWVudCk7CiAgaWYgKCFjb21wb25lbnQpIHsKICAgIGNvbXBvbmVudCA9IG1vdGlvbi5jcmVhdGUoZWxlbWVudCk7CiAgICBtb3Rpb25Db21wb25lbnRDYWNoZS5zZXQoZWxlbWVudCwgY29tcG9uZW50KTsKICB9CiAgcmV0dXJuIGNvbXBvbmVudDsKfTsKCmV4cG9ydCBpbnRlcmZhY2UgVGV4dFNoaW1tZXJQcm9wcyB7CiAgY2hpbGRyZW46IHN0cmluZzsKICBhcz86IEVsZW1lbnRUeXBlOwogIGNsYXNzTmFtZT86IHN0cmluZzsKICBkdXJhdGlvbj86IG51bWJlcjsKICBzcHJlYWQ/OiBudW1iZXI7Cn0KCmNvbnN0IFNoaW1tZXJDb21wb25lbnQgPSAoewogIGNoaWxkcmVuLAogIGFzOiBDb21wb25lbnQgPSAicCIsCiAgY2xhc3NOYW1lLAogIGR1cmF0aW9uID0gMiwKICBzcHJlYWQgPSAyLAp9OiBUZXh0U2hpbW1lclByb3BzKSA9PiB7CiAgY29uc3QgTW90aW9uQ29tcG9uZW50ID0gZ2V0TW90aW9uQ29tcG9uZW50KENvbXBvbmVudCBhcyBrZXlvZiBKU1guSW50cmluc2ljRWxlbWVudHMpOwoKICBjb25zdCBkeW5hbWljU3ByZWFkID0gdXNlTWVtbygoKSA9PiAoY2hpbGRyZW4/Lmxlbmd0aCA/PyAwKSAqIHNwcmVhZCwgW2NoaWxkcmVuLCBzcHJlYWRdKTsKCiAgcmV0dXJuICgKICAgIDxNb3Rpb25Db21wb25lbnQKICAgICAgYW5pbWF0ZT17eyBiYWNrZ3JvdW5kUG9zaXRpb246ICIwJSBjZW50ZXIiIH19CiAgICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICAgInJlbGF0aXZlIGlubGluZS1ibG9jayBiZy1bbGVuZ3RoOjI1MCVfMTAwJSxhdXRvXSBiZy1jbGlwLXRleHQgdGV4dC10cmFuc3BhcmVudCIsCiAgICAgICAgIlstLWJnOmxpbmVhci1ncmFkaWVudCg5MGRlZywjMDAwMF9jYWxjKDUwJS12YXIoLS1zcHJlYWQpKSx2YXIoLS1jb2xvci1iYWNrZ3JvdW5kKSwjMDAwMF9jYWxjKDUwJSt2YXIoLS1zcHJlYWQpKSldIFtiYWNrZ3JvdW5kLXJlcGVhdDpuby1yZXBlYXQscGFkZGluZy1ib3hdIiwKICAgICAgICBjbGFzc05hbWUsCiAgICAgICl9CiAgICAgIGluaXRpYWw9e3sgYmFja2dyb3VuZFBvc2l0aW9uOiAiMTAwJSBjZW50ZXIiIH19CiAgICAgIHN0eWxlPXsKICAgICAgICB7CiAgICAgICAgICAiLS1zcHJlYWQiOiBgJHtkeW5hbWljU3ByZWFkfXB4YCwKICAgICAgICAgIGJhY2tncm91bmRJbWFnZToKICAgICAgICAgICAgInZhcigtLWJnKSwgbGluZWFyLWdyYWRpZW50KHZhcigtLWNvbG9yLW11dGVkLWZvcmVncm91bmQpLCB2YXIoLS1jb2xvci1tdXRlZC1mb3JlZ3JvdW5kKSkiLAogICAgICAgIH0gYXMgTW90aW9uU3R5bGUKICAgICAgfQogICAgICB0cmFuc2l0aW9uPXt7CiAgICAgICAgZHVyYXRpb24sCiAgICAgICAgZWFzZTogImxpbmVhciIsCiAgICAgICAgcmVwZWF0OiBOdW1iZXIuUE9TSVRJVkVfSU5GSU5JVFksCiAgICAgIH19CiAgICA+CiAgICAgIHtjaGlsZHJlbn0KICAgIDwvTW90aW9uQ29tcG9uZW50PgogICk7Cn07CgpleHBvcnQgY29uc3QgU2hpbW1lciA9IG1lbW8oU2hpbW1lckNvbXBvbmVudCk7Cg==
+"use client";
+
+import { cn } from "@/lib/utils";
+import type { MotionProps, MotionStyle } from "motion/react";
+import { motion } from "motion/react";
+import type { ElementType, JSX } from "react";
+import { memo, useMemo } from "react";
+
+type MotionHTMLProps = MotionProps & Record<string, unknown>;
+
+// Cache motion components at module level to avoid creating during render
+const motionComponentCache = new Map<
+  keyof JSX.IntrinsicElements,
+  React.ComponentType<MotionHTMLProps>
+>();
+
+const getMotionComponent = (element: keyof JSX.IntrinsicElements) => {
+  let component = motionComponentCache.get(element);
+  if (!component) {
+    component = motion.create(element);
+    motionComponentCache.set(element, component);
+  }
+  return component;
+};
+
+export interface TextShimmerProps {
+  children: string;
+  as?: ElementType;
+  className?: string;
+  duration?: number;
+  spread?: number;
+}
+
+const ShimmerComponent = ({
+  children,
+  as: Component = "p",
+  className,
+  duration = 2,
+  spread = 2,
+}: TextShimmerProps) => {
+  const MotionComponent = getMotionComponent(Component as keyof JSX.IntrinsicElements);
+
+  const dynamicSpread = useMemo(() => (children?.length ?? 0) * spread, [children, spread]);
+
+  return (
+    <MotionComponent
+      animate={{ backgroundPosition: "0% center" }}
+      className={cn(
+        "relative inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent",
+        "[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--color-background),#0000_calc(50%+var(--spread)))] [background-repeat:no-repeat,padding-box]",
+        className,
+      )}
+      initial={{ backgroundPosition: "100% center" }}
+      style={
+        {
+          "--spread": `${dynamicSpread}px`,
+          backgroundImage:
+            "var(--bg), linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground))",
+        } as MotionStyle
+      }
+      transition={{
+        duration,
+        ease: "linear",
+        repeat: Number.POSITIVE_INFINITY,
+      }}
+    >
+      {children}
+    </MotionComponent>
+  );
+};
+
+export const Shimmer = memo(ShimmerComponent);

@@ -1,1 +1,114 @@
-aW1wb3J0IHsgdXNlUXVlcnksIHVzZVF1ZXJ5Q2xpZW50IH0gZnJvbSAiQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5IjsKaW1wb3J0IHsgTG9jaywgQWxlcnRUcmlhbmdsZSwgTG9hZGVyMiB9IGZyb20gImx1Y2lkZS1yZWFjdCI7CmltcG9ydCB7IFNoZWV0LCBTaGVldENvbnRlbnQsIFNoZWV0SGVhZGVyLCBTaGVldFRpdGxlLCBTaGVldERlc2NyaXB0aW9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL3NoZWV0IjsKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IEJhZGdlIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2JhZGdlIjsKaW1wb3J0IHsgdXNlU2Vzc2lvbiB9IGZyb20gIkAvbGliL3Nlc3Npb24iOwppbXBvcnQgeyBBcGlFcnJvciB9IGZyb20gIkAvYXBpL2NsaWVudCI7CmltcG9ydCB0eXBlIHsgQ29uY2VwdCwgU2VsZWN0UmVzcG9uc2UgfSBmcm9tICJAL2FwaS90eXBlcyI7CmltcG9ydCB7IE1hcmtkb3duLCBDaXRhdGlvbkNoaXAgfSBmcm9tICIuL01hcmtkb3duIjsKaW1wb3J0IHsgYnVuZGxlT2ZDb25jZXB0IH0gZnJvbSAiQC9saWIvZm9ybWF0IjsKaW1wb3J0IHsgdG9hc3QgfSBmcm9tICJzb25uZXIiOwoKY29uc3QgTUVUQV9LRVlTID0gWyJvd25lciIsICJtYXR1cml0eSIsICJzdGF0dXMiLCAidmVyaWZpZWQiXSBhcyBjb25zdDsKCmZ1bmN0aW9uIG1ldGFUZXh0KHY6IHVua25vd24pOiBzdHJpbmcgewogIGlmICh2ID09PSBudWxsIHx8IHYgPT09IHVuZGVmaW5lZCkgcmV0dXJuICLigJMiOwogIGlmICh0eXBlb2YgdiA9PT0gIm9iamVjdCIpIHsKICAgIGNvbnN0IG8gPSB2IGFzIFJlY29yZDxzdHJpbmcsIHVua25vd24+OwogICAgaWYgKCJieSIgaW4gbyB8fCAiYXQiIGluIG8pIHJldHVybiBbb1siYnkiXSwgb1siYXQiXV0uZmlsdGVyKEJvb2xlYW4pLm1hcChTdHJpbmcpLmpvaW4oIiDCtyAiKTsKICAgIHJldHVybiBKU09OLnN0cmluZ2lmeSh2KTsKICB9CiAgcmV0dXJuIFN0cmluZyh2KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIENvbmNlcHRCb2R5KHsgaWQsIG9uT3BlbiB9OiB7IGlkOiBzdHJpbmc7IG9uT3BlbjogKGlkOiBzdHJpbmcpID0+IHZvaWQgfSkgewogIGNvbnN0IHsgY2FsbCwgcGVyc29uYSwgZXBvY2ggfSA9IHVzZVNlc3Npb24oKTsKICBjb25zdCBxYyA9IHVzZVF1ZXJ5Q2xpZW50KCk7CiAgLy8gQ29uY2VwdCBJRHMgY29udGFpbiBzbGFzaGVzIGFuZCBhcmUgc2VudCB1bmVuY29kZWQgb24gcHVycG9zZS4KICBjb25zdCBxID0gdXNlUXVlcnkoewogICAgcXVlcnlLZXk6IFsiY29uY2VwdCIsIGVwb2NoLCBwZXJzb25hPy5pZCwgaWRdLAogICAgcXVlcnlGbjogKCkgPT4gY2FsbDxDb25jZXB0PihgL2FwaS9jb25jZXB0LyR7aWR9YCksCiAgICByZXRyeTogZmFsc2UsCiAgfSk7CiAgaWYgKHEuaXNQZW5kaW5nKSByZXR1cm4gPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHAtNiB0ZXh0LW11dGVkLWZvcmVncm91bmQiPjxMb2FkZXIyIGNsYXNzTmFtZT0ic2l6ZS00IGFuaW1hdGUtc3BpbiIgLz4gTMOkZHQg4oCmPC9kaXY+OwogIGlmIChxLmVycm9yKSB7CiAgICBjb25zdCBlID0gcS5lcnJvcjsKICAgIGlmIChlIGluc3RhbmNlb2YgQXBpRXJyb3IgJiYgZS5zdGF0dXMgPT09IDQwMyAmJiBlLmNvZGUgPT09ICJidW5kbGVfbm90X3NlbGVjdGVkIikgewogICAgICByZXR1cm4gKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJnbGFzcyBtLTEgYm9yZGVyLXdhcm5pbmcvNDAgcC01Ij4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi0yIGZsZXggaXRlbXMtY2VudGVyIGdhcC0yIGZvbnQtc2VtaWJvbGQgdGV4dC13YXJuaW5nIj48QWxlcnRUcmlhbmdsZSBjbGFzc05hbWU9InNpemUtNCIgLz4gQnVuZGxlIG5pY2h0IGF1c2dld8OkaGx0PC9kaXY+CiAgICAgICAgICA8cCBjbGFzc05hbWU9Im1iLTQgdGV4dC1zbSI+e2UubWVzc2FnZX08L3A+CiAgICAgICAgICA8QnV0dG9uCiAgICAgICAgICAgIG9uQ2xpY2s9e2FzeW5jICgpID0+IHsKICAgICAgICAgICAgICBjb25zdCByID0gYXdhaXQgY2FsbDxTZWxlY3RSZXNwb25zZT4oIi9hcGkvc2VsZWN0IiwgeyBtZXRob2Q6ICJQT1NUIiwgYm9keTogeyBidW5kbGVzOiBbYnVuZGxlT2ZDb25jZXB0KGlkKV0sIG1vZGU6ICJhZGQiIH0gfSk7CiAgICAgICAgICAgICAgcWMuc2V0UXVlcnlEYXRhKFsid2hvYW1pIiwgZXBvY2gsIHBlcnNvbmE/LmlkXSwgKG9sZDogb2JqZWN0IHwgdW5kZWZpbmVkKSA9PiBvbGQgPyB7IC4uLm9sZCwgc2VsZWN0ZWQ6IHIuc2VsZWN0ZWQsIC4uLihyLmVzdGltYXRlID8geyBlc3RpbWF0ZTogci5lc3RpbWF0ZSB9IDoge30pIH0gOiBvbGQpOwogICAgICAgICAgICAgIHZvaWQgcWMuaW52YWxpZGF0ZVF1ZXJpZXMoeyBxdWVyeUtleTogWyJidW5kbGVzIl0gfSk7CiAgICAgICAgICAgICAgdm9pZCBxYy5pbnZhbGlkYXRlUXVlcmllcyh7IHF1ZXJ5S2V5OiBbImxvZyJdIH0pOwogICAgICAgICAgICAgIHRvYXN0KCJHaWx0IGFiIGRlciBuw6RjaHN0ZW4gQW50d29ydCIpOwogICAgICAgICAgICAgIHZvaWQgcS5yZWZldGNoKCk7CiAgICAgICAgICAgIH19CiAgICAgICAgICA+RGllc2VzIEJ1bmRsZSBhdXN3w6RobGVuPC9CdXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgICk7CiAgICB9CiAgICBpZiAoZSBpbnN0YW5jZW9mIEFwaUVycm9yICYmIGUuc3RhdHVzID09PSA0MDQpIHsKICAgICAgcmV0dXJuICgKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgbS0xIGJvcmRlci1kYW5nZXIvNDAgcC01Ij4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi0yIGZsZXggaXRlbXMtY2VudGVyIGdhcC0yIGZvbnQtc2VtaWJvbGQgdGV4dC1kYW5nZXIiPjxMb2NrIGNsYXNzTmFtZT0ic2l6ZS00IiAvPiBOaWNodCB2ZXJmw7xnYmFyPC9kaXY+CiAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20iPntlLm1lc3NhZ2V9PC9wPgogICAgICAgIDwvZGl2PgogICAgICApOwogICAgfQogICAgcmV0dXJuICgKICAgICAgPGRpdiBjbGFzc05hbWU9ImdsYXNzIG0tMSBwLTUgdGV4dC1zbSI+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtYi0zIj5EYXMgS29uemVwdCBrb25udGUgbmljaHQgZ2VsYWRlbiB3ZXJkZW4uPC9wPgogICAgICAgIDxCdXR0b24gdmFyaWFudD0ic2Vjb25kYXJ5IiBvbkNsaWNrPXsoKSA9PiB2b2lkIHEucmVmZXRjaCgpfT5Fcm5ldXQgdmVyc3VjaGVuPC9CdXR0b24+CiAgICAgIDwvZGl2PgogICAgKTsKICB9CiAgY29uc3QgYyA9IHEuZGF0YTsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9InNwYWNlLXktNSI+CiAgICAgIDxoMyBjbGFzc05hbWU9InRleHQteGwgZm9udC1zZW1pYm9sZCBsZWFkaW5nLXNudWciPntjLnRpdGxlfTwvaDM+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgPEJhZGdlIHZhcmlhbnQ9InNlY29uZGFyeSI+e2MudHlwZX08L0JhZGdlPgogICAgICAgIDxCYWRnZSB2YXJpYW50PSJvdXRsaW5lIiBjbGFzc05hbWU9ImZvbnQtbW9ubyI+e2MuYnVuZGxlfTwvQmFkZ2U+CiAgICAgICAgPEJhZGdlIGNsYXNzTmFtZT17Yy5zZW5zaXRpdml0eSA9PT0gImNvbmZpZGVudGlhbCIgPyAiYmctZGFuZ2VyLzIwIHRleHQtZGFuZ2VyIiA6IGMuc2Vuc2l0aXZpdHkgPT09ICJwdWJsaWMiID8gImJnLXN1Y2Nlc3MvMjAgdGV4dC1zdWNjZXNzIiA6ICJiZy13YXJuaW5nLzIwIHRleHQtd2FybmluZyJ9PgogICAgICAgICAge2Muc2Vuc2l0aXZpdHl9CiAgICAgICAgPC9CYWRnZT4KICAgICAgPC9kaXY+CiAgICAgIHtjLmRlc2NyaXB0aW9uICYmIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntjLmRlc2NyaXB0aW9ufTwvcD59CiAgICAgIDxkbCBjbGFzc05hbWU9ImdyaWQgZ3JpZC1jb2xzLVthdXRvX21pbm1heCgwLDFmcildIGdhcC14LTQgZ2FwLXktMSB0ZXh0LXNtIj4KICAgICAgICB7TUVUQV9LRVlTLmZpbHRlcigoaykgPT4gayBpbiBjLm1ldGFkYXRhKS5tYXAoKGspID0+ICgKICAgICAgICAgIDxkaXYga2V5PXtrfSBjbGFzc05hbWU9ImNvbnRlbnRzIj48ZHQgY2xhc3NOYW1lPSJ0ZXh0LW11dGVkLWZvcmVncm91bmQiPntrfTwvZHQ+PGRkIGNsYXNzTmFtZT0idHJ1bmNhdGUiPnttZXRhVGV4dChjLm1ldGFkYXRhW2tdKX08L2RkPjwvZGl2PgogICAgICAgICkpfQogICAgICA8L2RsPgogICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgcC00Ij48TWFya2Rvd24gdGV4dD17Yy5ib2R5fSBvbk9wZW49e29uT3Blbn0gLz48L2Rpdj4KICAgICAge1tbIkxpbmtzIiwgYy5saW5rc10sIFsiQmFja2xpbmtzIiwgYy5iYWNrbGlua3NdXS5tYXAoKFtsYWJlbCwgbGlzdF0pID0+ICgKICAgICAgICAobGlzdCBhcyBDb25jZXB0WyJsaW5rcyJdKS5sZW5ndGggPiAwICYmICgKICAgICAgICAgIDxkaXYga2V5PXtsYWJlbCBhcyBzdHJpbmd9PgogICAgICAgICAgICA8aDQgY2xhc3NOYW1lPSJtYi0yIHRleHQteHMgZm9udC1zZW1pYm9sZCB1cHBlcmNhc2UgdHJhY2tpbmctd2lkZSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntsYWJlbCBhcyBzdHJpbmd9PC9oND4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGdhcC0xLjUiPgogICAgICAgICAgICAgIHsobGlzdCBhcyBDb25jZXB0WyJsaW5rcyJdKS5tYXAoKGwpID0+IDxDaXRhdGlvbkNoaXAga2V5PXtsLmlkfSBpZD17bC5pZH0gdGl0bGU9e2wudGl0bGV9IG9uT3Blbj17b25PcGVufSAvPil9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgKQogICAgICApKX0KICAgIDwvZGl2PgogICk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBDb25jZXB0RHJhd2VyKHsgaWQsIG9uT3Blbiwgb25DbG9zZSB9OiB7IGlkOiBzdHJpbmcgfCBudWxsOyBvbk9wZW46IChpZDogc3RyaW5nKSA9PiB2b2lkOyBvbkNsb3NlOiAoKSA9PiB2b2lkIH0pIHsKICByZXR1cm4gKAogICAgPFNoZWV0IG9wZW49eyEhaWR9IG9uT3BlbkNoYW5nZT17KG8pID0+ICFvICYmIG9uQ2xvc2UoKX0+CiAgICAgIDxTaGVldENvbnRlbnQgY2xhc3NOYW1lPSJ3LWZ1bGwgb3ZlcmZsb3cteS1hdXRvIGJvcmRlci1ib3JkZXIgYmctcG9wb3Zlci85NSBiYWNrZHJvcC1ibHVyLXhsIHNtOm1heC13LXhsIG5vLXByaW50Ij4KICAgICAgICA8U2hlZXRIZWFkZXI+CiAgICAgICAgICA8U2hlZXRUaXRsZSBjbGFzc05hbWU9ImZvbnQtbW9ubyB0ZXh0LXNtIGJyZWFrLWFsbCI+e2lkfTwvU2hlZXRUaXRsZT4KICAgICAgICAgIDxTaGVldERlc2NyaXB0aW9uIGNsYXNzTmFtZT0ic3Itb25seSI+S29uemVwdGRldGFpbHM8L1NoZWV0RGVzY3JpcHRpb24+CiAgICAgICAgPC9TaGVldEhlYWRlcj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icHgtNCBwYi02Ij57aWQgJiYgPENvbmNlcHRCb2R5IGtleT17aWR9IGlkPXtpZH0gb25PcGVuPXtvbk9wZW59IC8+fTwvZGl2PgogICAgICA8L1NoZWV0Q29udGVudD4KICAgIDwvU2hlZXQ+CiAgKTsKfQo=
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Lock, AlertTriangle, Loader2 } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useSession } from "@/lib/session";
+import { ApiError } from "@/api/client";
+import type { Concept, SelectResponse } from "@/api/types";
+import { Markdown, CitationChip } from "./Markdown";
+import { bundleOfConcept } from "@/lib/format";
+import { toast } from "sonner";
+
+const META_KEYS = ["owner", "maturity", "status", "verified"] as const;
+
+function metaText(v: unknown): string {
+  if (v === null || v === undefined) return "–";
+  if (typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if ("by" in o || "at" in o) return [o["by"], o["at"]].filter(Boolean).map(String).join(" · ");
+    return JSON.stringify(v);
+  }
+  return String(v);
+}
+
+export function ConceptBody({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
+  const { call, persona, epoch } = useSession();
+  const qc = useQueryClient();
+  // Concept IDs contain slashes and are sent unencoded on purpose.
+  const q = useQuery({
+    queryKey: ["concept", epoch, persona?.id, id],
+    queryFn: () => call<Concept>(`/api/concept/${id}`),
+    retry: false,
+  });
+  if (q.isPending) return <div className="flex items-center gap-2 p-6 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Lädt …</div>;
+  if (q.error) {
+    const e = q.error;
+    if (e instanceof ApiError && e.status === 403 && e.code === "bundle_not_selected") {
+      return (
+        <div className="glass m-1 border-warning/40 p-5">
+          <div className="mb-2 flex items-center gap-2 font-semibold text-warning"><AlertTriangle className="size-4" /> Bundle nicht ausgewählt</div>
+          <p className="mb-4 text-sm">{e.message}</p>
+          <Button
+            onClick={async () => {
+              const r = await call<SelectResponse>("/api/select", { method: "POST", body: { bundles: [bundleOfConcept(id)], mode: "add" } });
+              qc.setQueryData(["whoami", epoch, persona?.id], (old: object | undefined) => old ? { ...old, selected: r.selected, ...(r.estimate ? { estimate: r.estimate } : {}) } : old);
+              void qc.invalidateQueries({ queryKey: ["bundles"] });
+              void qc.invalidateQueries({ queryKey: ["log"] });
+              toast("Gilt ab der nächsten Antwort");
+              void q.refetch();
+            }}
+          >Dieses Bundle auswählen</Button>
+        </div>
+      );
+    }
+    if (e instanceof ApiError && e.status === 404) {
+      return (
+        <div className="glass m-1 border-danger/40 p-5">
+          <div className="mb-2 flex items-center gap-2 font-semibold text-danger"><Lock className="size-4" /> Nicht verfügbar</div>
+          <p className="text-sm">{e.message}</p>
+        </div>
+      );
+    }
+    return (
+      <div className="glass m-1 p-5 text-sm">
+        <p className="mb-3">Das Konzept konnte nicht geladen werden.</p>
+        <Button variant="secondary" onClick={() => void q.refetch()}>Erneut versuchen</Button>
+      </div>
+    );
+  }
+  const c = q.data;
+  return (
+    <div className="space-y-5">
+      <h3 className="text-xl font-semibold leading-snug">{c.title}</h3>
+      <div className="flex flex-wrap gap-2">
+        <Badge variant="secondary">{c.type}</Badge>
+        <Badge variant="outline" className="font-mono">{c.bundle}</Badge>
+        <Badge className={c.sensitivity === "confidential" ? "bg-danger/20 text-danger" : c.sensitivity === "public" ? "bg-success/20 text-success" : "bg-warning/20 text-warning"}>
+          {c.sensitivity}
+        </Badge>
+      </div>
+      {c.description && <p className="text-sm text-muted-foreground">{c.description}</p>}
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+        {META_KEYS.filter((k) => k in c.metadata).map((k) => (
+          <div key={k} className="contents"><dt className="text-muted-foreground">{k}</dt><dd className="truncate">{metaText(c.metadata[k])}</dd></div>
+        ))}
+      </dl>
+      <div className="glass p-4"><Markdown text={c.body} onOpen={onOpen} /></div>
+      {[["Links", c.links], ["Backlinks", c.backlinks]].map(([label, list]) => (
+        (list as Concept["links"]).length > 0 && (
+          <div key={label as string}>
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label as string}</h4>
+            <div className="flex flex-wrap gap-1.5">
+              {(list as Concept["links"]).map((l) => <CitationChip key={l.id} id={l.id} title={l.title} onOpen={onOpen} />)}
+            </div>
+          </div>
+        )
+      ))}
+    </div>
+  );
+}
+
+export function ConceptDrawer({ id, onOpen, onClose }: { id: string | null; onOpen: (id: string) => void; onClose: () => void }) {
+  return (
+    <Sheet open={!!id} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent className="w-full overflow-y-auto border-border bg-popover/95 backdrop-blur-xl sm:max-w-xl no-print">
+        <SheetHeader>
+          <SheetTitle className="font-mono text-sm break-all">{id}</SheetTitle>
+          <SheetDescription className="sr-only">Konzeptdetails</SheetDescription>
+        </SheetHeader>
+        <div className="px-4 pb-6">{id && <ConceptBody key={id} id={id} onOpen={onOpen} />}</div>
+      </SheetContent>
+    </Sheet>
+  );
+}

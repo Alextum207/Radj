@@ -1,1 +1,23 @@
-aW1wb3J0IHR5cGUgeyBMb2dFbnRyeSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKCmNvbnN0IG5mID0gKG1pbjogbnVtYmVyLCBtYXg6IG51bWJlcikgPT4gbmV3IEludGwuTnVtYmVyRm9ybWF0KCJkZS1ERSIsIHsgbWluaW11bUZyYWN0aW9uRGlnaXRzOiBtaW4sIG1heGltdW1GcmFjdGlvbkRpZ2l0czogbWF4IH0pOwpleHBvcnQgY29uc3QgZm10SW50ID0gKG46IG51bWJlcikgPT4gbmV3IEludGwuTnVtYmVyRm9ybWF0KCJkZS1ERSIpLmZvcm1hdChNYXRoLnJvdW5kKG4pKTsKZXhwb3J0IGNvbnN0IGZtdEsgPSAobjogbnVtYmVyKSA9PiBuZigwLCAxKS5mb3JtYXQobiAvIDEwMDApICsgImsiOwpleHBvcnQgY29uc3QgZm10VXNkID0gKG46IG51bWJlcikgPT4gIiQiICsgbmYoMiwgMykuZm9ybWF0KG4pOwpleHBvcnQgY29uc3QgZm10U2VjID0gKG1zOiBudW1iZXIpID0+IG5mKDEsIDEpLmZvcm1hdChtcyAvIDEwMDApOwpleHBvcnQgY29uc3QgY29zdCA9ICh0b2tlbnM6IG51bWJlciwgcHJpY2U6IG51bWJlcikgPT4gKHRva2VucyAvIDFfMDAwXzAwMCkgKiBwcmljZTsKCmV4cG9ydCBmdW5jdGlvbiBmbXRUaW1lKHRzOiBzdHJpbmcpIHsKICBjb25zdCBtID0gL1QoXGR7Mn06XGR7Mn06XGR7Mn0pLy5leGVjKHRzKTsKICByZXR1cm4gbT8uWzFdID8/IHRzOwp9CmV4cG9ydCBjb25zdCBsb2dLZXkgPSAoZTogTG9nRW50cnkpID0+IGAke2UudHN9fCR7ZS50b29sfXwke2UuY29uY2VwdCA/PyAiIn18JHtlLnJlYXNvbn1gOwoKZXhwb3J0IGNvbnN0IEFDQ0VTU19MQUJFTDogUmVjb3JkPHN0cmluZywgeyBsYWJlbDogc3RyaW5nOyB0b25lOiAib2siIHwgIndhcm4iIHwgImJhZCIgfT4gPSB7CiAgIkZ1bGwgYWNjZXNzIjogeyBsYWJlbDogIlZvbGxlciBadWdyaWZmIiwgdG9uZTogIm9rIiB9LAogICJObyBjb25maWRlbnRpYWwgY29udGVudCI6IHsgbGFiZWw6ICJPaG5lIHZlcnRyYXVsaWNoZSBJbmhhbHRlIiwgdG9uZTogIndhcm4iIH0sCiAgIlB1YmxpYyBvbmx5IjogeyBsYWJlbDogIk51ciDDtmZmZW50bGljaCIsIHRvbmU6ICJiYWQiIH0sCiAgIk5vIGFjY2VzcyI6IHsgbGFiZWw6ICJLZWluIFp1Z3JpZmYiLCB0b25lOiAiYmFkIiB9LAp9OwpleHBvcnQgY29uc3QgYnVuZGxlR3JvdXAgPSAoaWQ6IHN0cmluZykgPT4gaWQuc3BsaXQoIi8iKVswXSA/PyBpZDsKZXhwb3J0IGNvbnN0IGJ1bmRsZU9mQ29uY2VwdCA9IChpZDogc3RyaW5nKSA9PiBpZC5zcGxpdCgiLyIpLnNsaWNlKDAsIDIpLmpvaW4oIi8iKTsK
+import type { LogEntry } from "@/api/types";
+
+const nf = (min: number, max: number) => new Intl.NumberFormat("de-DE", { minimumFractionDigits: min, maximumFractionDigits: max });
+export const fmtInt = (n: number) => new Intl.NumberFormat("de-DE").format(Math.round(n));
+export const fmtK = (n: number) => nf(0, 1).format(n / 1000) + "k";
+export const fmtUsd = (n: number) => "$" + nf(2, 3).format(n);
+export const fmtSec = (ms: number) => nf(1, 1).format(ms / 1000);
+export const cost = (tokens: number, price: number) => (tokens / 1_000_000) * price;
+
+export function fmtTime(ts: string) {
+  const m = /T(\d{2}:\d{2}:\d{2})/.exec(ts);
+  return m?.[1] ?? ts;
+}
+export const logKey = (e: LogEntry) => `${e.ts}|${e.tool}|${e.concept ?? ""}|${e.reason}`;
+
+export const ACCESS_LABEL: Record<string, { label: string; tone: "ok" | "warn" | "bad" }> = {
+  "Full access": { label: "Voller Zugriff", tone: "ok" },
+  "No confidential content": { label: "Ohne vertrauliche Inhalte", tone: "warn" },
+  "Public only": { label: "Nur öffentlich", tone: "bad" },
+  "No access": { label: "Kein Zugriff", tone: "bad" },
+};
+export const bundleGroup = (id: string) => id.split("/")[0] ?? id;
+export const bundleOfConcept = (id: string) => id.split("/").slice(0, 2).join("/");

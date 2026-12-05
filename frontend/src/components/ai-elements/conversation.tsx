@@ -1,1 +1,151 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IGNuIH0gZnJvbSAiQC9saWIvdXRpbHMiOwppbXBvcnQgdHlwZSB7IFVJTWVzc2FnZSB9IGZyb20gImFpIjsKaW1wb3J0IHsgQXJyb3dEb3duSWNvbiwgRG93bmxvYWRJY29uIH0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHR5cGUgeyBDb21wb25lbnRQcm9wcyB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgdXNlQ2FsbGJhY2sgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IFN0aWNrVG9Cb3R0b20sIHVzZVN0aWNrVG9Cb3R0b21Db250ZXh0IH0gZnJvbSAidXNlLXN0aWNrLXRvLWJvdHRvbSI7CgpleHBvcnQgdHlwZSBDb252ZXJzYXRpb25Qcm9wcyA9IENvbXBvbmVudFByb3BzPHR5cGVvZiBTdGlja1RvQm90dG9tPjsKCmV4cG9ydCBjb25zdCBDb252ZXJzYXRpb24gPSAoeyBjbGFzc05hbWUsIC4uLnByb3BzIH06IENvbnZlcnNhdGlvblByb3BzKSA9PiAoCiAgPFN0aWNrVG9Cb3R0b20KICAgIGNsYXNzTmFtZT17Y24oInJlbGF0aXZlIGZsZXgtMSBvdmVyZmxvdy15LWhpZGRlbiIsIGNsYXNzTmFtZSl9CiAgICBpbml0aWFsPSJzbW9vdGgiCiAgICByZXNpemU9InNtb290aCIKICAgIHJvbGU9ImxvZyIKICAgIHsuLi5wcm9wc30KICAvPgopOwoKZXhwb3J0IHR5cGUgQ29udmVyc2F0aW9uQ29udGVudFByb3BzID0gQ29tcG9uZW50UHJvcHM8dHlwZW9mIFN0aWNrVG9Cb3R0b20uQ29udGVudD47CgpleHBvcnQgY29uc3QgQ29udmVyc2F0aW9uQ29udGVudCA9ICh7IGNsYXNzTmFtZSwgLi4ucHJvcHMgfTogQ29udmVyc2F0aW9uQ29udGVudFByb3BzKSA9PiAoCiAgPFN0aWNrVG9Cb3R0b20uQ29udGVudCBjbGFzc05hbWU9e2NuKCJmbGV4IGZsZXgtY29sIGdhcC04IHAtNCIsIGNsYXNzTmFtZSl9IHsuLi5wcm9wc30gLz4KKTsKCmV4cG9ydCB0eXBlIENvbnZlcnNhdGlvbkVtcHR5U3RhdGVQcm9wcyA9IENvbXBvbmVudFByb3BzPCJkaXYiPiAmIHsKICB0aXRsZT86IHN0cmluZzsKICBkZXNjcmlwdGlvbj86IHN0cmluZzsKICBpY29uPzogUmVhY3QuUmVhY3ROb2RlOwp9OwoKZXhwb3J0IGNvbnN0IENvbnZlcnNhdGlvbkVtcHR5U3RhdGUgPSAoewogIGNsYXNzTmFtZSwKICB0aXRsZSA9ICJObyBtZXNzYWdlcyB5ZXQiLAogIGRlc2NyaXB0aW9uID0gIlN0YXJ0IGEgY29udmVyc2F0aW9uIHRvIHNlZSBtZXNzYWdlcyBoZXJlIiwKICBpY29uLAogIGNoaWxkcmVuLAogIC4uLnByb3BzCn06IENvbnZlcnNhdGlvbkVtcHR5U3RhdGVQcm9wcykgPT4gKAogIDxkaXYKICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICJmbGV4IHNpemUtZnVsbCBmbGV4LWNvbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgZ2FwLTMgcC04IHRleHQtY2VudGVyIiwKICAgICAgY2xhc3NOYW1lLAogICAgKX0KICAgIHsuLi5wcm9wc30KICA+CiAgICB7Y2hpbGRyZW4gPz8gKAogICAgICA8PgogICAgICAgIHtpY29uICYmIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LW11dGVkLWZvcmVncm91bmQiPntpY29ufTwvZGl2Pn0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS0xIj4KICAgICAgICAgIDxoMyBjbGFzc05hbWU9ImZvbnQtbWVkaXVtIHRleHQtc20iPnt0aXRsZX08L2gzPgogICAgICAgICAge2Rlc2NyaXB0aW9uICYmIDxwIGNsYXNzTmFtZT0idGV4dC1tdXRlZC1mb3JlZ3JvdW5kIHRleHQtc20iPntkZXNjcmlwdGlvbn08L3A+fQogICAgICAgIDwvZGl2PgogICAgICA8Lz4KICAgICl9CiAgPC9kaXY+Cik7CgpleHBvcnQgdHlwZSBDb252ZXJzYXRpb25TY3JvbGxCdXR0b25Qcm9wcyA9IENvbXBvbmVudFByb3BzPHR5cGVvZiBCdXR0b24+OwoKZXhwb3J0IGNvbnN0IENvbnZlcnNhdGlvblNjcm9sbEJ1dHRvbiA9ICh7CiAgY2xhc3NOYW1lLAogIC4uLnByb3BzCn06IENvbnZlcnNhdGlvblNjcm9sbEJ1dHRvblByb3BzKSA9PiB7CiAgY29uc3QgeyBpc0F0Qm90dG9tLCBzY3JvbGxUb0JvdHRvbSB9ID0gdXNlU3RpY2tUb0JvdHRvbUNvbnRleHQoKTsKCiAgY29uc3QgaGFuZGxlU2Nyb2xsVG9Cb3R0b20gPSB1c2VDYWxsYmFjaygoKSA9PiB7CiAgICBzY3JvbGxUb0JvdHRvbSgpOwogIH0sIFtzY3JvbGxUb0JvdHRvbV0pOwoKICByZXR1cm4gKAogICAgIWlzQXRCb3R0b20gJiYgKAogICAgICA8QnV0dG9uCiAgICAgICAgY2xhc3NOYW1lPXtjbigKICAgICAgICAgICJhYnNvbHV0ZSBib3R0b20tNCBsZWZ0LVs1MCVdIHRyYW5zbGF0ZS14LVstNTAlXSByb3VuZGVkLWZ1bGwgZGFyazpiZy1iYWNrZ3JvdW5kIGRhcms6aG92ZXI6YmctbXV0ZWQiLAogICAgICAgICAgY2xhc3NOYW1lLAogICAgICAgICl9CiAgICAgICAgb25DbGljaz17aGFuZGxlU2Nyb2xsVG9Cb3R0b219CiAgICAgICAgc2l6ZT0iaWNvbiIKICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgdmFyaWFudD0ib3V0bGluZSIKICAgICAgICB7Li4ucHJvcHN9CiAgICAgID4KICAgICAgICA8QXJyb3dEb3duSWNvbiBjbGFzc05hbWU9InNpemUtNCIgLz4KICAgICAgPC9CdXR0b24+CiAgICApCiAgKTsKfTsKCmNvbnN0IGdldE1lc3NhZ2VUZXh0ID0gKG1lc3NhZ2U6IFVJTWVzc2FnZSk6IHN0cmluZyA9PgogIG1lc3NhZ2UucGFydHMKICAgIC5maWx0ZXIoKHBhcnQpID0+IHBhcnQudHlwZSA9PT0gInRleHQiKQogICAgLm1hcCgocGFydCkgPT4gcGFydC50ZXh0KQogICAgLmpvaW4oIiIpOwoKZXhwb3J0IHR5cGUgQ29udmVyc2F0aW9uRG93bmxvYWRQcm9wcyA9IE9taXQ8Q29tcG9uZW50UHJvcHM8dHlwZW9mIEJ1dHRvbj4sICJvbkNsaWNrIj4gJiB7CiAgbWVzc2FnZXM6IFVJTWVzc2FnZVtdOwogIGZpbGVuYW1lPzogc3RyaW5nOwogIGZvcm1hdE1lc3NhZ2U/OiAobWVzc2FnZTogVUlNZXNzYWdlLCBpbmRleDogbnVtYmVyKSA9PiBzdHJpbmc7Cn07Cgpjb25zdCBkZWZhdWx0Rm9ybWF0TWVzc2FnZSA9IChtZXNzYWdlOiBVSU1lc3NhZ2UpOiBzdHJpbmcgPT4gewogIGNvbnN0IHJvbGVMYWJlbCA9IG1lc3NhZ2Uucm9sZS5jaGFyQXQoMCkudG9VcHBlckNhc2UoKSArIG1lc3NhZ2Uucm9sZS5zbGljZSgxKTsKICByZXR1cm4gYCoqJHtyb2xlTGFiZWx9OioqICR7Z2V0TWVzc2FnZVRleHQobWVzc2FnZSl9YDsKfTsKCmV4cG9ydCBjb25zdCBtZXNzYWdlc1RvTWFya2Rvd24gPSAoCiAgbWVzc2FnZXM6IFVJTWVzc2FnZVtdLAogIGZvcm1hdE1lc3NhZ2U6IChtZXNzYWdlOiBVSU1lc3NhZ2UsIGluZGV4OiBudW1iZXIpID0+IHN0cmluZyA9IGRlZmF1bHRGb3JtYXRNZXNzYWdlLAopOiBzdHJpbmcgPT4gbWVzc2FnZXMubWFwKChtc2csIGkpID0+IGZvcm1hdE1lc3NhZ2UobXNnLCBpKSkuam9pbigiXG5cbiIpOwoKZXhwb3J0IGNvbnN0IENvbnZlcnNhdGlvbkRvd25sb2FkID0gKHsKICBtZXNzYWdlcywKICBmaWxlbmFtZSA9ICJjb252ZXJzYXRpb24ubWQiLAogIGZvcm1hdE1lc3NhZ2UgPSBkZWZhdWx0Rm9ybWF0TWVzc2FnZSwKICBjbGFzc05hbWUsCiAgY2hpbGRyZW4sCiAgLi4ucHJvcHMKfTogQ29udmVyc2F0aW9uRG93bmxvYWRQcm9wcykgPT4gewogIGNvbnN0IGhhbmRsZURvd25sb2FkID0gdXNlQ2FsbGJhY2soKCkgPT4gewogICAgY29uc3QgbWFya2Rvd24gPSBtZXNzYWdlc1RvTWFya2Rvd24obWVzc2FnZXMsIGZvcm1hdE1lc3NhZ2UpOwogICAgY29uc3QgYmxvYiA9IG5ldyBCbG9iKFttYXJrZG93bl0sIHsgdHlwZTogInRleHQvbWFya2Rvd24iIH0pOwogICAgY29uc3QgdXJsID0gVVJMLmNyZWF0ZU9iamVjdFVSTChibG9iKTsKICAgIGNvbnN0IGxpbmsgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJhIik7CiAgICBsaW5rLmhyZWYgPSB1cmw7CiAgICBsaW5rLmRvd25sb2FkID0gZmlsZW5hbWU7CiAgICBkb2N1bWVudC5ib2R5LmFwcGVuZChsaW5rKTsKICAgIGxpbmsuY2xpY2soKTsKICAgIGxpbmsucmVtb3ZlKCk7CiAgICBVUkwucmV2b2tlT2JqZWN0VVJMKHVybCk7CiAgfSwgW21lc3NhZ2VzLCBmaWxlbmFtZSwgZm9ybWF0TWVzc2FnZV0pOwoKICByZXR1cm4gKAogICAgPEJ1dHRvbgogICAgICBjbGFzc05hbWU9e2NuKAogICAgICAgICJhYnNvbHV0ZSB0b3AtNCByaWdodC00IHJvdW5kZWQtZnVsbCBkYXJrOmJnLWJhY2tncm91bmQgZGFyazpob3ZlcjpiZy1tdXRlZCIsCiAgICAgICAgY2xhc3NOYW1lLAogICAgICApfQogICAgICBvbkNsaWNrPXtoYW5kbGVEb3dubG9hZH0KICAgICAgc2l6ZT0iaWNvbiIKICAgICAgdHlwZT0iYnV0dG9uIgogICAgICB2YXJpYW50PSJvdXRsaW5lIgogICAgICB7Li4ucHJvcHN9CiAgICA+CiAgICAgIHtjaGlsZHJlbiA/PyA8RG93bmxvYWRJY29uIGNsYXNzTmFtZT0ic2l6ZS00IiAvPn0KICAgIDwvQnV0dG9uPgogICk7Cn07Cg==
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { UIMessage } from "ai";
+import { ArrowDownIcon, DownloadIcon } from "lucide-react";
+import type { ComponentProps } from "react";
+import { useCallback } from "react";
+import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
+
+export type ConversationProps = ComponentProps<typeof StickToBottom>;
+
+export const Conversation = ({ className, ...props }: ConversationProps) => (
+  <StickToBottom
+    className={cn("relative flex-1 overflow-y-hidden", className)}
+    initial="smooth"
+    resize="smooth"
+    role="log"
+    {...props}
+  />
+);
+
+export type ConversationContentProps = ComponentProps<typeof StickToBottom.Content>;
+
+export const ConversationContent = ({ className, ...props }: ConversationContentProps) => (
+  <StickToBottom.Content className={cn("flex flex-col gap-8 p-4", className)} {...props} />
+);
+
+export type ConversationEmptyStateProps = ComponentProps<"div"> & {
+  title?: string;
+  description?: string;
+  icon?: React.ReactNode;
+};
+
+export const ConversationEmptyState = ({
+  className,
+  title = "No messages yet",
+  description = "Start a conversation to see messages here",
+  icon,
+  children,
+  ...props
+}: ConversationEmptyStateProps) => (
+  <div
+    className={cn(
+      "flex size-full flex-col items-center justify-center gap-3 p-8 text-center",
+      className,
+    )}
+    {...props}
+  >
+    {children ?? (
+      <>
+        {icon && <div className="text-muted-foreground">{icon}</div>}
+        <div className="space-y-1">
+          <h3 className="font-medium text-sm">{title}</h3>
+          {description && <p className="text-muted-foreground text-sm">{description}</p>}
+        </div>
+      </>
+    )}
+  </div>
+);
+
+export type ConversationScrollButtonProps = ComponentProps<typeof Button>;
+
+export const ConversationScrollButton = ({
+  className,
+  ...props
+}: ConversationScrollButtonProps) => {
+  const { isAtBottom, scrollToBottom } = useStickToBottomContext();
+
+  const handleScrollToBottom = useCallback(() => {
+    scrollToBottom();
+  }, [scrollToBottom]);
+
+  return (
+    !isAtBottom && (
+      <Button
+        className={cn(
+          "absolute bottom-4 left-[50%] translate-x-[-50%] rounded-full dark:bg-background dark:hover:bg-muted",
+          className,
+        )}
+        onClick={handleScrollToBottom}
+        size="icon"
+        type="button"
+        variant="outline"
+        {...props}
+      >
+        <ArrowDownIcon className="size-4" />
+      </Button>
+    )
+  );
+};
+
+const getMessageText = (message: UIMessage): string =>
+  message.parts
+    .filter((part) => part.type === "text")
+    .map((part) => part.text)
+    .join("");
+
+export type ConversationDownloadProps = Omit<ComponentProps<typeof Button>, "onClick"> & {
+  messages: UIMessage[];
+  filename?: string;
+  formatMessage?: (message: UIMessage, index: number) => string;
+};
+
+const defaultFormatMessage = (message: UIMessage): string => {
+  const roleLabel = message.role.charAt(0).toUpperCase() + message.role.slice(1);
+  return `**${roleLabel}:** ${getMessageText(message)}`;
+};
+
+export const messagesToMarkdown = (
+  messages: UIMessage[],
+  formatMessage: (message: UIMessage, index: number) => string = defaultFormatMessage,
+): string => messages.map((msg, i) => formatMessage(msg, i)).join("\n\n");
+
+export const ConversationDownload = ({
+  messages,
+  filename = "conversation.md",
+  formatMessage = defaultFormatMessage,
+  className,
+  children,
+  ...props
+}: ConversationDownloadProps) => {
+  const handleDownload = useCallback(() => {
+    const markdown = messagesToMarkdown(messages, formatMessage);
+    const blob = new Blob([markdown], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }, [messages, filename, formatMessage]);
+
+  return (
+    <Button
+      className={cn(
+        "absolute top-4 right-4 rounded-full dark:bg-background dark:hover:bg-muted",
+        className,
+      )}
+      onClick={handleDownload}
+      size="icon"
+      type="button"
+      variant="outline"
+      {...props}
+    >
+      {children ?? <DownloadIcon className="size-4" />}
+    </Button>
+  );
+};

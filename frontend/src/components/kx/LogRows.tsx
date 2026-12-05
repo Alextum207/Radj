@@ -1,1 +1,33 @@
-aW1wb3J0IHsgTG9jaywgQ2hlY2sgfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgdHlwZSB7IExvZ0VudHJ5IH0gZnJvbSAiQC9hcGkvdHlwZXMiOwppbXBvcnQgeyBmbXRUaW1lIH0gZnJvbSAiQC9saWIvZm9ybWF0IjsKaW1wb3J0IHsgVG9vbHRpcCwgVG9vbHRpcENvbnRlbnQsIFRvb2x0aXBUcmlnZ2VyIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL3Rvb2x0aXAiOwoKZXhwb3J0IGZ1bmN0aW9uIERlY2lzaW9uUGlsbCh7IGQgfTogeyBkOiBMb2dFbnRyeVsiZGVjaXNpb24iXSB9KSB7CiAgcmV0dXJuIGQgPT09ICJhbGxvd2VkIgogICAgPyA8c3BhbiBjbGFzc05hbWU9ImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMSByb3VuZGVkLWZ1bGwgYmctc3VjY2Vzcy8xNSBweC0yIHB5LTAuNSB0ZXh0LVsxMXB4XSBmb250LW1lZGl1bSB0ZXh0LXN1Y2Nlc3MiPjxDaGVjayBjbGFzc05hbWU9InNpemUtMyIgLz5lcmxhdWJ0PC9zcGFuPgogICAgOiA8c3BhbiBjbGFzc05hbWU9ImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMSByb3VuZGVkLWZ1bGwgYmctZGFuZ2VyLzE1IHB4LTIgcHktMC41IHRleHQtWzExcHhdIGZvbnQtbWVkaXVtIHRleHQtZGFuZ2VyIj48TG9jayBjbGFzc05hbWU9InNpemUtMyIgLz52ZXJ3ZWlnZXJ0PC9zcGFuPjsKfQoKZXhwb3J0IGZ1bmN0aW9uIFRvb2xCYWRnZSh7IHRvb2wgfTogeyB0b29sOiBzdHJpbmcgfSkgewogIHJldHVybiA8c3BhbiBjbGFzc05hbWU9InJvdW5kZWQtbWQgYmctc2Vjb25kYXJ5IHB4LTEuNSBweS0wLjUgZm9udC1tb25vIHRleHQtWzExcHhdIj57dG9vbH08L3NwYW4+Owp9CgpleHBvcnQgZnVuY3Rpb24gTG9nUm93KHsgZSB9OiB7IGU6IExvZ0VudHJ5IH0pIHsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9InNwYWNlLXktMSBib3JkZXItYiBib3JkZXItYm9yZGVyIHB4LTEgcHktMiBsYXN0OmJvcmRlci0wIj4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIj4KICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImZvbnQtbW9ubyB0ZXh0LVsxMXB4XSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntmbXRUaW1lKGUudHMpfTwvc3Bhbj4KICAgICAgICA8VG9vbEJhZGdlIHRvb2w9e2UudG9vbH0gLz4KICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im1sLWF1dG8iPjxEZWNpc2lvblBpbGwgZD17ZS5kZWNpc2lvbn0gLz48L3NwYW4+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0idHJ1bmNhdGUgZm9udC1tb25vIHRleHQtWzEycHhdIj57ZS5jb25jZXB0ID8/IDxzcGFuIGNsYXNzTmFtZT0iaXRhbGljIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+Z2VzcGVycnQ8L3NwYW4+fTwvZGl2PgogICAgICA8VG9vbHRpcD4KICAgICAgICA8VG9vbHRpcFRyaWdnZXIgYXNDaGlsZD4KICAgICAgICAgIDxwIHRhYkluZGV4PXswfSBjbGFzc05hbWU9InRydW5jYXRlIHRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+e2UucmVhc29ufTwvcD4KICAgICAgICA8L1Rvb2x0aXBUcmlnZ2VyPgogICAgICAgIDxUb29sdGlwQ29udGVudCBjbGFzc05hbWU9Im1heC13LXhzIj57ZS5yZWFzb259PC9Ub29sdGlwQ29udGVudD4KICAgICAgPC9Ub29sdGlwPgogICAgPC9kaXY+CiAgKTsKfQo=
+import { Lock, Check } from "lucide-react";
+import type { LogEntry } from "@/api/types";
+import { fmtTime } from "@/lib/format";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
+export function DecisionPill({ d }: { d: LogEntry["decision"] }) {
+  return d === "allowed"
+    ? <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-medium text-success"><Check className="size-3" />erlaubt</span>
+    : <span className="inline-flex items-center gap-1 rounded-full bg-danger/15 px-2 py-0.5 text-[11px] font-medium text-danger"><Lock className="size-3" />verweigert</span>;
+}
+
+export function ToolBadge({ tool }: { tool: string }) {
+  return <span className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[11px]">{tool}</span>;
+}
+
+export function LogRow({ e }: { e: LogEntry }) {
+  return (
+    <div className="space-y-1 border-b border-border px-1 py-2 last:border-0">
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-[11px] text-muted-foreground">{fmtTime(e.ts)}</span>
+        <ToolBadge tool={e.tool} />
+        <span className="ml-auto"><DecisionPill d={e.decision} /></span>
+      </div>
+      <div className="truncate font-mono text-[12px]">{e.concept ?? <span className="italic text-muted-foreground">gesperrt</span>}</div>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <p tabIndex={0} className="truncate text-[11px] text-muted-foreground">{e.reason}</p>
+        </TooltipTrigger>
+        <TooltipContent className="max-w-xs">{e.reason}</TooltipContent>
+      </Tooltip>
+    </div>
+  );
+}

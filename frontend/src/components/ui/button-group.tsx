@@ -1,1 +1,78 @@
-aW1wb3J0IHsgU2xvdCB9IGZyb20gIkByYWRpeC11aS9yZWFjdC1zbG90IjsKaW1wb3J0IHsgY3ZhLCB0eXBlIFZhcmlhbnRQcm9wcyB9IGZyb20gImNsYXNzLXZhcmlhbmNlLWF1dGhvcml0eSI7CgppbXBvcnQgeyBjbiB9IGZyb20gIkAvbGliL3V0aWxzIjsKaW1wb3J0IHsgU2VwYXJhdG9yIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL3NlcGFyYXRvciI7Cgpjb25zdCBidXR0b25Hcm91cFZhcmlhbnRzID0gY3ZhKAogICJmbGV4IHctZml0IGl0ZW1zLXN0cmV0Y2ggaGFzLVs+W2RhdGEtc2xvdD1idXR0b24tZ3JvdXBdXTpnYXAtMiBbJj4qXTpmb2N1cy12aXNpYmxlOnJlbGF0aXZlIFsmPipdOmZvY3VzLXZpc2libGU6ei0xMCBoYXMtW3NlbGVjdFthcmlhLWhpZGRlbj10cnVlXTpsYXN0LWNoaWxkXTpbJj5bZGF0YS1zbG90PXNlbGVjdC10cmlnZ2VyXTpsYXN0LW9mLXR5cGVdOnJvdW5kZWQtci1tZCBbJj5bZGF0YS1zbG90PXNlbGVjdC10cmlnZ2VyXTpub3QoW2NsYXNzKj0ndy0nXSldOnctZml0IFsmPmlucHV0XTpmbGV4LTEiLAogIHsKICAgIHZhcmlhbnRzOiB7CiAgICAgIG9yaWVudGF0aW9uOiB7CiAgICAgICAgaG9yaXpvbnRhbDoKICAgICAgICAgICJbJj4qOm5vdCg6Zmlyc3QtY2hpbGQpXTpyb3VuZGVkLWwtbm9uZSBbJj4qOm5vdCg6Zmlyc3QtY2hpbGQpXTpib3JkZXItbC0wIFsmPio6bm90KDpsYXN0LWNoaWxkKV06cm91bmRlZC1yLW5vbmUiLAogICAgICAgIHZlcnRpY2FsOgogICAgICAgICAgImZsZXgtY29sIFsmPio6bm90KDpmaXJzdC1jaGlsZCldOnJvdW5kZWQtdC1ub25lIFsmPio6bm90KDpmaXJzdC1jaGlsZCldOmJvcmRlci10LTAgWyY+Kjpub3QoOmxhc3QtY2hpbGQpXTpyb3VuZGVkLWItbm9uZSIsCiAgICAgIH0sCiAgICB9LAogICAgZGVmYXVsdFZhcmlhbnRzOiB7CiAgICAgIG9yaWVudGF0aW9uOiAiaG9yaXpvbnRhbCIsCiAgICB9LAogIH0sCik7CgpmdW5jdGlvbiBCdXR0b25Hcm91cCh7CiAgY2xhc3NOYW1lLAogIG9yaWVudGF0aW9uLAogIC4uLnByb3BzCn06IFJlYWN0LkNvbXBvbmVudFByb3BzPCJkaXYiPiAmIFZhcmlhbnRQcm9wczx0eXBlb2YgYnV0dG9uR3JvdXBWYXJpYW50cz4pIHsKICByZXR1cm4gKAogICAgPGRpdgogICAgICByb2xlPSJncm91cCIKICAgICAgZGF0YS1zbG90PSJidXR0b24tZ3JvdXAiCiAgICAgIGRhdGEtb3JpZW50YXRpb249e29yaWVudGF0aW9ufQogICAgICBjbGFzc05hbWU9e2NuKGJ1dHRvbkdyb3VwVmFyaWFudHMoeyBvcmllbnRhdGlvbiB9KSwgY2xhc3NOYW1lKX0KICAgICAgey4uLnByb3BzfQogICAgLz4KICApOwp9CgpmdW5jdGlvbiBCdXR0b25Hcm91cFRleHQoewogIGNsYXNzTmFtZSwKICBhc0NoaWxkID0gZmFsc2UsCiAgLi4ucHJvcHMKfTogUmVhY3QuQ29tcG9uZW50UHJvcHM8ImRpdiI+ICYgewogIGFzQ2hpbGQ/OiBib29sZWFuOwp9KSB7CiAgY29uc3QgQ29tcCA9IGFzQ2hpbGQgPyBTbG90IDogImRpdiI7CgogIHJldHVybiAoCiAgICA8Q29tcAogICAgICBjbGFzc05hbWU9e2NuKAogICAgICAgICJiZy1tdXRlZCBzaGFkb3cteHMgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC1tZCBib3JkZXIgcHgtNCB0ZXh0LXNtIGZvbnQtbWVkaXVtIFsmX3N2Zzpub3QoW2NsYXNzKj0nc2l6ZS0nXSldOnNpemUtNCBbJl9zdmddOnBvaW50ZXItZXZlbnRzLW5vbmUiLAogICAgICAgIGNsYXNzTmFtZSwKICAgICAgKX0KICAgICAgey4uLnByb3BzfQogICAgLz4KICApOwp9CgpmdW5jdGlvbiBCdXR0b25Hcm91cFNlcGFyYXRvcih7CiAgY2xhc3NOYW1lLAogIG9yaWVudGF0aW9uID0gInZlcnRpY2FsIiwKICAuLi5wcm9wcwp9OiBSZWFjdC5Db21wb25lbnRQcm9wczx0eXBlb2YgU2VwYXJhdG9yPikgewogIHJldHVybiAoCiAgICA8U2VwYXJhdG9yCiAgICAgIGRhdGEtc2xvdD0iYnV0dG9uLWdyb3VwLXNlcGFyYXRvciIKICAgICAgb3JpZW50YXRpb249e29yaWVudGF0aW9ufQogICAgICBjbGFzc05hbWU9e2NuKAogICAgICAgICJiZy1pbnB1dCByZWxhdGl2ZSAhbS0wIHNlbGYtc3RyZXRjaCBkYXRhLVtvcmllbnRhdGlvbj12ZXJ0aWNhbF06aC1hdXRvIiwKICAgICAgICBjbGFzc05hbWUsCiAgICAgICl9CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKTsKfQoKZXhwb3J0IHsgQnV0dG9uR3JvdXAsIEJ1dHRvbkdyb3VwU2VwYXJhdG9yLCBCdXR0b25Hcm91cFRleHQsIGJ1dHRvbkdyb3VwVmFyaWFudHMgfTsK
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
+
+const buttonGroupVariants = cva(
+  "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:focus-visible:relative [&>*]:focus-visible:z-10 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+  {
+    variants: {
+      orientation: {
+        horizontal:
+          "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none",
+        vertical:
+          "flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
+      },
+    },
+    defaultVariants: {
+      orientation: "horizontal",
+    },
+  },
+);
+
+function ButtonGroup({
+  className,
+  orientation,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
+  return (
+    <div
+      role="group"
+      data-slot="button-group"
+      data-orientation={orientation}
+      className={cn(buttonGroupVariants({ orientation }), className)}
+      {...props}
+    />
+  );
+}
+
+function ButtonGroupText({
+  className,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"div"> & {
+  asChild?: boolean;
+}) {
+  const Comp = asChild ? Slot : "div";
+
+  return (
+    <Comp
+      className={cn(
+        "bg-muted shadow-xs flex items-center gap-2 rounded-md border px-4 text-sm font-medium [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function ButtonGroupSeparator({
+  className,
+  orientation = "vertical",
+  ...props
+}: React.ComponentProps<typeof Separator>) {
+  return (
+    <Separator
+      data-slot="button-group-separator"
+      orientation={orientation}
+      className={cn(
+        "bg-input relative !m-0 self-stretch data-[orientation=vertical]:h-auto",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants };

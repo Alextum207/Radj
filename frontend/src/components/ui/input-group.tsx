@@ -1,1 +1,158 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0ICogYXMgUmVhY3QgZnJvbSAicmVhY3QiOwppbXBvcnQgeyBjdmEsIHR5cGUgVmFyaWFudFByb3BzIH0gZnJvbSAiY2xhc3MtdmFyaWFuY2UtYXV0aG9yaXR5IjsKCmltcG9ydCB7IGNuIH0gZnJvbSAiQC9saWIvdXRpbHMiOwppbXBvcnQgeyBCdXR0b24gfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uIjsKaW1wb3J0IHsgSW5wdXQgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvaW5wdXQiOwppbXBvcnQgeyBUZXh0YXJlYSB9IGZyb20gIkAvY29tcG9uZW50cy91aS90ZXh0YXJlYSI7CgpmdW5jdGlvbiBJbnB1dEdyb3VwKHsgY2xhc3NOYW1lLCAuLi5wcm9wcyB9OiBSZWFjdC5Db21wb25lbnRQcm9wczwiZGl2Ij4pIHsKICByZXR1cm4gKAogICAgPGRpdgogICAgICBkYXRhLXNsb3Q9ImlucHV0LWdyb3VwIgogICAgICByb2xlPSJncm91cCIKICAgICAgY2xhc3NOYW1lPXtjbigKICAgICAgICAiZ3JvdXAvaW5wdXQtZ3JvdXAgYm9yZGVyLWlucHV0IGRhcms6YmctaW5wdXQvMzAgc2hhZG93LXhzIHJlbGF0aXZlIGZsZXggdy1mdWxsIGl0ZW1zLWNlbnRlciByb3VuZGVkLW1kIGJvcmRlciBvdXRsaW5lLW5vbmUgdHJhbnNpdGlvbi1bY29sb3IsYm94LXNoYWRvd10iLAogICAgICAgICJoLTkgaGFzLVs+dGV4dGFyZWFdOmgtYXV0byIsCgogICAgICAgIC8vIFZhcmlhbnRzIGJhc2VkIG9uIGFsaWdubWVudC4KICAgICAgICAiaGFzLVs+W2RhdGEtYWxpZ249aW5saW5lLXN0YXJ0XV06WyY+aW5wdXRdOnBsLTIiLAogICAgICAgICJoYXMtWz5bZGF0YS1hbGlnbj1pbmxpbmUtZW5kXV06WyY+aW5wdXRdOnByLTIiLAogICAgICAgICJoYXMtWz5bZGF0YS1hbGlnbj1ibG9jay1zdGFydF1dOmgtYXV0byBoYXMtWz5bZGF0YS1hbGlnbj1ibG9jay1zdGFydF1dOmZsZXgtY29sIGhhcy1bPltkYXRhLWFsaWduPWJsb2NrLXN0YXJ0XV06WyY+aW5wdXRdOnBiLTMiLAogICAgICAgICJoYXMtWz5bZGF0YS1hbGlnbj1ibG9jay1lbmRdXTpoLWF1dG8gaGFzLVs+W2RhdGEtYWxpZ249YmxvY2stZW5kXV06ZmxleC1jb2wgaGFzLVs+W2RhdGEtYWxpZ249YmxvY2stZW5kXV06WyY+aW5wdXRdOnB0LTMiLAoKICAgICAgICAvLyBGb2N1cyBzdGF0ZS4KICAgICAgICAiaGFzLVtbZGF0YS1zbG90PWlucHV0LWdyb3VwLWNvbnRyb2xdOmZvY3VzLXZpc2libGVdOnJpbmctcmluZyBoYXMtW1tkYXRhLXNsb3Q9aW5wdXQtZ3JvdXAtY29udHJvbF06Zm9jdXMtdmlzaWJsZV06cmluZy0xIiwKCiAgICAgICAgLy8gRXJyb3Igc3RhdGUuCiAgICAgICAgImhhcy1bW2RhdGEtc2xvdF1bYXJpYS1pbnZhbGlkPXRydWVdXTpyaW5nLWRlc3RydWN0aXZlLzIwIGhhcy1bW2RhdGEtc2xvdF1bYXJpYS1pbnZhbGlkPXRydWVdXTpib3JkZXItZGVzdHJ1Y3RpdmUgZGFyazpoYXMtW1tkYXRhLXNsb3RdW2FyaWEtaW52YWxpZD10cnVlXV06cmluZy1kZXN0cnVjdGl2ZS80MCIsCgogICAgICAgIGNsYXNzTmFtZSwKICAgICAgKX0KICAgICAgey4uLnByb3BzfQogICAgLz4KICApOwp9Cgpjb25zdCBpbnB1dEdyb3VwQWRkb25WYXJpYW50cyA9IGN2YSgKICAidGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZsZXggaC1hdXRvIGN1cnNvci10ZXh0IHNlbGVjdC1ub25lIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAtMiBweS0xLjUgdGV4dC1zbSBmb250LW1lZGl1bSBncm91cC1kYXRhLVtkaXNhYmxlZD10cnVlXS9pbnB1dC1ncm91cDpvcGFjaXR5LTUwIFsmPmtiZF06cm91bmRlZC1bY2FsYyh2YXIoLS1yYWRpdXMpLTVweCldIFsmPnN2Zzpub3QoW2NsYXNzKj0nc2l6ZS0nXSldOnNpemUtNCIsCiAgewogICAgdmFyaWFudHM6IHsKICAgICAgYWxpZ246IHsKICAgICAgICAiaW5saW5lLXN0YXJ0IjogIm9yZGVyLWZpcnN0IHBsLTMgaGFzLVs+YnV0dG9uXTptbC1bLTAuNDVyZW1dIGhhcy1bPmtiZF06bWwtWy0wLjM1cmVtXSIsCiAgICAgICAgImlubGluZS1lbmQiOiAib3JkZXItbGFzdCBwci0zIGhhcy1bPmJ1dHRvbl06bXItWy0wLjRyZW1dIGhhcy1bPmtiZF06bXItWy0wLjM1cmVtXSIsCiAgICAgICAgImJsb2NrLXN0YXJ0IjoKICAgICAgICAgICJbLmJvcmRlci1iXTpwYi0zIG9yZGVyLWZpcnN0IHctZnVsbCBqdXN0aWZ5LXN0YXJ0IHB4LTMgcHQtMyBncm91cC1oYXMtWz5pbnB1dF0vaW5wdXQtZ3JvdXA6cHQtMi41IiwKICAgICAgICAiYmxvY2stZW5kIjoKICAgICAgICAgICJbLmJvcmRlci10XTpwdC0zIG9yZGVyLWxhc3Qgdy1mdWxsIGp1c3RpZnktc3RhcnQgcHgtMyBwYi0zIGdyb3VwLWhhcy1bPmlucHV0XS9pbnB1dC1ncm91cDpwYi0yLjUiLAogICAgICB9LAogICAgfSwKICAgIGRlZmF1bHRWYXJpYW50czogewogICAgICBhbGlnbjogImlubGluZS1zdGFydCIsCiAgICB9LAogIH0sCik7CgpmdW5jdGlvbiBJbnB1dEdyb3VwQWRkb24oewogIGNsYXNzTmFtZSwKICBhbGlnbiA9ICJpbmxpbmUtc3RhcnQiLAogIC4uLnByb3BzCn06IFJlYWN0LkNvbXBvbmVudFByb3BzPCJkaXYiPiAmIFZhcmlhbnRQcm9wczx0eXBlb2YgaW5wdXRHcm91cEFkZG9uVmFyaWFudHM+KSB7CiAgcmV0dXJuICgKICAgIDxkaXYKICAgICAgcm9sZT0iZ3JvdXAiCiAgICAgIGRhdGEtc2xvdD0iaW5wdXQtZ3JvdXAtYWRkb24iCiAgICAgIGRhdGEtYWxpZ249e2FsaWdufQogICAgICBjbGFzc05hbWU9e2NuKGlucHV0R3JvdXBBZGRvblZhcmlhbnRzKHsgYWxpZ24gfSksIGNsYXNzTmFtZSl9CiAgICAgIG9uQ2xpY2s9eyhlKSA9PiB7CiAgICAgICAgaWYgKChlLnRhcmdldCBhcyBIVE1MRWxlbWVudCkuY2xvc2VzdCgiYnV0dG9uIikpIHsKICAgICAgICAgIHJldHVybjsKICAgICAgICB9CiAgICAgICAgZS5jdXJyZW50VGFyZ2V0LnBhcmVudEVsZW1lbnQ/LnF1ZXJ5U2VsZWN0b3IoImlucHV0Iik/LmZvY3VzKCk7CiAgICAgIH19CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKTsKfQoKY29uc3QgaW5wdXRHcm91cEJ1dHRvblZhcmlhbnRzID0gY3ZhKCJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiB0ZXh0LXNtIHNoYWRvdy1ub25lIiwgewogIHZhcmlhbnRzOiB7CiAgICBzaXplOiB7CiAgICAgIHhzOiAiaC02IGdhcC0xIHJvdW5kZWQtW2NhbGModmFyKC0tcmFkaXVzKS01cHgpXSBweC0yIGhhcy1bPnN2Z106cHgtMiBbJj5zdmc6bm90KFtjbGFzcyo9J3NpemUtJ10pXTpzaXplLTMuNSIsCiAgICAgIHNtOiAiaC04IGdhcC0xLjUgcm91bmRlZC1tZCBweC0yLjUgaGFzLVs+c3ZnXTpweC0yLjUiLAogICAgICAiaWNvbi14cyI6ICJzaXplLTYgcm91bmRlZC1bY2FsYyh2YXIoLS1yYWRpdXMpLTVweCldIHAtMCBoYXMtWz5zdmddOnAtMCIsCiAgICAgICJpY29uLXNtIjogInNpemUtOCBwLTAgaGFzLVs+c3ZnXTpwLTAiLAogICAgfSwKICB9LAogIGRlZmF1bHRWYXJpYW50czogewogICAgc2l6ZTogInhzIiwKICB9LAp9KTsKCmZ1bmN0aW9uIElucHV0R3JvdXBCdXR0b24oewogIGNsYXNzTmFtZSwKICB0eXBlID0gImJ1dHRvbiIsCiAgdmFyaWFudCA9ICJnaG9zdCIsCiAgc2l6ZSA9ICJ4cyIsCiAgLi4ucHJvcHMKfTogT21pdDxSZWFjdC5Db21wb25lbnRQcm9wczx0eXBlb2YgQnV0dG9uPiwgInNpemUiPiAmCiAgVmFyaWFudFByb3BzPHR5cGVvZiBpbnB1dEdyb3VwQnV0dG9uVmFyaWFudHM+KSB7CiAgcmV0dXJuICgKICAgIDxCdXR0b24KICAgICAgdHlwZT17dHlwZX0KICAgICAgZGF0YS1zaXplPXtzaXplfQogICAgICB2YXJpYW50PXt2YXJpYW50fQogICAgICBjbGFzc05hbWU9e2NuKGlucHV0R3JvdXBCdXR0b25WYXJpYW50cyh7IHNpemUgfSksIGNsYXNzTmFtZSl9CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKTsKfQoKZnVuY3Rpb24gSW5wdXRHcm91cFRleHQoeyBjbGFzc05hbWUsIC4uLnByb3BzIH06IFJlYWN0LkNvbXBvbmVudFByb3BzPCJzcGFuIj4pIHsKICByZXR1cm4gKAogICAgPHNwYW4KICAgICAgY2xhc3NOYW1lPXtjbigKICAgICAgICAidGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHRleHQtc20gWyZfc3ZnOm5vdChbY2xhc3MqPSdzaXplLSddKV06c2l6ZS00IFsmX3N2Z106cG9pbnRlci1ldmVudHMtbm9uZSIsCiAgICAgICAgY2xhc3NOYW1lLAogICAgICApfQogICAgICB7Li4ucHJvcHN9CiAgICAvPgogICk7Cn0KCmZ1bmN0aW9uIElucHV0R3JvdXBJbnB1dCh7IGNsYXNzTmFtZSwgLi4ucHJvcHMgfTogUmVhY3QuQ29tcG9uZW50UHJvcHM8ImlucHV0Ij4pIHsKICByZXR1cm4gKAogICAgPElucHV0CiAgICAgIGRhdGEtc2xvdD0iaW5wdXQtZ3JvdXAtY29udHJvbCIKICAgICAgY2xhc3NOYW1lPXtjbigKICAgICAgICAiZmxleC0xIHJvdW5kZWQtbm9uZSBib3JkZXItMCBiZy10cmFuc3BhcmVudCBzaGFkb3ctbm9uZSBmb2N1cy12aXNpYmxlOnJpbmctMCBkYXJrOmJnLXRyYW5zcGFyZW50IiwKICAgICAgICBjbGFzc05hbWUsCiAgICAgICl9CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKTsKfQoKZnVuY3Rpb24gSW5wdXRHcm91cFRleHRhcmVhKHsgY2xhc3NOYW1lLCAuLi5wcm9wcyB9OiBSZWFjdC5Db21wb25lbnRQcm9wczwidGV4dGFyZWEiPikgewogIHJldHVybiAoCiAgICA8VGV4dGFyZWEKICAgICAgZGF0YS1zbG90PSJpbnB1dC1ncm91cC1jb250cm9sIgogICAgICBjbGFzc05hbWU9e2NuKAogICAgICAgICJmbGV4LTEgcmVzaXplLW5vbmUgcm91bmRlZC1ub25lIGJvcmRlci0wIGJnLXRyYW5zcGFyZW50IHB5LTMgc2hhZG93LW5vbmUgZm9jdXMtdmlzaWJsZTpyaW5nLTAgZGFyazpiZy10cmFuc3BhcmVudCIsCiAgICAgICAgY2xhc3NOYW1lLAogICAgICApfQogICAgICB7Li4ucHJvcHN9CiAgICAvPgogICk7Cn0KCmV4cG9ydCB7CiAgSW5wdXRHcm91cCwKICBJbnB1dEdyb3VwQWRkb24sCiAgSW5wdXRHcm91cEJ1dHRvbiwKICBJbnB1dEdyb3VwVGV4dCwKICBJbnB1dEdyb3VwSW5wdXQsCiAgSW5wdXRHcm91cFRleHRhcmVhLAp9Owo=
+"use client";
+
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="input-group"
+      role="group"
+      className={cn(
+        "group/input-group border-input dark:bg-input/30 shadow-xs relative flex w-full items-center rounded-md border outline-none transition-[color,box-shadow]",
+        "h-9 has-[>textarea]:h-auto",
+
+        // Variants based on alignment.
+        "has-[>[data-align=inline-start]]:[&>input]:pl-2",
+        "has-[>[data-align=inline-end]]:[&>input]:pr-2",
+        "has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3",
+        "has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3",
+
+        // Focus state.
+        "has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1",
+
+        // Error state.
+        "has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40",
+
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+const inputGroupAddonVariants = cva(
+  "text-muted-foreground flex h-auto cursor-text select-none items-center justify-center gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      align: {
+        "inline-start": "order-first pl-3 has-[>button]:ml-[-0.45rem] has-[>kbd]:ml-[-0.35rem]",
+        "inline-end": "order-last pr-3 has-[>button]:mr-[-0.4rem] has-[>kbd]:mr-[-0.35rem]",
+        "block-start":
+          "[.border-b]:pb-3 order-first w-full justify-start px-3 pt-3 group-has-[>input]/input-group:pt-2.5",
+        "block-end":
+          "[.border-t]:pt-3 order-last w-full justify-start px-3 pb-3 group-has-[>input]/input-group:pb-2.5",
+      },
+    },
+    defaultVariants: {
+      align: "inline-start",
+    },
+  },
+);
+
+function InputGroupAddon({
+  className,
+  align = "inline-start",
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
+  return (
+    <div
+      role="group"
+      data-slot="input-group-addon"
+      data-align={align}
+      className={cn(inputGroupAddonVariants({ align }), className)}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("button")) {
+          return;
+        }
+        e.currentTarget.parentElement?.querySelector("input")?.focus();
+      }}
+      {...props}
+    />
+  );
+}
+
+const inputGroupButtonVariants = cva("flex items-center gap-2 text-sm shadow-none", {
+  variants: {
+    size: {
+      xs: "h-6 gap-1 rounded-[calc(var(--radius)-5px)] px-2 has-[>svg]:px-2 [&>svg:not([class*='size-'])]:size-3.5",
+      sm: "h-8 gap-1.5 rounded-md px-2.5 has-[>svg]:px-2.5",
+      "icon-xs": "size-6 rounded-[calc(var(--radius)-5px)] p-0 has-[>svg]:p-0",
+      "icon-sm": "size-8 p-0 has-[>svg]:p-0",
+    },
+  },
+  defaultVariants: {
+    size: "xs",
+  },
+});
+
+function InputGroupButton({
+  className,
+  type = "button",
+  variant = "ghost",
+  size = "xs",
+  ...props
+}: Omit<React.ComponentProps<typeof Button>, "size"> &
+  VariantProps<typeof inputGroupButtonVariants>) {
+  return (
+    <Button
+      type={type}
+      data-size={size}
+      variant={variant}
+      className={cn(inputGroupButtonVariants({ size }), className)}
+      {...props}
+    />
+  );
+}
+
+function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      className={cn(
+        "text-muted-foreground flex items-center gap-2 text-sm [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
+  return (
+    <Input
+      data-slot="input-group-control"
+      className={cn(
+        "flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function InputGroupTextarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <Textarea
+      data-slot="input-group-control"
+      className={cn(
+        "flex-1 resize-none rounded-none border-0 bg-transparent py-3 shadow-none focus-visible:ring-0 dark:bg-transparent",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+  InputGroupTextarea,
+};

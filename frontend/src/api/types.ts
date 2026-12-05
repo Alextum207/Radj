@@ -1,1 +1,24 @@
-ZXhwb3J0IGludGVyZmFjZSBQZXJzb25hIHsgaWQ6IHN0cmluZzsgbmFtZTogc3RyaW5nOyByb2xlOiBzdHJpbmc7IHRlYW06IHN0cmluZyB8IG51bGwgfQpleHBvcnQgaW50ZXJmYWNlIEVzdGltYXRlIHsgdG9rZW5zX2xvdzogbnVtYmVyOyB0b2tlbnNfaGlnaDogbnVtYmVyOyBidW5kbGVzOiB7IGlkOiBzdHJpbmc7IHRva2VuczogbnVtYmVyIH1bXTsgYmFzaXM6IHN0cmluZyB9CmV4cG9ydCBpbnRlcmZhY2UgV2hvQW1JIHsgcGVyc29uYTogUGVyc29uYTsgc2Vzc2lvbjogc3RyaW5nOyBzZWxlY3RlZDogc3RyaW5nW107IGNoYXRfZW5hYmxlZDogYm9vbGVhbjsgZXN0aW1hdGU/OiBFc3RpbWF0ZSB9CmV4cG9ydCBpbnRlcmZhY2UgQnVuZGxlIHsKICBpZDogc3RyaW5nOyB0aXRsZTogc3RyaW5nOyBkZXNjcmlwdGlvbjogc3RyaW5nOyBvd25lcl90ZWFtOiBzdHJpbmc7IGNvbnRhY3Q6IHN0cmluZzsKICBjb25jZXB0c192aXNpYmxlOiBudW1iZXI7IHVwZGF0ZWQ6IHN0cmluZzsgc3RhbGU6IG51bWJlcjsgYWNjZXNzOiBzdHJpbmc7IGFjY2Vzc19yZWFzb246IHN0cmluZzsKICBzZWxlY3RlZDogYm9vbGVhbjsgbWF0Y2hlczogc3RyaW5nW107Cn0KZXhwb3J0IGludGVyZmFjZSBCdW5kbGVzUmVzcG9uc2UgeyBxdWVyeTogc3RyaW5nOyBzZWxlY3RlZDogc3RyaW5nW107IGJ1bmRsZXM6IEJ1bmRsZVtdIH0KZXhwb3J0IGludGVyZmFjZSBTZWxlY3RSZXNwb25zZSB7IHNlbGVjdGVkOiBzdHJpbmdbXTsgdW5rbm93bjogc3RyaW5nW107IGVzdGltYXRlPzogRXN0aW1hdGUgfQpleHBvcnQgaW50ZXJmYWNlIENpdGF0aW9uIHsgaWQ6IHN0cmluZzsgdGl0bGU6IHN0cmluZzsgYnVuZGxlOiBzdHJpbmcgfQpleHBvcnQgaW50ZXJmYWNlIENoYXRSZXNwb25zZSB7CiAgcXVlc3Rpb246IHN0cmluZzsgYW5zd2VyOiBzdHJpbmc7IGZhY3RzOiBzdHJpbmcgfCBudWxsOyByZWNvbW1lbmRhdGlvbjogc3RyaW5nIHwgbnVsbDsKICBjaXRhdGlvbnM6IENpdGF0aW9uW107IGNpdGF0aW9uX2NoZWNrOiB7IHJlbW92ZWQ6IG51bWJlcjsgbm90ZTogc3RyaW5nIHwgbnVsbCB9OwogIHNvdXJjZXM6IG51bWJlcjsgdXNhZ2U6IHsgcHJvbXB0X3Rva2VuczogbnVtYmVyOyBjb21wbGV0aW9uX3Rva2VuczogbnVtYmVyOyB0b3RhbF90b2tlbnM6IG51bWJlciB9IHwgbnVsbDsKICBtb2RlbDogc3RyaW5nOyBlbGFwc2VkX21zOiBudW1iZXI7IGVzdGltYXRlPzogRXN0aW1hdGU7Cn0KZXhwb3J0IGludGVyZmFjZSBDb25jZXB0UmVmIHsgaWQ6IHN0cmluZzsgdGl0bGU6IHN0cmluZzsgYnVuZGxlOiBzdHJpbmcgfQpleHBvcnQgaW50ZXJmYWNlIENvbmNlcHQgewogIGlkOiBzdHJpbmc7IHRpdGxlOiBzdHJpbmc7IGJ1bmRsZTogc3RyaW5nOyB0eXBlOiBzdHJpbmc7IGRlc2NyaXB0aW9uOiBzdHJpbmc7IHNlbnNpdGl2aXR5OiBzdHJpbmc7CiAgbWV0YWRhdGE6IFJlY29yZDxzdHJpbmcsIHVua25vd24+OyBib2R5OiBzdHJpbmc7IGxpbmtzOiBDb25jZXB0UmVmW107IGJhY2tsaW5rczogQ29uY2VwdFJlZltdOwp9CmV4cG9ydCBpbnRlcmZhY2UgTG9nRW50cnkgeyB0czogc3RyaW5nOyB0b29sOiBzdHJpbmc7IGNvbmNlcHQ6IHN0cmluZyB8IG51bGw7IGRlY2lzaW9uOiAiYWxsb3dlZCIgfCAiZGVuaWVkIjsgcmVhc29uOiBzdHJpbmcgfQpleHBvcnQgaW50ZXJmYWNlIExvZ1Jlc3BvbnNlIHsgc2Vzc2lvbjogc3RyaW5nOyBlbnRyaWVzOiBMb2dFbnRyeVtdIH0K
+export interface Persona { id: string; name: string; role: string; team: string | null }
+export interface Estimate { tokens_low: number; tokens_high: number; bundles: { id: string; tokens: number }[]; basis: string }
+export interface WhoAmI { persona: Persona; session: string; selected: string[]; chat_enabled: boolean; estimate?: Estimate }
+export interface Bundle {
+  id: string; title: string; description: string; owner_team: string; contact: string;
+  concepts_visible: number; updated: string; stale: number; access: string; access_reason: string;
+  selected: boolean; matches: string[];
+}
+export interface BundlesResponse { query: string; selected: string[]; bundles: Bundle[] }
+export interface SelectResponse { selected: string[]; unknown: string[]; estimate?: Estimate }
+export interface Citation { id: string; title: string; bundle: string }
+export interface ChatResponse {
+  question: string; answer: string; facts: string | null; recommendation: string | null;
+  citations: Citation[]; citation_check: { removed: number; note: string | null };
+  sources: number; usage: { prompt_tokens: number; completion_tokens: number; total_tokens: number } | null;
+  model: string; elapsed_ms: number; estimate?: Estimate;
+}
+export interface ConceptRef { id: string; title: string; bundle: string }
+export interface Concept {
+  id: string; title: string; bundle: string; type: string; description: string; sensitivity: string;
+  metadata: Record<string, unknown>; body: string; links: ConceptRef[]; backlinks: ConceptRef[];
+}
+export interface LogEntry { ts: string; tool: string; concept: string | null; decision: "allowed" | "denied"; reason: string }
+export interface LogResponse { session: string; entries: LogEntry[] }

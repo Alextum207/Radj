@@ -1,1 +1,20 @@
-aW1wb3J0IHsgY3JlYXRlRmlsZVJvdXRlIH0gZnJvbSAiQHRhbnN0YWNrL3JlYWN0LXJvdXRlciI7CmltcG9ydCB7IEtub3dsZWRnZUV4Y2hhbmdlQXBwIH0gZnJvbSAiQC9jb21wb25lbnRzL2t4L0FwcCI7CgpleHBvcnQgY29uc3QgUm91dGUgPSBjcmVhdGVGaWxlUm91dGUoIi8iKSh7CiAgaGVhZDogKCkgPT4gKHsKICAgIG1ldGE6IFsKICAgICAgeyB0aXRsZTogIjNDIEtub3dsZWRnZSBFeGNoYW5nZSIgfSwKICAgICAgeyBuYW1lOiAiZGVzY3JpcHRpb24iLCBjb250ZW50OiAiV2lzc2Vucy1CdW5kbGVzIHfDpGhsZW4sIEF1c3NjaHJlaWJ1bmcgZXJrbMOkcmVuLCBiZWxlZ3RlIEFudHdvcnQgdW5kIEFuZ2Vib3RzLU9uZS1QYWdlciBlcmhhbHRlbi4iIH0sCiAgICAgIHsgcHJvcGVydHk6ICJvZzp0aXRsZSIsIGNvbnRlbnQ6ICIzQyBLbm93bGVkZ2UgRXhjaGFuZ2UiIH0sCiAgICAgIHsgcHJvcGVydHk6ICJvZzpkZXNjcmlwdGlvbiIsIGNvbnRlbnQ6ICJCZWxlZ3RlIEFuZ2Vib3RlIGF1cyBXaXNzZW5zLUJ1bmRsZXMg4oCTIGbDvHIgQmlkLU1hbmFnZXIgdm9uIDNDLiIgfSwKICAgICAgeyBwcm9wZXJ0eTogIm9nOnR5cGUiLCBjb250ZW50OiAid2Vic2l0ZSIgfSwKICAgICAgeyBuYW1lOiAidHdpdHRlcjpjYXJkIiwgY29udGVudDogInN1bW1hcnlfbGFyZ2VfaW1hZ2UiIH0sCiAgICBdLAogIH0pLAogIGNvbXBvbmVudDogSW5kZXgsCn0pOwoKZnVuY3Rpb24gSW5kZXgoKSB7CiAgcmV0dXJuIDxLbm93bGVkZ2VFeGNoYW5nZUFwcCAvPjsKfQo=
+import { createFileRoute } from "@tanstack/react-router";
+import { KnowledgeExchangeApp } from "@/components/kx/App";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "3C Knowledge Exchange" },
+      { name: "description", content: "Wissens-Bundles wählen, Ausschreibung erklären, belegte Antwort und Angebots-One-Pager erhalten." },
+      { property: "og:title", content: "3C Knowledge Exchange" },
+      { property: "og:description", content: "Belegte Angebote aus Wissens-Bundles – für Bid-Manager von 3C." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return <KnowledgeExchangeApp />;
+}

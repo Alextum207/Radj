@@ -1,1 +1,15 @@
-ewogICJwZXJzb25hIjogewogICAgImlkIjogImNsYXVkaWEiLAogICAgIm5hbWUiOiAiQ2xhdWRpYSBNZXJ0ZW5zIiwKICAgICJyb2xlIjogIkxlYWQsIFNBUCBwb3J0Zm9saW8gdGVhbSIsCiAgICAidGVhbSI6ICJwb3J0Zm9saW8tc2FwIgogIH0sCiAgInNlc3Npb24iOiAiY2xhdWRpYS0xMzUxNTEtZjU3YSIsCiAgInNlbGVjdGVkIjogWwogICAgInBvcnRmb2xpby9zYXAiLAogICAgInBvcnRmb2xpby9jb21tZXJjaWFsLW1vZGVscyIsCiAgICAicG9ydGZvbGlvL29wZXJhdGlvbnMiCiAgXSwKICAiY2hhdF9lbmFibGVkIjogdHJ1ZQp9Cg==
+{
+  "persona": {
+    "id": "claudia",
+    "name": "Claudia Mertens",
+    "role": "Lead, SAP portfolio team",
+    "team": "portfolio-sap"
+  },
+  "session": "claudia-135151-f57a",
+  "selected": [
+    "portfolio/sap",
+    "portfolio/commercial-models",
+    "portfolio/operations"
+  ],
+  "chat_enabled": true
+}

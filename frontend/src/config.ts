@@ -1,1 +1,40 @@
-Ly8gU2luZ2xlIHNvdXJjZSBmb3IgYmFja2VuZCBhZGRyZXNzIGFuZCBwcmljZS4gUnVudGltZSBvdmVycmlkZXMgbGl2ZSBpbiBsb2NhbFN0b3JhZ2UgKHNldHRpbmdzIHBvcG92ZXIpLgpleHBvcnQgY29uc3QgQkFTRV9VUkw6IHN0cmluZyA9IChpbXBvcnQubWV0YS5lbnZbIlZJVEVfQVBJX0JBU0VfVVJMIl0gYXMgc3RyaW5nIHwgdW5kZWZpbmVkKSA/PyAiIjsKZXhwb3J0IGNvbnN0IFBSSUNFX1BFUl8xTV9UT0tFTlNfVVNEID0gMzsKCmNvbnN0IEtFWV9CQVNFID0gImt4LmJhc2VVcmwiOwpjb25zdCBLRVlfUFJJQ0UgPSAia3gucHJpY2UiOwpjb25zdCBLRVlfTU9DSyA9ICJreC5tb2NrIjsKCmZ1bmN0aW9uIGxzKCk6IFN0b3JhZ2UgfCBudWxsIHsKICB0cnkgewogICAgcmV0dXJuIHR5cGVvZiB3aW5kb3cgPT09ICJ1bmRlZmluZWQiID8gbnVsbCA6IHdpbmRvdy5sb2NhbFN0b3JhZ2U7CiAgfSBjYXRjaCB7CiAgICByZXR1cm4gbnVsbDsKICB9Cn0KCmV4cG9ydCBmdW5jdGlvbiBnZXRCYXNlVXJsKCk6IHN0cmluZyB7CiAgcmV0dXJuIGxzKCk/LmdldEl0ZW0oS0VZX0JBU0UpID8/IEJBU0VfVVJMOwp9CmV4cG9ydCBmdW5jdGlvbiBzZXRCYXNlVXJsKHY6IHN0cmluZyB8IG51bGwpIHsKICBpZiAodiA9PT0gbnVsbCkgbHMoKT8ucmVtb3ZlSXRlbShLRVlfQkFTRSk7CiAgZWxzZSBscygpPy5zZXRJdGVtKEtFWV9CQVNFLCB2KTsKfQpleHBvcnQgZnVuY3Rpb24gZ2V0UHJpY2UoKTogbnVtYmVyIHsKICBjb25zdCByYXcgPSBscygpPy5nZXRJdGVtKEtFWV9QUklDRSk7CiAgY29uc3QgbiA9IHJhdyA/IE51bWJlcihyYXcpIDogTmFOOwogIHJldHVybiBOdW1iZXIuaXNGaW5pdGUobikgJiYgbiA+PSAwID8gbiA6IFBSSUNFX1BFUl8xTV9UT0tFTlNfVVNEOwp9CmV4cG9ydCBmdW5jdGlvbiBzZXRQcmljZSh2OiBudW1iZXIgfCBudWxsKSB7CiAgaWYgKHYgPT09IG51bGwpIGxzKCk/LnJlbW92ZUl0ZW0oS0VZX1BSSUNFKTsKICBlbHNlIGxzKCk/LnNldEl0ZW0oS0VZX1BSSUNFLCBTdHJpbmcodikpOwp9CmV4cG9ydCBmdW5jdGlvbiBnZXRNb2NrUHJlZigpOiBib29sZWFuIHsKICBpZiAodHlwZW9mIHdpbmRvdyA9PT0gInVuZGVmaW5lZCIpIHJldHVybiBmYWxzZTsKICBpZiAobmV3IFVSTFNlYXJjaFBhcmFtcyh3aW5kb3cubG9jYXRpb24uc2VhcmNoKS5nZXQoIm1vY2siKSA9PT0gIjEiKSByZXR1cm4gdHJ1ZTsKICByZXR1cm4gbHMoKT8uZ2V0SXRlbShLRVlfTU9DSykgPT09ICIxIjsKfQpleHBvcnQgZnVuY3Rpb24gc2V0TW9ja1ByZWYodjogYm9vbGVhbikgewogIGxzKCk/LnNldEl0ZW0oS0VZX01PQ0ssIHYgPyAiMSIgOiAiMCIpOwp9Cg==
+// Single source for backend address and price. Runtime overrides live in localStorage (settings popover).
+export const BASE_URL: string = (import.meta.env["VITE_API_BASE_URL"] as string | undefined) ?? "";
+export const PRICE_PER_1M_TOKENS_USD = 3;
+
+const KEY_BASE = "kx.baseUrl";
+const KEY_PRICE = "kx.price";
+const KEY_MOCK = "kx.mock";
+
+function ls(): Storage | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function getBaseUrl(): string {
+  return ls()?.getItem(KEY_BASE) ?? BASE_URL;
+}
+export function setBaseUrl(v: string | null) {
+  if (v === null) ls()?.removeItem(KEY_BASE);
+  else ls()?.setItem(KEY_BASE, v);
+}
+export function getPrice(): number {
+  const raw = ls()?.getItem(KEY_PRICE);
+  const n = raw ? Number(raw) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : PRICE_PER_1M_TOKENS_USD;
+}
+export function setPrice(v: number | null) {
+  if (v === null) ls()?.removeItem(KEY_PRICE);
+  else ls()?.setItem(KEY_PRICE, String(v));
+}
+export function getMockPref(): boolean {
+  if (typeof window === "undefined") return false;
+  if (new URLSearchParams(window.location.search).get("mock") === "1") return true;
+  return ls()?.getItem(KEY_MOCK) === "1";
+}
+export function setMockPref(v: boolean) {
+  ls()?.setItem(KEY_MOCK, v ? "1" : "0");
+}

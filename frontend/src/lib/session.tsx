@@ -1,1 +1,93 @@
-aW1wb3J0IHsgY3JlYXRlQ29udGV4dCwgdXNlQ2FsbGJhY2ssIHVzZUNvbnRleHQsIHVzZUVmZmVjdCwgdXNlTWVtbywgdXNlU3RhdGUsIHR5cGUgUmVhY3ROb2RlIH0gZnJvbSAicmVhY3QiOwppbXBvcnQgeyB1c2VRdWVyeUNsaWVudCB9IGZyb20gIkB0YW5zdGFjay9yZWFjdC1xdWVyeSI7CmltcG9ydCB7IGFwaSwgQXBpRXJyb3IsIHR5cGUgQXBpT3B0cyB9IGZyb20gIkAvYXBpL2NsaWVudCI7CmltcG9ydCB0eXBlIHsgUGVyc29uYSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgZ2V0TW9ja1ByZWYsIHNldE1vY2tQcmVmLCBnZXRQcmljZSB9IGZyb20gIkAvY29uZmlnIjsKCmludGVyZmFjZSBTZXNzaW9uQ3R4IHsKICB0b2tlbjogc3RyaW5nIHwgbnVsbDsKICBwZXJzb25hOiBQZXJzb25hIHwgbnVsbDsKICBtb2NrOiBib29sZWFuOwogIHByaWNlOiBudW1iZXI7CiAgc2V0UHJpY2VTdGF0ZTogKG46IG51bWJlcikgPT4gdm9pZDsKICBzZXRNb2NrOiAodjogYm9vbGVhbikgPT4gdm9pZDsKICBjYWxsOiA8VD4ocGF0aDogc3RyaW5nLCBvcHRzPzogQXBpT3B0cykgPT4gUHJvbWlzZTxUPjsKICBzaWduSW46IChwZXJzb25hSWQ6IHN0cmluZykgPT4gUHJvbWlzZTx2b2lkPjsKICBzaWduT3V0OiAoKSA9PiBQcm9taXNlPHZvaWQ+OwogIGVwb2NoOiBudW1iZXI7Cn0KY29uc3QgQ3R4ID0gY3JlYXRlQ29udGV4dDxTZXNzaW9uQ3R4IHwgbnVsbD4obnVsbCk7CgpleHBvcnQgZnVuY3Rpb24gU2Vzc2lvblByb3ZpZGVyKHsgY2hpbGRyZW4gfTogeyBjaGlsZHJlbjogUmVhY3ROb2RlIH0pIHsKICBjb25zdCBxYyA9IHVzZVF1ZXJ5Q2xpZW50KCk7CiAgLy8gVG9rZW4gbGl2ZXMgb25seSBpbiBtZW1vcnk6IG5ldmVyIGluIHN0b3JhZ2UsIFVSTCBvciBsb2dzLgogIGNvbnN0IFt0b2tlbiwgc2V0VG9rZW5dID0gdXNlU3RhdGU8c3RyaW5nIHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW3BlcnNvbmEsIHNldFBlcnNvbmFdID0gdXNlU3RhdGU8UGVyc29uYSB8IG51bGw+KG51bGwpOwogIGNvbnN0IFttb2NrLCBzZXRNb2NrU3RhdGVdID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtwcmljZSwgc2V0UHJpY2VTdGF0ZV0gPSB1c2VTdGF0ZSgzKTsKICBjb25zdCBbZXBvY2gsIHNldEVwb2NoXSA9IHVzZVN0YXRlKDApOwoKICB1c2VFZmZlY3QoKCkgPT4geyBzZXRNb2NrU3RhdGUoZ2V0TW9ja1ByZWYoKSk7IHNldFByaWNlU3RhdGUoZ2V0UHJpY2UoKSk7IH0sIFtdKTsKCiAgY29uc3QgY2xlYXJBbGwgPSB1c2VDYWxsYmFjaygoKSA9PiB7CiAgICBzZXRUb2tlbihudWxsKTsKICAgIHNldFBlcnNvbmEobnVsbCk7CiAgICBxYy5jbGVhcigpOwogICAgc2V0RXBvY2goKGUpID0+IGUgKyAxKTsKICAgIGlmICh0eXBlb2Ygd2luZG93ICE9PSAidW5kZWZpbmVkIiAmJiB3aW5kb3cubG9jYXRpb24uaGFzaCkgaGlzdG9yeS5yZXBsYWNlU3RhdGUobnVsbCwgIiIsIHdpbmRvdy5sb2NhdGlvbi5wYXRobmFtZSArIHdpbmRvdy5sb2NhdGlvbi5zZWFyY2gpOwogIH0sIFtxY10pOwoKICBjb25zdCBjYWxsID0gdXNlQ2FsbGJhY2soYXN5bmMgPFQsPihwYXRoOiBzdHJpbmcsIG9wdHM/OiBBcGlPcHRzKSA9PiB7CiAgICB0cnkgewogICAgICByZXR1cm4gYXdhaXQgYXBpPFQ+KHsgdG9rZW4sIG1vY2sgfSwgcGF0aCwgb3B0cyk7CiAgICB9IGNhdGNoIChlKSB7CiAgICAgIGlmIChlIGluc3RhbmNlb2YgQXBpRXJyb3IgJiYgZS5zdGF0dXMgPT09IDQwMSAmJiAhcGF0aC5zdGFydHNXaXRoKCIvYXBpL2xvZyIpKSBjbGVhckFsbCgpOwogICAgICBlbHNlIGlmIChlIGluc3RhbmNlb2YgQXBpRXJyb3IgJiYgZS5zdGF0dXMgPT09IDQwMSkgY2xlYXJBbGwoKTsKICAgICAgdGhyb3cgZTsKICAgIH0KICB9LCBbdG9rZW4sIG1vY2ssIGNsZWFyQWxsXSk7CgogIGNvbnN0IHNpZ25JbiA9IHVzZUNhbGxiYWNrKGFzeW5jIChwaWQ6IHN0cmluZykgPT4gewogICAgY29uc3QgciA9IGF3YWl0IGFwaTx7IHRva2VuOiBzdHJpbmc7IHBlcnNvbmE6IFBlcnNvbmEgfT4oeyB0b2tlbjogbnVsbCwgbW9jayB9LCAiL2FwaS9sb2dpbiIsIHsgbWV0aG9kOiAiUE9TVCIsIGJvZHk6IHsgcGVyc29uYTogcGlkIH0gfSk7CiAgICBxYy5jbGVhcigpOwogICAgc2V0VG9rZW4oci50b2tlbik7CiAgICBzZXRQZXJzb25hKHIucGVyc29uYSk7CiAgfSwgW21vY2ssIHFjXSk7CgogIGNvbnN0IHNpZ25PdXQgPSB1c2VDYWxsYmFjayhhc3luYyAoKSA9PiB7CiAgICB0cnkgeyBhd2FpdCBhcGkoeyB0b2tlbiwgbW9jayB9LCAiL2FwaS9sb2dvdXQiLCB7IG1ldGhvZDogIlBPU1QiIH0pOyB9IGNhdGNoIHsgLyogaWdub3JlICovIH0KICAgIGNsZWFyQWxsKCk7CiAgfSwgW3Rva2VuLCBtb2NrLCBjbGVhckFsbF0pOwoKICBjb25zdCBzZXRNb2NrID0gdXNlQ2FsbGJhY2soKHY6IGJvb2xlYW4pID0+IHsKICAgIHNldE1vY2tQcmVmKHYpOwogICAgc2V0TW9ja1N0YXRlKHYpOwogICAgY2xlYXJBbGwoKTsKICB9LCBbY2xlYXJBbGxdKTsKCiAgY29uc3QgdmFsdWUgPSB1c2VNZW1vKCgpID0+ICh7IHRva2VuLCBwZXJzb25hLCBtb2NrLCBwcmljZSwgc2V0UHJpY2VTdGF0ZSwgc2V0TW9jaywgY2FsbCwgc2lnbkluLCBzaWduT3V0LCBlcG9jaCB9KSwKICAgIFt0b2tlbiwgcGVyc29uYSwgbW9jaywgcHJpY2UsIHNldE1vY2ssIGNhbGwsIHNpZ25Jbiwgc2lnbk91dCwgZXBvY2hdKTsKICByZXR1cm4gPEN0eC5Qcm92aWRlciB2YWx1ZT17dmFsdWV9PntjaGlsZHJlbn08L0N0eC5Qcm92aWRlcj47Cn0KCmV4cG9ydCBmdW5jdGlvbiB1c2VTZXNzaW9uKCkgewogIGNvbnN0IGMgPSB1c2VDb250ZXh0KEN0eCk7CiAgaWYgKCFjKSB0aHJvdyBuZXcgRXJyb3IoIlNlc3Npb25Qcm92aWRlciBtaXNzaW5nIik7CiAgcmV0dXJuIGM7Cn0KCmV4cG9ydCBmdW5jdGlvbiB1c2VIYXNoKCk6IFtzdHJpbmcsIChoOiBzdHJpbmcpID0+IHZvaWRdIHsKICBjb25zdCBbaGFzaCwgc2V0SGFzaF0gPSB1c2VTdGF0ZSgiIik7CiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGNvbnN0IG9uID0gKCkgPT4gc2V0SGFzaCh3aW5kb3cubG9jYXRpb24uaGFzaC5yZXBsYWNlKC9eIy8sICIiKSk7CiAgICBvbigpOwogICAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoImhhc2hjaGFuZ2UiLCBvbik7CiAgICByZXR1cm4gKCkgPT4gd2luZG93LnJlbW92ZUV2ZW50TGlzdGVuZXIoImhhc2hjaGFuZ2UiLCBvbik7CiAgfSwgW10pOwogIGNvbnN0IHNldCA9IHVzZUNhbGxiYWNrKChoOiBzdHJpbmcpID0+IHsKICAgIGNvbnN0IHVybCA9IHdpbmRvdy5sb2NhdGlvbi5wYXRobmFtZSArIHdpbmRvdy5sb2NhdGlvbi5zZWFyY2ggKyAoaCA/ICIjIiArIGggOiAiIik7CiAgICBoaXN0b3J5LnB1c2hTdGF0ZShudWxsLCAiIiwgdXJsKTsKICAgIHNldEhhc2goaCk7CiAgfSwgW10pOwogIHJldHVybiBbaGFzaCwgc2V0XTsKfQo=
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { api, ApiError, type ApiOpts } from "@/api/client";
+import type { Persona } from "@/api/types";
+import { getMockPref, setMockPref, getPrice } from "@/config";
+
+interface SessionCtx {
+  token: string | null;
+  persona: Persona | null;
+  mock: boolean;
+  price: number;
+  setPriceState: (n: number) => void;
+  setMock: (v: boolean) => void;
+  call: <T>(path: string, opts?: ApiOpts) => Promise<T>;
+  signIn: (personaId: string) => Promise<void>;
+  signOut: () => Promise<void>;
+  epoch: number;
+}
+const Ctx = createContext<SessionCtx | null>(null);
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const qc = useQueryClient();
+  // Token lives only in memory: never in storage, URL or logs.
+  const [token, setToken] = useState<string | null>(null);
+  const [persona, setPersona] = useState<Persona | null>(null);
+  const [mock, setMockState] = useState(false);
+  const [price, setPriceState] = useState(3);
+  const [epoch, setEpoch] = useState(0);
+
+  useEffect(() => { setMockState(getMockPref()); setPriceState(getPrice()); }, []);
+
+  const clearAll = useCallback(() => {
+    setToken(null);
+    setPersona(null);
+    qc.clear();
+    setEpoch((e) => e + 1);
+    if (typeof window !== "undefined" && window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, [qc]);
+
+  const call = useCallback(async <T,>(path: string, opts?: ApiOpts) => {
+    try {
+      return await api<T>({ token, mock }, path, opts);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401 && !path.startsWith("/api/log")) clearAll();
+      else if (e instanceof ApiError && e.status === 401) clearAll();
+      throw e;
+    }
+  }, [token, mock, clearAll]);
+
+  const signIn = useCallback(async (pid: string) => {
+    const r = await api<{ token: string; persona: Persona }>({ token: null, mock }, "/api/login", { method: "POST", body: { persona: pid } });
+    qc.clear();
+    setToken(r.token);
+    setPersona(r.persona);
+  }, [mock, qc]);
+
+  const signOut = useCallback(async () => {
+    try { await api({ token, mock }, "/api/logout", { method: "POST" }); } catch { /* ignore */ }
+    clearAll();
+  }, [token, mock, clearAll]);
+
+  const setMock = useCallback((v: boolean) => {
+    setMockPref(v);
+    setMockState(v);
+    clearAll();
+  }, [clearAll]);
+
+  const value = useMemo(() => ({ token, persona, mock, price, setPriceState, setMock, call, signIn, signOut, epoch }),
+    [token, persona, mock, price, setMock, call, signIn, signOut, epoch]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useSession() {
+  const c = useContext(Ctx);
+  if (!c) throw new Error("SessionProvider missing");
+  return c;
+}
+
+export function useHash(): [string, (h: string) => void] {
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const on = () => setHash(window.location.hash.replace(/^#/, ""));
+    on();
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  const set = useCallback((h: string) => {
+    const url = window.location.pathname + window.location.search + (h ? "#" + h : "");
+    history.pushState(null, "", url);
+    setHash(h);
+  }, []);
+  return [hash, set];
+}

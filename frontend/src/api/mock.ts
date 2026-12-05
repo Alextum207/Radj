@@ -1,1 +1,111 @@
-Ly8gTW9jayBiYWNrZW5kOiBhbnN3ZXJzIGV2ZXJ5IGFwaSgpIGNhbGwgZnJvbSBzcmMvbW9jay8qLmpzb24uIEtlcHQgc2VwYXJhdGUgZnJvbSB0aGUgcmVhbCBjbGllbnQuCmltcG9ydCBwZXJzb25hcyBmcm9tICJAL21vY2svcGVyc29uYXMuanNvbiI7CmltcG9ydCBsb2dpbiBmcm9tICJAL21vY2svbG9naW4uanNvbiI7CmltcG9ydCBsb2dvdXQgZnJvbSAiQC9tb2NrL2xvZ291dC5qc29uIjsKaW1wb3J0IHdob2FtaSBmcm9tICJAL21vY2svd2hvYW1pLmpzb24iOwppbXBvcnQgYnVuZGxlcyBmcm9tICJAL21vY2svYnVuZGxlcy5qc29uIjsKaW1wb3J0IGJ1bmRsZXNTZWFyY2ggZnJvbSAiQC9tb2NrL2J1bmRsZXMtc2VhcmNoLmpzb24iOwppbXBvcnQgY2hhdCBmcm9tICJAL21vY2svY2hhdC5qc29uIjsKaW1wb3J0IGNoYXRSZW1vdmVkIGZyb20gIkAvbW9jay9jaGF0LWNpdGF0aW9uLXJlbW92ZWQuanNvbiI7CmltcG9ydCBjb25jZXB0IGZyb20gIkAvbW9jay9jb25jZXB0Lmpzb24iOwppbXBvcnQgbG9nIGZyb20gIkAvbW9jay9sb2cuanNvbiI7CmltcG9ydCBzZXNzaW9uTmV3IGZyb20gIkAvbW9jay9zZXNzaW9uLW5ldy5qc29uIjsKaW1wb3J0IGVycm9ycyBmcm9tICJAL21vY2svZXJyb3JzLmpzb24iOwppbXBvcnQgZXN0IGZyb20gIkAvbW9jay9lc3RpbWF0ZS5qc29uIjsKaW1wb3J0IHR5cGUgeyBFc3RpbWF0ZSwgTG9nRW50cnkgfSBmcm9tICIuL3R5cGVzIjsKaW1wb3J0IHsgQXBpRXJyb3IgfSBmcm9tICIuL2Vycm9ycyI7Cgpjb25zdCBjbG9uZSA9IDxULD4odjogVCk6IFQgPT4gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeSh2KSkgYXMgVDsKbGV0IHNlbGVjdGVkOiBzdHJpbmdbXSA9IFsuLi53aG9hbWkuc2VsZWN0ZWRdOwpsZXQgY2hhdENvdW50ID0gMDsKbGV0IHBsYXliYWNrOiB7IHN0YXJ0OiBudW1iZXI7IGVudHJpZXM6IExvZ0VudHJ5W10gfSB8IG51bGwgPSBudWxsOwpsZXQgc2hvd246IExvZ0VudHJ5W10gPSBbXTsKCmZ1bmN0aW9uIGVzdGltYXRlKHNlbDogc3RyaW5nW10pOiBFc3RpbWF0ZSB7CiAgY29uc3QgdGFibGUgPSBlc3QuYnVuZGxlX3Rva2VucyBhcyBSZWNvcmQ8c3RyaW5nLCBudW1iZXI+OwogIGNvbnN0IGxpc3QgPSBzZWwubWFwKChpZCkgPT4gKHsgaWQsIHRva2VuczogdGFibGVbaWRdID8/IDAgfSkpOwogIGNvbnN0IHN1bSA9IGxpc3QucmVkdWNlKChhLCBiKSA9PiBhICsgYi50b2tlbnMsIDApOwogIGNvbnN0IGxvdyA9IE1hdGgucm91bmQoZXN0LmJhc2VfdG9rZW5zICsgc3VtICogMC45KTsKICByZXR1cm4geyB0b2tlbnNfbG93OiBsb3csIHRva2Vuc19oaWdoOiBNYXRoLnJvdW5kKGxvdyArIHN1bSAqIGVzdC5oaWdoX2ZhY3RvciksIGJ1bmRsZXM6IGxpc3QsIGJhc2lzOiBlc3QuYmFzaXMgfTsKfQoKY29uc3QgZGVsYXkgPSAobXM6IG51bWJlciwgc2lnbmFsPzogQWJvcnRTaWduYWwpID0+CiAgbmV3IFByb21pc2U8dm9pZD4oKHJlcywgcmVqKSA9PiB7CiAgICBjb25zdCB0ID0gc2V0VGltZW91dChyZXMsIG1zKTsKICAgIHNpZ25hbD8uYWRkRXZlbnRMaXN0ZW5lcigiYWJvcnQiLCAoKSA9PiB7IGNsZWFyVGltZW91dCh0KTsgcmVqKG5ldyBBcGlFcnJvcigwLCAiYWJvcnRlZCIsICJBYmdlYnJvY2hlbiIpKTsgfSk7CiAgfSk7CgpmdW5jdGlvbiBmYWlsKGtleToga2V5b2YgdHlwZW9mIGVycm9ycyk6IG5ldmVyIHsKICBjb25zdCBlID0gZXJyb3JzW2tleV0gYXMgeyBzdGF0dXM6IG51bWJlcjsgYm9keTogeyBlcnJvcjogc3RyaW5nOyBtZXNzYWdlOiBzdHJpbmcgfSB9OwogIHRocm93IG5ldyBBcGlFcnJvcihlLnN0YXR1cywgZS5ib2R5LmVycm9yLCBlLmJvZHkubWVzc2FnZSk7Cn0KCmZ1bmN0aW9uIGxvY2FsSXNvKG1zOiBudW1iZXIpIHsKICBjb25zdCBkID0gbmV3IERhdGUobXMgLSBuZXcgRGF0ZShtcykuZ2V0VGltZXpvbmVPZmZzZXQoKSAqIDYwMDAwKTsKICByZXR1cm4gZC50b0lTT1N0cmluZygpLnNsaWNlKDAsIDE5KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlc2V0TW9jaygpIHsKICBzZWxlY3RlZCA9IFsuLi53aG9hbWkuc2VsZWN0ZWRdOwogIGNoYXRDb3VudCA9IDA7CiAgcGxheWJhY2sgPSBudWxsOwogIHNob3duID0gW107Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBtb2NrQXBpPFQ+KHBhdGg6IHN0cmluZywgb3B0czogeyBtZXRob2Q/OiBzdHJpbmc7IGJvZHk/OiB1bmtub3duOyBzaWduYWw/OiBBYm9ydFNpZ25hbCB9KTogUHJvbWlzZTxUPiB7CiAgY29uc3QgdXJsID0gbmV3IFVSTChwYXRoLCAiaHR0cDovL21vY2siKTsKICBjb25zdCBwID0gdXJsLnBhdGhuYW1lOwogIGNvbnN0IGJvZHkgPSAob3B0cy5ib2R5ID8/IHt9KSBhcyBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPjsKICBjb25zdCBpc0xvZ1BvbGwgPSBwID09PSAiL2FwaS9sb2ciOwogIGlmICghaXNMb2dQb2xsICYmIHAgIT09ICIvYXBpL2NoYXQiKSBhd2FpdCBkZWxheSg2MDAgKyBNYXRoLnJhbmRvbSgpICogNjAwLCBvcHRzLnNpZ25hbCk7CgogIGxldCBvdXQ6IHVua25vd247CiAgaWYgKHAgPT09ICIvYXBpL3BlcnNvbmFzIikgb3V0ID0gcGVyc29uYXM7CiAgZWxzZSBpZiAocCA9PT0gIi9hcGkvbG9naW4iKSB7CiAgICBjb25zdCBwaWQgPSBTdHJpbmcoYm9keVsicGVyc29uYSJdID8/ICIiKTsKICAgIGNvbnN0IHBlciA9IHBlcnNvbmFzLnBlcnNvbmFzLmZpbmQoKHgpID0+IHguaWQgPT09IHBpZCk7CiAgICBpZiAoIXBlcikgdGhyb3cgbmV3IEFwaUVycm9yKDQwMCwgInVua25vd25fcGVyc29uYSIsICJVbmtub3duIHBlcnNvbmEuIik7CiAgICByZXNldE1vY2soKTsKICAgIG91dCA9IHsgLi4ubG9naW4sIHBlcnNvbmE6IHBlciB9OwogIH0gZWxzZSBpZiAocCA9PT0gIi9hcGkvbG9nb3V0IikgeyByZXNldE1vY2soKTsgb3V0ID0gbG9nb3V0OyB9CiAgZWxzZSBpZiAocCA9PT0gIi9hcGkvd2hvYW1pIikgb3V0ID0geyAuLi53aG9hbWksIHNlbGVjdGVkLCBlc3RpbWF0ZTogZXN0aW1hdGUoc2VsZWN0ZWQpIH07CiAgZWxzZSBpZiAocCA9PT0gIi9hcGkvYnVuZGxlcyIpIHsKICAgIGNvbnN0IHEgPSB1cmwuc2VhcmNoUGFyYW1zLmdldCgicSIpID8/ICIiOwogICAgY29uc3Qgc3JjID0gcS50cmltKCkgPyBidW5kbGVzU2VhcmNoIDogYnVuZGxlczsKICAgIG91dCA9IHsgLi4uc3JjLCBxdWVyeTogcSwgc2VsZWN0ZWQsIGJ1bmRsZXM6IHNyYy5idW5kbGVzLm1hcCgoYikgPT4gKHsgLi4uYiwgc2VsZWN0ZWQ6IHNlbGVjdGVkLmluY2x1ZGVzKGIuaWQpIH0pKSB9OwogIH0gZWxzZSBpZiAocCA9PT0gIi9hcGkvc2VsZWN0IikgewogICAgY29uc3QgaWRzID0gKGJvZHlbImJ1bmRsZXMiXSBhcyBzdHJpbmdbXSkgPz8gW107CiAgICBjb25zdCBtb2RlID0gYm9keVsibW9kZSJdOwogICAgaWYgKG1vZGUgPT09ICJzZXQiKSBzZWxlY3RlZCA9IFsuLi5pZHNdOwogICAgZWxzZSBpZiAobW9kZSA9PT0gImFkZCIpIHNlbGVjdGVkID0gWy4uLm5ldyBTZXQoWy4uLnNlbGVjdGVkLCAuLi5pZHNdKV07CiAgICBlbHNlIHNlbGVjdGVkID0gc2VsZWN0ZWQuZmlsdGVyKChzKSA9PiAhaWRzLmluY2x1ZGVzKHMpKTsKICAgIG91dCA9IHsgc2VsZWN0ZWQsIHVua25vd246IFtdLCBlc3RpbWF0ZTogZXN0aW1hdGUoc2VsZWN0ZWQpIH07CiAgfSBlbHNlIGlmIChwID09PSAiL2FwaS9jaGF0IikgewogICAgY29uc3Qgc3RhcnQgPSBEYXRlLm5vdygpOwogICAgY29uc3QgZW50cmllcyA9IGNsb25lKGxvZy5lbnRyaWVzIGFzIExvZ0VudHJ5W10pLnJldmVyc2UoKS5tYXAoKGUsIGkpID0+ICh7IC4uLmUsIHRzOiBsb2NhbElzbyhzdGFydCArIGkgKiAyNTApIH0pKTsKICAgIHBsYXliYWNrID0geyBzdGFydCwgZW50cmllcyB9OwogICAgY29uc3QgZXN0Tm93ID0gZXN0aW1hdGUoc2VsZWN0ZWQpOwogICAgYXdhaXQgZGVsYXkoMjUwMCArIGVudHJpZXMubGVuZ3RoICogMTUwLCBvcHRzLnNpZ25hbCk7CiAgICBzaG93biA9IFsuLi5bLi4uZW50cmllc10ucmV2ZXJzZSgpLCAuLi5zaG93bl07CiAgICBwbGF5YmFjayA9IG51bGw7CiAgICBjaGF0Q291bnQrKzsKICAgIGNvbnN0IHNyYyA9IGNoYXRDb3VudCAlIDIgPT09IDAgPyBjaGF0UmVtb3ZlZCA6IGNoYXQ7CiAgICBvdXQgPSB7IC4uLmNsb25lKHNyYyksIHF1ZXN0aW9uOiBTdHJpbmcoYm9keVsicXVlc3Rpb24iXSA/PyBzcmMucXVlc3Rpb24pLCBlc3RpbWF0ZTogZXN0Tm93IH07CiAgfSBlbHNlIGlmIChwLnN0YXJ0c1dpdGgoIi9hcGkvY29uY2VwdC8iKSkgewogICAgY29uc3QgaWQgPSBwLnNsaWNlKCIvYXBpL2NvbmNlcHQvIi5sZW5ndGgpOwogICAgY29uc3QgY2l0ZWQgPSBbLi4uY2hhdC5jaXRhdGlvbnMsIC4uLmNoYXRSZW1vdmVkLmNpdGF0aW9uc10ubWFwKChjKSA9PiBjLmlkKTsKICAgIGlmIChpZCAhPT0gY29uY2VwdC5pZCAmJiAhY2l0ZWQuaW5jbHVkZXMoaWQpKSBmYWlsKCI0MDRfbm90X2ZvdW5kX29yX2RlbmllZCIpOwogICAgY29uc3QgcmVmID0gWy4uLmNoYXQuY2l0YXRpb25zLCAuLi5jaGF0UmVtb3ZlZC5jaXRhdGlvbnNdLmZpbmQoKGMpID0+IGMuaWQgPT09IGlkKTsKICAgIG91dCA9IGlkID09PSBjb25jZXB0LmlkID8gY29uY2VwdCA6IHsgLi4uY29uY2VwdCwgaWQsIHRpdGxlOiByZWY/LnRpdGxlID8/IGlkLCBidW5kbGU6IHJlZj8uYnVuZGxlID8/IGNvbmNlcHQuYnVuZGxlIH07CiAgfSBlbHNlIGlmIChwID09PSAiL2FwaS9sb2ciKSB7CiAgICBsZXQgbGl2ZTogTG9nRW50cnlbXSA9IFtdOwogICAgaWYgKHBsYXliYWNrKSB7CiAgICAgIGNvbnN0IG4gPSBNYXRoLm1pbihwbGF5YmFjay5lbnRyaWVzLmxlbmd0aCwgTWF0aC5mbG9vcigoRGF0ZS5ub3coKSAtIHBsYXliYWNrLnN0YXJ0KSAvIDI1MCkpOwogICAgICBsaXZlID0gcGxheWJhY2suZW50cmllcy5zbGljZSgwLCBuKS5yZXZlcnNlKCk7CiAgICB9CiAgICBjb25zdCBiYXNlID0gc2hvd24ubGVuZ3RoIHx8IHBsYXliYWNrID8gc2hvd24gOiAobG9nLmVudHJpZXMgYXMgTG9nRW50cnlbXSk7CiAgICBvdXQgPSB7IHNlc3Npb246IGxvZy5zZXNzaW9uLCBlbnRyaWVzOiBbLi4ubGl2ZSwgLi4uYmFzZV0uc2xpY2UoMCwgTnVtYmVyKHVybC5zZWFyY2hQYXJhbXMuZ2V0KCJsaW1pdCIpID8/IDYwKSkgfTsKICB9IGVsc2UgaWYgKHAgPT09ICIvYXBpL3Nlc3Npb24vbmV3IikgeyBzaG93biA9IFtdOyBvdXQgPSBzZXNzaW9uTmV3OyB9CiAgZWxzZSB0aHJvdyBuZXcgQXBpRXJyb3IoNDA0LCAibm90X2ZvdW5kIiwgIk5vdCBmb3VuZC4iKTsKICByZXR1cm4gY2xvbmUob3V0KSBhcyBUOwp9Cg==
+// Mock backend: answers every api() call from src/mock/*.json. Kept separate from the real client.
+import personas from "@/mock/personas.json";
+import login from "@/mock/login.json";
+import logout from "@/mock/logout.json";
+import whoami from "@/mock/whoami.json";
+import bundles from "@/mock/bundles.json";
+import bundlesSearch from "@/mock/bundles-search.json";
+import chat from "@/mock/chat.json";
+import chatRemoved from "@/mock/chat-citation-removed.json";
+import concept from "@/mock/concept.json";
+import log from "@/mock/log.json";
+import sessionNew from "@/mock/session-new.json";
+import errors from "@/mock/errors.json";
+import est from "@/mock/estimate.json";
+import type { Estimate, LogEntry } from "./types";
+import { ApiError } from "./errors";
+
+const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+let selected: string[] = [...whoami.selected];
+let chatCount = 0;
+let playback: { start: number; entries: LogEntry[] } | null = null;
+let shown: LogEntry[] = [];
+
+function estimate(sel: string[]): Estimate {
+  const table = est.bundle_tokens as Record<string, number>;
+  const list = sel.map((id) => ({ id, tokens: table[id] ?? 0 }));
+  const sum = list.reduce((a, b) => a + b.tokens, 0);
+  const low = Math.round(est.base_tokens + sum * 0.9);
+  return { tokens_low: low, tokens_high: Math.round(low + sum * est.high_factor), bundles: list, basis: est.basis };
+}
+
+const delay = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((res, rej) => {
+    const t = setTimeout(res, ms);
+    signal?.addEventListener("abort", () => { clearTimeout(t); rej(new ApiError(0, "aborted", "Abgebrochen")); });
+  });
+
+function fail(key: keyof typeof errors): never {
+  const e = errors[key] as { status: number; body: { error: string; message: string } };
+  throw new ApiError(e.status, e.body.error, e.body.message);
+}
+
+function localIso(ms: number) {
+  const d = new Date(ms - new Date(ms).getTimezoneOffset() * 60000);
+  return d.toISOString().slice(0, 19);
+}
+
+export function resetMock() {
+  selected = [...whoami.selected];
+  chatCount = 0;
+  playback = null;
+  shown = [];
+}
+
+export async function mockApi<T>(path: string, opts: { method?: string; body?: unknown; signal?: AbortSignal }): Promise<T> {
+  const url = new URL(path, "http://mock");
+  const p = url.pathname;
+  const body = (opts.body ?? {}) as Record<string, unknown>;
+  const isLogPoll = p === "/api/log";
+  if (!isLogPoll && p !== "/api/chat") await delay(600 + Math.random() * 600, opts.signal);
+
+  let out: unknown;
+  if (p === "/api/personas") out = personas;
+  else if (p === "/api/login") {
+    const pid = String(body["persona"] ?? "");
+    const per = personas.personas.find((x) => x.id === pid);
+    if (!per) throw new ApiError(400, "unknown_persona", "Unknown persona.");
+    resetMock();
+    out = { ...login, persona: per };
+  } else if (p === "/api/logout") { resetMock(); out = logout; }
+  else if (p === "/api/whoami") out = { ...whoami, selected, estimate: estimate(selected) };
+  else if (p === "/api/bundles") {
+    const q = url.searchParams.get("q") ?? "";
+    const src = q.trim() ? bundlesSearch : bundles;
+    out = { ...src, query: q, selected, bundles: src.bundles.map((b) => ({ ...b, selected: selected.includes(b.id) })) };
+  } else if (p === "/api/select") {
+    const ids = (body["bundles"] as string[]) ?? [];
+    const mode = body["mode"];
+    if (mode === "set") selected = [...ids];
+    else if (mode === "add") selected = [...new Set([...selected, ...ids])];
+    else selected = selected.filter((s) => !ids.includes(s));
+    out = { selected, unknown: [], estimate: estimate(selected) };
+  } else if (p === "/api/chat") {
+    const start = Date.now();
+    const entries = clone(log.entries as LogEntry[]).reverse().map((e, i) => ({ ...e, ts: localIso(start + i * 250) }));
+    playback = { start, entries };
+    const estNow = estimate(selected);
+    await delay(2500 + entries.length * 150, opts.signal);
+    shown = [...[...entries].reverse(), ...shown];
+    playback = null;
+    chatCount++;
+    const src = chatCount % 2 === 0 ? chatRemoved : chat;
+    out = { ...clone(src), question: String(body["question"] ?? src.question), estimate: estNow };
+  } else if (p.startsWith("/api/concept/")) {
+    const id = p.slice("/api/concept/".length);
+    const cited = [...chat.citations, ...chatRemoved.citations].map((c) => c.id);
+    if (id !== concept.id && !cited.includes(id)) fail("404_not_found_or_denied");
+    const ref = [...chat.citations, ...chatRemoved.citations].find((c) => c.id === id);
+    out = id === concept.id ? concept : { ...concept, id, title: ref?.title ?? id, bundle: ref?.bundle ?? concept.bundle };
+  } else if (p === "/api/log") {
+    let live: LogEntry[] = [];
+    if (playback) {
+      const n = Math.min(playback.entries.length, Math.floor((Date.now() - playback.start) / 250));
+      live = playback.entries.slice(0, n).reverse();
+    }
+    const base = shown.length || playback ? shown : (log.entries as LogEntry[]);
+    out = { session: log.session, entries: [...live, ...base].slice(0, Number(url.searchParams.get("limit") ?? 60)) };
+  } else if (p === "/api/session/new") { shown = []; out = sessionNew; }
+  else throw new ApiError(404, "not_found", "Not found.");
+  return clone(out) as T;
+}

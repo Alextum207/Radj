@@ -1,1 +1,295 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IEJ1dHRvbkdyb3VwLCBCdXR0b25Hcm91cFRleHQgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uLWdyb3VwIjsKaW1wb3J0IHsgVG9vbHRpcCwgVG9vbHRpcENvbnRlbnQsIFRvb2x0aXBQcm92aWRlciwgVG9vbHRpcFRyaWdnZXIgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvdG9vbHRpcCI7CmltcG9ydCB7IGNuIH0gZnJvbSAiQC9saWIvdXRpbHMiOwppbXBvcnQgeyBjamsgfSBmcm9tICJAc3RyZWFtZG93bi9jamsiOwppbXBvcnQgeyBjb2RlIH0gZnJvbSAiQHN0cmVhbWRvd24vY29kZSI7CmltcG9ydCB7IG1hdGggfSBmcm9tICJAc3RyZWFtZG93bi9tYXRoIjsKaW1wb3J0IHsgbWVybWFpZCB9IGZyb20gIkBzdHJlYW1kb3duL21lcm1haWQiOwppbXBvcnQgdHlwZSB7IFVJTWVzc2FnZSB9IGZyb20gImFpIjsKaW1wb3J0IHsgQ2hldnJvbkxlZnRJY29uLCBDaGV2cm9uUmlnaHRJY29uIH0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHR5cGUgeyBDb21wb25lbnRQcm9wcywgSFRNTEF0dHJpYnV0ZXMsIFJlYWN0RWxlbWVudCB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgY3JlYXRlQ29udGV4dCwgbWVtbywgdXNlQ2FsbGJhY2ssIHVzZUNvbnRleHQsIHVzZUVmZmVjdCwgdXNlTWVtbywgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IFN0cmVhbWRvd24gfSBmcm9tICJzdHJlYW1kb3duIjsKCmV4cG9ydCB0eXBlIE1lc3NhZ2VQcm9wcyA9IEhUTUxBdHRyaWJ1dGVzPEhUTUxEaXZFbGVtZW50PiAmIHsKICBmcm9tOiBVSU1lc3NhZ2VbInJvbGUiXTsKfTsKCmV4cG9ydCBjb25zdCBNZXNzYWdlID0gKHsgY2xhc3NOYW1lLCBmcm9tLCAuLi5wcm9wcyB9OiBNZXNzYWdlUHJvcHMpID0+ICgKICA8ZGl2CiAgICBjbGFzc05hbWU9e2NuKAogICAgICAiZ3JvdXAgZmxleCB3LWZ1bGwgbWF4LXctWzk1JV0gZmxleC1jb2wgZ2FwLTIiLAogICAgICBmcm9tID09PSAidXNlciIgPyAiaXMtdXNlciBtbC1hdXRvIGp1c3RpZnktZW5kIiA6ICJpcy1hc3Npc3RhbnQiLAogICAgICBjbGFzc05hbWUsCiAgICApfQogICAgey4uLnByb3BzfQogIC8+Cik7CgpleHBvcnQgdHlwZSBNZXNzYWdlQ29udGVudFByb3BzID0gSFRNTEF0dHJpYnV0ZXM8SFRNTERpdkVsZW1lbnQ+OwoKZXhwb3J0IGNvbnN0IE1lc3NhZ2VDb250ZW50ID0gKHsgY2hpbGRyZW4sIGNsYXNzTmFtZSwgLi4ucHJvcHMgfTogTWVzc2FnZUNvbnRlbnRQcm9wcykgPT4gKAogIDxkaXYKICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICJpcy11c2VyOmRhcmsgZmxleCB3LWZpdCBtaW4tdy0wIG1heC13LWZ1bGwgZmxleC1jb2wgZ2FwLTIgb3ZlcmZsb3ctaGlkZGVuIHRleHQtc20iLAogICAgICAiZ3JvdXAtWy5pcy11c2VyXTptbC1hdXRvIGdyb3VwLVsuaXMtdXNlcl06cm91bmRlZC0yeGwgZ3JvdXAtWy5pcy11c2VyXTpiZy1wcmltYXJ5IGdyb3VwLVsuaXMtdXNlcl06cHgtNCBncm91cC1bLmlzLXVzZXJdOnB5LTMgZ3JvdXAtWy5pcy11c2VyXTp0ZXh0LXByaW1hcnktZm9yZWdyb3VuZCIsCiAgICAgICJncm91cC1bLmlzLWFzc2lzdGFudF06dGV4dC1mb3JlZ3JvdW5kIiwKICAgICAgY2xhc3NOYW1lLAogICAgKX0KICAgIHsuLi5wcm9wc30KICA+CiAgICB7Y2hpbGRyZW59CiAgPC9kaXY+Cik7CgpleHBvcnQgdHlwZSBNZXNzYWdlQWN0aW9uc1Byb3BzID0gQ29tcG9uZW50UHJvcHM8ImRpdiI+OwoKZXhwb3J0IGNvbnN0IE1lc3NhZ2VBY3Rpb25zID0gKHsgY2xhc3NOYW1lLCBjaGlsZHJlbiwgLi4ucHJvcHMgfTogTWVzc2FnZUFjdGlvbnNQcm9wcykgPT4gKAogIDxkaXYgY2xhc3NOYW1lPXtjbigiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEiLCBjbGFzc05hbWUpfSB7Li4ucHJvcHN9PgogICAge2NoaWxkcmVufQogIDwvZGl2PgopOwoKZXhwb3J0IHR5cGUgTWVzc2FnZUFjdGlvblByb3BzID0gQ29tcG9uZW50UHJvcHM8dHlwZW9mIEJ1dHRvbj4gJiB7CiAgdG9vbHRpcD86IHN0cmluZzsKICBsYWJlbD86IHN0cmluZzsKfTsKCmV4cG9ydCBjb25zdCBNZXNzYWdlQWN0aW9uID0gKHsKICB0b29sdGlwLAogIGNoaWxkcmVuLAogIGxhYmVsLAogIHZhcmlhbnQgPSAiZ2hvc3QiLAogIHNpemUgPSAiaWNvbi1zbSIsCiAgLi4ucHJvcHMKfTogTWVzc2FnZUFjdGlvblByb3BzKSA9PiB7CiAgY29uc3QgYnV0dG9uID0gKAogICAgPEJ1dHRvbiBzaXplPXtzaXplfSB0eXBlPSJidXR0b24iIHZhcmlhbnQ9e3ZhcmlhbnR9IHsuLi5wcm9wc30+CiAgICAgIHtjaGlsZHJlbn0KICAgICAgPHNwYW4gY2xhc3NOYW1lPSJzci1vbmx5Ij57bGFiZWwgfHwgdG9vbHRpcH08L3NwYW4+CiAgICA8L0J1dHRvbj4KICApOwoKICBpZiAodG9vbHRpcCkgewogICAgcmV0dXJuICgKICAgICAgPFRvb2x0aXBQcm92aWRlcj4KICAgICAgICA8VG9vbHRpcD4KICAgICAgICAgIDxUb29sdGlwVHJpZ2dlciBhc0NoaWxkPntidXR0b259PC9Ub29sdGlwVHJpZ2dlcj4KICAgICAgICAgIDxUb29sdGlwQ29udGVudD4KICAgICAgICAgICAgPHA+e3Rvb2x0aXB9PC9wPgogICAgICAgICAgPC9Ub29sdGlwQ29udGVudD4KICAgICAgICA8L1Rvb2x0aXA+CiAgICAgIDwvVG9vbHRpcFByb3ZpZGVyPgogICAgKTsKICB9CgogIHJldHVybiBidXR0b247Cn07CgppbnRlcmZhY2UgTWVzc2FnZUJyYW5jaENvbnRleHRUeXBlIHsKICBjdXJyZW50QnJhbmNoOiBudW1iZXI7CiAgdG90YWxCcmFuY2hlczogbnVtYmVyOwogIGdvVG9QcmV2aW91czogKCkgPT4gdm9pZDsKICBnb1RvTmV4dDogKCkgPT4gdm9pZDsKICBicmFuY2hlczogUmVhY3RFbGVtZW50W107CiAgc2V0QnJhbmNoZXM6IChicmFuY2hlczogUmVhY3RFbGVtZW50W10pID0+IHZvaWQ7Cn0KCmNvbnN0IE1lc3NhZ2VCcmFuY2hDb250ZXh0ID0gY3JlYXRlQ29udGV4dDxNZXNzYWdlQnJhbmNoQ29udGV4dFR5cGUgfCBudWxsPihudWxsKTsKCmNvbnN0IHVzZU1lc3NhZ2VCcmFuY2ggPSAoKSA9PiB7CiAgY29uc3QgY29udGV4dCA9IHVzZUNvbnRleHQoTWVzc2FnZUJyYW5jaENvbnRleHQpOwoKICBpZiAoIWNvbnRleHQpIHsKICAgIHRocm93IG5ldyBFcnJvcigiTWVzc2FnZUJyYW5jaCBjb21wb25lbnRzIG11c3QgYmUgdXNlZCB3aXRoaW4gTWVzc2FnZUJyYW5jaCIpOwogIH0KCiAgcmV0dXJuIGNvbnRleHQ7Cn07CgpleHBvcnQgdHlwZSBNZXNzYWdlQnJhbmNoUHJvcHMgPSBIVE1MQXR0cmlidXRlczxIVE1MRGl2RWxlbWVudD4gJiB7CiAgZGVmYXVsdEJyYW5jaD86IG51bWJlcjsKICBvbkJyYW5jaENoYW5nZT86IChicmFuY2hJbmRleDogbnVtYmVyKSA9PiB2b2lkOwp9OwoKZXhwb3J0IGNvbnN0IE1lc3NhZ2VCcmFuY2ggPSAoewogIGRlZmF1bHRCcmFuY2ggPSAwLAogIG9uQnJhbmNoQ2hhbmdlLAogIGNsYXNzTmFtZSwKICAuLi5wcm9wcwp9OiBNZXNzYWdlQnJhbmNoUHJvcHMpID0+IHsKICBjb25zdCBbY3VycmVudEJyYW5jaCwgc2V0Q3VycmVudEJyYW5jaF0gPSB1c2VTdGF0ZShkZWZhdWx0QnJhbmNoKTsKICBjb25zdCBbYnJhbmNoZXMsIHNldEJyYW5jaGVzXSA9IHVzZVN0YXRlPFJlYWN0RWxlbWVudFtdPihbXSk7CgogIGNvbnN0IGhhbmRsZUJyYW5jaENoYW5nZSA9IHVzZUNhbGxiYWNrKAogICAgKG5ld0JyYW5jaDogbnVtYmVyKSA9PiB7CiAgICAgIHNldEN1cnJlbnRCcmFuY2gobmV3QnJhbmNoKTsKICAgICAgb25CcmFuY2hDaGFuZ2U/LihuZXdCcmFuY2gpOwogICAgfSwKICAgIFtvbkJyYW5jaENoYW5nZV0sCiAgKTsKCiAgY29uc3QgZ29Ub1ByZXZpb3VzID0gdXNlQ2FsbGJhY2soKCkgPT4gewogICAgY29uc3QgbmV3QnJhbmNoID0gY3VycmVudEJyYW5jaCA+IDAgPyBjdXJyZW50QnJhbmNoIC0gMSA6IGJyYW5jaGVzLmxlbmd0aCAtIDE7CiAgICBoYW5kbGVCcmFuY2hDaGFuZ2UobmV3QnJhbmNoKTsKICB9LCBbY3VycmVudEJyYW5jaCwgYnJhbmNoZXMubGVuZ3RoLCBoYW5kbGVCcmFuY2hDaGFuZ2VdKTsKCiAgY29uc3QgZ29Ub05leHQgPSB1c2VDYWxsYmFjaygoKSA9PiB7CiAgICBjb25zdCBuZXdCcmFuY2ggPSBjdXJyZW50QnJhbmNoIDwgYnJhbmNoZXMubGVuZ3RoIC0gMSA/IGN1cnJlbnRCcmFuY2ggKyAxIDogMDsKICAgIGhhbmRsZUJyYW5jaENoYW5nZShuZXdCcmFuY2gpOwogIH0sIFtjdXJyZW50QnJhbmNoLCBicmFuY2hlcy5sZW5ndGgsIGhhbmRsZUJyYW5jaENoYW5nZV0pOwoKICBjb25zdCBjb250ZXh0VmFsdWUgPSB1c2VNZW1vPE1lc3NhZ2VCcmFuY2hDb250ZXh0VHlwZT4oCiAgICAoKSA9PiAoewogICAgICBicmFuY2hlcywKICAgICAgY3VycmVudEJyYW5jaCwKICAgICAgZ29Ub05leHQsCiAgICAgIGdvVG9QcmV2aW91cywKICAgICAgc2V0QnJhbmNoZXMsCiAgICAgIHRvdGFsQnJhbmNoZXM6IGJyYW5jaGVzLmxlbmd0aCwKICAgIH0pLAogICAgW2JyYW5jaGVzLCBjdXJyZW50QnJhbmNoLCBnb1RvTmV4dCwgZ29Ub1ByZXZpb3VzXSwKICApOwoKICByZXR1cm4gKAogICAgPE1lc3NhZ2VCcmFuY2hDb250ZXh0LlByb3ZpZGVyIHZhbHVlPXtjb250ZXh0VmFsdWV9PgogICAgICA8ZGl2IGNsYXNzTmFtZT17Y24oImdyaWQgdy1mdWxsIGdhcC0yIFsmPmRpdl06cGItMCIsIGNsYXNzTmFtZSl9IHsuLi5wcm9wc30gLz4KICAgIDwvTWVzc2FnZUJyYW5jaENvbnRleHQuUHJvdmlkZXI+CiAgKTsKfTsKCmV4cG9ydCB0eXBlIE1lc3NhZ2VCcmFuY2hDb250ZW50UHJvcHMgPSBIVE1MQXR0cmlidXRlczxIVE1MRGl2RWxlbWVudD47CgpleHBvcnQgY29uc3QgTWVzc2FnZUJyYW5jaENvbnRlbnQgPSAoeyBjaGlsZHJlbiwgLi4ucHJvcHMgfTogTWVzc2FnZUJyYW5jaENvbnRlbnRQcm9wcykgPT4gewogIGNvbnN0IHsgY3VycmVudEJyYW5jaCwgc2V0QnJhbmNoZXMsIGJyYW5jaGVzIH0gPSB1c2VNZXNzYWdlQnJhbmNoKCk7CiAgY29uc3QgY2hpbGRyZW5BcnJheSA9IHVzZU1lbW8oCiAgICAoKSA9PiAoQXJyYXkuaXNBcnJheShjaGlsZHJlbikgPyBjaGlsZHJlbiA6IFtjaGlsZHJlbl0pLAogICAgW2NoaWxkcmVuXSwKICApOwoKICAvLyBVc2UgdXNlRWZmZWN0IHRvIHVwZGF0ZSBicmFuY2hlcyB3aGVuIHRoZXkgY2hhbmdlCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGlmIChicmFuY2hlcy5sZW5ndGggIT09IGNoaWxkcmVuQXJyYXkubGVuZ3RoKSB7CiAgICAgIHNldEJyYW5jaGVzKGNoaWxkcmVuQXJyYXkpOwogICAgfQogIH0sIFtjaGlsZHJlbkFycmF5LCBicmFuY2hlcywgc2V0QnJhbmNoZXNdKTsKCiAgcmV0dXJuIGNoaWxkcmVuQXJyYXkubWFwKChicmFuY2gsIGluZGV4KSA9PiAoCiAgICA8ZGl2CiAgICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICAgImdyaWQgZ2FwLTIgb3ZlcmZsb3ctaGlkZGVuIFsmPmRpdl06cGItMCIsCiAgICAgICAgaW5kZXggPT09IGN1cnJlbnRCcmFuY2ggPyAiYmxvY2siIDogImhpZGRlbiIsCiAgICAgICl9CiAgICAgIGtleT17YnJhbmNoLmtleX0KICAgICAgey4uLnByb3BzfQogICAgPgogICAgICB7YnJhbmNofQogICAgPC9kaXY+CiAgKSk7Cn07CgpleHBvcnQgdHlwZSBNZXNzYWdlQnJhbmNoU2VsZWN0b3JQcm9wcyA9IENvbXBvbmVudFByb3BzPHR5cGVvZiBCdXR0b25Hcm91cD47CgpleHBvcnQgY29uc3QgTWVzc2FnZUJyYW5jaFNlbGVjdG9yID0gKHsgY2xhc3NOYW1lLCAuLi5wcm9wcyB9OiBNZXNzYWdlQnJhbmNoU2VsZWN0b3JQcm9wcykgPT4gewogIGNvbnN0IHsgdG90YWxCcmFuY2hlcyB9ID0gdXNlTWVzc2FnZUJyYW5jaCgpOwoKICAvLyBEb24ndCByZW5kZXIgaWYgdGhlcmUncyBvbmx5IG9uZSBicmFuY2gKICBpZiAodG90YWxCcmFuY2hlcyA8PSAxKSB7CiAgICByZXR1cm4gbnVsbDsKICB9CgogIHJldHVybiAoCiAgICA8QnV0dG9uR3JvdXAKICAgICAgY2xhc3NOYW1lPXtjbigKICAgICAgICAiWyY+Kjpub3QoOmZpcnN0LWNoaWxkKV06cm91bmRlZC1sLW1kIFsmPio6bm90KDpsYXN0LWNoaWxkKV06cm91bmRlZC1yLW1kIiwKICAgICAgICBjbGFzc05hbWUsCiAgICAgICl9CiAgICAgIG9yaWVudGF0aW9uPSJob3Jpem9udGFsIgogICAgICB7Li4ucHJvcHN9CiAgICAvPgogICk7Cn07CgpleHBvcnQgdHlwZSBNZXNzYWdlQnJhbmNoUHJldmlvdXNQcm9wcyA9IENvbXBvbmVudFByb3BzPHR5cGVvZiBCdXR0b24+OwoKZXhwb3J0IGNvbnN0IE1lc3NhZ2VCcmFuY2hQcmV2aW91cyA9ICh7IGNoaWxkcmVuLCAuLi5wcm9wcyB9OiBNZXNzYWdlQnJhbmNoUHJldmlvdXNQcm9wcykgPT4gewogIGNvbnN0IHsgZ29Ub1ByZXZpb3VzLCB0b3RhbEJyYW5jaGVzIH0gPSB1c2VNZXNzYWdlQnJhbmNoKCk7CgogIHJldHVybiAoCiAgICA8QnV0dG9uCiAgICAgIGFyaWEtbGFiZWw9IlByZXZpb3VzIGJyYW5jaCIKICAgICAgZGlzYWJsZWQ9e3RvdGFsQnJhbmNoZXMgPD0gMX0KICAgICAgb25DbGljaz17Z29Ub1ByZXZpb3VzfQogICAgICBzaXplPSJpY29uLXNtIgogICAgICB0eXBlPSJidXR0b24iCiAgICAgIHZhcmlhbnQ9Imdob3N0IgogICAgICB7Li4ucHJvcHN9CiAgICA+CiAgICAgIHtjaGlsZHJlbiA/PyA8Q2hldnJvbkxlZnRJY29uIHNpemU9ezE0fSAvPn0KICAgIDwvQnV0dG9uPgogICk7Cn07CgpleHBvcnQgdHlwZSBNZXNzYWdlQnJhbmNoTmV4dFByb3BzID0gQ29tcG9uZW50UHJvcHM8dHlwZW9mIEJ1dHRvbj47CgpleHBvcnQgY29uc3QgTWVzc2FnZUJyYW5jaE5leHQgPSAoeyBjaGlsZHJlbiwgLi4ucHJvcHMgfTogTWVzc2FnZUJyYW5jaE5leHRQcm9wcykgPT4gewogIGNvbnN0IHsgZ29Ub05leHQsIHRvdGFsQnJhbmNoZXMgfSA9IHVzZU1lc3NhZ2VCcmFuY2goKTsKCiAgcmV0dXJuICgKICAgIDxCdXR0b24KICAgICAgYXJpYS1sYWJlbD0iTmV4dCBicmFuY2giCiAgICAgIGRpc2FibGVkPXt0b3RhbEJyYW5jaGVzIDw9IDF9CiAgICAgIG9uQ2xpY2s9e2dvVG9OZXh0fQogICAgICBzaXplPSJpY29uLXNtIgogICAgICB0eXBlPSJidXR0b24iCiAgICAgIHZhcmlhbnQ9Imdob3N0IgogICAgICB7Li4ucHJvcHN9CiAgICA+CiAgICAgIHtjaGlsZHJlbiA/PyA8Q2hldnJvblJpZ2h0SWNvbiBzaXplPXsxNH0gLz59CiAgICA8L0J1dHRvbj4KICApOwp9OwoKZXhwb3J0IHR5cGUgTWVzc2FnZUJyYW5jaFBhZ2VQcm9wcyA9IEhUTUxBdHRyaWJ1dGVzPEhUTUxTcGFuRWxlbWVudD47CgpleHBvcnQgY29uc3QgTWVzc2FnZUJyYW5jaFBhZ2UgPSAoeyBjbGFzc05hbWUsIC4uLnByb3BzIH06IE1lc3NhZ2VCcmFuY2hQYWdlUHJvcHMpID0+IHsKICBjb25zdCB7IGN1cnJlbnRCcmFuY2gsIHRvdGFsQnJhbmNoZXMgfSA9IHVzZU1lc3NhZ2VCcmFuY2goKTsKCiAgcmV0dXJuICgKICAgIDxCdXR0b25Hcm91cFRleHQKICAgICAgY2xhc3NOYW1lPXtjbigiYm9yZGVyLW5vbmUgYmctdHJhbnNwYXJlbnQgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIHNoYWRvdy1ub25lIiwgY2xhc3NOYW1lKX0KICAgICAgey4uLnByb3BzfQogICAgPgogICAgICB7Y3VycmVudEJyYW5jaCArIDF9IG9mIHt0b3RhbEJyYW5jaGVzfQogICAgPC9CdXR0b25Hcm91cFRleHQ+CiAgKTsKfTsKCmV4cG9ydCB0eXBlIE1lc3NhZ2VSZXNwb25zZVByb3BzID0gQ29tcG9uZW50UHJvcHM8dHlwZW9mIFN0cmVhbWRvd24+OwoKY29uc3Qgc3RyZWFtZG93blBsdWdpbnMgPSB7IGNqaywgY29kZSwgbWF0aCwgbWVybWFpZCB9OwoKZXhwb3J0IGNvbnN0IE1lc3NhZ2VSZXNwb25zZSA9IG1lbW8oCiAgKHsgY2xhc3NOYW1lLCAuLi5wcm9wcyB9OiBNZXNzYWdlUmVzcG9uc2VQcm9wcykgPT4gKAogICAgPFN0cmVhbWRvd24KICAgICAgY2xhc3NOYW1lPXtjbigic2l6ZS1mdWxsIFsmPio6Zmlyc3QtY2hpbGRdOm10LTAgWyY+KjpsYXN0LWNoaWxkXTptYi0wIiwgY2xhc3NOYW1lKX0KICAgICAgcGx1Z2lucz17c3RyZWFtZG93blBsdWdpbnN9CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKSwKICAocHJldlByb3BzLCBuZXh0UHJvcHMpID0+CiAgICBwcmV2UHJvcHMuY2hpbGRyZW4gPT09IG5leHRQcm9wcy5jaGlsZHJlbiAmJiBuZXh0UHJvcHMuaXNBbmltYXRpbmcgPT09IHByZXZQcm9wcy5pc0FuaW1hdGluZywKKTsKCk1lc3NhZ2VSZXNwb25zZS5kaXNwbGF5TmFtZSA9ICJNZXNzYWdlUmVzcG9uc2UiOwoKZXhwb3J0IHR5cGUgTWVzc2FnZVRvb2xiYXJQcm9wcyA9IENvbXBvbmVudFByb3BzPCJkaXYiPjsKCmV4cG9ydCBjb25zdCBNZXNzYWdlVG9vbGJhciA9ICh7IGNsYXNzTmFtZSwgY2hpbGRyZW4sIC4uLnByb3BzIH06IE1lc3NhZ2VUb29sYmFyUHJvcHMpID0+ICgKICA8ZGl2IGNsYXNzTmFtZT17Y24oIm10LTQgZmxleCB3LWZ1bGwgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtNCIsIGNsYXNzTmFtZSl9IHsuLi5wcm9wc30+CiAgICB7Y2hpbGRyZW59CiAgPC9kaXY+Cik7Cg==
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+import { cjk } from "@streamdown/cjk";
+import { code } from "@streamdown/code";
+import { math } from "@streamdown/math";
+import { mermaid } from "@streamdown/mermaid";
+import type { UIMessage } from "ai";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
+import { createContext, memo, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { Streamdown } from "streamdown";
+
+export type MessageProps = HTMLAttributes<HTMLDivElement> & {
+  from: UIMessage["role"];
+};
+
+export const Message = ({ className, from, ...props }: MessageProps) => (
+  <div
+    className={cn(
+      "group flex w-full max-w-[95%] flex-col gap-2",
+      from === "user" ? "is-user ml-auto justify-end" : "is-assistant",
+      className,
+    )}
+    {...props}
+  />
+);
+
+export type MessageContentProps = HTMLAttributes<HTMLDivElement>;
+
+export const MessageContent = ({ children, className, ...props }: MessageContentProps) => (
+  <div
+    className={cn(
+      "is-user:dark flex w-fit min-w-0 max-w-full flex-col gap-2 overflow-hidden text-sm",
+      "group-[.is-user]:ml-auto group-[.is-user]:rounded-2xl group-[.is-user]:bg-primary group-[.is-user]:px-4 group-[.is-user]:py-3 group-[.is-user]:text-primary-foreground",
+      "group-[.is-assistant]:text-foreground",
+      className,
+    )}
+    {...props}
+  >
+    {children}
+  </div>
+);
+
+export type MessageActionsProps = ComponentProps<"div">;
+
+export const MessageActions = ({ className, children, ...props }: MessageActionsProps) => (
+  <div className={cn("flex items-center gap-1", className)} {...props}>
+    {children}
+  </div>
+);
+
+export type MessageActionProps = ComponentProps<typeof Button> & {
+  tooltip?: string;
+  label?: string;
+};
+
+export const MessageAction = ({
+  tooltip,
+  children,
+  label,
+  variant = "ghost",
+  size = "icon-sm",
+  ...props
+}: MessageActionProps) => {
+  const button = (
+    <Button size={size} type="button" variant={variant} {...props}>
+      {children}
+      <span className="sr-only">{label || tooltip}</span>
+    </Button>
+  );
+
+  if (tooltip) {
+    return (
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger asChild>{button}</TooltipTrigger>
+          <TooltipContent>
+            <p>{tooltip}</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+  }
+
+  return button;
+};
+
+interface MessageBranchContextType {
+  currentBranch: number;
+  totalBranches: number;
+  goToPrevious: () => void;
+  goToNext: () => void;
+  branches: ReactElement[];
+  setBranches: (branches: ReactElement[]) => void;
+}
+
+const MessageBranchContext = createContext<MessageBranchContextType | null>(null);
+
+const useMessageBranch = () => {
+  const context = useContext(MessageBranchContext);
+
+  if (!context) {
+    throw new Error("MessageBranch components must be used within MessageBranch");
+  }
+
+  return context;
+};
+
+export type MessageBranchProps = HTMLAttributes<HTMLDivElement> & {
+  defaultBranch?: number;
+  onBranchChange?: (branchIndex: number) => void;
+};
+
+export const MessageBranch = ({
+  defaultBranch = 0,
+  onBranchChange,
+  className,
+  ...props
+}: MessageBranchProps) => {
+  const [currentBranch, setCurrentBranch] = useState(defaultBranch);
+  const [branches, setBranches] = useState<ReactElement[]>([]);
+
+  const handleBranchChange = useCallback(
+    (newBranch: number) => {
+      setCurrentBranch(newBranch);
+      onBranchChange?.(newBranch);
+    },
+    [onBranchChange],
+  );
+
+  const goToPrevious = useCallback(() => {
+    const newBranch = currentBranch > 0 ? currentBranch - 1 : branches.length - 1;
+    handleBranchChange(newBranch);
+  }, [currentBranch, branches.length, handleBranchChange]);
+
+  const goToNext = useCallback(() => {
+    const newBranch = currentBranch < branches.length - 1 ? currentBranch + 1 : 0;
+    handleBranchChange(newBranch);
+  }, [currentBranch, branches.length, handleBranchChange]);
+
+  const contextValue = useMemo<MessageBranchContextType>(
+    () => ({
+      branches,
+      currentBranch,
+      goToNext,
+      goToPrevious,
+      setBranches,
+      totalBranches: branches.length,
+    }),
+    [branches, currentBranch, goToNext, goToPrevious],
+  );
+
+  return (
+    <MessageBranchContext.Provider value={contextValue}>
+      <div className={cn("grid w-full gap-2 [&>div]:pb-0", className)} {...props} />
+    </MessageBranchContext.Provider>
+  );
+};
+
+export type MessageBranchContentProps = HTMLAttributes<HTMLDivElement>;
+
+export const MessageBranchContent = ({ children, ...props }: MessageBranchContentProps) => {
+  const { currentBranch, setBranches, branches } = useMessageBranch();
+  const childrenArray = useMemo(
+    () => (Array.isArray(children) ? children : [children]),
+    [children],
+  );
+
+  // Use useEffect to update branches when they change
+  useEffect(() => {
+    if (branches.length !== childrenArray.length) {
+      setBranches(childrenArray);
+    }
+  }, [childrenArray, branches, setBranches]);
+
+  return childrenArray.map((branch, index) => (
+    <div
+      className={cn(
+        "grid gap-2 overflow-hidden [&>div]:pb-0",
+        index === currentBranch ? "block" : "hidden",
+      )}
+      key={branch.key}
+      {...props}
+    >
+      {branch}
+    </div>
+  ));
+};
+
+export type MessageBranchSelectorProps = ComponentProps<typeof ButtonGroup>;
+
+export const MessageBranchSelector = ({ className, ...props }: MessageBranchSelectorProps) => {
+  const { totalBranches } = useMessageBranch();
+
+  // Don't render if there's only one branch
+  if (totalBranches <= 1) {
+    return null;
+  }
+
+  return (
+    <ButtonGroup
+      className={cn(
+        "[&>*:not(:first-child)]:rounded-l-md [&>*:not(:last-child)]:rounded-r-md",
+        className,
+      )}
+      orientation="horizontal"
+      {...props}
+    />
+  );
+};
+
+export type MessageBranchPreviousProps = ComponentProps<typeof Button>;
+
+export const MessageBranchPrevious = ({ children, ...props }: MessageBranchPreviousProps) => {
+  const { goToPrevious, totalBranches } = useMessageBranch();
+
+  return (
+    <Button
+      aria-label="Previous branch"
+      disabled={totalBranches <= 1}
+      onClick={goToPrevious}
+      size="icon-sm"
+      type="button"
+      variant="ghost"
+      {...props}
+    >
+      {children ?? <ChevronLeftIcon size={14} />}
+    </Button>
+  );
+};
+
+export type MessageBranchNextProps = ComponentProps<typeof Button>;
+
+export const MessageBranchNext = ({ children, ...props }: MessageBranchNextProps) => {
+  const { goToNext, totalBranches } = useMessageBranch();
+
+  return (
+    <Button
+      aria-label="Next branch"
+      disabled={totalBranches <= 1}
+      onClick={goToNext}
+      size="icon-sm"
+      type="button"
+      variant="ghost"
+      {...props}
+    >
+      {children ?? <ChevronRightIcon size={14} />}
+    </Button>
+  );
+};
+
+export type MessageBranchPageProps = HTMLAttributes<HTMLSpanElement>;
+
+export const MessageBranchPage = ({ className, ...props }: MessageBranchPageProps) => {
+  const { currentBranch, totalBranches } = useMessageBranch();
+
+  return (
+    <ButtonGroupText
+      className={cn("border-none bg-transparent text-muted-foreground shadow-none", className)}
+      {...props}
+    >
+      {currentBranch + 1} of {totalBranches}
+    </ButtonGroupText>
+  );
+};
+
+export type MessageResponseProps = ComponentProps<typeof Streamdown>;
+
+const streamdownPlugins = { cjk, code, math, mermaid };
+
+export const MessageResponse = memo(
+  ({ className, ...props }: MessageResponseProps) => (
+    <Streamdown
+      className={cn("size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
+      plugins={streamdownPlugins}
+      {...props}
+    />
+  ),
+  (prevProps, nextProps) =>
+    prevProps.children === nextProps.children && nextProps.isAnimating === prevProps.isAnimating,
+);
+
+MessageResponse.displayName = "MessageResponse";
+
+export type MessageToolbarProps = ComponentProps<"div">;
+
+export const MessageToolbar = ({ className, children, ...props }: MessageToolbarProps) => (
+  <div className={cn("mt-4 flex w-full items-center justify-between gap-4", className)} {...props}>
+    {children}
+  </div>
+);

@@ -1,1 +1,14 @@
-ewogICJiYXNlX3Rva2VucyI6IDkwMDAsCiAgImhpZ2hfZmFjdG9yIjogMy4yLAogICJidW5kbGVfdG9rZW5zIjogewogICAgInBvcnRmb2xpby9jbG91ZCI6IDE0ODIwLAogICAgInBvcnRmb2xpby9haSI6IDE1NjEwLAogICAgInBvcnRmb2xpby9yb2JvdGljcyI6IDk5MzAsCiAgICAicG9ydGZvbGlvL3NhcCI6IDEzMjE5LAogICAgInBvcnRmb2xpby93ZWIiOiA4NzQwLAogICAgInBvcnRmb2xpby9vcGVyYXRpb25zIjogMTY0ODAsCiAgICAicG9ydGZvbGlvL2NvbW1lcmNpYWwtbW9kZWxzIjogNjEyMAogIH0sCiAgImJhc2lzIjogIkRFTU86IEZpeGVkIHByb21wdCBhbmQgdG9vbCBvdmVyaGVhZCBwbHVzIHRoZSBzaXplIG9mIHRoZSBzZWxlY3RlZCBidW5kbGVzJyB2aXNpYmxlIGNvbmNlcHRzOyB0aGUgYWdlbnQgdXN1YWxseSByZWFkcyBhIGZyYWN0aW9uIG9mIHRoZW0uIgp9Cg==
+{
+  "base_tokens": 9000,
+  "high_factor": 3.2,
+  "bundle_tokens": {
+    "portfolio/cloud": 14820,
+    "portfolio/ai": 15610,
+    "portfolio/robotics": 9930,
+    "portfolio/sap": 13219,
+    "portfolio/web": 8740,
+    "portfolio/operations": 16480,
+    "portfolio/commercial-models": 6120
+  },
+  "basis": "DEMO: Fixed prompt and tool overhead plus the size of the selected bundles' visible concepts; the agent usually reads a fraction of them."
+}

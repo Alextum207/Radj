@@ -1,1 +1,63 @@
-aW1wb3J0IHR5cGUgeyBDaGF0UmVzcG9uc2UgfSBmcm9tICJAL2FwaS90eXBlcyI7CgpleHBvcnQgaW50ZXJmYWNlIFByb3Bvc2FsIHsga2V5OiBzdHJpbmc7IHRpdGxlOiBzdHJpbmc7IHNob3J0OiBzdHJpbmc7IGZ1bGw6IHN0cmluZzsgaWRzOiBzdHJpbmdbXTsgY29uY2VwdElkPzogc3RyaW5nIH0KZXhwb3J0IGludGVyZmFjZSBQcm9wb3NhbFNldCB7IG1vZGU6ICJzZWN0aW9ucyIgfCAiY29uY2VwdHMiOyBpbnRybzogc3RyaW5nIHwgbnVsbDsgaXRlbXM6IFByb3Bvc2FsW10gfQoKY29uc3QgSURfUkUgPSAvYChbYS16MC05XVtcdy4tXSpcL1tcdy4tXStcL1tcdy4vLV0rKWAvZ2k7CmV4cG9ydCBjb25zdCBpZHNJbiA9ICh0OiBzdHJpbmcpID0+IFsuLi5uZXcgU2V0KFsuLi50Lm1hdGNoQWxsKElEX1JFKV0ubWFwKChtKSA9PiBtWzFdID8/ICIiKSldLmZpbHRlcihCb29sZWFuKTsKCmNvbnN0IHN0cmlwTWQgPSAodDogc3RyaW5nKSA9PiB0LnJlcGxhY2UoL2BbXmBdKmAvZywgIiIpLnJlcGxhY2UoL1sqXyM+XS9nLCAiIikucmVwbGFjZSgvXHMrL2csICIgIikucmVwbGFjZSgvXChccypcKS9nLCAiIikucmVwbGFjZSgvXHMrKFssLjs6IT9dKS9nLCAiJDEiKS50cmltKCk7CmV4cG9ydCBmdW5jdGlvbiBmaXJzdFNlbnRlbmNlKHQ6IHN0cmluZykgewogIGNvbnN0IHMgPSBzdHJpcE1kKHQpOwogIGNvbnN0IG0gPSAvXiguKz9bLiE/XSkoXHN8JCkvLmV4ZWMocyk7CiAgcmV0dXJuIChtPy5bMV0gPz8gcykudHJpbSgpOwp9CgpmdW5jdGlvbiBzZW50ZW5jZXModDogc3RyaW5nKSB7CiAgcmV0dXJuIHQucmVwbGFjZSgvXG4rL2csICIgIikuc3BsaXQoLyg/PD1bLiE/XSlccysoPz1bQS1aw4TDlsOcKGBdKS8pOwp9CgpleHBvcnQgZnVuY3Rpb24gZGVyaXZlUHJvcG9zYWxzKHI6IENoYXRSZXNwb25zZSk6IFByb3Bvc2FsU2V0IHsKICBjb25zdCB0ZXh0ID0gKHIucmVjb21tZW5kYXRpb24gPz8gci5hbnN3ZXIgPz8gIiIpLnRyaW0oKTsKICBjb25zdCBsaW5lcyA9IHRleHQuc3BsaXQoIlxuIik7CiAgLy8gYSkgaGVhZGluZ3MKICBpZiAobGluZXMuc29tZSgobCkgPT4gL14jezIsM31ccy8udGVzdChsKSkpIHsKICAgIGNvbnN0IGl0ZW1zOiBQcm9wb3NhbFtdID0gW107CiAgICBsZXQgY3VyOiB7IHRpdGxlOiBzdHJpbmc7IGJvZHk6IHN0cmluZ1tdIH0gfCBudWxsID0gbnVsbDsKICAgIGNvbnN0IGludHJvOiBzdHJpbmdbXSA9IFtdOwogICAgZm9yIChjb25zdCBsIG9mIGxpbmVzKSB7CiAgICAgIGNvbnN0IGggPSAvXiN7MiwzfVxzKyguKikkLy5leGVjKGwpOwogICAgICBpZiAoaCkgeyBpZiAoY3VyKSBpdGVtcy5wdXNoKG1rKGl0ZW1zLmxlbmd0aCwgY3VyLnRpdGxlLCBjdXIuYm9keS5qb2luKCJcbiIpKSk7IGN1ciA9IHsgdGl0bGU6IGhbMV0gPz8gIiIsIGJvZHk6IFtdIH07IH0KICAgICAgZWxzZSBpZiAoY3VyKSBjdXIuYm9keS5wdXNoKGwpOyBlbHNlIGludHJvLnB1c2gobCk7CiAgICB9CiAgICBpZiAoY3VyKSBpdGVtcy5wdXNoKG1rKGl0ZW1zLmxlbmd0aCwgY3VyLnRpdGxlLCBjdXIuYm9keS5qb2luKCJcbiIpKSk7CiAgICByZXR1cm4geyBtb2RlOiAic2VjdGlvbnMiLCBpbnRybzogaW50cm8uam9pbigiXG4iKS50cmltKCkgfHwgbnVsbCwgaXRlbXMgfTsKICB9CiAgLy8gYSkgdG9wLWxldmVsIGxpc3QKICBpZiAobGluZXMuc29tZSgobCkgPT4gL14oWy0qK118XGQrWy4pXSlccy8udGVzdChsKSkpIHsKICAgIGNvbnN0IGl0ZW1zOiBQcm9wb3NhbFtdID0gW107CiAgICBjb25zdCBpbnRybzogc3RyaW5nW10gPSBbXTsKICAgIGxldCBjdXI6IHN0cmluZ1tdIHwgbnVsbCA9IG51bGw7CiAgICBmb3IgKGNvbnN0IGwgb2YgbGluZXMpIHsKICAgICAgaWYgKC9eKFstKitdfFxkK1suKV0pXHMvLnRlc3QobCkpIHsgaWYgKGN1cikgaXRlbXMucHVzaChtayhpdGVtcy5sZW5ndGgsIG51bGwsIGN1ci5qb2luKCJcbiIpKSk7IGN1ciA9IFtsLnJlcGxhY2UoL14oWy0qK118XGQrWy4pXSlccysvLCAiIildOyB9CiAgICAgIGVsc2UgaWYgKGN1cikgY3VyLnB1c2gobCk7IGVsc2UgaW50cm8ucHVzaChsKTsKICAgIH0KICAgIGlmIChjdXIpIGl0ZW1zLnB1c2gobWsoaXRlbXMubGVuZ3RoLCBudWxsLCBjdXIuam9pbigiXG4iKSkpOwogICAgcmV0dXJuIHsgbW9kZTogInNlY3Rpb25zIiwgaW50cm86IGludHJvLmpvaW4oIlxuIikudHJpbSgpIHx8IG51bGwsIGl0ZW1zIH07CiAgfQogIC8vIGIpIHByb3NlOiBvbmUgcHJvcG9zYWwgcGVyIGNpdGVkIGNvbmNlcHQKICBjb25zdCBjaXRlZCA9IGlkc0luKHRleHQpOwogIGNvbnN0IG9yZGVyID0gWy4uLmNpdGVkLCAuLi5yLmNpdGF0aW9ucy5tYXAoKGMpID0+IGMuaWQpLmZpbHRlcigoaWQpID0+ICFjaXRlZC5pbmNsdWRlcyhpZCkpXTsKICBjb25zdCBzZW50cyA9IHNlbnRlbmNlcyh0ZXh0KTsKICBjb25zdCBpdGVtcyA9IG9yZGVyLm1hcCgoaWQsIGkpID0+IHsKICAgIGNvbnN0IGMgPSByLmNpdGF0aW9ucy5maW5kKCh4KSA9PiB4LmlkID09PSBpZCk7CiAgICBjb25zdCBzID0gc2VudHMuZmluZCgoeCkgPT4geC5pbmNsdWRlcygiYCIgKyBpZCArICJgIikpOwogICAgcmV0dXJuIHsga2V5OiAiYyIgKyBpLCB0aXRsZTogYz8udGl0bGUgPz8gaWQsIHNob3J0OiBzID8gc3RyaXBNZChzKSA6ICIiLCBmdWxsOiAiIiwgaWRzOiBbaWRdLCBjb25jZXB0SWQ6IGlkIH07CiAgfSk7CiAgcmV0dXJuIHsgbW9kZTogImNvbmNlcHRzIiwgaW50cm86IHRleHQgfHwgbnVsbCwgaXRlbXMgfTsKfQoKZnVuY3Rpb24gbWsoaTogbnVtYmVyLCB0aXRsZTogc3RyaW5nIHwgbnVsbCwgYm9keTogc3RyaW5nKTogUHJvcG9zYWwgewogIGNvbnN0IGIgPSBib2R5LnRyaW0oKTsKICByZXR1cm4geyBrZXk6ICJzIiArIGksIHRpdGxlOiB0aXRsZSA/IHN0cmlwTWQodGl0bGUpIDogZmlyc3RTZW50ZW5jZShiKSwgc2hvcnQ6IHRpdGxlID8gZmlyc3RTZW50ZW5jZShiKSA6ICIiLCBmdWxsOiBiLCBpZHM6IGlkc0luKCh0aXRsZSA/PyAiIikgKyAiXG4iICsgYikgfTsKfQo=
+import type { ChatResponse } from "@/api/types";
+
+export interface Proposal { key: string; title: string; short: string; full: string; ids: string[]; conceptId?: string }
+export interface ProposalSet { mode: "sections" | "concepts"; intro: string | null; items: Proposal[] }
+
+const ID_RE = /`([a-z0-9][\w.-]*\/[\w.-]+\/[\w./-]+)`/gi;
+export const idsIn = (t: string) => [...new Set([...t.matchAll(ID_RE)].map((m) => m[1] ?? ""))].filter(Boolean);
+
+const stripMd = (t: string) => t.replace(/`[^`]*`/g, "").replace(/[*_#>]/g, "").replace(/\s+/g, " ").replace(/\(\s*\)/g, "").replace(/\s+([,.;:!?])/g, "$1").trim();
+export function firstSentence(t: string) {
+  const s = stripMd(t);
+  const m = /^(.+?[.!?])(\s|$)/.exec(s);
+  return (m?.[1] ?? s).trim();
+}
+
+function sentences(t: string) {
+  return t.replace(/\n+/g, " ").split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ(`])/);
+}
+
+export function deriveProposals(r: ChatResponse): ProposalSet {
+  const text = (r.recommendation ?? r.answer ?? "").trim();
+  const lines = text.split("\n");
+  // a) headings
+  if (lines.some((l) => /^#{2,3}\s/.test(l))) {
+    const items: Proposal[] = [];
+    let cur: { title: string; body: string[] } | null = null;
+    const intro: string[] = [];
+    for (const l of lines) {
+      const h = /^#{2,3}\s+(.*)$/.exec(l);
+      if (h) { if (cur) items.push(mk(items.length, cur.title, cur.body.join("\n"))); cur = { title: h[1] ?? "", body: [] }; }
+      else if (cur) cur.body.push(l); else intro.push(l);
+    }
+    if (cur) items.push(mk(items.length, cur.title, cur.body.join("\n")));
+    return { mode: "sections", intro: intro.join("\n").trim() || null, items };
+  }
+  // a) top-level list
+  if (lines.some((l) => /^([-*+]|\d+[.)])\s/.test(l))) {
+    const items: Proposal[] = [];
+    const intro: string[] = [];
+    let cur: string[] | null = null;
+    for (const l of lines) {
+      if (/^([-*+]|\d+[.)])\s/.test(l)) { if (cur) items.push(mk(items.length, null, cur.join("\n"))); cur = [l.replace(/^([-*+]|\d+[.)])\s+/, "")]; }
+      else if (cur) cur.push(l); else intro.push(l);
+    }
+    if (cur) items.push(mk(items.length, null, cur.join("\n")));
+    return { mode: "sections", intro: intro.join("\n").trim() || null, items };
+  }
+  // b) prose: one proposal per cited concept
+  const cited = idsIn(text);
+  const order = [...cited, ...r.citations.map((c) => c.id).filter((id) => !cited.includes(id))];
+  const sents = sentences(text);
+  const items = order.map((id, i) => {
+    const c = r.citations.find((x) => x.id === id);
+    const s = sents.find((x) => x.includes("`" + id + "`"));
+    return { key: "c" + i, title: c?.title ?? id, short: s ? stripMd(s) : "", full: "", ids: [id], conceptId: id };
+  });
+  return { mode: "concepts", intro: text || null, items };
+}
+
+function mk(i: number, title: string | null, body: string): Proposal {
+  const b = body.trim();
+  return { key: "s" + i, title: title ? stripMd(title) : firstSentence(b), short: title ? firstSentence(b) : "", full: b, ids: idsIn((title ?? "") + "\n" + b) };
+}

@@ -1,1 +1,44 @@
-ewogICI0MDFfbm90X2xvZ2dlZF9pbiI6IHsKICAgICJzdGF0dXMiOiA0MDEsCiAgICAiYm9keSI6IHsKICAgICAgImVycm9yIjogIm5vdF9sb2dnZWRfaW4iLAogICAgICAibWVzc2FnZSI6ICJObyB2YWxpZCB0b2tlbi4gTG9nIGluIGZpcnN0IChQT1NUIC9hcGkvbG9naW4pIGFuZCBzZW5kIGl0IGFzIGEgQmVhcmVyIHRva2VuIG9yIGNvb2tpZS4iCiAgICB9CiAgfSwKICAiNDAwX2JhZF9yZXF1ZXN0IjogewogICAgInN0YXR1cyI6IDQwMCwKICAgICJib2R5IjogewogICAgICAiZXJyb3IiOiAiYmFkX3JlcXVlc3QiLAogICAgICAibWVzc2FnZSI6ICJTZW5kIHtcInF1ZXN0aW9uXCI6IFwiLi4uXCJ9LiIKICAgIH0KICB9LAogICI0MDNfYnVuZGxlX25vdF9zZWxlY3RlZCI6IHsKICAgICJzdGF0dXMiOiA0MDMsCiAgICAiYm9keSI6IHsKICAgICAgImVycm9yIjogImJ1bmRsZV9ub3Rfc2VsZWN0ZWQiLAogICAgICAibWVzc2FnZSI6ICJCdW5kbGUgcG9ydGZvbGlvL2Nsb3VkIGlzIG5vdCBzZWxlY3RlZCAtIHNlbGVjdCBpdCBmaXJzdC4iCiAgICB9CiAgfSwKICAiNDA0X25vdF9mb3VuZF9vcl9kZW5pZWQiOiB7CiAgICAic3RhdHVzIjogNDA0LAogICAgImJvZHkiOiB7CiAgICAgICJlcnJvciI6ICJub3RfZm91bmQiLAogICAgICAibWVzc2FnZSI6ICJOb3QgZm91bmQsIG9yIG5vdCBhY2Nlc3NpYmxlIHdpdGggeW91ciBhY2Nlc3MgcmlnaHRzLiIKICAgIH0KICB9LAogICI1MDJfbGxtX2Vycm9yIjogewogICAgInN0YXR1cyI6IDUwMiwKICAgICJib2R5IjogewogICAgICAiZXJyb3IiOiAibGxtX2Vycm9yIiwKICAgICAgIm1lc3NhZ2UiOiAiTExNIHJlcXVlc3QgZmFpbGVkOiBIVFRQIDQwMSB7XCJlcnJvclwiOntcIm1lc3NhZ2VcIjpcIk5vIGF1dGggY3JlZGVudGlhbHMgZm91bmRcIn19IgogICAgfQogIH0sCiAgIjUwM19sbG1fbm90X2NvbmZpZ3VyZWQiOiB7CiAgICAic3RhdHVzIjogNTAzLAogICAgImJvZHkiOiB7CiAgICAgICJlcnJvciI6ICJsbG1fbm90X2NvbmZpZ3VyZWQiLAogICAgICAibWVzc2FnZSI6ICJUaGUgY2hhdCBpcyBub3QgY29uZmlndXJlZDogbm8gTExNIGtleSBpcyBzZXQgb24gdGhlIHNlcnZlci4iCiAgICB9CiAgfQp9Cg==
+{
+  "401_not_logged_in": {
+    "status": 401,
+    "body": {
+      "error": "not_logged_in",
+      "message": "No valid token. Log in first (POST /api/login) and send it as a Bearer token or cookie."
+    }
+  },
+  "400_bad_request": {
+    "status": 400,
+    "body": {
+      "error": "bad_request",
+      "message": "Send {\"question\": \"...\"}."
+    }
+  },
+  "403_bundle_not_selected": {
+    "status": 403,
+    "body": {
+      "error": "bundle_not_selected",
+      "message": "Bundle portfolio/cloud is not selected - select it first."
+    }
+  },
+  "404_not_found_or_denied": {
+    "status": 404,
+    "body": {
+      "error": "not_found",
+      "message": "Not found, or not accessible with your access rights."
+    }
+  },
+  "502_llm_error": {
+    "status": 502,
+    "body": {
+      "error": "llm_error",
+      "message": "LLM request failed: HTTP 401 {\"error\":{\"message\":\"No auth credentials found\"}}"
+    }
+  },
+  "503_llm_not_configured": {
+    "status": 503,
+    "body": {
+      "error": "llm_not_configured",
+      "message": "The chat is not configured: no LLM key is set on the server."
+    }
+  }
+}

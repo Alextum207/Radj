@@ -1,1 +1,50 @@
-aW1wb3J0IHsgQ2hlY2tDaXJjbGUyLCBBbGVydENpcmNsZSwgQ29pbnMgfSBmcm9tICJsdWNpZGUtcmVhY3QiOwppbXBvcnQgeyBUb29sdGlwLCBUb29sdGlwQ29udGVudCwgVG9vbHRpcFRyaWdnZXIgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvdG9vbHRpcCI7CmltcG9ydCB0eXBlIHsgQ2hhdFJlc3BvbnNlLCBFc3RpbWF0ZSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgY29zdCwgZm10SW50LCBmbXRLLCBmbXRVc2QgfSBmcm9tICJAL2xpYi9mb3JtYXQiOwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAiQC9saWIvc2Vzc2lvbiI7CmltcG9ydCB7IHVzZUNvdW50VXAgfSBmcm9tICIuL0NvdW50VXAiOwoKZXhwb3J0IGZ1bmN0aW9uIEZvcmVjYXN0Q2hpcCh7IGVzdGltYXRlIH06IHsgZXN0aW1hdGU6IEVzdGltYXRlIHwgdW5kZWZpbmVkIH0pIHsKICBjb25zdCB7IHByaWNlIH0gPSB1c2VTZXNzaW9uKCk7CiAgY29uc3QgbG93ID0gdXNlQ291bnRVcChlc3RpbWF0ZT8udG9rZW5zX2xvdyA/PyAwKTsKICBjb25zdCBoaWdoID0gdXNlQ291bnRVcChlc3RpbWF0ZT8udG9rZW5zX2hpZ2ggPz8gMCk7CiAgaWYgKCFlc3RpbWF0ZSkgcmV0dXJuIG51bGw7CiAgcmV0dXJuICgKICAgIDxUb29sdGlwPgogICAgICA8VG9vbHRpcFRyaWdnZXIgYXNDaGlsZD4KICAgICAgICA8c3BhbiB0YWJJbmRleD17MH0gY2xhc3NOYW1lPSJpbmxpbmUtZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci1wcmltYXJ5LzMwIGJnLXByaW1hcnkvMTAgcHgtMyBweS0xIHRleHQteHMgdGV4dC1mb3JlZ3JvdW5kIj4KICAgICAgICAgIDxDb2lucyBjbGFzc05hbWU9InNpemUtMy41IHRleHQtcHJpbWFyeSIgLz4KICAgICAgICAgIOKJiCB7Zm10Syhsb3cpfeKAk3tmbXRLKGhpZ2gpfSBUb2tlbnMgwrcg4omIIHtmbXRVc2QoY29zdChsb3csIHByaWNlKSl94oCTe2ZtdFVzZChjb3N0KGhpZ2gsIHByaWNlKSl9IChTY2jDpHR6dW5nKQogICAgICAgIDwvc3Bhbj4KICAgICAgPC9Ub29sdGlwVHJpZ2dlcj4KICAgICAgPFRvb2x0aXBDb250ZW50IGNsYXNzTmFtZT0ibWF4LXctc20iPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibWItMiI+e2VzdGltYXRlLmJhc2lzfTwvcD4KICAgICAgICA8dWwgY2xhc3NOYW1lPSJzcGFjZS15LTAuNSBmb250LW1vbm8gdGV4dC1bMTFweF0iPgogICAgICAgICAge2VzdGltYXRlLmJ1bmRsZXMubWFwKChiKSA9PiA8bGkga2V5PXtiLmlkfT57Yi5pZH06IHtmbXRJbnQoYi50b2tlbnMpfTwvbGk+KX0KICAgICAgICA8L3VsPgogICAgICA8L1Rvb2x0aXBDb250ZW50PgogICAgPC9Ub29sdGlwPgogICk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBGb3JlY2FzdFZzQWN0dWFsKHsgciwgc21hbGwgfTogeyByOiBDaGF0UmVzcG9uc2U7IHNtYWxsPzogYm9vbGVhbiB9KSB7CiAgY29uc3QgeyBwcmljZSB9ID0gdXNlU2Vzc2lvbigpOwogIGNvbnN0IGUgPSByLmVzdGltYXRlOwogIGNvbnN0IHRvdGFsID0gci51c2FnZT8udG90YWxfdG9rZW5zOwogIGlmICghZSAmJiB0b3RhbCA9PT0gdW5kZWZpbmVkKSByZXR1cm4gbnVsbDsKICBjb25zdCBpblJhbmdlID0gZSAmJiB0b3RhbCAhPT0gdW5kZWZpbmVkID8gdG90YWwgPj0gZS50b2tlbnNfbG93ICYmIHRvdGFsIDw9IGUudG9rZW5zX2hpZ2ggOiBudWxsOwogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT17YGZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAtMS41ICR7c21hbGwgPyAidGV4dC1bMTFweF0iIDogInRleHQteHMifSB0ZXh0LW11dGVkLWZvcmVncm91bmRgfT4KICAgICAge2luUmFuZ2UgPT09IHRydWUgJiYgPENoZWNrQ2lyY2xlMiBjbGFzc05hbWU9InNpemUtMy41IHRleHQtc3VjY2VzcyIgLz59CiAgICAgIHtpblJhbmdlID09PSBmYWxzZSAmJiA8QWxlcnRDaXJjbGUgY2xhc3NOYW1lPSJzaXplLTMuNSB0ZXh0LXdhcm5pbmciIC8+fQogICAgICB7ZSAmJiA8c3Bhbj5Qcm9nbm9zZSB7Zm10SW50KGUudG9rZW5zX2xvdyl94oCTe2ZtdEludChlLnRva2Vuc19oaWdoKX08L3NwYW4+fQogICAgICB7ZSAmJiB0b3RhbCAhPT0gdW5kZWZpbmVkICYmIDxzcGFuPnZzLjwvc3Bhbj59CiAgICAgIHt0b3RhbCAhPT0gdW5kZWZpbmVkICYmICgKICAgICAgICA8c3BhbiBjbGFzc05hbWU9e2luUmFuZ2UgPT09IGZhbHNlID8gInRleHQtd2FybmluZyIgOiBpblJhbmdlID8gInRleHQtc3VjY2VzcyIgOiAiIn0+CiAgICAgICAgICB0YXRzw6RjaGxpY2gge2ZtdEludCh0b3RhbCl9IFRva2VucyDCtyB7Zm10VXNkKGNvc3QodG90YWwsIHByaWNlKSl9IChTY2jDpHR6dW5nKQogICAgICAgIDwvc3Bhbj4KICAgICAgKX0KICAgIDwvZGl2PgogICk7Cn0K
+import { CheckCircle2, AlertCircle, Coins } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import type { ChatResponse, Estimate } from "@/api/types";
+import { cost, fmtInt, fmtK, fmtUsd } from "@/lib/format";
+import { useSession } from "@/lib/session";
+import { useCountUp } from "./CountUp";
+
+export function ForecastChip({ estimate }: { estimate: Estimate | undefined }) {
+  const { price } = useSession();
+  const low = useCountUp(estimate?.tokens_low ?? 0);
+  const high = useCountUp(estimate?.tokens_high ?? 0);
+  if (!estimate) return null;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span tabIndex={0} className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs text-foreground">
+          <Coins className="size-3.5 text-primary" />
+          ≈ {fmtK(low)}–{fmtK(high)} Tokens · ≈ {fmtUsd(cost(low, price))}–{fmtUsd(cost(high, price))} (Schätzung)
+        </span>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-sm">
+        <p className="mb-2">{estimate.basis}</p>
+        <ul className="space-y-0.5 font-mono text-[11px]">
+          {estimate.bundles.map((b) => <li key={b.id}>{b.id}: {fmtInt(b.tokens)}</li>)}
+        </ul>
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function ForecastVsActual({ r, small }: { r: ChatResponse; small?: boolean }) {
+  const { price } = useSession();
+  const e = r.estimate;
+  const total = r.usage?.total_tokens;
+  if (!e && total === undefined) return null;
+  const inRange = e && total !== undefined ? total >= e.tokens_low && total <= e.tokens_high : null;
+  return (
+    <div className={`flex flex-wrap items-center gap-1.5 ${small ? "text-[11px]" : "text-xs"} text-muted-foreground`}>
+      {inRange === true && <CheckCircle2 className="size-3.5 text-success" />}
+      {inRange === false && <AlertCircle className="size-3.5 text-warning" />}
+      {e && <span>Prognose {fmtInt(e.tokens_low)}–{fmtInt(e.tokens_high)}</span>}
+      {e && total !== undefined && <span>vs.</span>}
+      {total !== undefined && (
+        <span className={inRange === false ? "text-warning" : inRange ? "text-success" : ""}>
+          tatsächlich {fmtInt(total)} Tokens · {fmtUsd(cost(total, price))} (Schätzung)
+        </span>
+      )}
+    </div>
+  );
+}

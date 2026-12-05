@@ -1,1 +1,413 @@
-aW1wb3J0IHsgdXNlQ2FsbGJhY2ssIHVzZUVmZmVjdCwgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgdXNlUXVlcnksIHVzZVF1ZXJ5Q2xpZW50IH0gZnJvbSAiQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5IjsKaW1wb3J0IHsgQW5pbWF0ZVByZXNlbmNlLCBtb3Rpb24gfSBmcm9tICJmcmFtZXItbW90aW9uIjsKaW1wb3J0IHsgQXJyb3dMZWZ0LCBGaWxlVGV4dCwgTGF5ZXJzMywgTG9nT3V0LCBQYW5lbFJpZ2h0LCBYIH0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IFN3aXRjaCB9IGZyb20gIkAvY29tcG9uZW50cy91aS9zd2l0Y2giOwppbXBvcnQgeyBMYWJlbCB9IGZyb20gIkAvY29tcG9uZW50cy91aS9sYWJlbCI7CmltcG9ydCB7CiAgU2hlZXQsCiAgU2hlZXRDb250ZW50LAogIFNoZWV0RGVzY3JpcHRpb24sCiAgU2hlZXRIZWFkZXIsCiAgU2hlZXRUaXRsZSwKfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvc2hlZXQiOwppbXBvcnQgeyB1c2VIYXNoLCB1c2VTZXNzaW9uIH0gZnJvbSAiQC9saWIvc2Vzc2lvbiI7CmltcG9ydCB7IEFwaUVycm9yIH0gZnJvbSAiQC9hcGkvY2xpZW50IjsKaW1wb3J0IHR5cGUgeyBCdW5kbGUsIEJ1bmRsZXNSZXNwb25zZSwgQ2hhdFJlc3BvbnNlLCBMb2dSZXNwb25zZSwgV2hvQW1JIH0gZnJvbSAiQC9hcGkvdHlwZXMiOwppbXBvcnQgeyBsb2dLZXkgfSBmcm9tICJAL2xpYi9mb3JtYXQiOwppbXBvcnQgeyBjbiB9IGZyb20gIkAvbGliL3V0aWxzIjsKaW1wb3J0IHsgQnVuZGxlUGlja2VyLCB1c2VEZWJvdW5jZWQsIHVzZVNlbGVjdCB9IGZyb20gIi4vQnVuZGxlUGlja2VyIjsKaW1wb3J0IHsgQWNjZXNzTG9nUGFuZWwgfSBmcm9tICIuL0FjY2Vzc0xvZ1BhbmVsIjsKaW1wb3J0IHsgQWdlbnRXb3JraW5nT3ZlcmxheSB9IGZyb20gIi4vQWdlbnRXb3JraW5nT3ZlcmxheSI7CmltcG9ydCB7IENoYXRFcnJvckNhcmQsIENoYXRUcmFuc2NyaXB0LCBDb21wb3NlciwgdHlwZSBUdXJuIH0gZnJvbSAiLi9DaGF0UGFuZWwiOwppbXBvcnQgeyBDb25jZXB0RHJhd2VyIH0gZnJvbSAiLi9Db25jZXB0RHJhd2VyIjsKaW1wb3J0IHsgRm9yZWNhc3RDaGlwIH0gZnJvbSAiLi9Gb3JlY2FzdCI7CmltcG9ydCB7IFJlc3VsdE9uZVBhZ2VyIH0gZnJvbSAiLi9SZXN1bHRPbmVQYWdlciI7CmltcG9ydCB7IFNldHRpbmdzUG9wb3ZlciB9IGZyb20gIi4vU2V0dGluZ3NQb3BvdmVyIjsKaW1wb3J0IHsgRGVtb0JhZGdlIH0gZnJvbSAiLi9EZW1vQmFkZ2UiOwppbXBvcnQgeyBCcmFuZExvZ28sIEZsb2F0aW5nQWdlbnQgfSBmcm9tICIuL0JyYW5kIjsKaW1wb3J0IHsgdG9hc3QgfSBmcm9tICJzb25uZXIiOwoKZXhwb3J0IGZ1bmN0aW9uIFdvcmtzcGFjZSgpIHsKICBjb25zdCB7IGNhbGwsIHBlcnNvbmEsIG1vY2ssIHNldE1vY2ssIHNpZ25PdXQsIGVwb2NoIH0gPSB1c2VTZXNzaW9uKCk7CiAgY29uc3QgcWMgPSB1c2VRdWVyeUNsaWVudCgpOwogIGNvbnN0IFtoYXNoLCBzZXRIYXNoXSA9IHVzZUhhc2goKTsKICBjb25zdCBbbG9nT3Blbiwgc2V0TG9nT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW21vYmlsZUxvZ09wZW4sIHNldE1vYmlsZUxvZ09wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFttb2JpbGVCdW5kbGVzT3Blbiwgc2V0TW9iaWxlQnVuZGxlc09wZW5dID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtjb25jZXB0LCBzZXRDb25jZXB0XSA9IHVzZVN0YXRlPHN0cmluZyB8IG51bGw+KG51bGwpOwogIGNvbnN0IFt0dXJucywgc2V0VHVybnNdID0gdXNlU3RhdGU8VHVybltdPihbXSk7CiAgY29uc3QgW2RyYWZ0LCBzZXREcmFmdF0gPSB1c2VTdGF0ZSgiIik7CiAgY29uc3QgW3J1bm5pbmcsIHNldFJ1bm5pbmddID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtvdmVybGF5RXJyLCBzZXRPdmVybGF5RXJyXSA9IHVzZVN0YXRlPHsgZXJyb3I6IHVua25vd247IHE6IHN0cmluZyB9IHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW2Jhc2VsaW5lLCBzZXRCYXNlbGluZV0gPSB1c2VTdGF0ZTxTZXQ8c3RyaW5nPj4obmV3IFNldCgpKTsKICBjb25zdCBbcmVzdWx0Rm9yLCBzZXRSZXN1bHRGb3JdID0gdXNlU3RhdGU8bnVtYmVyIHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW2FjdGl2ZUJ1bmRsZUlkLCBzZXRBY3RpdmVCdW5kbGVJZF0gPSB1c2VTdGF0ZTxzdHJpbmcgfCBudWxsPihudWxsKTsKICBjb25zdCBhYm9ydFJlZiA9IHVzZVJlZjxBYm9ydENvbnRyb2xsZXIgfCBudWxsPihudWxsKTsKICBjb25zdCBpZFJlZiA9IHVzZVJlZigwKTsKICBjb25zdCBzZWxlY3QgPSB1c2VTZWxlY3QoKTsKCiAgY29uc3Qgd2hvID0gdXNlUXVlcnkoewogICAgcXVlcnlLZXk6IFsid2hvYW1pIiwgZXBvY2gsIHBlcnNvbmE/LmlkXSwKICAgIHF1ZXJ5Rm46ICgpID0+IGNhbGw8V2hvQW1JPigiL2FwaS93aG9hbWkiKSwKICB9KTsKICBjb25zdCBhbGwgPSB1c2VRdWVyeSh7CiAgICBxdWVyeUtleTogWyJidW5kbGVzIiwgZXBvY2gsIHBlcnNvbmE/LmlkLCAiIl0sCiAgICBxdWVyeUZuOiAoKSA9PiBjYWxsPEJ1bmRsZXNSZXNwb25zZT4oIi9hcGkvYnVuZGxlcz9xPSIpLAogIH0pOwogIGNvbnN0IHNlbGVjdGVkID0gd2hvLmRhdGE/LnNlbGVjdGVkID8/IFtdOwogIGNvbnN0IHRpdGxlT2YgPSAoaWQ6IHN0cmluZykgPT4gYWxsLmRhdGE/LmJ1bmRsZXMuZmluZCgoYikgPT4gYi5pZCA9PT0gaWQpPy50aXRsZSA/PyBpZDsKICBjb25zdCBhY3RpdmVCdW5kbGUgPSBhbGwuZGF0YT8uYnVuZGxlcy5maW5kKChiKSA9PiBiLmlkID09PSBhY3RpdmVCdW5kbGVJZCk7CiAgY29uc3QgY2hhdE9wZW4gPSBhY3RpdmVCdW5kbGVJZCAhPT0gbnVsbDsKCiAgY29uc3QgZHEgPSB1c2VEZWJvdW5jZWQoZHJhZnQudHJpbSgpLCA4MDApOwogIGNvbnN0IHN1Z2cgPSB1c2VRdWVyeSh7CiAgICBxdWVyeUtleTogWyJidW5kbGVzIiwgZXBvY2gsIHBlcnNvbmE/LmlkLCAic3VnZ2VzdCIsIGRxXSwKICAgIHF1ZXJ5Rm46ICgpID0+IGNhbGw8QnVuZGxlc1Jlc3BvbnNlPihgL2FwaS9idW5kbGVzP3E9JHtlbmNvZGVVUklDb21wb25lbnQoZHEpfWApLAogICAgZW5hYmxlZDogZHEubGVuZ3RoID4gMCwKICB9KTsKICBjb25zdCBzdWdnZXN0aW9ucyA9IG5ldyBTZXQoCiAgICBkcSA/IChzdWdnLmRhdGE/LmJ1bmRsZXMgPz8gW10pLmZpbHRlcigoYikgPT4gYi5hY2Nlc3MgIT09ICJObyBhY2Nlc3MiKS5tYXAoKGIpID0+IGIuaWQpIDogW10sCiAgKTsKCiAgY29uc3Qgb3BlbkNvbmNlcHQgPSB1c2VDYWxsYmFjaygKICAgIChpZDogc3RyaW5nKSA9PiB7CiAgICAgIHNldENvbmNlcHQoaWQpOwogICAgICB2b2lkIHFjLmludmFsaWRhdGVRdWVyaWVzKHsgcXVlcnlLZXk6IFsibG9nIl0gfSk7CiAgICB9LAogICAgW3FjXSwKICApOwoKICB1c2VFZmZlY3QoKCkgPT4gewogICAgaWYgKGhhc2ggIT09ICJlcmdlYm5pcyIgJiYgcmVzdWx0Rm9yICE9PSBudWxsKSBzZXRSZXN1bHRGb3IobnVsbCk7CiAgfSwgW2hhc2gsIHJlc3VsdEZvcl0pOwoKICBjb25zdCBvcGVuQWdlbnQgPSBhc3luYyAoYnVuZGxlOiBCdW5kbGUpID0+IHsKICAgIGlmIChidW5kbGUuYWNjZXNzID09PSAiTm8gYWNjZXNzIikgcmV0dXJuOwogICAgaWYgKCFidW5kbGUuc2VsZWN0ZWQpIGF3YWl0IHNlbGVjdChidW5kbGUuaWQsICJhZGQiKTsKICAgIHNldEFjdGl2ZUJ1bmRsZUlkKGJ1bmRsZS5pZCk7CiAgICBzZXRNb2JpbGVCdW5kbGVzT3BlbihmYWxzZSk7CiAgICBzZXRIYXNoKCIiKTsKICB9OwoKICBjb25zdCBhc2sgPSBhc3luYyAocXVlc3Rpb246IHN0cmluZykgPT4gewogICAgY29uc3QgaWQgPSArK2lkUmVmLmN1cnJlbnQ7CiAgICBzZXRPdmVybGF5RXJyKG51bGwpOwogICAgc2V0VHVybnMoKHQpID0+IFsuLi50LCB7IGlkLCBxdWVzdGlvbiwgcGVuZGluZzogdHJ1ZSB9XSk7CiAgICBzZXREcmFmdCgiIik7CiAgICB0cnkgewogICAgICBjb25zdCBzbmFwID0gYXdhaXQgY2FsbDxMb2dSZXNwb25zZT4oIi9hcGkvbG9nP2xpbWl0PTYwIikuY2F0Y2goKCkgPT4gKHsKICAgICAgICBlbnRyaWVzOiBbXSBhcyBMb2dSZXNwb25zZVsiZW50cmllcyJdLAogICAgICB9KSk7CiAgICAgIHNldEJhc2VsaW5lKG5ldyBTZXQoc25hcC5lbnRyaWVzLm1hcChsb2dLZXkpKSk7CiAgICB9IGNhdGNoIHsKICAgICAgLyogaWdub3JlICovCiAgICB9CiAgICBxYy5yZW1vdmVRdWVyaWVzKHsgcXVlcnlLZXk6IFsibG9nLWxpdmUiXSB9KTsKICAgIHNldFJ1bm5pbmcodHJ1ZSk7CiAgICBzZXRIYXNoKCJhcmJlaXRldCIpOwogICAgY29uc3QgY3RybCA9IG5ldyBBYm9ydENvbnRyb2xsZXIoKTsKICAgIGFib3J0UmVmLmN1cnJlbnQgPSBjdHJsOwogICAgdHJ5IHsKICAgICAgY29uc3QgciA9IGF3YWl0IGNhbGw8Q2hhdFJlc3BvbnNlPigiL2FwaS9jaGF0IiwgewogICAgICAgIG1ldGhvZDogIlBPU1QiLAogICAgICAgIGJvZHk6IHsgcXVlc3Rpb24gfSwKICAgICAgICBzaWduYWw6IGN0cmwuc2lnbmFsLAogICAgICAgIHRpbWVvdXRNczogMTgwXzAwMCwKICAgICAgfSk7CiAgICAgIHNldFR1cm5zKCh0KSA9PiB0Lm1hcCgoeCkgPT4gKHguaWQgPT09IGlkID8geyBpZCwgcXVlc3Rpb24sIHJlc3BvbnNlOiByIH0gOiB4KSkpOwogICAgICBzZXRIYXNoKCIiKTsKICAgIH0gY2F0Y2ggKGUpIHsKICAgICAgaWYgKGUgaW5zdGFuY2VvZiBBcGlFcnJvciAmJiBlLmNvZGUgPT09ICJhYm9ydGVkIikgewogICAgICAgIHNldFR1cm5zKCh0KSA9PiB0Lm1hcCgoeCkgPT4gKHguaWQgPT09IGlkID8geyBpZCwgcXVlc3Rpb24sIGNhbmNlbGxlZDogdHJ1ZSB9IDogeCkpKTsKICAgICAgfSBlbHNlIHsKICAgICAgICBzZXRUdXJucygodCkgPT4gdC5maWx0ZXIoKHgpID0+IHguaWQgIT09IGlkKSk7CiAgICAgICAgc2V0T3ZlcmxheUVycih7IGVycm9yOiBlLCBxOiBxdWVzdGlvbiB9KTsKICAgICAgfQogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0UnVubmluZyhmYWxzZSk7CiAgICAgIGFib3J0UmVmLmN1cnJlbnQgPSBudWxsOwogICAgICB2b2lkIHFjLmludmFsaWRhdGVRdWVyaWVzKHsgcXVlcnlLZXk6IFsibG9nIl0gfSk7CiAgICB9CiAgfTsKCiAgY29uc3QgY2FuY2VsID0gKCkgPT4gewogICAgaWYgKHJ1bm5pbmcpIHsKICAgICAgYWJvcnRSZWYuY3VycmVudD8uYWJvcnQoKTsKICAgICAgdG9hc3QoIkFiZ2Vicm9jaGVuIOKAkyBkZXIgU2VydmVyIGthbm4gZGllIEFuZnJhZ2Ugbm9jaCB6dSBFbmRlIHJlY2huZW4uIik7CiAgICB9CiAgICBzZXRPdmVybGF5RXJyKG51bGwpOwogICAgc2V0SGFzaCgiIik7CiAgfTsKCiAgY29uc3QgbGF0ZXN0ID0gWy4uLnR1cm5zXS5yZXZlcnNlKCkuZmluZCgodCkgPT4gdC5yZXNwb25zZSk7CiAgY29uc3QgcmVzdWx0ID0gcmVzdWx0Rm9yICE9PSBudWxsID8gdHVybnMuZmluZCgodCkgPT4gdC5pZCA9PT0gcmVzdWx0Rm9yKT8ucmVzcG9uc2UgOiB1bmRlZmluZWQ7CiAgY29uc3Qgb3BlblJlc3VsdCA9IChpZDogbnVtYmVyKSA9PiB7CiAgICBzZXRSZXN1bHRGb3IoaWQpOwogICAgc2V0SGFzaCgiZXJnZWJuaXMiKTsKICB9OwogIGNvbnN0IHNob3dPdmVybGF5ID0gcnVubmluZyB8fCAhIW92ZXJsYXlFcnI7CiAgY29uc3QgbWluaW1pemVkID0gcnVubmluZyAmJiBoYXNoICE9PSAiYXJiZWl0ZXQiOwogIGNvbnN0IGRpc2FibGVkUmVhc29uID0KICAgIHNlbGVjdGVkLmxlbmd0aCA9PT0gMAogICAgICA/ICJXw6RobGUgbWluZGVzdGVucyBlaW4gQnVuZGxlIGF1cy4iCiAgICAgIDogd2hvLmRhdGE/LmNoYXRfZW5hYmxlZCA9PT0gZmFsc2UKICAgICAgICA/ICJEZXIgQ2hhdCBpc3QgYXVmIGRpZXNlbSBTZXJ2ZXIgbmljaHQgZWluZ2VyaWNodGV0LiIKICAgICAgICA6IG51bGw7CgogIGNvbnN0IHBpY2tlciA9IChtb2RlOiAib3ZlcnZpZXciIHwgInNpZGViYXIiKSA9PiAoCiAgICA8QnVuZGxlUGlja2VyIG1vZGU9e21vZGV9IHN1Z2dlc3Rpb25zPXtzdWdnZXN0aW9uc30gb25PcGVuQWdlbnQ9e29wZW5BZ2VudH0gLz4KICApOwoKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaC1kdmggZmxleC1jb2wgb3ZlcmZsb3ctaGlkZGVuIGJnLWJhY2tncm91bmQiPgogICAgICA8aGVhZGVyIGNsYXNzTmFtZT0iei00MCBteC0zIG10LTMgZmxleCBtaW4taC0xNiBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGdhcC14LTMgZ2FwLXktMiByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBiZy1jYXJkLzk1IHB4LTMgcHktMi41IHNoYWRvdy1zb2Z0IG5vLXByaW50IHNtOm14LTUgc206cHgtNCI+CiAgICAgICAgPGJ1dHRvbgogICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgY2xhc3NOYW1lPSJmbGV4IG1pbi13LTAgaXRlbXMtY2VudGVyIGdhcC0yLjUgcm91bmRlZC14bCB0ZXh0LWxlZnQiCiAgICAgICAgICBvbkNsaWNrPXsoKSA9PiB7CiAgICAgICAgICAgIHNldEFjdGl2ZUJ1bmRsZUlkKG51bGwpOwogICAgICAgICAgICBzZXRIYXNoKCIiKTsKICAgICAgICAgIH19CiAgICAgICAgICBhcmlhLWxhYmVsPSJadXIgQWdlbnRlbsO8YmVyc2ljaHQiCiAgICAgICAgPgogICAgICAgICAgPEJyYW5kTG9nbyBjbGFzc05hbWU9InNpemUtOSBzbTpzaXplLTEwIiAvPgogICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJoaWRkZW4gdHJ1bmNhdGUgdGV4dC1zbSBmb250LXNlbWlib2xkIHRyYWNraW5nLXRpZ2h0IG1kOmlubGluZSI+CiAgICAgICAgICAgIDNDIEtub3dsZWRnZSBFeGNoYW5nZQogICAgICAgICAgPC9zcGFuPgogICAgICAgIDwvYnV0dG9uPgogICAgICAgIDxEZW1vQmFkZ2UgLz4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWwtYXV0byBmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1lbmQgZ2FwLTEuNSBzbTpnYXAtMiI+CiAgICAgICAgICB7cGVyc29uYSAmJiAoCiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iaGlkZGVuIHJvdW5kZWQtZnVsbCBiZy1zZWNvbmRhcnkgcHgtMyBweS0xLjUgdGV4dC14cyBmb250LW1lZGl1bSB0ZXh0LXNlY29uZGFyeS1mb3JlZ3JvdW5kIGxnOmlubGluZSI+CiAgICAgICAgICAgICAge3BlcnNvbmEubmFtZX0gwrcge3BlcnNvbmEucm9sZX0KICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgKX0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41IHB4LTEiPgogICAgICAgICAgICA8TGFiZWwgaHRtbEZvcj0ibW9jay10b3AiIGNsYXNzTmFtZT0idGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICAgIE1vY2sKICAgICAgICAgICAgPC9MYWJlbD4KICAgICAgICAgICAgPFN3aXRjaCBpZD0ibW9jay10b3AiIGNoZWNrZWQ9e21vY2t9IG9uQ2hlY2tlZENoYW5nZT17c2V0TW9ja30gLz4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPFNldHRpbmdzUG9wb3ZlciAvPgogICAgICAgICAge2NoYXRPcGVuICYmICgKICAgICAgICAgICAgPD4KICAgICAgICAgICAgICA8QnV0dG9uCiAgICAgICAgICAgICAgICB2YXJpYW50PSJnaG9zdCIKICAgICAgICAgICAgICAgIHNpemU9InNtIgogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ4bDpoaWRkZW4iCiAgICAgICAgICAgICAgICBhcmlhLWxhYmVsPSJCdW5kbGVzIgogICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0TW9iaWxlQnVuZGxlc09wZW4odHJ1ZSl9CiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgPExheWVyczMgY2xhc3NOYW1lPSJzaXplLTQiIC8+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhpZGRlbiBzbTppbmxpbmUiPkJ1bmRsZXM8L3NwYW4+CiAgICAgICAgICAgICAgPC9CdXR0b24+CiAgICAgICAgICAgICAgPEJ1dHRvbgogICAgICAgICAgICAgICAgdmFyaWFudD0iZ2hvc3QiCiAgICAgICAgICAgICAgICBzaXplPSJzbSIKICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iMnhsOmhpZGRlbiIKICAgICAgICAgICAgICAgIGFyaWEtbGFiZWw9IlByb3Rva29sbCIKICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldE1vYmlsZUxvZ09wZW4odHJ1ZSl9CiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgPFBhbmVsUmlnaHQgY2xhc3NOYW1lPSJzaXplLTQiIC8+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhpZGRlbiBzbTppbmxpbmUiPlByb3Rva29sbDwvc3Bhbj4KICAgICAgICAgICAgICA8L0J1dHRvbj4KICAgICAgICAgICAgICA8QnV0dG9uCiAgICAgICAgICAgICAgICB2YXJpYW50PSJnaG9zdCIKICAgICAgICAgICAgICAgIHNpemU9InNtIgogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJoaWRkZW4gMnhsOmlubGluZS1mbGV4IgogICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0TG9nT3BlbigodikgPT4gIXYpfQogICAgICAgICAgICAgICAgYXJpYS1wcmVzc2VkPXtsb2dPcGVufQogICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgIDxQYW5lbFJpZ2h0IGNsYXNzTmFtZT0ic2l6ZS00IiAvPgogICAgICAgICAgICAgICAgUHJvdG9rb2xsCiAgICAgICAgICAgICAgPC9CdXR0b24+CiAgICAgICAgICAgIDwvPgogICAgICAgICAgKX0KICAgICAgICAgIDxCdXR0b24gdmFyaWFudD0iZ2hvc3QiIHNpemU9InNtIiBhcmlhLWxhYmVsPSJBYm1lbGRlbiIgb25DbGljaz17KCkgPT4gdm9pZCBzaWduT3V0KCl9PgogICAgICAgICAgICA8TG9nT3V0IGNsYXNzTmFtZT0ic2l6ZS00IiAvPgogICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhpZGRlbiBzbTppbmxpbmUiPkFibWVsZGVuPC9zcGFuPgogICAgICAgICAgPC9CdXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvaGVhZGVyPgoKICAgICAgPEFuaW1hdGVQcmVzZW5jZSBtb2RlPSJ3YWl0IiBpbml0aWFsPXtmYWxzZX0+CiAgICAgICAgeyFjaGF0T3BlbiA/ICgKICAgICAgICAgIDxtb3Rpb24ubWFpbgogICAgICAgICAgICBrZXk9Im92ZXJ2aWV3IgogICAgICAgICAgICBpbml0aWFsPXt7IG9wYWNpdHk6IDAgfX0KICAgICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxIH19CiAgICAgICAgICAgIGV4aXQ9e3sgb3BhY2l0eTogMCB9fQogICAgICAgICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjIgfX0KICAgICAgICAgICAgY2xhc3NOYW1lPSJtaW4taC0wIGZsZXgtMSBvdmVyZmxvdy15LWF1dG8iCiAgICAgICAgICA+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJteC1hdXRvIHctZnVsbCBtYXgtdy03eGwgcHgtNCBwYi04IHB0LTE0IHNtOnB4LTggc206cHQtMjAiPgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJteC1hdXRvIG1iLTEyIG1heC13LTN4bCB0ZXh0LWNlbnRlciI+CiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im1iLTQgdGV4dC14cyBmb250LXNlbWlib2xkIHVwcGVyY2FzZSB0cmFja2luZy1bMC4yZW1dIHRleHQtcHJpbWFyeSI+CiAgICAgICAgICAgICAgICAgIDNDIFdpc3NlbnNhZ2VudGVuCiAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICA8aDEgY2xhc3NOYW1lPSJ0ZXh0LWJhbGFuY2UgdGV4dC00eGwgZm9udC1zZW1pYm9sZCB0cmFja2luZy10aWdodCBzbTp0ZXh0LTV4bCI+CiAgICAgICAgICAgICAgICAgIFdlbGNoZXMgUHJvYmxlbSBtw7ZjaHRlc3QgZHUgbMO2c2VuPwogICAgICAgICAgICAgICAgPC9oMT4KICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXgtYXV0byBtdC01IG1heC13LTJ4bCB0ZXh0LXByZXR0eSB0ZXh0LWJhc2UgbGVhZGluZy03IHRleHQtbXV0ZWQtZm9yZWdyb3VuZCBzbTp0ZXh0LWxnIj4KICAgICAgICAgICAgICAgICAgV8OkaGxlIGVpbiBXaXNzZW5zLUJ1bmRsZS4gRGVyIHBhc3NlbmRlIEFnZW50IMO2ZmZuZXQgc2VpbmVuIENoYXQgdW5kIGFyYmVpdGV0CiAgICAgICAgICAgICAgICAgIGF1c3NjaGxpZcOfbGljaCBtaXQgZGVuIGbDvHIgZGljaCBmcmVpZ2VnZWJlbmVuIEluaGFsdGVuLgogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIHtwaWNrZXIoIm92ZXJ2aWV3Iil9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9tb3Rpb24ubWFpbj4KICAgICAgICApIDogKAogICAgICAgICAgPG1vdGlvbi5kaXYKICAgICAgICAgICAga2V5PSJjaGF0IgogICAgICAgICAgICBpbml0aWFsPXt7IG9wYWNpdHk6IDAsIHk6IDYgfX0KICAgICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19CiAgICAgICAgICAgIGV4aXQ9e3sgb3BhY2l0eTogMCB9fQogICAgICAgICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjI1IH19CiAgICAgICAgICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICAgICAgICAgImdyaWQgbWluLWgtMCBmbGV4LTEgZ2FwLTQgcHgtMyBwYi0zIHB0LTMgc206cHgtNSBzbTpwYi01IiwKICAgICAgICAgICAgICBsb2dPcGVuCiAgICAgICAgICAgICAgICA/ICJ4bDpncmlkLWNvbHMtWzE4cmVtX21pbm1heCgwLDFmcildIDJ4bDpncmlkLWNvbHMtWzE4cmVtX21pbm1heCgwLDFmcilfMjByZW1dIgogICAgICAgICAgICAgICAgOiAieGw6Z3JpZC1jb2xzLVsxOHJlbV9taW5tYXgoMCwxZnIpXSIsCiAgICAgICAgICAgICl9CiAgICAgICAgICA+CiAgICAgICAgICAgIDxhc2lkZSBjbGFzc05hbWU9ImdsYXNzIGhpZGRlbiBtaW4taC0wIHAtMyB4bDpibG9jayI+e3BpY2tlcigic2lkZWJhciIpfTwvYXNpZGU+CgogICAgICAgICAgICA8bWFpbiBjbGFzc05hbWU9InJlbGF0aXZlIGZsZXggbWluLWgtMCBmbGV4LWNvbCBvdmVyZmxvdy1oaWRkZW4gcm91bmRlZC0zeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIgYmctY2FyZC82MCBzaGFkb3ctc29mdCI+CiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InotMTAgYm9yZGVyLWIgYm9yZGVyLWJvcmRlciBiZy1jYXJkLzkwIHB4LTMgcHktMyBzbTpweC01Ij4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICAgICAgICAgIDxCdXR0b24KICAgICAgICAgICAgICAgICAgICB2YXJpYW50PSJnaG9zdCIKICAgICAgICAgICAgICAgICAgICBzaXplPSJzbSIKICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9Ii1tbC0yIgogICAgICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHsKICAgICAgICAgICAgICAgICAgICAgIHNldEFjdGl2ZUJ1bmRsZUlkKG51bGwpOwogICAgICAgICAgICAgICAgICAgICAgc2V0SGFzaCgiIik7CiAgICAgICAgICAgICAgICAgICAgfX0KICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgIDxBcnJvd0xlZnQgY2xhc3NOYW1lPSJzaXplLTQiIC8+CiAgICAgICAgICAgICAgICAgICAgw5xiZXJzaWNodAogICAgICAgICAgICAgICAgICA8L0J1dHRvbj4KICAgICAgICAgICAgICAgICAgPEJ1dHRvbgogICAgICAgICAgICAgICAgICAgIHZhcmlhbnQ9Imdob3N0IgogICAgICAgICAgICAgICAgICAgIHNpemU9InNtIgogICAgICAgICAgICAgICAgICAgIGFyaWEtbGFiZWw9IkFuZ2Vib3QgYWxzIE9uZS1QYWdlciDDtmZmbmVuIgogICAgICAgICAgICAgICAgICAgIGRpc2FibGVkPXshbGF0ZXN0fQogICAgICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IGxhdGVzdCAmJiBvcGVuUmVzdWx0KGxhdGVzdC5pZCl9CiAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICA8RmlsZVRleHQgY2xhc3NOYW1lPSJzaXplLTQiIC8+CiAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJoaWRkZW4gbWQ6aW5saW5lIj5PbmUtUGFnZXI8L3NwYW4+CiAgICAgICAgICAgICAgICAgIDwvQnV0dG9uPgogICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhpZGRlbiBtaW4tdy0wIGZsZXgtMSB0cnVuY2F0ZSB0ZXh0LWNlbnRlciB0ZXh0LXhzIGZvbnQtbWVkaXVtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCBtZDpibG9jayI+CiAgICAgICAgICAgICAgICAgICAge2FjdGl2ZUJ1bmRsZT8udGl0bGV9CiAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJtbC1hdXRvIGhpZGRlbiBsZzpibG9jayI+CiAgICAgICAgICAgICAgICAgICAgPEZvcmVjYXN0Q2hpcCBlc3RpbWF0ZT17d2hvLmRhdGE/LmVzdGltYXRlfSAvPgogICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC0yIGZsZXggbWF4LXctZnVsbCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSBvdmVyZmxvdy14LWF1dG8gcGItMSI+CiAgICAgICAgICAgICAgICAgIHtzZWxlY3RlZC5sZW5ndGggPT09IDAgJiYgKAogICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPktlaW5lIEJ1bmRsZXMgYXVzZ2V3w6RobHQ8L3NwYW4+CiAgICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgICAgIHtzZWxlY3RlZC5tYXAoKGlkKSA9PiAoCiAgICAgICAgICAgICAgICAgICAgPHNwYW4KICAgICAgICAgICAgICAgICAgICAgIGtleT17aWR9CiAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImlubGluZS1mbGV4IHNocmluay0wIGl0ZW1zLWNlbnRlciBnYXAtMSByb3VuZGVkLWZ1bGwgYm9yZGVyIGJvcmRlci1wcmltYXJ5LzIwIGJnLWFjY2VudCBweS0wLjUgcGwtMi41IHByLTEgdGV4dC1bMTFweF0gdGV4dC1hY2NlbnQtZm9yZWdyb3VuZCIKICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICB7dGl0bGVPZihpZCl9CiAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgICAgICAgICAgIGFyaWEtbGFiZWw9e2Ake3RpdGxlT2YoaWQpfSBlbnRmZXJuZW5gfQogICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9InJvdW5kZWQtZnVsbCBwLTAuNSBob3ZlcjpiZy1iYWNrZ3JvdW5kIgogICAgICAgICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiB2b2lkIHNlbGVjdChpZCwgInJlbW92ZSIpLmNhdGNoKCgpID0+IHVuZGVmaW5lZCl9CiAgICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICAgIDxYIGNsYXNzTmFtZT0ic2l6ZS0zIiAvPgogICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICApKX0KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgICA8Q2hhdFRyYW5zY3JpcHQKICAgICAgICAgICAgICAgIHR1cm5zPXt0dXJuc30KICAgICAgICAgICAgICAgIGFjdGl2ZUJ1bmRsZT17YWN0aXZlQnVuZGxlfQogICAgICAgICAgICAgICAgb25PcGVuPXtvcGVuQ29uY2VwdH0KICAgICAgICAgICAgICAgIG9uT25lUGFnZXI9e29wZW5SZXN1bHR9CiAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICA8Q29tcG9zZXIKICAgICAgICAgICAgICAgIHZhbHVlPXtkcmFmdH0KICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXtzZXREcmFmdH0KICAgICAgICAgICAgICAgIG9uU2VuZD17KCkgPT4gdm9pZCBhc2soZHJhZnQudHJpbSgpKX0KICAgICAgICAgICAgICAgIGRpc2FibGVkUmVhc29uPXtkaXNhYmxlZFJlYXNvbn0KICAgICAgICAgICAgICAgIGJ1c3k9e3J1bm5pbmd9CiAgICAgICAgICAgICAgLz4KCiAgICAgICAgICAgICAge3Nob3dPdmVybGF5ICYmICgKICAgICAgICAgICAgICAgIDxBZ2VudFdvcmtpbmdPdmVybGF5CiAgICAgICAgICAgICAgICAgIHJ1bm5pbmc9e3J1bm5pbmd9CiAgICAgICAgICAgICAgICAgIGJhc2VsaW5lPXtiYXNlbGluZX0KICAgICAgICAgICAgICAgICAgbWluaW1pemVkPXttaW5pbWl6ZWR9CiAgICAgICAgICAgICAgICAgIG9uTWluaW1pemU9eyhtKSA9PiBzZXRIYXNoKG0gPyAiIiA6ICJhcmJlaXRldCIpfQogICAgICAgICAgICAgICAgICBvbkNhbmNlbD17Y2FuY2VsfQogICAgICAgICAgICAgICAgICBlcnJvclNsb3Q9ewogICAgICAgICAgICAgICAgICAgIG92ZXJsYXlFcnIgPyAoCiAgICAgICAgICAgICAgICAgICAgICA8Q2hhdEVycm9yQ2FyZAogICAgICAgICAgICAgICAgICAgICAgICBlcnJvcj17b3ZlcmxheUVyci5lcnJvcn0KICAgICAgICAgICAgICAgICAgICAgICAgb25SZXRyeT17KCkgPT4gewogICAgICAgICAgICAgICAgICAgICAgICAgIGNvbnN0IHEgPSBvdmVybGF5RXJyLnE7CiAgICAgICAgICAgICAgICAgICAgICAgICAgc2V0T3ZlcmxheUVycihudWxsKTsKICAgICAgICAgICAgICAgICAgICAgICAgICB2b2lkIGFzayhxKTsKICAgICAgICAgICAgICAgICAgICAgICAgfX0KICAgICAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICAgICAgKSA6IG51bGwKICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICApfQogICAgICAgICAgICA8L21haW4+CgogICAgICAgICAgICB7bG9nT3BlbiAmJiAoCiAgICAgICAgICAgICAgPGFzaWRlIGNsYXNzTmFtZT0iZ2xhc3MgaGlkZGVuIG1pbi1oLTAgcC00IDJ4bDpibG9jayI+CiAgICAgICAgICAgICAgICA8QWNjZXNzTG9nUGFuZWwgcGF1c2VkPXtydW5uaW5nfSBzZXNzaW9uPXt3aG8uZGF0YT8uc2Vzc2lvbn0gLz4KICAgICAgICAgICAgICA8L2FzaWRlPgogICAgICAgICAgICApfQogICAgICAgICAgPC9tb3Rpb24uZGl2PgogICAgICAgICl9CiAgICAgIDwvQW5pbWF0ZVByZXNlbmNlPgoKICAgICAge2NoYXRPcGVuICYmICFyZXN1bHQgJiYgPEZsb2F0aW5nQWdlbnQgdGl0bGU9e2FjdGl2ZUJ1bmRsZT8udGl0bGUgPz8gIldpc3NlbnNhZ2VudCJ9IC8+fQoKICAgICAgPFNoZWV0IG9wZW49e21vYmlsZUJ1bmRsZXNPcGVufSBvbk9wZW5DaGFuZ2U9e3NldE1vYmlsZUJ1bmRsZXNPcGVufT4KICAgICAgICA8U2hlZXRDb250ZW50IHNpZGU9ImxlZnQiIGNsYXNzTmFtZT0idy1bOTJ2d10gcC00IHNtOm1heC13LW1kIj4KICAgICAgICAgIDxTaGVldEhlYWRlciBjbGFzc05hbWU9Im1iLTQgcHItOCI+CiAgICAgICAgICAgIDxTaGVldFRpdGxlPldpc3NlbnMtQnVuZGxlczwvU2hlZXRUaXRsZT4KICAgICAgICAgICAgPFNoZWV0RGVzY3JpcHRpb24+V8OkaGxlIGVpbiBCdW5kbGUgYXVzIG9kZXIgw7ZmZm5lIHNlaW5lbiBDaGF0LjwvU2hlZXREZXNjcmlwdGlvbj4KICAgICAgICAgIDwvU2hlZXRIZWFkZXI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaC1bY2FsYygxMDBkdmgtOHJlbSldIj57cGlja2VyKCJzaWRlYmFyIil9PC9kaXY+CiAgICAgICAgPC9TaGVldENvbnRlbnQ+CiAgICAgIDwvU2hlZXQ+CiAgICAgIDxTaGVldCBvcGVuPXttb2JpbGVMb2dPcGVufSBvbk9wZW5DaGFuZ2U9e3NldE1vYmlsZUxvZ09wZW59PgogICAgICAgIDxTaGVldENvbnRlbnQgc2lkZT0icmlnaHQiIGNsYXNzTmFtZT0idy1bOTJ2d10gcC00IHNtOm1heC13LW1kIj4KICAgICAgICAgIDxTaGVldEhlYWRlciBjbGFzc05hbWU9Im1iLTQgcHItOCI+CiAgICAgICAgICAgIDxTaGVldFRpdGxlPlp1Z3JpZmZzcHJvdG9rb2xsPC9TaGVldFRpdGxlPgogICAgICAgICAgICA8U2hlZXREZXNjcmlwdGlvbj5BbGxlIFp1Z3JpZmZlIGRlciBha3R1ZWxsZW4gU2l0enVuZy48L1NoZWV0RGVzY3JpcHRpb24+CiAgICAgICAgICA8L1NoZWV0SGVhZGVyPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImgtW2NhbGMoMTAwZHZoLThyZW0pXSI+CiAgICAgICAgICAgIDxBY2Nlc3NMb2dQYW5lbCBwYXVzZWQ9e3J1bm5pbmd9IHNlc3Npb249e3doby5kYXRhPy5zZXNzaW9ufSAvPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9TaGVldENvbnRlbnQ+CiAgICAgIDwvU2hlZXQ+CgogICAgICB7cmVzdWx0ICYmICgKICAgICAgICA8UmVzdWx0T25lUGFnZXIKICAgICAgICAgIHI9e3Jlc3VsdH0KICAgICAgICAgIG9uQmFjaz17KCkgPT4gewogICAgICAgICAgICBzZXRSZXN1bHRGb3IobnVsbCk7CiAgICAgICAgICAgIHNldEhhc2goIiIpOwogICAgICAgICAgfX0KICAgICAgICAgIG9uT3Blbj17b3BlbkNvbmNlcHR9CiAgICAgICAgLz4KICAgICAgKX0KICAgICAgPENvbmNlcHREcmF3ZXIgaWQ9e2NvbmNlcHR9IG9uT3Blbj17b3BlbkNvbmNlcHR9IG9uQ2xvc2U9eygpID0+IHNldENvbmNlcHQobnVsbCl9IC8+CiAgICA8L2Rpdj4KICApOwp9Cg==
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, FileText, Layers3, LogOut, PanelRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { useHash, useSession } from "@/lib/session";
+import { ApiError } from "@/api/client";
+import type { Bundle, BundlesResponse, ChatResponse, LogResponse, WhoAmI } from "@/api/types";
+import { logKey } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { BundlePicker, useDebounced, useSelect } from "./BundlePicker";
+import { AccessLogPanel } from "./AccessLogPanel";
+import { AgentWorkingOverlay } from "./AgentWorkingOverlay";
+import { ChatErrorCard, ChatTranscript, Composer, type Turn } from "./ChatPanel";
+import { ConceptDrawer } from "./ConceptDrawer";
+import { ForecastChip } from "./Forecast";
+import { ResultOnePager } from "./ResultOnePager";
+import { SettingsPopover } from "./SettingsPopover";
+import { DemoBadge } from "./DemoBadge";
+import { BrandLogo, FloatingAgent } from "./Brand";
+import { toast } from "sonner";
+
+export function Workspace() {
+  const { call, persona, mock, setMock, signOut, epoch } = useSession();
+  const qc = useQueryClient();
+  const [hash, setHash] = useHash();
+  const [logOpen, setLogOpen] = useState(false);
+  const [mobileLogOpen, setMobileLogOpen] = useState(false);
+  const [mobileBundlesOpen, setMobileBundlesOpen] = useState(false);
+  const [concept, setConcept] = useState<string | null>(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [draft, setDraft] = useState("");
+  const [running, setRunning] = useState(false);
+  const [overlayErr, setOverlayErr] = useState<{ error: unknown; q: string } | null>(null);
+  const [baseline, setBaseline] = useState<Set<string>>(new Set());
+  const [resultFor, setResultFor] = useState<number | null>(null);
+  const [activeBundleId, setActiveBundleId] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const idRef = useRef(0);
+  const select = useSelect();
+
+  const who = useQuery({
+    queryKey: ["whoami", epoch, persona?.id],
+    queryFn: () => call<WhoAmI>("/api/whoami"),
+  });
+  const all = useQuery({
+    queryKey: ["bundles", epoch, persona?.id, ""],
+    queryFn: () => call<BundlesResponse>("/api/bundles?q="),
+  });
+  const selected = who.data?.selected ?? [];
+  const titleOf = (id: string) => all.data?.bundles.find((b) => b.id === id)?.title ?? id;
+  const activeBundle = all.data?.bundles.find((b) => b.id === activeBundleId);
+  const chatOpen = activeBundleId !== null;
+
+  const dq = useDebounced(draft.trim(), 800);
+  const sugg = useQuery({
+    queryKey: ["bundles", epoch, persona?.id, "suggest", dq],
+    queryFn: () => call<BundlesResponse>(`/api/bundles?q=${encodeURIComponent(dq)}`),
+    enabled: dq.length > 0,
+  });
+  const suggestions = new Set(
+    dq ? (sugg.data?.bundles ?? []).filter((b) => b.access !== "No access").map((b) => b.id) : [],
+  );
+
+  const openConcept = useCallback(
+    (id: string) => {
+      setConcept(id);
+      void qc.invalidateQueries({ queryKey: ["log"] });
+    },
+    [qc],
+  );
+
+  useEffect(() => {
+    if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
+  }, [hash, resultFor]);
+
+  const openAgent = async (bundle: Bundle) => {
+    if (bundle.access === "No access") return;
+    if (!bundle.selected) await select(bundle.id, "add");
+    setActiveBundleId(bundle.id);
+    setMobileBundlesOpen(false);
+    setHash("");
+  };
+
+  const ask = async (question: string) => {
+    const id = ++idRef.current;
+    setOverlayErr(null);
+    setTurns((t) => [...t, { id, question, pending: true }]);
+    setDraft("");
+    try {
+      const snap = await call<LogResponse>("/api/log?limit=60").catch(() => ({
+        entries: [] as LogResponse["entries"],
+      }));
+      setBaseline(new Set(snap.entries.map(logKey)));
+    } catch {
+      /* ignore */
+    }
+    qc.removeQueries({ queryKey: ["log-live"] });
+    setRunning(true);
+    setHash("arbeitet");
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    try {
+      const r = await call<ChatResponse>("/api/chat", {
+        method: "POST",
+        body: { question },
+        signal: ctrl.signal,
+        timeoutMs: 180_000,
+      });
+      setTurns((t) => t.map((x) => (x.id === id ? { id, question, response: r } : x)));
+      setHash("");
+    } catch (e) {
+      if (e instanceof ApiError && e.code === "aborted") {
+        setTurns((t) => t.map((x) => (x.id === id ? { id, question, cancelled: true } : x)));
+      } else {
+        setTurns((t) => t.filter((x) => x.id !== id));
+        setOverlayErr({ error: e, q: question });
+      }
+    } finally {
+      setRunning(false);
+      abortRef.current = null;
+      void qc.invalidateQueries({ queryKey: ["log"] });
+    }
+  };
+
+  const cancel = () => {
+    if (running) {
+      abortRef.current?.abort();
+      toast("Abgebrochen – der Server kann die Anfrage noch zu Ende rechnen.");
+    }
+    setOverlayErr(null);
+    setHash("");
+  };
+
+  const latest = [...turns].reverse().find((t) => t.response);
+  const result = resultFor !== null ? turns.find((t) => t.id === resultFor)?.response : undefined;
+  const openResult = (id: number) => {
+    setResultFor(id);
+    setHash("ergebnis");
+  };
+  const showOverlay = running || !!overlayErr;
+  const minimized = running && hash !== "arbeitet";
+  const disabledReason =
+    selected.length === 0
+      ? "Wähle mindestens ein Bundle aus."
+      : who.data?.chat_enabled === false
+        ? "Der Chat ist auf diesem Server nicht eingerichtet."
+        : null;
+
+  const picker = (mode: "overview" | "sidebar") => (
+    <BundlePicker mode={mode} suggestions={suggestions} onOpenAgent={openAgent} />
+  );
+
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden bg-background">
+      <header className="z-40 mx-3 mt-3 flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-border bg-card/95 px-3 py-2.5 shadow-soft no-print sm:mx-5 sm:px-4">
+        <button
+          type="button"
+          className="flex min-w-0 items-center gap-2.5 rounded-xl text-left"
+          onClick={() => {
+            setActiveBundleId(null);
+            setHash("");
+          }}
+          aria-label="Zur Agentenübersicht"
+        >
+          <BrandLogo className="size-9 sm:size-10" />
+          <span className="hidden truncate text-sm font-semibold tracking-tight md:inline">
+            3C Knowledge Exchange
+          </span>
+        </button>
+        <DemoBadge />
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+          {persona && (
+            <span className="hidden rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground lg:inline">
+              {persona.name} · {persona.role}
+            </span>
+          )}
+          <div className="flex items-center gap-1.5 px-1">
+            <Label htmlFor="mock-top" className="text-xs text-muted-foreground">
+              Mock
+            </Label>
+            <Switch id="mock-top" checked={mock} onCheckedChange={setMock} />
+          </div>
+          <SettingsPopover />
+          {chatOpen && (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="xl:hidden"
+                aria-label="Bundles"
+                onClick={() => setMobileBundlesOpen(true)}
+              >
+                <Layers3 className="size-4" />
+                <span className="hidden sm:inline">Bundles</span>
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="2xl:hidden"
+                aria-label="Protokoll"
+                onClick={() => setMobileLogOpen(true)}
+              >
+                <PanelRight className="size-4" />
+                <span className="hidden sm:inline">Protokoll</span>
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="hidden 2xl:inline-flex"
+                onClick={() => setLogOpen((v) => !v)}
+                aria-pressed={logOpen}
+              >
+                <PanelRight className="size-4" />
+                Protokoll
+              </Button>
+            </>
+          )}
+          <Button variant="ghost" size="sm" aria-label="Abmelden" onClick={() => void signOut()}>
+            <LogOut className="size-4" />
+            <span className="hidden sm:inline">Abmelden</span>
+          </Button>
+        </div>
+      </header>
+
+      <AnimatePresence mode="wait" initial={false}>
+        {!chatOpen ? (
+          <motion.main
+            key="overview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="min-h-0 flex-1 overflow-y-auto"
+          >
+            <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-14 sm:px-8 sm:pt-20">
+              <div className="mx-auto mb-12 max-w-3xl text-center">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  3C Wissensagenten
+                </p>
+                <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+                  Welches Problem möchtest du lösen?
+                </h1>
+                <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+                  Wähle ein Wissens-Bundle. Der passende Agent öffnet seinen Chat und arbeitet
+                  ausschließlich mit den für dich freigegebenen Inhalten.
+                </p>
+              </div>
+              {picker("overview")}
+            </div>
+          </motion.main>
+        ) : (
+          <motion.div
+            key="chat"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className={cn(
+              "grid min-h-0 flex-1 gap-4 px-3 pb-3 pt-3 sm:px-5 sm:pb-5",
+              logOpen
+                ? "xl:grid-cols-[18rem_minmax(0,1fr)] 2xl:grid-cols-[18rem_minmax(0,1fr)_20rem]"
+                : "xl:grid-cols-[18rem_minmax(0,1fr)]",
+            )}
+          >
+            <aside className="glass hidden min-h-0 p-3 xl:block">{picker("sidebar")}</aside>
+
+            <main className="relative flex min-h-0 flex-col overflow-hidden rounded-3xl border border-border bg-card/60 shadow-soft">
+              <div className="z-10 border-b border-border bg-card/90 px-3 py-3 sm:px-5">
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="-ml-2"
+                    onClick={() => {
+                      setActiveBundleId(null);
+                      setHash("");
+                    }}
+                  >
+                    <ArrowLeft className="size-4" />
+                    Übersicht
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Angebot als One-Pager öffnen"
+                    disabled={!latest}
+                    onClick={() => latest && openResult(latest.id)}
+                  >
+                    <FileText className="size-4" />
+                    <span className="hidden md:inline">One-Pager</span>
+                  </Button>
+                  <span className="hidden min-w-0 flex-1 truncate text-center text-xs font-medium text-muted-foreground md:block">
+                    {activeBundle?.title}
+                  </span>
+                  <span className="ml-auto hidden lg:block">
+                    <ForecastChip estimate={who.data?.estimate} />
+                  </span>
+                </div>
+                <div className="mt-2 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1">
+                  {selected.length === 0 && (
+                    <span className="text-xs text-muted-foreground">Keine Bundles ausgewählt</span>
+                  )}
+                  {selected.map((id) => (
+                    <span
+                      key={id}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/20 bg-accent py-0.5 pl-2.5 pr-1 text-[11px] text-accent-foreground"
+                    >
+                      {titleOf(id)}
+                      <button
+                        aria-label={`${titleOf(id)} entfernen`}
+                        className="rounded-full p-0.5 hover:bg-background"
+                        onClick={() => void select(id, "remove").catch(() => undefined)}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <ChatTranscript
+                turns={turns}
+                activeBundle={activeBundle}
+                onOpen={openConcept}
+                onOnePager={openResult}
+              />
+              <Composer
+                value={draft}
+                onChange={setDraft}
+                onSend={() => void ask(draft.trim())}
+                disabledReason={disabledReason}
+                busy={running}
+              />
+
+              {showOverlay && (
+                <AgentWorkingOverlay
+                  running={running}
+                  baseline={baseline}
+                  minimized={minimized}
+                  onMinimize={(m) => setHash(m ? "" : "arbeitet")}
+                  onCancel={cancel}
+                  errorSlot={
+                    overlayErr ? (
+                      <ChatErrorCard
+                        error={overlayErr.error}
+                        onRetry={() => {
+                          const q = overlayErr.q;
+                          setOverlayErr(null);
+                          void ask(q);
+                        }}
+                      />
+                    ) : null
+                  }
+                />
+              )}
+            </main>
+
+            {logOpen && (
+              <aside className="glass hidden min-h-0 p-4 2xl:block">
+                <AccessLogPanel paused={running} session={who.data?.session} />
+              </aside>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {chatOpen && !result && <FloatingAgent title={activeBundle?.title ?? "Wissensagent"} />}
+
+      <Sheet open={mobileBundlesOpen} onOpenChange={setMobileBundlesOpen}>
+        <SheetContent side="left" className="w-[92vw] p-4 sm:max-w-md">
+          <SheetHeader className="mb-4 pr-8">
+            <SheetTitle>Wissens-Bundles</SheetTitle>
+            <SheetDescription>Wähle ein Bundle aus oder öffne seinen Chat.</SheetDescription>
+          </SheetHeader>
+          <div className="h-[calc(100dvh-8rem)]">{picker("sidebar")}</div>
+        </SheetContent>
+      </Sheet>
+      <Sheet open={mobileLogOpen} onOpenChange={setMobileLogOpen}>
+        <SheetContent side="right" className="w-[92vw] p-4 sm:max-w-md">
+          <SheetHeader className="mb-4 pr-8">
+            <SheetTitle>Zugriffsprotokoll</SheetTitle>
+            <SheetDescription>Alle Zugriffe der aktuellen Sitzung.</SheetDescription>
+          </SheetHeader>
+          <div className="h-[calc(100dvh-8rem)]">
+            <AccessLogPanel paused={running} session={who.data?.session} />
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      {result && (
+        <ResultOnePager
+          r={result}
+          onBack={() => {
+            setResultFor(null);
+            setHash("");
+          }}
+          onOpen={openConcept}
+        />
+      )}
+      <ConceptDrawer id={concept} onOpen={openConcept} onClose={() => setConcept(null)} />
+    </div>
+  );
+}

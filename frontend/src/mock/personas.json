@@ -1,1 +1,28 @@
-ewogICJwZXJzb25hcyI6IFsKICAgIHsKICAgICAgImlkIjogImRlbHBoaW5lIiwKICAgICAgIm5hbWUiOiAiRGVscGhpbmUgQWNodGVyYmVyZyIsCiAgICAgICJyb2xlIjogIkJpZCBNYW5hZ2VyLCBGZXJyb3N0YWhsIGFjY291bnQgdGVhbSIsCiAgICAgICJ0ZWFtIjogImFjY291bnQtZmVycm9zdGFobCIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJ0ZW9kb3JvIiwKICAgICAgIm5hbWUiOiAiVGVvZG9ybyBMYW5kdmlrIiwKICAgICAgInJvbGUiOiAiQmlkIE1hbmFnZXIsIEFsdVRlY2ggYWNjb3VudCB0ZWFtIiwKICAgICAgInRlYW0iOiAiYWNjb3VudC1hbHV0ZWNoIgogICAgfSwKICAgIHsKICAgICAgImlkIjogImNsYXVkaWEiLAogICAgICAibmFtZSI6ICJDbGF1ZGlhIE1lcnRlbnMiLAogICAgICAicm9sZSI6ICJMZWFkLCBTQVAgcG9ydGZvbGlvIHRlYW0iLAogICAgICAidGVhbSI6ICJwb3J0Zm9saW8tc2FwIgogICAgfSwKICAgIHsKICAgICAgImlkIjogIm5ld2JpZSIsCiAgICAgICJuYW1lIjogIk5ldyBlbXBsb3llZSIsCiAgICAgICJyb2xlIjogIk5ldyAzQyBlbXBsb3llZSB3aXRob3V0IHRlYW0gYXNzaWdubWVudCIsCiAgICAgICJ0ZWFtIjogbnVsbAogICAgfQogIF0KfQo=
+{
+  "personas": [
+    {
+      "id": "delphine",
+      "name": "Delphine Achterberg",
+      "role": "Bid Manager, Ferrostahl account team",
+      "team": "account-ferrostahl"
+    },
+    {
+      "id": "teodoro",
+      "name": "Teodoro Landvik",
+      "role": "Bid Manager, AluTech account team",
+      "team": "account-alutech"
+    },
+    {
+      "id": "claudia",
+      "name": "Claudia Mertens",
+      "role": "Lead, SAP portfolio team",
+      "team": "portfolio-sap"
+    },
+    {
+      "id": "newbie",
+      "name": "New employee",
+      "role": "New 3C employee without team assignment",
+      "team": null
+    }
+  ]
+}

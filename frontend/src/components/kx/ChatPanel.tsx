@@ -1,1 +1,302 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VSZWYgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IG1vdGlvbiB9IGZyb20gImZyYW1lci1tb3Rpb24iOwppbXBvcnQgewogIEFsZXJ0VHJpYW5nbGUsCiAgQ2hlY2tDaXJjbGUyLAogIEZpbGVUZXh0LAogIExvYWRlcjIsCiAgU2VydmVyQ3Jhc2gsCiAgV2lmaU9mZiwKICBMb2NrLAp9IGZyb20gImx1Y2lkZS1yZWFjdCI7CmltcG9ydCB7IEJ1dHRvbiB9IGZyb20gIkAvY29tcG9uZW50cy91aS9idXR0b24iOwppbXBvcnQgewogIENvbnZlcnNhdGlvbiwKICBDb252ZXJzYXRpb25Db250ZW50LAogIENvbnZlcnNhdGlvbkVtcHR5U3RhdGUsCiAgQ29udmVyc2F0aW9uU2Nyb2xsQnV0dG9uLAp9IGZyb20gIkAvY29tcG9uZW50cy9haS1lbGVtZW50cy9jb252ZXJzYXRpb24iOwppbXBvcnQgeyBNZXNzYWdlLCBNZXNzYWdlQ29udGVudCB9IGZyb20gIkAvY29tcG9uZW50cy9haS1lbGVtZW50cy9tZXNzYWdlIjsKaW1wb3J0IHsKICBQcm9tcHRJbnB1dCwKICBQcm9tcHRJbnB1dEZvb3RlciwKICBQcm9tcHRJbnB1dFN1Ym1pdCwKICBQcm9tcHRJbnB1dFRleHRhcmVhLAp9IGZyb20gIkAvY29tcG9uZW50cy9haS1lbGVtZW50cy9wcm9tcHQtaW5wdXQiOwppbXBvcnQgeyBTaGltbWVyIH0gZnJvbSAiQC9jb21wb25lbnRzL2FpLWVsZW1lbnRzL3NoaW1tZXIiOwppbXBvcnQgeyBBcGlFcnJvciB9IGZyb20gIkAvYXBpL2NsaWVudCI7CmltcG9ydCB0eXBlIHsgQnVuZGxlLCBDaGF0UmVzcG9uc2UgfSBmcm9tICJAL2FwaS90eXBlcyI7CmltcG9ydCB7IGZtdEludCwgZm10U2VjIH0gZnJvbSAiQC9saWIvZm9ybWF0IjsKaW1wb3J0IHsgTWFya2Rvd24sIENpdGF0aW9uQ2hpcCB9IGZyb20gIi4vTWFya2Rvd24iOwppbXBvcnQgeyBDb3VudFVwIH0gZnJvbSAiLi9Db3VudFVwIjsKaW1wb3J0IHsgRm9yZWNhc3RWc0FjdHVhbCB9IGZyb20gIi4vRm9yZWNhc3QiOwppbXBvcnQgeyBEZW1vQmFkZ2UgfSBmcm9tICIuL0RlbW9CYWRnZSI7CgpleHBvcnQgaW50ZXJmYWNlIFR1cm4gewogIGlkOiBudW1iZXI7CiAgcXVlc3Rpb246IHN0cmluZzsKICByZXNwb25zZT86IENoYXRSZXNwb25zZTsKICBlcnJvcj86IHVua25vd247CiAgcGVuZGluZz86IGJvb2xlYW47CiAgY2FuY2VsbGVkPzogYm9vbGVhbjsKfQoKZXhwb3J0IGZ1bmN0aW9uIENoYXRFcnJvckNhcmQoeyBlcnJvciwgb25SZXRyeSB9OiB7IGVycm9yOiB1bmtub3duOyBvblJldHJ5OiAoKSA9PiB2b2lkIH0pIHsKICBsZXQgaWNvbiA9IDxXaWZpT2ZmIGNsYXNzTmFtZT0ic2l6ZS00IiAvPiwKICAgIHRleHQgPSAiTmV0endlcmtmZWhsZXIg4oCTIGRlciBTZXJ2ZXIgaXN0IG5pY2h0IGVycmVpY2hiYXIuIjsKICBpZiAoZXJyb3IgaW5zdGFuY2VvZiBBcGlFcnJvcikgewogICAgaWYgKGVycm9yLnN0YXR1cyA9PT0gNTAzKSB7CiAgICAgIGljb24gPSA8TG9jayBjbGFzc05hbWU9InNpemUtNCIgLz47CiAgICAgIHRleHQgPSAiRGVyIENoYXQgaXN0IGF1ZiBkaWVzZW0gU2VydmVyIG5pY2h0IGVpbmdlcmljaHRldCAoa2VpbiBMTE0tU2NobMO8c3NlbCkuIjsKICAgIH0gZWxzZSBpZiAoZXJyb3Iuc3RhdHVzID09PSA1MDIpIHsKICAgICAgaWNvbiA9IDxTZXJ2ZXJDcmFzaCBjbGFzc05hbWU9InNpemUtNCIgLz47CiAgICAgIHRleHQgPQogICAgICAgICJEZXIgQWdlbnQga29ubnRlIG5pY2h0IGZlcnRpZyB3ZXJkZW4uIFZlcnN1Y2hlIGVzIGVybmV1dCBvZGVyIHN0ZWxsZSBlaW5lIGtvbmtyZXRlcmUgRnJhZ2UuIjsKICAgIH0gZWxzZSBpZiAoZXJyb3IuY29kZSA9PT0gInRpbWVvdXQiKQogICAgICB0ZXh0ID0gIlplaXTDvGJlcnNjaHJlaXR1bmcg4oCTIGRlciBBZ2VudCBoYXQgenUgbGFuZ2UgZ2VicmF1Y2h0LiI7CiAgICBlbHNlIGlmIChlcnJvci5zdGF0dXMgPT09IDQwMCkgdGV4dCA9IGVycm9yLm1lc3NhZ2U7CiAgICBlbHNlIGlmIChlcnJvci5zdGF0dXMgPiAwKSB0ZXh0ID0gZXJyb3IubWVzc2FnZTsKICB9CiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJnbGFzcyBtYi00IGJvcmRlci1kYW5nZXIvMzAgcC00Ij4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIHRleHQtZGFuZ2VyIj4KICAgICAgICB7aWNvbn0KICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtc20gdGV4dC1mb3JlZ3JvdW5kIj57dGV4dH08L3NwYW4+CiAgICAgIDwvZGl2PgogICAgICA8QnV0dG9uIHNpemU9InNtIiB2YXJpYW50PSJzZWNvbmRhcnkiIGNsYXNzTmFtZT0ibXQtMyIgb25DbGljaz17b25SZXRyeX0+CiAgICAgICAgRXJuZXV0IHZlcnN1Y2hlbgogICAgICA8L0J1dHRvbj4KICAgIDwvZGl2PgogICk7Cn0KCmZ1bmN0aW9uIENvdW50ZXJCYXIoeyByIH06IHsgcjogQ2hhdFJlc3BvbnNlIH0pIHsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAteC00IGdhcC15LTEgdGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICA8c3Bhbj4KICAgICAgICB7ci51c2FnZSA/ICgKICAgICAgICAgIDw+CiAgICAgICAgICAgIDxDb3VudFVwIHZhbHVlPXtyLnVzYWdlLnRvdGFsX3Rva2Vuc30gZm9ybWF0PXtmbXRJbnR9IGZyb21aZXJvIC8+IFRva2VucwogICAgICAgICAgPC8+CiAgICAgICAgKSA6ICgKICAgICAgICAgICJUb2tlbnMgbi92IgogICAgICAgICl9CiAgICAgIDwvc3Bhbj4KICAgICAgPHNwYW4+CiAgICAgICAgPENvdW50VXAgdmFsdWU9e3Iuc291cmNlc30gZm9ybWF0PXsobikgPT4gU3RyaW5nKE1hdGgucm91bmQobikpfSBmcm9tWmVybyAvPiBRdWVsbGVuCiAgICAgIDwvc3Bhbj4KICAgICAgPHNwYW4+CiAgICAgICAgPENvdW50VXAgdmFsdWU9e3IuZWxhcHNlZF9tc30gZm9ybWF0PXtmbXRTZWN9IGZyb21aZXJvIC8+IHMKICAgICAgPC9zcGFuPgogICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtWzExcHhdIj57ci5tb2RlbH08L3NwYW4+CiAgICA8L2Rpdj4KICApOwp9CgpleHBvcnQgZnVuY3Rpb24gQW5zd2VyQ2FyZCh7CiAgciwKICBvbk9wZW4sCiAgb25PbmVQYWdlciwKfTogewogIHI6IENoYXRSZXNwb25zZTsKICBvbk9wZW46IChpZDogc3RyaW5nKSA9PiB2b2lkOwogIG9uT25lUGFnZXI6ICgpID0+IHZvaWQ7Cn0pIHsKICBjb25zdCB0aXRsZXMgPSBPYmplY3QuZnJvbUVudHJpZXMoci5jaXRhdGlvbnMubWFwKChjKSA9PiBbYy5pZCwgYy50aXRsZV0pKTsKICByZXR1cm4gKAogICAgPG1vdGlvbi5kaXYKICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiA4IH19CiAgICAgIGFuaW1hdGU9e3sgb3BhY2l0eTogMSwgeTogMCB9fQogICAgICB0cmFuc2l0aW9uPXt7IGR1cmF0aW9uOiAwLjI1IH19CiAgICAgIGNsYXNzTmFtZT0idy1mdWxsIHNwYWNlLXktMyIKICAgID4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIj4KICAgICAgICA8RGVtb0JhZGdlIC8+CiAgICAgIDwvZGl2PgogICAgICB7ci5mYWN0cyAhPT0gbnVsbCA/ICgKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBnYXAtMyB4bDpncmlkLWNvbHMtMiI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgcC00Ij4KICAgICAgICAgICAgPGgzIGNsYXNzTmFtZT0ibWItMiB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVyIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+CiAgICAgICAgICAgICAgRmFrdGVuCiAgICAgICAgICAgIDwvaDM+CiAgICAgICAgICAgIDxNYXJrZG93biB0ZXh0PXtyLmZhY3RzfSBvbk9wZW49e29uT3Blbn0gdGl0bGVzPXt0aXRsZXN9IC8+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJnbGFzcyBib3JkZXItcHJpbWFyeS8yMCBwLTQiPgogICAgICAgICAgICA8aDMgY2xhc3NOYW1lPSJtYi0yIHRleHQteHMgZm9udC1zZW1pYm9sZCB1cHBlcmNhc2UgdHJhY2tpbmctd2lkZXIgdGV4dC1wcmltYXJ5Ij4KICAgICAgICAgICAgICBFbXBmZWhsdW5nCiAgICAgICAgICAgIDwvaDM+CiAgICAgICAgICAgIDxNYXJrZG93biB0ZXh0PXtyLnJlY29tbWVuZGF0aW9uID8/ICIifSBvbk9wZW49e29uT3Blbn0gdGl0bGVzPXt0aXRsZXN9IC8+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgKSA6ICgKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgcC00Ij4KICAgICAgICAgIDxoMyBjbGFzc05hbWU9Im1iLTIgdGV4dC14cyBmb250LXNlbWlib2xkIHVwcGVyY2FzZSB0cmFja2luZy13aWRlciB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICBBbnR3b3J0CiAgICAgICAgICA8L2gzPgogICAgICAgICAgPE1hcmtkb3duIHRleHQ9e3IuYW5zd2VyfSBvbk9wZW49e29uT3Blbn0gdGl0bGVzPXt0aXRsZXN9IC8+CiAgICAgICAgPC9kaXY+CiAgICAgICl9CiAgICAgIHtyLmNpdGF0aW9ucy5sZW5ndGggPiAwICYmICgKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgZ2FwLTEuNSI+CiAgICAgICAgICB7ci5jaXRhdGlvbnMubWFwKChjKSA9PiAoCiAgICAgICAgICAgIDxDaXRhdGlvbkNoaXAga2V5PXtjLmlkfSBpZD17Yy5pZH0gdGl0bGU9e2MudGl0bGV9IG9uT3Blbj17b25PcGVufSAvPgogICAgICAgICAgKSl9CiAgICAgICAgPC9kaXY+CiAgICAgICl9CiAgICAgIHtyLmNpdGF0aW9uX2NoZWNrLnJlbW92ZWQgPiAwID8gKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLXN0YXJ0IGdhcC0yIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci13YXJuaW5nLzMwIGJnLXdhcm5pbmcvMTAgcC0zIHRleHQtc20iPgogICAgICAgICAgPEFsZXJ0VHJpYW5nbGUgY2xhc3NOYW1lPSJtdC0wLjUgc2l6ZS00IHNocmluay0wIHRleHQtd2FybmluZyIgLz4KICAgICAgICAgIHtyLmNpdGF0aW9uX2NoZWNrLm5vdGV9CiAgICAgICAgPC9kaXY+CiAgICAgICkgOiAoCiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImlubGluZS1mbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41IHRleHQteHMgdGV4dC1zdWNjZXNzIj4KICAgICAgICAgIDxDaGVja0NpcmNsZTIgY2xhc3NOYW1lPSJzaXplLTMuNSIgLz4KICAgICAgICAgIEFsbGUgWml0YXRlIHZlcmlmaXppZXJ0CiAgICAgICAgPC9kaXY+CiAgICAgICl9CiAgICAgIDxDb3VudGVyQmFyIHI9e3J9IC8+CiAgICAgIDxGb3JlY2FzdFZzQWN0dWFsIHI9e3J9IC8+CiAgICAgIDxCdXR0b24gc2l6ZT0ic20iIHZhcmlhbnQ9InNlY29uZGFyeSIgb25DbGljaz17b25PbmVQYWdlcn0+CiAgICAgICAgPEZpbGVUZXh0IGNsYXNzTmFtZT0ic2l6ZS00IiAvPgogICAgICAgIEFscyBPbmUtUGFnZXIgw7ZmZm5lbgogICAgICA8L0J1dHRvbj4KICAgIDwvbW90aW9uLmRpdj4KICApOwp9CgpleHBvcnQgZnVuY3Rpb24gQ2hhdFRyYW5zY3JpcHQoewogIHR1cm5zLAogIGFjdGl2ZUJ1bmRsZSwKICBvbk9wZW4sCiAgb25PbmVQYWdlciwKfTogewogIHR1cm5zOiBUdXJuW107CiAgYWN0aXZlQnVuZGxlOiBCdW5kbGUgfCB1bmRlZmluZWQ7CiAgb25PcGVuOiAoaWQ6IHN0cmluZykgPT4gdm9pZDsKICBvbk9uZVBhZ2VyOiAoaWQ6IG51bWJlcikgPT4gdm9pZDsKfSkgewogIHJldHVybiAoCiAgICA8Q29udmVyc2F0aW9uIGNsYXNzTmFtZT0ibWluLWgtMCI+CiAgICAgIDxDb252ZXJzYXRpb25Db250ZW50IGNsYXNzTmFtZT0ibXgtYXV0byBoLWZ1bGwgdy1mdWxsIG1heC13LTN4bCBnYXAtNiBweC0xIHBiLTYgcHQtMiBzbTpweC0zIj4KICAgICAgICB7dHVybnMubGVuZ3RoID09PSAwICYmICgKICAgICAgICAgIDxDb252ZXJzYXRpb25FbXB0eVN0YXRlIGNsYXNzTmFtZT0ibWluLWgtZnVsbCBweC00IHB5LTEwIHNtOnB4LTgiPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWF4LXcteGwiPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibWItNCB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdXBwZXJjYXNlIHRyYWNraW5nLVswLjE4ZW1dIHRleHQtcHJpbWFyeSI+CiAgICAgICAgICAgICAgICBEYWJlaSBoaWxmdCBkaXIgZGllc2VyIEFnZW50CiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDxoMSBjbGFzc05hbWU9InRleHQtYmFsYW5jZSB0ZXh0LTN4bCBmb250LXNlbWlib2xkIHRyYWNraW5nLXRpZ2h0IHRleHQtZm9yZWdyb3VuZCBzbTp0ZXh0LTR4bCI+CiAgICAgICAgICAgICAgICB7YWN0aXZlQnVuZGxlPy50aXRsZSA/PyAiV2lzc2Vuc2FnZW50In0KICAgICAgICAgICAgICA8L2gxPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtNSB0ZXh0LXByZXR0eSB0ZXh0LWJhc2UgbGVhZGluZy03IHRleHQtbXV0ZWQtZm9yZWdyb3VuZCBzbTp0ZXh0LWxnIj4KICAgICAgICAgICAgICAgIHthY3RpdmVCdW5kbGU/LmRlc2NyaXB0aW9uID8/CiAgICAgICAgICAgICAgICAgICJTdGVsbGUgZWluZSBGcmFnZSB6dSBkZW4gYXVzZ2V3w6RobHRlbiBXaXNzZW5zLUJ1bmRsZXMuIn0KICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAge2FjdGl2ZUJ1bmRsZSAmJiAoCiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTYgdGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICAgICAgICB7YWN0aXZlQnVuZGxlLm93bmVyX3RlYW19IMK3IHthY3RpdmVCdW5kbGUuY29uY2VwdHNfdmlzaWJsZX0gS29uemVwdGUKICAgICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICApfQogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtOCB0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+CiAgICAgICAgICAgICAgICBCZXNjaHJlaWJlIHVudGVuIGRlaW5lIEt1bmRlbmFuZnJhZ2Ugb2RlciBmw7xnZSBkZW4gQXVzc2NocmVpYnVuZ3N0ZXh0IGVpbi4KICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9Db252ZXJzYXRpb25FbXB0eVN0YXRlPgogICAgICAgICl9CiAgICAgICAge3R1cm5zLm1hcCgodCkgPT4gKAogICAgICAgICAgPGRpdiBrZXk9e3QuaWR9IGNsYXNzTmFtZT0ic3BhY2UteS01Ij4KICAgICAgICAgICAgPE1lc3NhZ2UgZnJvbT0idXNlciIgY2xhc3NOYW1lPSJtYXgtdy1bODglXSBzbTptYXgtdy1bODAlXSI+CiAgICAgICAgICAgICAgPE1lc3NhZ2VDb250ZW50IGNsYXNzTmFtZT0icm91bmRlZC0yeGwgcm91bmRlZC1ici1tZCBiZy1wcmltYXJ5IHB4LTQgcHktMyB0ZXh0LXByaW1hcnktZm9yZWdyb3VuZCBzaGFkb3ctc29mdCI+CiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9IndoaXRlc3BhY2UtcHJlLXdyYXAiPnt0LnF1ZXN0aW9ufTwvcD4KICAgICAgICAgICAgICA8L01lc3NhZ2VDb250ZW50PgogICAgICAgICAgICA8L01lc3NhZ2U+CiAgICAgICAgICAgIDxNZXNzYWdlIGZyb209ImFzc2lzdGFudCIgY2xhc3NOYW1lPSJtYXgtdy1mdWxsIj4KICAgICAgICAgICAgICA8TWVzc2FnZUNvbnRlbnQgY2xhc3NOYW1lPSJ3LWZ1bGwgYmctdHJhbnNwYXJlbnQgcHgtMCB0ZXh0LWZvcmVncm91bmQiPgogICAgICAgICAgICAgICAge3QucGVuZGluZyAmJiA8VGhpbmtpbmcgLz59CiAgICAgICAgICAgICAgICB7dC5jYW5jZWxsZWQgJiYgKAogICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj4KICAgICAgICAgICAgICAgICAgICBBYmdlYnJvY2hlbiDigJMgZGVyIFNlcnZlciBrYW5uIGRpZSBBbmZyYWdlIG5vY2ggenUgRW5kZSByZWNobmVuLgogICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgICAge3QucmVzcG9uc2UgJiYgKAogICAgICAgICAgICAgICAgICA8QW5zd2VyQ2FyZCByPXt0LnJlc3BvbnNlfSBvbk9wZW49e29uT3Blbn0gb25PbmVQYWdlcj17KCkgPT4gb25PbmVQYWdlcih0LmlkKX0gLz4KICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgPC9NZXNzYWdlQ29udGVudD4KICAgICAgICAgICAgPC9NZXNzYWdlPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgKSl9CiAgICAgIDwvQ29udmVyc2F0aW9uQ29udGVudD4KICAgICAgPENvbnZlcnNhdGlvblNjcm9sbEJ1dHRvbgogICAgICAgIGFyaWEtbGFiZWw9Ilp1IGRlbiBuZXVlc3RlbiBOYWNocmljaHRlbiIKICAgICAgICBjbGFzc05hbWU9ImJvdHRvbS0zIHNoYWRvdy1zb2Z0IgogICAgICAvPgogICAgPC9Db252ZXJzYXRpb24+CiAgKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIENvbXBvc2VyKHsKICB2YWx1ZSwKICBvbkNoYW5nZSwKICBvblNlbmQsCiAgZGlzYWJsZWRSZWFzb24sCiAgYnVzeSwKfTogewogIHZhbHVlOiBzdHJpbmc7CiAgb25DaGFuZ2U6ICh2OiBzdHJpbmcpID0+IHZvaWQ7CiAgb25TZW5kOiAoKSA9PiB2b2lkOwogIGRpc2FibGVkUmVhc29uOiBzdHJpbmcgfCBudWxsOwogIGJ1c3k6IGJvb2xlYW47Cn0pIHsKICBjb25zdCByZWYgPSB1c2VSZWY8SFRNTFRleHRBcmVhRWxlbWVudD4obnVsbCk7CiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGNvbnN0IGVsID0gcmVmLmN1cnJlbnQ7CiAgICBpZiAoIWVsKSByZXR1cm47CiAgICBlbC5zdHlsZS5oZWlnaHQgPSAiYXV0byI7CiAgICBlbC5zdHlsZS5oZWlnaHQgPSBNYXRoLm1pbihlbC5zY3JvbGxIZWlnaHQsIDI0MCkgKyAicHgiOwogIH0sIFt2YWx1ZV0pOwogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAoIWJ1c3kpIHJlZi5jdXJyZW50Py5mb2N1cygpOwogIH0sIFtidXN5XSk7CiAgY29uc3QgZGlzYWJsZWQgPSAhIWRpc2FibGVkUmVhc29uIHx8IGJ1c3kgfHwgIXZhbHVlLnRyaW0oKTsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9Im14LWF1dG8gdy1mdWxsIG1heC13LTN4bCBweC0xIHBiLTEgcHQtMyBzbTpweC0zIj4KICAgICAgPFByb21wdElucHV0CiAgICAgICAgb25TdWJtaXQ9eygpID0+IHsKICAgICAgICAgIGlmICghZGlzYWJsZWQpIG9uU2VuZCgpOwogICAgICAgIH19CiAgICAgICAgY2xhc3NOYW1lPSJbJj5kaXZdOnJvdW5kZWQtM3hsIFsmPmRpdl06Ym9yZGVyLWJvcmRlciBbJj5kaXZdOmJnLWNhcmQgWyY+ZGl2XTpzaGFkb3ctc29mdCIKICAgICAgPgogICAgICAgIDxQcm9tcHRJbnB1dFRleHRhcmVhCiAgICAgICAgICByZWY9e3JlZn0KICAgICAgICAgIG5hbWU9Im1lc3NhZ2UiCiAgICAgICAgICB2YWx1ZT17dmFsdWV9CiAgICAgICAgICByb3dzPXsyfQogICAgICAgICAgYXJpYS1sYWJlbD0iRnJhZ2UgYW4gZGVuIEFnZW50ZW4iCiAgICAgICAgICBwbGFjZWhvbGRlcj0iS3VuZGVuYW5mcmFnZSBlcmtsw6RyZW4gb2RlciBBdXNzY2hyZWlidW5nc3RleHQgZWluZsO8Z2VuIOKApiIKICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gb25DaGFuZ2UoZS50YXJnZXQudmFsdWUpfQogICAgICAgICAgZGlzYWJsZWQ9eyEhZGlzYWJsZWRSZWFzb24gfHwgYnVzeX0KICAgICAgICAgIGNsYXNzTmFtZT0ibWF4LWgtNjAgbWluLWgtMTYgcHgtMiB0ZXh0LXNtIGxlYWRpbmctNiBwbGFjZWhvbGRlcjp0ZXh0LW11dGVkLWZvcmVncm91bmQiCiAgICAgICAgLz4KICAgICAgICA8UHJvbXB0SW5wdXRGb290ZXIgY2xhc3NOYW1lPSJweC0yIHBiLTIiPgogICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJwbC0yIHRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCBzbTp0ZXh0LXhzIj4KICAgICAgICAgICAge2Rpc2FibGVkUmVhc29uID8/ICJFbnRlciBzZW5kZXQgwrcgVW1zY2hhbHQrRW50ZXIgbmV1ZSBaZWlsZSJ9CiAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICA8UHJvbXB0SW5wdXRTdWJtaXQKICAgICAgICAgICAgc3RhdHVzPXtidXN5ID8gInN1Ym1pdHRlZCIgOiAicmVhZHkifQogICAgICAgICAgICBkaXNhYmxlZD17ZGlzYWJsZWR9CiAgICAgICAgICAgIGFyaWEtbGFiZWw9IkZyYWdlIHNlbmRlbiIKICAgICAgICAgICAgY2xhc3NOYW1lPSJzaXplLTkgc2hyaW5rLTAgcm91bmRlZC1mdWxsIgogICAgICAgICAgLz4KICAgICAgICA8L1Byb21wdElucHV0Rm9vdGVyPgogICAgICA8L1Byb21wdElucHV0PgogICAgPC9kaXY+CiAgKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIFRoaW5raW5nKCkgewogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMgcC00IHRleHQtc20iPgogICAgICA8TG9hZGVyMiBjbGFzc05hbWU9InNpemUtNCBhbmltYXRlLXNwaW4gdGV4dC1wcmltYXJ5IiAvPgogICAgICA8U2hpbW1lciBhcz0ic3BhbiI+RGVyIEFnZW50IGR1cmNoc3VjaHQgZGllIEJ1bmRsZXMg4oCmPC9TaGltbWVyPgogICAgPC9kaXY+CiAgKTsKfQo=
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  ServerCrash,
+  WifiOff,
+  Lock,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Conversation,
+  ConversationContent,
+  ConversationEmptyState,
+  ConversationScrollButton,
+} from "@/components/ai-elements/conversation";
+import { Message, MessageContent } from "@/components/ai-elements/message";
+import {
+  PromptInput,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/components/ai-elements/prompt-input";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { ApiError } from "@/api/client";
+import type { Bundle, ChatResponse } from "@/api/types";
+import { fmtInt, fmtSec } from "@/lib/format";
+import { Markdown, CitationChip } from "./Markdown";
+import { CountUp } from "./CountUp";
+import { ForecastVsActual } from "./Forecast";
+import { DemoBadge } from "./DemoBadge";
+
+export interface Turn {
+  id: number;
+  question: string;
+  response?: ChatResponse;
+  error?: unknown;
+  pending?: boolean;
+  cancelled?: boolean;
+}
+
+export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () => void }) {
+  let icon = <WifiOff className="size-4" />,
+    text = "Netzwerkfehler – der Server ist nicht erreichbar.";
+  if (error instanceof ApiError) {
+    if (error.status === 503) {
+      icon = <Lock className="size-4" />;
+      text = "Der Chat ist auf diesem Server nicht eingerichtet (kein LLM-Schlüssel).";
+    } else if (error.status === 502) {
+      icon = <ServerCrash className="size-4" />;
+      text =
+        "Der Agent konnte nicht fertig werden. Versuche es erneut oder stelle eine konkretere Frage.";
+    } else if (error.code === "timeout")
+      text = "Zeitüberschreitung – der Agent hat zu lange gebraucht.";
+    else if (error.status === 400) text = error.message;
+    else if (error.status > 0) text = error.message;
+  }
+  return (
+    <div className="glass mb-4 border-danger/30 p-4">
+      <div className="flex items-center gap-2 text-danger">
+        {icon}
+        <span className="text-sm text-foreground">{text}</span>
+      </div>
+      <Button size="sm" variant="secondary" className="mt-3" onClick={onRetry}>
+        Erneut versuchen
+      </Button>
+    </div>
+  );
+}
+
+function CounterBar({ r }: { r: ChatResponse }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+      <span>
+        {r.usage ? (
+          <>
+            <CountUp value={r.usage.total_tokens} format={fmtInt} fromZero /> Tokens
+          </>
+        ) : (
+          "Tokens n/v"
+        )}
+      </span>
+      <span>
+        <CountUp value={r.sources} format={(n) => String(Math.round(n))} fromZero /> Quellen
+      </span>
+      <span>
+        <CountUp value={r.elapsed_ms} format={fmtSec} fromZero /> s
+      </span>
+      <span className="text-[11px]">{r.model}</span>
+    </div>
+  );
+}
+
+export function AnswerCard({
+  r,
+  onOpen,
+  onOnePager,
+}: {
+  r: ChatResponse;
+  onOpen: (id: string) => void;
+  onOnePager: () => void;
+}) {
+  const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className="w-full space-y-3"
+    >
+      <div className="flex items-center gap-2">
+        <DemoBadge />
+      </div>
+      {r.facts !== null ? (
+        <div className="grid gap-3 xl:grid-cols-2">
+          <div className="glass p-4">
+            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Fakten
+            </h3>
+            <Markdown text={r.facts} onOpen={onOpen} titles={titles} />
+          </div>
+          <div className="glass border-primary/20 p-4">
+            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              Empfehlung
+            </h3>
+            <Markdown text={r.recommendation ?? ""} onOpen={onOpen} titles={titles} />
+          </div>
+        </div>
+      ) : (
+        <div className="glass p-4">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Antwort
+          </h3>
+          <Markdown text={r.answer} onOpen={onOpen} titles={titles} />
+        </div>
+      )}
+      {r.citations.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {r.citations.map((c) => (
+            <CitationChip key={c.id} id={c.id} title={c.title} onOpen={onOpen} />
+          ))}
+        </div>
+      )}
+      {r.citation_check.removed > 0 ? (
+        <div className="flex items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
+          {r.citation_check.note}
+        </div>
+      ) : (
+        <div className="inline-flex items-center gap-1.5 text-xs text-success">
+          <CheckCircle2 className="size-3.5" />
+          Alle Zitate verifiziert
+        </div>
+      )}
+      <CounterBar r={r} />
+      <ForecastVsActual r={r} />
+      <Button size="sm" variant="secondary" onClick={onOnePager}>
+        <FileText className="size-4" />
+        Als One-Pager öffnen
+      </Button>
+    </motion.div>
+  );
+}
+
+export function ChatTranscript({
+  turns,
+  activeBundle,
+  onOpen,
+  onOnePager,
+}: {
+  turns: Turn[];
+  activeBundle: Bundle | undefined;
+  onOpen: (id: string) => void;
+  onOnePager: (id: number) => void;
+}) {
+  return (
+    <Conversation className="min-h-0">
+      <ConversationContent className="mx-auto h-full w-full max-w-3xl gap-6 px-1 pb-6 pt-2 sm:px-3">
+        {turns.length === 0 && (
+          <ConversationEmptyState className="min-h-full px-4 py-10 sm:px-8">
+            <div className="max-w-xl">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                Dabei hilft dir dieser Agent
+              </p>
+              <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                {activeBundle?.title ?? "Wissensagent"}
+              </h1>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+                {activeBundle?.description ??
+                  "Stelle eine Frage zu den ausgewählten Wissens-Bundles."}
+              </p>
+              {activeBundle && (
+                <p className="mt-6 text-sm text-muted-foreground">
+                  {activeBundle.owner_team} · {activeBundle.concepts_visible} Konzepte
+                </p>
+              )}
+              <p className="mt-8 text-sm text-muted-foreground">
+                Beschreibe unten deine Kundenanfrage oder füge den Ausschreibungstext ein.
+              </p>
+            </div>
+          </ConversationEmptyState>
+        )}
+        {turns.map((t) => (
+          <div key={t.id} className="space-y-5">
+            <Message from="user" className="max-w-[88%] sm:max-w-[80%]">
+              <MessageContent className="rounded-2xl rounded-br-md bg-primary px-4 py-3 text-primary-foreground shadow-soft">
+                <p className="whitespace-pre-wrap">{t.question}</p>
+              </MessageContent>
+            </Message>
+            <Message from="assistant" className="max-w-full">
+              <MessageContent className="w-full bg-transparent px-0 text-foreground">
+                {t.pending && <Thinking />}
+                {t.cancelled && (
+                  <p className="text-xs text-muted-foreground">
+                    Abgebrochen – der Server kann die Anfrage noch zu Ende rechnen.
+                  </p>
+                )}
+                {t.response && (
+                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} />
+                )}
+              </MessageContent>
+            </Message>
+          </div>
+        ))}
+      </ConversationContent>
+      <ConversationScrollButton
+        aria-label="Zu den neuesten Nachrichten"
+        className="bottom-3 shadow-soft"
+      />
+    </Conversation>
+  );
+}
+
+export function Composer({
+  value,
+  onChange,
+  onSend,
+  disabledReason,
+  busy,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onSend: () => void;
+  disabledReason: string | null;
+  busy: boolean;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 240) + "px";
+  }, [value]);
+  useEffect(() => {
+    if (!busy) ref.current?.focus();
+  }, [busy]);
+  const disabled = !!disabledReason || busy || !value.trim();
+  return (
+    <div className="mx-auto w-full max-w-3xl px-1 pb-1 pt-3 sm:px-3">
+      <PromptInput
+        onSubmit={() => {
+          if (!disabled) onSend();
+        }}
+        className="[&>div]:rounded-3xl [&>div]:border-border [&>div]:bg-card [&>div]:shadow-soft"
+      >
+        <PromptInputTextarea
+          ref={ref}
+          name="message"
+          value={value}
+          rows={2}
+          aria-label="Frage an den Agenten"
+          placeholder="Kundenanfrage erklären oder Ausschreibungstext einfügen …"
+          onChange={(e) => onChange(e.target.value)}
+          disabled={!!disabledReason || busy}
+          className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
+        />
+        <PromptInputFooter className="px-2 pb-2">
+          <span className="pl-2 text-[11px] text-muted-foreground sm:text-xs">
+            {disabledReason ?? "Enter sendet · Umschalt+Enter neue Zeile"}
+          </span>
+          <PromptInputSubmit
+            status={busy ? "submitted" : "ready"}
+            disabled={disabled}
+            aria-label="Frage senden"
+            className="size-9 shrink-0 rounded-full"
+          />
+        </PromptInputFooter>
+      </PromptInput>
+    </div>
+  );
+}
+
+export function Thinking() {
+  return (
+    <div className="glass flex items-center gap-3 p-4 text-sm">
+      <Loader2 className="size-4 animate-spin text-primary" />
+      <Shimmer as="span">Der Agent durchsucht die Bundles …</Shimmer>
+    </div>
+  );
+}

@@ -1,1 +1,120 @@
-aW1wb3J0IHsgdXNlUXVlcnkgfSBmcm9tICJAdGFuc3RhY2svcmVhY3QtcXVlcnkiOwppbXBvcnQgeyBtb3Rpb24gfSBmcm9tICJmcmFtZXItbW90aW9uIjsKaW1wb3J0IHsgTG9hZGVyMiwgVXNlclJvdW5kLCBTcGFya2xlcyB9IGZyb20gImx1Y2lkZS1yZWFjdCI7CmltcG9ydCB7IHVzZVN0YXRlIH0gZnJvbSAicmVhY3QiOwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAiQC9saWIvc2Vzc2lvbiI7CmltcG9ydCB0eXBlIHsgUGVyc29uYSB9IGZyb20gIkAvYXBpL3R5cGVzIjsKaW1wb3J0IHsgQnV0dG9uIH0gZnJvbSAiQC9jb21wb25lbnRzL3VpL2J1dHRvbiI7CmltcG9ydCB7IFN3aXRjaCB9IGZyb20gIkAvY29tcG9uZW50cy91aS9zd2l0Y2giOwppbXBvcnQgeyBMYWJlbCB9IGZyb20gIkAvY29tcG9uZW50cy91aS9sYWJlbCI7CmltcG9ydCB7IFNldHRpbmdzUG9wb3ZlciB9IGZyb20gIi4vU2V0dGluZ3NQb3BvdmVyIjsKaW1wb3J0IHsgRGVtb0JhZGdlIH0gZnJvbSAiLi9EZW1vQmFkZ2UiOwppbXBvcnQgeyBCcmFuZExvZ28gfSBmcm9tICIuL0JyYW5kIjsKaW1wb3J0IHsgdG9hc3QgfSBmcm9tICJzb25uZXIiOwoKZXhwb3J0IGZ1bmN0aW9uIExvZ2luU2NyZWVuKCkgewogIGNvbnN0IHsgY2FsbCwgc2lnbkluLCBtb2NrLCBzZXRNb2NrLCBlcG9jaCB9ID0gdXNlU2Vzc2lvbigpOwogIGNvbnN0IFtidXN5LCBzZXRCdXN5XSA9IHVzZVN0YXRlPHN0cmluZyB8IG51bGw+KG51bGwpOwogIGNvbnN0IHEgPSB1c2VRdWVyeSh7CiAgICBxdWVyeUtleTogWyJwZXJzb25hcyIsIG1vY2ssIGVwb2NoXSwKICAgIHF1ZXJ5Rm46ICgpID0+IGNhbGw8eyBwZXJzb25hczogUGVyc29uYVtdIH0+KCIvYXBpL3BlcnNvbmFzIiksCiAgICByZXRyeTogZmFsc2UsCiAgfSk7CgogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT0ibXgtYXV0byBmbGV4IG1pbi1oLXNjcmVlbiBtYXgtdy01eGwgZmxleC1jb2wgcHgtNiBweS0xMCI+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi0xNCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4iPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMyI+CiAgICAgICAgICA8QnJhbmRMb2dvIC8+CiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtbGcgZm9udC1zZW1pYm9sZCB0cmFja2luZy10aWdodCI+M0MgS25vd2xlZGdlIEV4Y2hhbmdlPC9zcGFuPgogICAgICAgICAgPERlbW9CYWRnZSAvPgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMyI+CiAgICAgICAgICA8TGFiZWwgaHRtbEZvcj0ibW9jay1sb2dpbiIgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+CiAgICAgICAgICAgIE1vY2sKICAgICAgICAgIDwvTGFiZWw+CiAgICAgICAgICA8U3dpdGNoIGlkPSJtb2NrLWxvZ2luIiBjaGVja2VkPXttb2NrfSBvbkNoZWNrZWRDaGFuZ2U9e3NldE1vY2t9IC8+CiAgICAgICAgICA8U2V0dGluZ3NQb3BvdmVyIC8+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgogICAgICA8bW90aW9uLmRpdgogICAgICAgIGluaXRpYWw9e3sgb3BhY2l0eTogMCwgeTogOCB9fQogICAgICAgIGFuaW1hdGU9e3sgb3BhY2l0eTogMSwgeTogMCB9fQogICAgICAgIHRyYW5zaXRpb249e3sgZHVyYXRpb246IDAuMjUgfX0KICAgICAgPgogICAgICAgIDxoMSBjbGFzc05hbWU9InRleHQtNHhsIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctdGlnaHQiPldlciBiaXN0IGR1PzwvaDE+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0yIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+CiAgICAgICAgICBXw6RobGUgZGVpbmUgUGVyc29uYSwgdW0gbWl0IGRlbSBXaXNzZW5zYWdlbnRlbiB6dSBhcmJlaXRlbi4KICAgICAgICA8L3A+CiAgICAgIDwvbW90aW9uLmRpdj4KCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC0xMCI+CiAgICAgICAge3EuaXNQZW5kaW5nICYmICgKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICA8TG9hZGVyMiBjbGFzc05hbWU9InNpemUtNCBhbmltYXRlLXNwaW4iIC8+IFBlcnNvbmFzIHdlcmRlbiBnZWxhZGVuIOKApgogICAgICAgICAgPC9kaXY+CiAgICAgICAgKX0KICAgICAgICB7cS5lcnJvciAmJiAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ2xhc3MgbWF4LXcteGwgcC02Ij4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJmb250LW1lZGl1bSI+RGFzIEJhY2tlbmQgaXN0IG5pY2h0IGVycmVpY2hiYXIuPC9wPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTEgdGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICAgIFByw7xmZSBkaWUgQmFja2VuZC1BZHJlc3NlIGltIFphaG5yYWQgb2RlciBudXR6ZSBkaWUgRGVtby1EYXRlbi4KICAgICAgICAgICAgPC9wPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtNCBmbGV4IGdhcC0yIj4KICAgICAgICAgICAgICA8QnV0dG9uIHZhcmlhbnQ9InNlY29uZGFyeSIgb25DbGljaz17KCkgPT4gdm9pZCBxLnJlZmV0Y2goKX0+CiAgICAgICAgICAgICAgICBFcm5ldXQgdmVyc3VjaGVuCiAgICAgICAgICAgICAgPC9CdXR0b24+CiAgICAgICAgICAgICAgeyFtb2NrICYmICgKICAgICAgICAgICAgICAgIDxCdXR0b24gb25DbGljaz17KCkgPT4gc2V0TW9jayh0cnVlKX0+CiAgICAgICAgICAgICAgICAgIDxTcGFya2xlcyBjbGFzc05hbWU9InNpemUtNCIgLz4gRGVtby1EYXRlbiBudXR6ZW4KICAgICAgICAgICAgICAgIDwvQnV0dG9uPgogICAgICAgICAgICAgICl9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgKX0KICAgICAgICB7cS5kYXRhICYmICgKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdhcC00IHNtOmdyaWQtY29scy0yIj4KICAgICAgICAgICAge3EuZGF0YS5wZXJzb25hcy5tYXAoKHAsIGkpID0+ICgKICAgICAgICAgICAgICA8bW90aW9uLmJ1dHRvbgogICAgICAgICAgICAgICAga2V5PXtwLmlkfQogICAgICAgICAgICAgICAgaW5pdGlhbD17eyBvcGFjaXR5OiAwLCB5OiAxMCB9fQogICAgICAgICAgICAgICAgYW5pbWF0ZT17eyBvcGFjaXR5OiAxLCB5OiAwIH19CiAgICAgICAgICAgICAgICB0cmFuc2l0aW9uPXt7IGRlbGF5OiBpICogMC4wNSwgZHVyYXRpb246IDAuMiB9fQogICAgICAgICAgICAgICAgZGlzYWJsZWQ9eyEhYnVzeX0KICAgICAgICAgICAgICAgIG9uQ2xpY2s9e2FzeW5jICgpID0+IHsKICAgICAgICAgICAgICAgICAgc2V0QnVzeShwLmlkKTsKICAgICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICBhd2FpdCBzaWduSW4ocC5pZCk7CiAgICAgICAgICAgICAgICAgIH0gY2F0Y2ggKGUpIHsKICAgICAgICAgICAgICAgICAgICB0b2FzdC5lcnJvcihlIGluc3RhbmNlb2YgRXJyb3IgPyBlLm1lc3NhZ2UgOiAiQW5tZWxkdW5nIGZlaGxnZXNjaGxhZ2VuIik7CiAgICAgICAgICAgICAgICAgIH0gZmluYWxseSB7CiAgICAgICAgICAgICAgICAgICAgc2V0QnVzeShudWxsKTsKICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfX0KICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iZ2xhc3MgZ3JvdXAgZmxleCBpdGVtcy1zdGFydCBnYXAtNCBwLTUgdGV4dC1sZWZ0IHRyYW5zaXRpb24tYWxsIGR1cmF0aW9uLTIwMCBob3Zlcjpib3JkZXItcHJpbWFyeS81MCBob3ZlcjpiZy1hY2NlbnQgZGlzYWJsZWQ6b3BhY2l0eS02MCIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBzaXplLTExIHNocmluay0wIHBsYWNlLWl0ZW1zLWNlbnRlciByb3VuZGVkLWZ1bGwgYmctcHJpbWFyeS8xNSB0ZXh0LXByaW1hcnkiPgogICAgICAgICAgICAgICAgICB7YnVzeSA9PT0gcC5pZCA/ICgKICAgICAgICAgICAgICAgICAgICA8TG9hZGVyMiBjbGFzc05hbWU9InNpemUtNSBhbmltYXRlLXNwaW4iIC8+CiAgICAgICAgICAgICAgICAgICkgOiAoCiAgICAgICAgICAgICAgICAgICAgPFVzZXJSb3VuZCBjbGFzc05hbWU9InNpemUtNSIgLz4KICAgICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1pbi13LTAiPgogICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZm9udC1zZW1pYm9sZCI+e3AubmFtZX08L2Rpdj4KICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57cC5yb2xlfTwvZGl2PgogICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtMiBmb250LW1vbm8gdGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPgogICAgICAgICAgICAgICAgICAgIHtwLnRlYW0gPz8gIm9obmUgVGVhbSJ9CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPC9tb3Rpb24uYnV0dG9uPgogICAgICAgICAgICApKX0KICAgICAgICAgIDwvZGl2PgogICAgICAgICl9CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC04IHRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj4KICAgICAgICAgIERlbW8tQW5tZWxkdW5nIOKAkyBpbiBQcm9kdWt0aW9uIEZpcm1lbi1TU08KICAgICAgICA8L3A+CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CiAgKTsKfQo=
+import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { Loader2, UserRound, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { useSession } from "@/lib/session";
+import type { Persona } from "@/api/types";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { SettingsPopover } from "./SettingsPopover";
+import { DemoBadge } from "./DemoBadge";
+import { BrandLogo } from "./Brand";
+import { toast } from "sonner";
+
+export function LoginScreen() {
+  const { call, signIn, mock, setMock, epoch } = useSession();
+  const [busy, setBusy] = useState<string | null>(null);
+  const q = useQuery({
+    queryKey: ["personas", mock, epoch],
+    queryFn: () => call<{ personas: Persona[] }>("/api/personas"),
+    retry: false,
+  });
+
+  return (
+    <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
+      <div className="mb-14 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <BrandLogo />
+          <span className="text-lg font-semibold tracking-tight">3C Knowledge Exchange</span>
+          <DemoBadge />
+        </div>
+        <div className="flex items-center gap-3">
+          <Label htmlFor="mock-login" className="text-sm text-muted-foreground">
+            Mock
+          </Label>
+          <Switch id="mock-login" checked={mock} onCheckedChange={setMock} />
+          <SettingsPopover />
+        </div>
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+      >
+        <h1 className="text-4xl font-semibold tracking-tight">Wer bist du?</h1>
+        <p className="mt-2 text-muted-foreground">
+          Wähle deine Persona, um mit dem Wissensagenten zu arbeiten.
+        </p>
+      </motion.div>
+
+      <div className="mt-10">
+        {q.isPending && (
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Loader2 className="size-4 animate-spin" /> Personas werden geladen …
+          </div>
+        )}
+        {q.error && (
+          <div className="glass max-w-xl p-6">
+            <p className="font-medium">Das Backend ist nicht erreichbar.</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Prüfe die Backend-Adresse im Zahnrad oder nutze die Demo-Daten.
+            </p>
+            <div className="mt-4 flex gap-2">
+              <Button variant="secondary" onClick={() => void q.refetch()}>
+                Erneut versuchen
+              </Button>
+              {!mock && (
+                <Button onClick={() => setMock(true)}>
+                  <Sparkles className="size-4" /> Demo-Daten nutzen
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+        {q.data && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {q.data.personas.map((p, i) => (
+              <motion.button
+                key={p.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05, duration: 0.2 }}
+                disabled={!!busy}
+                onClick={async () => {
+                  setBusy(p.id);
+                  try {
+                    await signIn(p.id);
+                  } catch (e) {
+                    toast.error(e instanceof Error ? e.message : "Anmeldung fehlgeschlagen");
+                  } finally {
+                    setBusy(null);
+                  }
+                }}
+                className="glass group flex items-start gap-4 p-5 text-left transition-all duration-200 hover:border-primary/50 hover:bg-accent disabled:opacity-60"
+              >
+                <div className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
+                  {busy === p.id ? (
+                    <Loader2 className="size-5 animate-spin" />
+                  ) : (
+                    <UserRound className="size-5" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="font-semibold">{p.name}</div>
+                  <div className="text-sm text-muted-foreground">{p.role}</div>
+                  <div className="mt-2 font-mono text-xs text-muted-foreground">
+                    {p.team ?? "ohne Team"}
+                  </div>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        )}
+        <p className="mt-8 text-sm text-muted-foreground">
+          Demo-Anmeldung – in Produktion Firmen-SSO
+        </p>
+      </div>
+    </div>
+  );
+}

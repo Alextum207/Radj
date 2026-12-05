@@ -1,1 +1,6 @@
-aW1wb3J0IHsgdXNlU2Vzc2lvbiB9IGZyb20gIkAvbGliL3Nlc3Npb24iOwpleHBvcnQgZnVuY3Rpb24gRGVtb0JhZGdlKHsgY2xhc3NOYW1lID0gIiIgfTogeyBjbGFzc05hbWU/OiBzdHJpbmcgfSkgewogIGNvbnN0IHsgbW9jayB9ID0gdXNlU2Vzc2lvbigpOwogIGlmICghbW9jaykgcmV0dXJuIG51bGw7CiAgcmV0dXJuIDxzcGFuIGNsYXNzTmFtZT17InJvdW5kZWQtbWQgYm9yZGVyIGJvcmRlci13YXJuaW5nLzUwIGJnLXdhcm5pbmcvMTUgcHgtMiBweS0wLjUgdGV4dC1bMTFweF0gZm9udC1ib2xkIHRyYWNraW5nLXdpZGVyIHRleHQtd2FybmluZyAiICsgY2xhc3NOYW1lfT5ERU1PLURBVEVOPC9zcGFuPjsKfQo=
+import { useSession } from "@/lib/session";
+export function DemoBadge({ className = "" }: { className?: string }) {
+  const { mock } = useSession();
+  if (!mock) return null;
+  return <span className={"rounded-md border border-warning/50 bg-warning/15 px-2 py-0.5 text-[11px] font-bold tracking-wider text-warning " + className}>DEMO-DATEN</span>;
+}
