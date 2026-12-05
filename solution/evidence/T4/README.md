@@ -4,6 +4,8 @@ Prepared: 2026-12-05 14:37 CET (Europe/Berlin) by Hermione Granger · Evidence &
 
 Checked against `origin/main` **`cf8ccc4`** and open PRs #2–#6.
 
+L6 live leak run: [1453-l6-live-run.md](1453-l6-live-run.md)
+
 ## Already on main — do not overwrite
 
 | File | Path | What it is |
