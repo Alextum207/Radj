@@ -247,9 +247,24 @@ class Platform:
             if exp <= now:
                 del self.pair_codes[code]
 
+    def _ascii_code(self, code):
+        """Six ASCII digits, or None. Unicode digits and any other value are not a code."""
+        if not isinstance(code, str):
+            return None
+        text = code.strip()
+        if len(text) == 6 and re.fullmatch(r"[0-9]{6}", text):
+            return text
+        return None
+
     def _match_code(self, text):
+        if not isinstance(text, str):
+            return None
         for code, (pid, _exp) in self.pair_codes.items():
-            if secrets.compare_digest(code, text):
+            try:
+                same = secrets.compare_digest(code, text)
+            except (TypeError, ValueError):
+                return None
+            if same:
                 return code, pid
         return None
 
@@ -257,10 +272,10 @@ class Platform:
         self.pair_fails += 1
         if self.pair_fails >= PAIR_MAX_FAILS:
             self.pair_codes.clear()
-            self.pair_fails = PAIR_MAX_FAILS  # stay burned until a logged-in user mints a new code
+            self.pair_fails = PAIR_MAX_FAILS  # stays exhausted until a successful redeem, not a new code
 
     def mint_code(self, pid, ttl=None, now=None):
-        """One live code per persona. Minting replaces that persona's previous code and resets the failure budget."""
+        """One live code per persona. Minting replaces that persona's previous code and does not refill the failure budget."""
         if pid not in self.personas:
             raise KeyError(pid)
         ttl = PAIR_TTL_S if ttl is None else ttl
@@ -272,7 +287,6 @@ class Platform:
             while code in self.pair_codes:
                 code = f"{secrets.randbelow(1_000_000):06d}"
             self.pair_codes[code] = (pid, now + ttl)
-            self.pair_fails = 0
         return code
 
     def live_code(self, pid, now=None):
@@ -311,14 +325,14 @@ class Platform:
         all return PAIR_ERROR. After PAIR_MAX_FAILS failures every outstanding code is burned.
         """
         now = time.monotonic() if now is None else now
-        text = str("" if code is None else code).strip()
+        text = self._ascii_code(code)
         with self.lock:
             self._purge_codes(now)
             fixed = self.connections.get(connection_id) if connection_id else None
             if fixed not in self.personas:
                 fixed = None
             already = fixed or (already_pid if already_pid in self.personas else None)
-            rec = self._match_code(text) if re.fullmatch(r"\d{6}", text) else None
+            rec = self._match_code(text) if text else None
             if already and (not rec or rec[1] != already):
                 self._burn_if_exhausted()
                 return already, PAIR_ERROR

@@ -381,14 +381,21 @@ async def select(req: Request) -> Response:
     return RedirectResponse(HOME + "?q=" + quote(f.get("q", "")), 303)
 
 
-def _connect_body(pid):
+def _connect_body(pid, show_token=False):
     code, left = P.live_code(pid)
     if not code:
         code = P.mint_code(pid)
         _code, left = P.live_code(pid)
         code = _code or code
-    tok = P.personas[pid]["token"]
     mins, secs = divmod(left, 60)
+    # the long-lived token is not in this HTML until the user posts the reveal
+    fallback = (
+        f"<h3>Token fallback</h3><p class=muted>If you set <b>THREEC_TOKEN</b>, that key identifies you and a pairing "
+        f"code cannot switch you. Leave it unset to use the code above. Never share the key.</p>"
+        f"<pre>set THREEC_TOKEN={html.escape(P.personas[pid]['token'])}\ncd agent-workspace\nopencode</pre>"
+        if show_token else
+        "<form method=post action='/connect/token'><button>Show token fallback</button></form>"
+        "<p class=muted>The code above is how you connect. The token is only a fallback.</p>")
     return f"""<h2>Connect your OpenCode agent</h2>
 <p>Start OpenCode in the <b>3C bid workspace</b> with no token set. Then tell it this code.
 The code works once, for a few minutes, and only for you.</p>
@@ -397,12 +404,7 @@ The code works once, for a few minutes, and only for you.</p>
 <p>Say to the agent:</p>
 <pre>verbinde mich mit {html.escape(code)}</pre>
 <form method=post action="/connect"><button>New code</button></form>
-<details><summary>Token fallback</summary>
-<p class=muted>If you set <b>THREEC_TOKEN</b>, that key identifies you and a pairing code cannot switch you.
-Leave it unset to use the code above. Never share the key.</p>
-<pre>set THREEC_TOKEN={html.escape(tok)}
-cd agent-workspace
-opencode</pre></details>"""
+{fallback}"""
 
 
 @mcp.custom_route("/connect", methods=["GET"])
@@ -417,8 +419,16 @@ async def connect(req: Request) -> Response:
 async def connect_new(req: Request) -> Response:
     pid = ui_pid(req)
     if pid:
-        P.mint_code(pid)  # replaces this persona's previous code
+        P.mint_code(pid)  # replaces this persona's previous code; does not refill the failure budget
     return RedirectResponse("/connect", 303)
+
+
+@mcp.custom_route("/connect/token", methods=["POST"])
+async def connect_token(req: Request) -> Response:
+    pid = ui_pid(req)
+    if not pid:
+        return RedirectResponse(HOME, 303)
+    return page(pid, _connect_body(pid, show_token=True))
 
 
 # ------------------------------------------------------------------ web chat

@@ -73,6 +73,25 @@ for _ in range(PAIR_MAX_FAILS - 1):
 assert P.live_code(pa, now=0)[0] == code
 assert P.redeem_code(miss, "c-brute", now=0)[1] == PAIR_ERROR  # this attempt burns every live code
 assert P.live_code(pa, now=0)[0] is None and P.redeem_code(code, "c-after", now=0)[1] == PAIR_ERROR
+clean = P.mint_code(pa, now=0)
+assert P.redeem_code(clean, "c-clean", now=0) == (pa, None) and P.pair_fails == 0
+code = P.mint_code(pa, now=0)
+
+class _AsCode:
+    def __str__(self):
+        return code  # str() of a non-str must not become a valid code
+
+start = P.pair_fails
+for bad in ("٠٠٠٠٠٠", _AsCode(), "9" * 8000):
+    got = P.redeem_code(bad, "c-bad", now=0)
+    assert got == (None, PAIR_ERROR), (bad, got)
+assert P.pair_fails == start + 3 and P.live_code(pa, now=0)[0] == code
+again = P.mint_code(pa, now=0)  # a new code must not refill the failure budget
+assert P.pair_fails == start + 3
+miss = "000000" if again != "000000" else "000001"
+assert P.redeem_code(miss, "c-budget", now=0)[1] == PAIR_ERROR and P.live_code(pa, now=0)[0] == again
+assert P.redeem_code(miss, "c-budget", now=0)[1] == PAIR_ERROR  # 5th failure still burns
+assert P.live_code(pa, now=0)[0] is None and P.redeem_code(again, "c-after2", now=0)[1] == PAIR_ERROR
 print("part 1 ok:", len(P.concepts), "concepts,", len(conf_fs), "+", len(conf_at), "confidential checked")
 
 
@@ -214,6 +233,7 @@ async def fresh_code(pid):
         page = (await h.post("/connect")).text
     m = re.search(r"id=pair-code>(\d{6})<", page)
     assert m, "connect page did not show a code"
+    assert TOK[pid] not in page, "token is in the connect page before the user asks for it"
     return m.group(1)
 
 
@@ -246,6 +266,14 @@ async def pairing_over_mcp():
             who = _text(await c.call_tool("whoami", {}))
             assert switched == PAIR_ERROR and P.personas["delphine"]["name"] in who, (switched, who)
             assert P.personas["teodoro"]["name"] not in who
+    async with httpx2.AsyncClient(timeout=httpx2.Timeout(30, read=300)) as h:
+        async with Client(streamable_http_client("http://127.0.0.1:8000/mcp", http_client=h)) as c:
+            uni = _text(await c.call_tool("pair", {"code": "٠٠٠٠٠٠"}))
+            assert uni == PAIR_ERROR, uni  # not "Error executing tool pair"
+    async with httpx2.AsyncClient(base_url="http://127.0.0.1:8000", follow_redirects=False, timeout=30) as h:
+        await h.post("/login", data={"pid": "delphine"})
+        shown = (await h.post("/connect/token")).text
+        assert f"THREEC_TOKEN={TOK['delphine']}" in shown and "id=pair-code>" in shown
 
 
 # the test changes live selections and sessions of the personas: put the users' state back afterwards

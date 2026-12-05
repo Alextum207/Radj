@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 15:12
+Stand: 05.12.2026, 15:19
 
+- 15:19 (Cursor) – **L3 Review:** Unicode-Ziffern und Nicht-Strings sind `Code not valid.` und zählen als Fehlversuch. `POST /connect` füllt das Fehlversuchs-Budget nicht neu. `THREEC_TOKEN` steht erst nach `POST /connect/token` im HTML.
 - 15:12 (Cursor) – `/admin/reload` fail-closed: Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst dieselbe Antwort wie ein unbekannter Pfad. Die Log-Schwärzung von `read_log()` (105db65) bleibt; `/log` zeigt bei Ablehnung kein `None` mehr in der Concept-Spalte. PR #15, Basis `main`.
 - 15:08 (Cursor) – **L3 Kopplungscode:** `/connect` zeigt einen 6-stelligen Code (einmalig, 3 Minuten, an die Cookie-Persona gebunden). Eingelöst nur über MCP-Tool `pair`, das die MCP-Sitzung festlegt. Eine schon identifizierte Verbindung wechselt nicht. Nach 5 Fehlversuchen sind alle offenen Codes verbrannt. `THREEC_TOKEN` bleibt Fallback. Test in `test_access.py` (part 1 ohne Server, part 2 über MCP).
 - **Plattform** (`solution/platform/`, ein Python-Prozess `server.py`): Katalog-UI, 11 MCP-Tools (inkl. `pair`), Zugriff in `core.py` (`check()`, `redacted()`), Access-Log pro Sitzung. `test_access.py` part 1 + 2 grün.
