@@ -11,16 +11,25 @@ DEFAULT_MODEL = "anthropic/claude-sonnet-4.5"
 MAX_STEPS, MAX_TOOL_CHARS = 12, 45000  # batch tools return up to ~40k chars; never cut them
 
 FORMAT = """You are answering in a web chat. You cannot write or read files here; the tools are your only source of
-3C and customer knowledge. Use them (several searches, then read_concept for what you cite), then answer in
-exactly two markdown sections:
+3C and customer knowledge. Use them first (search_many / search, then read_concepts / read_concept for what you cite).
+
+Write SHORT and plain, like a busy expert texting a colleague: short sentences, simple words, no intro, no filler.
+Hard limit: about 150 words in total, exactly one sentence per bullet. Details belong in the follow-ups, not here.
+Answer in the language of the question. This layout overrides any output format in the skills above: use the skills
+for how to search and reason, not for the layout. Use exactly three markdown sections:
 
 ## Facts
-Only what the tools returned, one fact per bullet, each ending with its source concept ID(s) in backticks,
-formatted `<bundle>/<concept-id>` exactly as the tools return them. If something is not documented or not
-accessible, say so here.
+At most 5 bullets. Each bullet is one short sentence (about 15 words) and ends with its source concept ID(s) in
+backticks, formatted `<bundle>/<concept-id>` exactly as the tools return them. If something important is not
+documented or not accessible, say so in one bullet.
 
 ## Recommendation
-Your own reasoning and advice, clearly separate from the facts; refer to the facts by their concept IDs."""
+At most 5 bullets, one short sentence each. Your own advice, clearly separate from the facts; refer to facts by
+their concept IDs.
+
+## Follow-ups
+Exactly 3 short questions (at most 10 words each) the user could ask next to go deeper. One per bullet, no concept
+IDs, in the language of the question."""
 
 
 def system_prompt():
@@ -37,7 +46,26 @@ def split_sections(text):
     r = re.search(r"(?im)^#{1,3}\s*recommendations?\b.*$", text)
     if not (m and r and m.start() < r.start()):
         return None, None
-    return text[m.end():r.start()].strip(), text[r.end():].strip()
+    f = FOLLOWUPS.search(text, r.end())
+    return text[m.end():r.start()].strip(), text[r.end():f.start() if f else len(text)].strip()
+
+
+FOLLOWUPS = re.compile(r"(?im)^#{1,3}\s*(follow[- ]?ups?|nachfragen)\b.*$")
+
+
+def followups(text, n=3):
+    """The model's suggested next questions (plain strings, at most n); [] if it gave none."""
+    f = FOLLOWUPS.search(text or "")
+    if not f:
+        return []
+    out = []
+    for line in text[f.end():].splitlines():
+        if re.match(r"^#{1,3}\s", line):
+            break
+        q = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).replace("`", "").strip()
+        if q and len(q) <= 160:
+            out.append(q)
+    return out[:n]
 
 
 def _post(payload):

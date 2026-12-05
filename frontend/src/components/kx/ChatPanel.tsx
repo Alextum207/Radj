@@ -97,10 +97,12 @@ export function AnswerCard({
   r,
   onOpen,
   onOnePager,
+  onAsk,
 }: {
   r: ChatResponse;
   onOpen: (id: string) => void;
   onOnePager: () => void;
+  onAsk?: ((question: string) => void) | undefined;
 }) {
   const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
   return (
@@ -154,6 +156,18 @@ export function AnswerCard({
           Alle Zitate verifiziert
         </div>
       )}
+      {onAsk && r.followups && r.followups.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Mehr erfahren</p>
+          <div className="flex flex-wrap gap-2">
+            {r.followups.map((q) => (
+              <Button key={q} size="sm" variant="outline" className="h-auto whitespace-normal py-1.5 text-left" onClick={() => onAsk(q)}>
+                {q}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
       <CounterBar r={r} />
       <ForecastVsActual r={r} />
       <Button size="sm" variant="secondary" onClick={onOnePager}>
@@ -169,11 +183,13 @@ export function ChatTranscript({
   activeBundle,
   onOpen,
   onOnePager,
+  onAsk,
 }: {
   turns: Turn[];
   activeBundle: Bundle | undefined;
   onOpen: (id: string) => void;
   onOnePager: (id: number) => void;
+  onAsk?: (question: string) => void;
 }) {
   return (
     <Conversation className="min-h-0">
@@ -218,7 +234,7 @@ export function ChatTranscript({
                   </p>
                 )}
                 {t.response && (
-                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} />
+                  <AnswerCard r={t.response} onOpen={onOpen} onOnePager={() => onOnePager(t.id)} onAsk={onAsk} />
                 )}
               </MessageContent>
             </Message>

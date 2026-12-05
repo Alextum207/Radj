@@ -127,7 +127,7 @@ for name, data in live.items():
         assert shape(m["entries"]) == shape(d["entries"]) or not d["entries"], name
         m, d = {"session": m["session"]}, {"session": d["session"]}
     assert shape(m) == shape(d), (name, shape(m), shape(d))
-chat_keys = {"question", "answer", "facts", "recommendation", "citations", "citation_check", "sources", "usage", "model", "elapsed_ms", "estimate"}
+chat_keys = {"question", "answer", "facts", "recommendation", "citations", "citation_check", "sources", "usage", "model", "elapsed_ms", "estimate", "followups"}
 for name in ("chat", "chat-citation-removed"):
     m = mock(name)
     assert set(m) == chat_keys and m["sources"] == len(m["citations"]) and set(m["citation_check"]) == {"removed", "note"}

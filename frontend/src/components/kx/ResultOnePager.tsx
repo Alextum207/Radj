@@ -7,7 +7,6 @@ import { deriveProposals, type Proposal } from "@/lib/proposals";
 import { useSession } from "@/lib/session";
 import { Markdown, CitationChip } from "./Markdown";
 import { ConceptBody } from "./ConceptDrawer";
-import { SolutionMap } from "./SolutionMap";
 import { ForecastVsActual } from "./Forecast";
 import { DemoBadge } from "./DemoBadge";
 
@@ -38,7 +37,7 @@ export function ResultOnePager({ r, onBack, onOpen }: { r: ChatResponse; onBack:
   const set = useMemo(() => deriveProposals(r), [r]);
   const titles = Object.fromEntries(r.citations.map((c) => [c.id, c.title]));
   const [open, setOpen] = useState<Set<string>>(new Set());
-  const [factsOpen, setFactsOpen] = useState(false);
+  const [factsOpen, setFactsOpen] = useState(true);
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-background/95 backdrop-blur-xl">
@@ -54,10 +53,6 @@ export function ResultOnePager({ r, onBack, onOpen }: { r: ChatResponse; onBack:
           <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">3C Knowledge Exchange · Angebot <span className="hidden print:inline"><DemoBadge /></span></div>
           <h1 className="text-2xl font-semibold leading-snug">{r.question}</h1>
         </header>
-        <section className="glass p-3">
-          <h2 className="mb-1 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Lösungslandkarte</h2>
-          <SolutionMap r={r} set={set} onOpen={onOpen} />
-        </section>
         <section className="glass border-primary/30 p-4">
           <div className="mb-2 flex items-center gap-2">
             <h2 className="font-semibold">Vorschläge</h2>

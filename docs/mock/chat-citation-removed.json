@@ -50,5 +50,10 @@
       }
     ],
     "basis": "Fixed prompt about 6,290 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 52,955 tokens, of which at most 135,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
-  }
+  },
+  "followups": [
+    "Welche Referenzen belegen das?",
+    "Was sind die größten Risiken?",
+    "Welches Preismodell passt?"
+  ]
 }

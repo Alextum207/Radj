@@ -175,6 +175,7 @@ does not exist, is not allowed for the persona, or is not in the selection is re
 
 - `facts` and `recommendation`: the two markdown sections; `null` when the model did not follow the format (then show `answer`).
 - `answer`: whole answer without the citation-check note.
+- `followups`: up to 3 short suggested next questions (plain strings, no IDs), `[]` if the model gave none. The UI shows them as clickable buttons that ask the question.
 - `citations`: distinct concept IDs that remain cited, in order of first use (`bundle/concept-id`, what the chips show). Open one with `GET /api/concept/{id}`.
 - `citation_check`: `removed` is a **count only** (the removed IDs are never returned, they could be confidential); `note` is the text to display, or `null` when nothing was removed.
 - `sources`: number of distinct verified concepts cited (`citations.length`).

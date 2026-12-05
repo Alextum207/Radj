@@ -14,6 +14,7 @@ export interface ChatResponse {
   citations: Citation[]; citation_check: { removed: number; note: string | null };
   sources: number; usage: { prompt_tokens: number; completion_tokens: number; total_tokens: number } | null;
   model: string; elapsed_ms: number; estimate?: Estimate;
+  followups?: string[]; // suggested next questions, clickable in the chat
 }
 export interface ConceptRef { id: string; title: string; bundle: string }
 export interface Concept {

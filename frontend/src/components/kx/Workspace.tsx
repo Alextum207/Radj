@@ -345,6 +345,7 @@ export function Workspace() {
                 activeBundle={activeBundle}
                 onOpen={openConcept}
                 onOnePager={openResult}
+                onAsk={(q) => void ask(q)}
               />
               <Composer
                 value={draft}

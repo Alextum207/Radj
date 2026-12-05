@@ -672,6 +672,7 @@ async def api_chat(req: Request) -> Response:
     n = len(removed)  # count only: the IDs themselves are never returned
     return JSONResponse({
         "question": q, "answer": answer, "facts": facts, "recommendation": rec, "citations": cites,
+        "followups": chat.followups(answer),
         "citation_check": {"removed": n, "note": f"{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed "
                                                  "(not found or not accessible)" if n else None},
         "sources": len(cites),
