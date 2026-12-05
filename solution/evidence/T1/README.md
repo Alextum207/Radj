@@ -22,8 +22,9 @@ portfolio/commercial-models        34 concepts  team=portfolio-commercial
 ```powershell
 cd solution\platform
 ..\.venv\Scripts\python core.py add <bundle-id> <path-to-okf-folder> --team <owner-team> --title "..." --description "..."
-curl -X POST http://localhost:8000/admin/reload
+curl -X POST http://localhost:8000/admin/reload -H "Authorization: Bearer $RADJ_ADMIN_TOKEN"
 ```
+Set RADJ_ADMIN_TOKEN in solution/.env before the demo, otherwise restart the server after setting it.
 The command checks that the folder has an OKF `index.md`, writes `registry.yaml`, and the server re-indexes on reload. No code is touched.
 
 ## Open by ID and follow links

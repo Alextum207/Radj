@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 15:19
+Stand: 05.12.2026, 16:25
 
+- 16:25 (Cursor) – Doku only: `/admin/reload`-curl in `solution/README.md` und `solution/evidence/T1/README.md` mit `Authorization: Bearer $RADJ_ADMIN_TOKEN` (Header, Schema `Bearer`, Env `RADJ_ADMIN_TOKEN` wie `reload_allowed`). Leeres `RADJ_ADMIN_TOKEN=` in `solution/.env.example`. T4: Policy `solution/platform/policy.yaml` und One-Pager `docs/access-policy.md` sind auf main, ebenso die Kurzfassung `docs/access-policy-onepager.md`. Branch `docs/admin-reload-token`.
 - 15:55 (Thomas Shelby) – **T5 mit Claude** (Sonnet 5.5, main `9576b53`, gelaufen von Gandalf): Evidence in `solution/evidence/T5/live-claude-1528/` (Delphine R4 + Teodoro-Negativkontrolle R5, README mit Zahlen und bekannten Mängeln). Beide: 11/11 Anforderungen „partly met“ mit Abweichungstabelle (R3/R10 ehrlich), 0 vertrauliche IDs in A, 0 Marker-Treffer, je 1 Pseudo-ID (Wildcard/Platzhalter) im Reasoning. Skills: nur konkrete, vollständige IDs zitieren (keine Wildcards/Ellipsen); `search_many`/`read_concepts` in die Tool-Liste von `bid-strategy`.
 - 15:19 (Cursor) – **L3 Review:** Unicode-Ziffern und Nicht-Strings sind `Code not valid.` und zählen als Fehlversuch. `POST /connect` füllt das Fehlversuchs-Budget nicht neu. `THREEC_TOKEN` steht erst nach `POST /connect/token` im HTML.
 - 15:12 (Cursor) – `/admin/reload` fail-closed: Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst dieselbe Antwort wie ein unbekannter Pfad. Die Log-Schwärzung von `read_log()` (105db65) bleibt; `/log` zeigt bei Ablehnung kein `None` mehr in der Concept-Spalte. PR #15, Basis `main`.

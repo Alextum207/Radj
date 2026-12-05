@@ -22,7 +22,7 @@ The raw platform log is **deliberately not included**. `GET /log.json` currently
 
 ## Access policy one-pager — not in this PR
 
-`docs/access-policy.md` is **open PR #2** (`cursor/access-policy-one-pager-a399`, not on main). This PR does not add a second copy.
+The policy `solution/platform/policy.yaml` and the one-pager `docs/access-policy.md` are on main (`docs/access-policy-onepager.md` is the short hand-in page, also on main).
 
 ## `test_access.py` stdout — not in this PR
 
