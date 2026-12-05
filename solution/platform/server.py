@@ -4,7 +4,7 @@ Run:  python server.py   ->  UI http://localhost:8000/   MCP http://localhost:80
 Identity = bearer token (Authorization header for the agent, cookie for the UI), mapped in policy.yaml.
 The agent can never change who it is; selecting bundles only narrows what it sees, never widens the policy.
 """
-import asyncio, html, json, os, time
+import asyncio, html, json, os, secrets, time
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote
@@ -395,7 +395,7 @@ async def log_page(req: Request) -> Response:
     sess, everything = P.session(pid), req.query_params.get("all") == "1"
     rows = P.read_log(pid, None if everything else sess)[-300:][::-1]
     tr = "".join(f"<tr><td>{r['ts']}</td><td>{html.escape(r['session'])}</td><td>{r['tool']}</td>"
-                 f"<td>{html.escape(str(r['concept']))}</td><td class={r['decision']}>{r['decision']}</td>"
+                 f"<td>{html.escape(r['concept'] or '')}</td><td class={r['decision']}>{r['decision']}</td>"
                  f"<td>{html.escape(r['reason'])}</td></tr>" for r in rows)
     head = (f"<h2>Access log - {'all sessions' if everything else 'session ' + html.escape(sess)}</h2>"
             f"<form method=post action='/session/new'><a class=btn href='/log.json{'?all=1' if everything else ''}'>Export JSON</a> "
@@ -599,8 +599,23 @@ async def api_session_new(req: Request) -> Response:
     return JSONResponse({"session": P.new_session(pid)})
 
 
+def reload_allowed(req: Request):
+    """Fail closed. A persona with admin: true in policy.yaml, else bearer RADJ_ADMIN_TOKEN.
+    No admin and no token: refuse. Same empty 404 either way."""
+    marked = [pid for pid, p in P.personas.items() if p.get("admin")]
+    if marked:
+        return api_pid(req) in marked
+    expected = os.environ.get("RADJ_ADMIN_TOKEN") or ""
+    if not expected:
+        return False
+    got = (req.headers.get("authorization") or "").removeprefix("Bearer ").strip()
+    return secrets.compare_digest(got, expected)
+
+
 @mcp.custom_route("/admin/reload", methods=["POST"])
 async def reload(req: Request) -> Response:
+    if not reload_allowed(req):
+        return Response(status_code=404)
     P.reload()  # picks up new bundles (registry.yaml) and policy changes (policy.yaml) without code changes
     return JSONResponse({"bundles": len(P.bundles), "concepts": len(P.concepts)})
 

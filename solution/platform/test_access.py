@@ -104,6 +104,10 @@ async def main():
     assert denied and not [k for k in conf_fs if f'"{k}"' in json.dumps(own)], denied[:3]
     assert all(r["concept"] is None and r["reason"] == DENIED for r in denied), denied[:3]
     assert any(r["concept"] in conf_fs for r in P.read_log("teodoro", P.session("teodoro"), audit=True))
+    async with httpx2.AsyncClient() as h:
+        for headers in ({}, {"Authorization": f"Bearer {TOK['teodoro']}"}):
+            r = await h.post("http://127.0.0.1:8000/admin/reload", headers=headers)
+            assert r.status_code == 404 and r.content == b"", (r.status_code, r.content)
     out = await call("teodoro", "read_concept", concept_id=conf_fs[0])
     assert "not accessible" in out, out
     # old paths (aliases) of confidential concepts are refused exactly like a path that does not exist

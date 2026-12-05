@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 15:00
+Stand: 05.12.2026, 15:12
 
+- 15:12 (Cursor) – `/admin/reload` fail-closed: Persona mit `admin: true`, sonst `RADJ_ADMIN_TOKEN`, sonst leeres 404. Die Log-Schwärzung von `read_log()` (105db65) bleibt; `/log` zeigt bei Ablehnung kein `None` mehr in der Concept-Spalte. PR #15, Basis `main`.
 - **Plattform** (`solution/platform/`, ein Python-Prozess `server.py`): Katalog-UI, 10 MCP-Tools, Zugriff in `core.py` (`check()`, `redacted()`), Access-Log pro Sitzung. `test_access.py` part 1 + 2 grün.
 - 14:51 (Claude) – **Log-Leck behoben (Code, noch nicht live):** Das eigene Access-Log (`/log`, `/log.json`) zeigte der Persona abgelehnte Treffer mit voller Concept-ID und Policy-Grund (Teodoro: 1212 Zeilen mit Ferrostahl-confidential-IDs). Jetzt schwärzt `core.read_log()` das: Concept leer, Grund = derselbe Text wie „nicht gefunden“. Volles Audit-Log nur intern (`state/access-log.jsonl`, `read_log(audit=True)`). Neuer Check in `test_access.py` part 2. **Live seit 15:00** (Server neu gestartet, `test_access.py` part 1 + 2 grün, zusammen mit Web-Chat aus PR #4).
 - **Agent** (`solution/agent-workspace/`): OpenCode gesperrt (nur Skills `bid-strategy` und `rfp-proposal`, kein Bash/Grep/Web, keine Bundle-Dateien), live getestet → `solution/evidence/T4/`.
@@ -19,13 +20,14 @@ Stand: 05.12.2026, 15:00
   - L8: Frontmatter (`owner`, `maturity`) in den Suchindex
   - Pitch (5 Min Inhalt): Architekturbild, Scorecard, 3 Schwächen
   - Branch `cursor/token-forecast-e04c` (Token-Prognose, `estimate` in whoami/select/chat + Mocks) mergen, sonst bleibt der Prognose-Chip im Frontend leer.
-  - Im Pitch als Schwächen nennen: Demo-Login ohne Passwort, Tokens in Git („in Produktion Firmen-SSO auf dieselben Personas“); `/admin/reload` ohne Login (Server lauscht nur auf 127.0.0.1); Sitzung gilt pro Persona, nicht pro Browserfenster.
+  - Im Pitch als Schwächen nennen: Demo-Login ohne Passwort, Tokens in Git („in Produktion Firmen-SSO auf dieselben Personas“); Sitzung gilt pro Persona, nicht pro Browserfenster.
 - **Offene Frage:** Die Gewichte der Folie ergeben 90 %. Wofür stehen die fehlenden 10 %? → Kai fragen.
 
 ## Entscheidungen
 - 15:25 (Claude) – Sammel-Tools `search_many` (≤ 6 Suchen) und `read_concepts` (≤ 5 Concepts, ≤ 40k Zeichen, Rest wird ausdrücklich genannt) – weniger Modell-Runden, gleicher Inhalt, gleiche `check()`/`redacted()`/Log. Web-Chat `MAX_TOOL_CHARS` 45000. `test_access.py` grün mit 3 neuen Proben. OpenCode muss neu gestartet werden, damit es die neuen Tools sieht.
 - 15:20 (Frontend-Chat) – **Lovable-Prompt auf Deutsch:** `docs/lovable-prompt-de.md` (Fusion aus `docs/lovable-prompt.md` + erstem Entwurf). Vom Nutzer entschieden: Layout Bundles | Chat | Log plus Button „Angebot als One-Pager“; Live-Ansicht „Agent arbeitet“ nur aus `GET /api/log`-Polling (keine Skill-Namen, keine neuen Endpunkte); One-Pager aus der Chat-Antwort (Grafik aus Zitaten, „Mehr“ je Vorschlag); Token nur im Arbeitsspeicher als Bearer, nie in Storage; dunkler Look, UI Deutsch; Token-Prognose mit Kosten (`estimate`). Hinweis: `estimate` liegt nur auf Branch `cursor/token-forecast-e04c`, die Mocks auf `main` haben es noch nicht.
 - 15:15 (Claude) – **T5 komplett, echt:** Delphine → `solution/evidence/T5/real-1457-delphine/` (geprüft: IDs, Sensitivität, nichts Vertrauliches in A, R1–R11, 7 Referenzen, 5 Bundles; Preise bewusst `[●]`). Teodoro-Negativkontrolle → `solution/evidence/T5/real-1513-teodoro-negative-control/` (207 Treffer serverseitig abgewiesen, 0 vertrauliche Tokens in den Outputs). `simulated-*` vor Abgabe entfernen oder kennzeichnen.
+- 15:12 (Cursor) – `/admin/reload` nicht nur localhost: der Server lauscht schon auf 127.0.0.1. Keine zweite Schwärzung neben `read_log()`.
 - 15:00 (Claude) – T5-Lauf echt (Sonnet 5.5, Delphine, 6 Bundles) fertig: A/B/C/reasoning in `solution/agent-workspace/output/` (14:55–14:57). Die Dateien unter `solution/evidence/T5/simulated-*` (PR #6) sind SIMULIERT – vor Abgabe durch den echten Lauf ersetzen oder klar trennen.
 - 15:05 (Claude) – `docs/access-policy.md` (One-Pager, Regeln mit Begründung, Durchsetzung, Log, Grenzen) und `solution/evidence/T1/README.md` (gemessen: 592 Concepts, Suchqualität, Links, Aliases) erstellt. One-Pager beschreibt die Log-Schwärzung – die ist erst nach Server-Neustart live (nach dem T5-Lauf!).
 - 14:51 (Claude) – Eigenes Access-Log der Persona: Ablehnungen nur geschwärzt (keine ID, kein Policy-Grund). Ausnahme „bundle not selected“, das betrifft nur erlaubte Inhalte.
@@ -39,6 +41,7 @@ Stand: 05.12.2026, 15:00
 ## Ersetzt / veraltet
 - 15:20 – 14:51 (Frontend-Chat): Zugriffsschutz in der UI (Lovable): Frontend sieht und speichert nie einen Token (httpOnly-Cookie über `POST /api/login`, `credentials: "include"`, Vite-Proxy auf 127.0.0.1:8000, kein CORS). Persona-Wechsel = Logout + kompletten Client-Cache leeren. Frontend berechnet keine Rechte, zeigt nur API-Daten. 404 immer „Nicht gefunden oder keine Berechtigung“. Abgelehnte Treffer nur zusammengefasst („3 Treffer durch Policy gesperrt“). Kopfzeile: Persona, Sitzungs-ID, „Neue Sitzung“, „Zugriffsprotokoll“. Demo-Idee: live Delphine → Teodoro, Badge Ferrostahl springt von „Voller Zugriff“ auf „Ohne vertrauliche Inhalte“, sichtbare Concepts sinken (Zahlen aus `bundle_info`). → Token-Teil ersetzt durch Entscheidung 15:20 (Bearer-Token nur im Arbeitsspeicher, wie API-Vertrag). Rest gilt weiter.
 - 15:20 – „Frontend braucht neue Backend-Endpunkte … Gibt es noch nicht“ → JSON-API existiert seit PR #8 (`docs/API.md`).
+- 15:00 – „`/admin/reload` ohne Login, als Pitch-Schwäche“ → Route verlangt Admin-Persona oder `RADJ_ADMIN_TOKEN`.
 - 14:51 – Lovable-Prompt „`GET /api/personas` mit Tokens, Token im sessionStorage“ → ersetzt durch Cookie-Login ohne Token im Frontend (siehe Entscheidungen 14:51).
 - 14:35 – „T3: noch kein Lauf“ (`docs/ARCHITECTURE.md`, Zeile Angebot/Skills) → T3 ist gelaufen und geprüft, siehe oben.
 - 14:12 – OpenCode-Pfadregeln relativ (`rfp/*`) → absolut (`*\agent-workspace\rfp\*`), weil OpenCode absolute Pfade prüft.

@@ -1,4 +1,5 @@
 # 3C access policy (data, not code). Edit this file to add personas or change rules; restart or POST /admin/reload.
+# Reload: a persona with admin: true, or Authorization: Bearer $RADJ_ADMIN_TOKEN when none is marked. Otherwise 404.
 # Rules: first match wins, evaluated per concept by (bundle, persona). No match = no access.
 # `who`: "*" or a list of "team:<glob>" / "persona:<id>". `allow`: visible sensitivity levels.
 personas:
