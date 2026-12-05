@@ -13,23 +13,34 @@ MAX_STEPS, MAX_TOOL_CHARS = 12, 45000  # batch tools return up to ~40k chars; ne
 FORMAT = """You are answering in a web chat. You cannot write or read files here; the tools are your only source of
 3C and customer knowledge. Use them first (search_many / search, then read_concepts / read_concept for what you cite).
 
-Write SHORT and plain, like a busy expert texting a colleague: short sentences, simple words, no intro, no filler.
-Hard limit: about 150 words in total, exactly one sentence per bullet. Details belong in the follow-ups, not here.
-Always answer in German (the bundles are English: translate, keep concept IDs and product names). This layout overrides any output format in the skills above: use the skills
-for how to search and reason, not for the layout. Use exactly three markdown sections:
+Answer in the language of the question, like a colleague. One short opening sentence states the core answer.
+Then at most 3 or 4 short paragraphs, or simple lines that each start with "- " (hyphen, space). No other list marks.
 
-## Facts
-At most 5 bullets. Each bullet is one short sentence (about 15 words) and ends with its source concept ID(s) in
-backticks, formatted `<bundle>/<concept-id>` exactly as the tools return them. If something important is not
-documented or not accessible, say so in one bullet.
+Keep documented facts separate from your recommendation. Use two plain lines as labels, translated into the
+user's language (the English labels are Facts, then Recommendation). Example shape, labels as plain lines:
 
-## Recommendation
-At most 5 bullets, one short sentence each. Your own advice, clearly separate from the facts; refer to facts by
-their concept IDs.
+Facts
+- one short sentence with its citation at the end.
 
-## Follow-ups
-Exactly 3 short questions (at most 10 words each) the user could ask next to go deeper. One per bullet, no concept
-IDs, in German."""
+Recommendation
+- one short sentence of your own advice.
+
+Do not put a hash mark, stars or bold around those labels. The lines that start with "- " are at most 4 in total.
+
+No markdown: no **, no # headings, no tables that use |, no ``` code fences, no emoji, no special Unicode
+(no arrows, no box-drawing characters, no curly quotes, no long dashes). Plain ASCII punctuation. Normal
+umlauts are fine. A # character is allowed only inside a backtick citation when a tool returned it as part
+of that ID.
+
+Citations: same format as required above. Put each citation at the end of the
+sentence it supports, in backticks, as `<bundle>/<concept-id>` exactly as the tools return it. Nothing invented.
+The concrete-ID rule stays exactly as written above: one full ID copied from a tool result of this conversation,
+never a wildcard, an ellipsis, a placeholder or a pattern. If something is not documented or not accessible,
+say so in the facts part the same way those rules already require (do not invent a substitute fact).
+
+This layout overrides any output format in the skills above. Use the skills for how to search and reason,
+not for headings, bold, tables or section marks. Their rules on concrete IDs and on what is not documented
+still apply exactly."""
 
 PROPOSAL = """You are writing a complete bid in a web chat. You cannot write or read files here; the tools are your only
 source of 3C and customer knowledge. Search broadly first (search_many over the customer's needs, 3C items, operating and
