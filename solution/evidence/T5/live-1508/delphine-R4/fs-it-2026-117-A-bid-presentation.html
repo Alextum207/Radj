@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3C Proposal: Ferrostahl SAP Core Completion (FS-IT-2026-117)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        h1, h2, h3 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid #334155; padding-bottom: 10px; margin-bottom: 20px; }
+        p, li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+        ul { margin: 10px 0; padding-left: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        th {
+            background-color: #0f172a;
+            color: #38bdf8;
+        }
+        tr:hover { background-color: #273548; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-green { background-color: #065f46; color: #34d399; }
+        .badge-blue { background-color: #1e40af; color: #60a5fa; }
+        .highlight-box {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .footer-note {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Slide 1: Executive Summary -->
+        <section>
+            <div>
+                <span class="badge badge-blue">Ferrostahl RfP FS-IT-2026-117</span>
+                <h1>Executive Summary & Central Promise</h1>
+                <p>Ferrostahl operates its core manufacturing, supply chain, and finance processes on LogiCore (`account/ferrostahl/it/it-landscape`). To achieve true operational certainty ahead of the provider cut-over and ongoing automotive OEM audits (`account/ferrostahl/profile/company-profile`), 3C delivers a definitive, risk-free transition from Oracle to SAP HANA.</p>
+                <div class="highlight-box">
+                    <h3>Central Promise</h3>
+                    <p><strong>3C guarantees a fully verified, high-performance SAP HANA core delivered by June 30, 2027 (`account/ferrostahl/requirements/timeline`), with zero regression on OEM IDoc flows (`account/ferrostahl/requirements/stable-idoc-interface`), backed by a binding fixed price (`portfolio/commercial-models/items/fixed-scope`) and 20% fee-at-risk.</strong></p>
+                </div>
+            </div>
+            <div class="footer-note">Slide 1 / 9</div>
+        </section>
+
+        <!-- Slide 2: Bold Commitment -->
+        <section>
+            <div>
+                <h2>Bold Commitment & Verification</h2>
+                <p>We put our commercial skin in the game where it matters most to Ferrostahl executive leadership (`account/ferrostahl/people/frank-weber`):</p>
+                <ul>
+                    <li><strong>Commitment:</strong> 20% of the total Lot A fee is tied directly to verified baseline accuracy (R1), downtime cut-over limits (R3), and zero interface/IDoc regressions (R4) (`account/ferrostahl/requirements/skin-in-the-game`).</li>
+                    <li><strong>Verification Method:</strong> Automated test suites executing 90%+ critical business process variants (`account/ferrostahl/requirements/no-silent-regressions`), monitored live during 3 full dress rehearsals with verified production downtime strictly under 4 hours (`account/ferrostahl/requirements/cut-over`).</li>
+                    <li><strong>Commercial Backing:</strong> Governed under `portfolio/commercial-models/items/outcome-share` and `portfolio/commercial-models/items/fixed-scope`.</li>
+                </ul>
+            </div>
+            <div class="footer-note">Slide 2 / 9</div>
+        </section>
+
+        <!-- Slide 3: Approach per Lot -->
+        <section>
+            <div>
+                <h2>Approach per Lot</h2>
+                <table>
+                    <tr>
+                        <th>Lot</th>
+                        <th>Scope & Delivery Model</th>
+                        <th>Key Phases & Milestones</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Lot A: HANA Completion</strong></td>
+                        <td>Mandatory (`account/ferrostahl/it/it-landscape`)<br>Model: `portfolio/commercial-models/items/fixed-scope`</td>
+                        <td>1. 15-day baseline assessment of all 40 CDS views (`portfolio/sap/items/rise-path`).<br>2. Build & custom code remediation.<br>3. Three full dress rehearsals.<br>4. Go-live by June 30, 2027.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lot B: Run on HANA</strong></td>
+                        <td>Mandatory (`account/ferrostahl/it/it-landscape`)<br>Model: `portfolio/operations/items/app-run`</td>
+                        <td>24/7 Application Management Services, SAP Basis operations, incident/problem management adhering to `portfolio/operations/items/app-run-service-levels`.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lot C: Path beyond HANA</strong></td>
+                        <td>Optional (`account/ferrostahl/it/it-landscape`)<br>Model: `portfolio/sap/items/rise-path`</td>
+                        <td>Strategic decision basis for S/4HANA conversion from 2028, custom code rationalization (`portfolio/sap/items/clean-core`), and template harmonization.</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="footer-note">Slide 3 / 9</div>
+        </section>
+
+        <!-- Slide 4: Compliance Matrix R1-R11 -->
+        <section>
+            <div>
+                <h2>Compliance Matrix (R1 – R11)</h2>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Requirement</th>
+                        <th>Position</th>
+                        <th>Evidence / Source Concept</th>
+                    </tr>
+                    <tr><td>R1</td><td>Verified baseline (40 CDS views, custom objects)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/sap/items/rise-path`, `account/ferrostahl/projects/sap-hana-migration`</td></tr>
+                    <tr><td>R2</td><td>No silent regressions (>=90% automated test coverage)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/sap/references/rise-path-pharma-validated-conversion`</td></tr>
+                    <tr><td>R3</td><td>Cut-over (<=4h downtime, <=2h fallback, 3 rehearsals)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/sap/references/rise-path-automotive-global-template`</td></tr>
+                    <tr><td>R4</td><td>Do not touch what works (SEQ-Master / IDoc stability)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/sap/items/clean-core`, `account/ferrostahl/integrations/edi-to-sap`</td></tr>
+                    <tr><td>R5</td><td>Knowledge continuity (>=2 named people, KB handover)</td><td><span class="badge badge-green">Met</span></td><td>`account/ferrostahl/projects/knowledge-transfer-programme`</td></tr>
+                    <tr><td>R6</td><td>Price certainty (fixed price, single re-baselining gate)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/commercial-models/items/fixed-scope`</td></tr>
+                    <tr><td>R7</td><td>Skin in the game (>=20% fee at risk on R1, R3, R4)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/commercial-models/items/outcome-share`</td></tr>
+                    <tr><td>R8</td><td>Security & data protection (DPA, TISAX, no public AI data)</td><td><span class="badge badge-green">Met</span></td><td>`account/ferrostahl/processes/data-processing-agreement`, `portfolio/operations/items/shield-ops`</td></tr>
+                    <tr><td>R9</td><td>Smart delivery, safe delivery (AI automation + human sign-off)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/sap/items/autonomous-erp`, `portfolio/sap/items/rise-path`</td></tr>
+                    <tr><td>R10</td><td>Run quality Lot B (24/7, P1 15m/2h, 99.95% availability)</td><td><span class="badge badge-green">Met</span></td><td>`portfolio/operations/items/app-run-service-levels`</td></tr>
+                    <tr><td>R11</td><td>Timeline (HANA production by 2027-06-30, hypercare to Sept)</td><td><span class="badge badge-green">Met</span></td><td>`account/ferrostahl/projects/sap-hana-migration`</td></tr>
+                </table>
+            </div>
+            <div class="footer-note">Slide 4 / 9</div>
+        </section>
+
+        <!-- Slide 5: Team and Knowledge Concept -->
+        <section>
+            <div>
+                <h2>Team and Knowledge Concept</h2>
+                <p>Eliminating single points of failure and dependency on individual experts (`account/ferrostahl/requirements/knowledge-continuity`):</p>
+                <ul>
+                    <li><strong>Named Shadowing & Dual Coverage:</strong> Every critical functional and technical area is assigned at least two named 3C senior consultants from month 1.</li>
+                    <li><strong>Structured Knowledge Base:</strong> All mappings, migration decisions, and architectural discoveries are captured in a live knowledge base transferred to Ferrostahl upon exit (`account/ferrostahl/projects/knowledge-transfer-programme`).</li>
+                    <li><strong>Methodology:</strong> Standardized multi-wave delivery frameworks from `portfolio/sap/items/rise-path` and `portfolio/operations/items/app-run`.</li>
+                </ul>
+            </div>
+            <div class="footer-note">Slide 5 / 9</div>
+        </section>
+
+        <!-- Slide 6: Verifiable References -->
+        <section>
+            <div>
+                <h2>Verifiable References</h2>
+                <table>
+                    <tr>
+                        <th>Client Reference</th>
+                        <th>Scope & Relevance to Ferrostahl</th>
+                        <th>Source Concept ID</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Global Automotive Supplier</strong></td>
+                        <td>Consolidated 14 regional ECC instances into 1 S/4HANA template on RISE with SAP in 6 Bluefield waves.</td>
+                        <td>`portfolio/sap/references/rise-path-automotive-global-template`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pharmaceutical Manufacturer</strong></td>
+                        <td>Converted GxP-regulated ECC landscape to S/4HANA with validated test automation and audit-ready evidence.</td>
+                        <td>`portfolio/sap/references/rise-path-pharma-validated-conversion`</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Global Logistics Provider</strong></td>
+                        <td>Established clean-core governance, scorecards, and extension decision boards across 60 countries.</td>
+                        <td>`portfolio/sap/references/clean-core-logistics-governance`</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="footer-note">Slide 6 / 9</div>
+        </section>
+
+        <!-- Slide 7: Commercial Proposal -->
+        <section>
+            <div>
+                <h2>Commercial Proposal</h2>
+                <ul>
+                    <li><strong>Lot A (HANA Completion):</strong> Structured under `portfolio/commercial-models/items/fixed-scope` with milestone payments tied to verified evidence. 20% of fees placed at risk on R1, R3, and R4 (`portfolio/commercial-models/items/outcome-share`).</li>
+                    <li><strong>Lot B (Run on HANA):</strong> Consumption- and availability-based managed application service under `portfolio/operations/items/app-run` with monthly reporting against `portfolio/operations/items/app-run-service-levels`.</li>
+                    <li><strong>Lot C (Path beyond HANA):</strong> Milestone-based fixed-price assessment using `portfolio/sap/items/rise-path`.</li>
+                    <li><strong>Rates & Pricing:</strong> Standardized rate cards and milestone schedules as defined in `portfolio/commercial-models/overview/commercial-principles`.</li>
+                </ul>
+            </div>
+            <div class="footer-note">Slide 7 / 9</div>
+        </section>
+
+        <!-- Slide 8: Deviation Table -->
+        <section>
+            <div>
+                <h2>Deviation Table</h2>
+                <p>3C fully accepts requirements R1 through R11 without commercial or technical deviations.</p>
+                <table>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>Deviation Type</th>
+                        <th>Justification & Price Effect</th>
+                    </tr>
+                    <tr>
+                        <td>R1 – R11</td>
+                        <td><span class="badge badge-green">Full Compliance</span></td>
+                        <td>No deviations. All targets met or exceeded using proven 3C solution frameworks (`portfolio/sap/items/rise-path`, `portfolio/operations/items/app-run`).</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="footer-note">Slide 8 / 9</div>
+        </section>
+
+        <!-- Slide 9: Risk Register -->
+        <section>
+            <div>
+                <h2>Top-5 Risk Register & Mitigation</h2>
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Risk Description</th>
+                        <th>Impact</th>
+                        <th>3C Mitigation Strategy</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Incomplete legacy migration artefacts and CDS views (`account/ferrostahl/risks/hana-migration-status-and-cds-views`)</td>
+                        <td>High</td>
+                        <td>15-day automated baseline audit (R1) with clear works/repair/rebuild classification under `portfolio/sap/items/rise-path`.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Interface and IDoc disruption impacting OEM deliveries (`account/ferrostahl/integrations/edi-to-sap`)</td>
+                        <td>Critical</td>
+                        <td>Clean-core isolation (`portfolio/sap/items/clean-core`) and 3 full dress rehearsals with zero-defect threshold (R4).</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Production downtime exceeding 4-hour maintenance window (R3)</td>
+                        <td>High</td>
+                        <td>Pre-tested cut-over tooling and guaranteed 2-hour rollback capability backed by automotive reference practices.</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Key person dependency during service transition (`account/ferrostahl/risks/knowledge-holder-availability`)</td>
+                        <td>Medium</td>
+                        <td>Mandatory dual-staffing and structured knowledge transfer framework (`account/ferrostahl/projects/knowledge-transfer-programme`).</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>TISAX compliance and data protection alignment (`account/ferrostahl/requirements/tisax-compliance`)</td>
+                        <td>High</td>
+                        <td>Pre-signed DPA (Art. 28 GDPR) and secure managed security operations (`portfolio/operations/items/shield-ops`).</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="footer-note">Slide 9 / 9</div>
+        </section>
+
+    </div>
+</body>
+</html>
