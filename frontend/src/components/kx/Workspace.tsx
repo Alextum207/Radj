@@ -29,8 +29,6 @@ import { DemoBadge } from "./DemoBadge";
 import { BrandLogo, FloatingAgent } from "./Brand";
 import { toast } from "sonner";
 
-const SKILL_LABEL: Record<string, string> = { "bid-strategy": "Strategie & USPs", "rfp-proposal": "Komplettes Angebot" }; // UI wording only; unknown skills show their name
-
 export function Workspace() {
   const { call, persona, mock, setMock, signOut, epoch } = useSession();
   const qc = useQueryClient();
@@ -96,7 +94,7 @@ export function Workspace() {
     if (hash !== "ergebnis" && resultFor !== null) setResultFor(null);
   }, [hash, resultFor]);
 
-  const [offSkills, setOffSkills] = useState<Set<string>>(new Set()); // skills the user switched off; default: all on
+  const [mode, setMode] = useState<"proposal" | "answer">("proposal"); // main task first: build a bid
 
   const openAgent = async (bundle: Bundle) => {
     if (bundle.access === "No access") return;
@@ -106,10 +104,10 @@ export function Workspace() {
     setHash("");
   };
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, m: "proposal" | "answer" = mode) => {
     const id = ++idRef.current;
     setOverlayErr(null);
-    setTurns((t) => [...t, { id, question, pending: true }]);
+    setTurns((t) => [...t, { id, question, mode: m, pending: true }]);
     setDraft("");
     await who.refetch(); // fresh server-side selection right before sending
     try {
@@ -128,17 +126,18 @@ export function Workspace() {
     try {
       const r = await call<ChatResponse>("/api/chat", {
         method: "POST",
-        body: offSkills.size
-          ? { question, skills: (who.data?.skills ?? []).map((s) => s.name).filter((n) => !offSkills.has(n)) }
-          : { question },
+        body: { question, mode: m },
         signal: ctrl.signal,
         timeoutMs: 300_000,
       });
-      setTurns((t) => t.map((x) => (x.id === id ? { id, question, response: r } : x)));
-      setHash("");
+      setTurns((t) => t.map((x) => (x.id === id ? { id, question, mode: m, response: r } : x)));
+      if (m === "proposal") {
+        setResultFor(id);
+        setHash("ergebnis");
+      } else setHash("");
     } catch (e) {
       if (e instanceof ApiError && e.code === "aborted") {
-        setTurns((t) => t.map((x) => (x.id === id ? { id, question, cancelled: true } : x)));
+        setTurns((t) => t.map((x) => (x.id === id ? { id, question, mode: m, cancelled: true } : x)));
       } else {
         setTurns((t) => t.filter((x) => x.id !== id));
         setOverlayErr({ error: e, q: question });
@@ -346,33 +345,31 @@ export function Workspace() {
                 </div>
               </div>
 
+              <div className="mx-auto grid w-full max-w-3xl grid-cols-2 gap-2 px-1 pt-3 sm:px-3">
+                {([
+                  ["proposal", "Angebot erstellen", "Komplettes Angebot aus Kundenanfrage oder Ausschreibung"],
+                  ["answer", "Frage stellen", "Kurze Antwort mit Quellen"],
+                ] as const).map(([m, label, hint]) => (
+                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
+                    className={cn("rounded-2xl border px-4 py-3 text-left transition-colors",
+                      mode === m ? "border-primary bg-primary/10" : "border-border hover:bg-muted")}>
+                    <div className="font-semibold">{label}</div>
+                    <div className="text-xs text-muted-foreground">{hint}</div>
+                  </button>
+                ))}
+              </div>
               <ChatTranscript
                 turns={turns}
                 activeBundle={activeBundle}
                 onOpen={openConcept}
                 onOnePager={openResult}
-                onAsk={(q) => void ask(q)}
+                onAsk={(q) => void ask(q, "answer")}
               />
-              {(who.data?.skills?.length ?? 0) > 0 && (
-                <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-2 px-1 pb-2 text-xs sm:px-3">
-                  <span className="text-muted-foreground">Fokus:</span>
-                  {who.data!.skills!.map((sk) => {
-                    const on = !offSkills.has(sk.name);
-                    return (
-                      <button key={sk.name} type="button" title={sk.description} aria-pressed={on}
-                        onClick={() => setOffSkills((s) => { const n = new Set(s); if (on) n.add(sk.name); else n.delete(sk.name); return n; })}
-                        className={cn("rounded-full border px-3 py-1 transition-colors",
-                          on ? "border-primary/40 bg-primary/15 text-primary" : "border-border text-muted-foreground line-through")}>
-                        {SKILL_LABEL[sk.name] ?? sk.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
               <Composer
                 value={draft}
                 onChange={setDraft}
                 onSend={() => void ask(draft.trim())}
+                placeholder={mode === "proposal" ? "Kundenanfrage beschreiben oder Ausschreibungstext einfügen …" : "Frage stellen …"}
                 disabledReason={disabledReason}
                 busy={running}
               />

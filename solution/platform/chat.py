@@ -15,7 +15,7 @@ FORMAT = """You are answering in a web chat. You cannot write or read files here
 
 Write SHORT and plain, like a busy expert texting a colleague: short sentences, simple words, no intro, no filler.
 Hard limit: about 150 words in total, exactly one sentence per bullet. Details belong in the follow-ups, not here.
-Answer in the language of the question. This layout overrides any output format in the skills above: use the skills
+Always answer in German (the bundles are English: translate, keep concept IDs and product names). This layout overrides any output format in the skills above: use the skills
 for how to search and reason, not for the layout. Use exactly three markdown sections:
 
 ## Facts
@@ -29,7 +29,17 @@ their concept IDs.
 
 ## Follow-ups
 Exactly 3 short questions (at most 10 words each) the user could ask next to go deeper. One per bullet, no concept
-IDs, in the language of the question."""
+IDs, in German."""
+
+PROPOSAL = """You are writing a complete bid in a web chat. You cannot write or read files here; the tools are your only
+source of 3C and customer knowledge. Search broadly first (search_many over the customer's needs, 3C items, operating and
+commercial models, risks), then read_concepts for everything you cite. Always write in German (translate from the English
+bundles, keep concept IDs and product names). This layout overrides any output format in the skills above. Follow this
+template exactly:
+
+"""
+
+TEMPLATE = WORKSPACE / ".opencode/skills/rfp-proposal/angebot-vorlage.md"
 
 
 def skills():
@@ -41,15 +51,16 @@ def skills():
     return out
 
 
-def system_prompt(selected=None):
+def system_prompt(selected=None, mode="answer"):
     """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here.
-    selected: skill names to include; None = all."""
+    selected: skill names to include; None = all. mode: "answer" (short chat) or "proposal" (full bid from the template)."""
     parts = [(WORKSPACE / "AGENTS.md").read_text(encoding="utf-8")]
     for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
         if selected is not None and f.parent.name not in selected:
             continue
         parts.append(f"# Skill: {f.parent.name}\n\n{f.read_text(encoding='utf-8')}")
-    return "\n\n".join(parts + [FORMAT])
+    tail = PROPOSAL + TEMPLATE.read_text(encoding="utf-8") if mode == "proposal" else FORMAT
+    return "\n\n".join(parts + [tail])
 
 
 def split_sections(text):
@@ -65,6 +76,12 @@ def split_sections(text):
 FOLLOWUPS = re.compile(r"(?im)^#{1,3}\s*(follow[- ]?ups?|nachfragen)\b.*$")
 
 
+def without_followups(text):
+    """The answer text without its follow-up section (the UI shows those as buttons)."""
+    f = FOLLOWUPS.search(text or "")
+    return text[:f.start()].rstrip() if f else text
+
+
 def followups(text, n=3):
     """The model's suggested next questions (plain strings, at most n); [] if it gave none."""
     f = FOLLOWUPS.search(text or "")
@@ -75,7 +92,7 @@ def followups(text, n=3):
         if re.match(r"^#{1,3}\s", line):
             break
         q = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).replace("`", "").strip()
-        if q and len(q) <= 160:
+        if q and len(q) <= 160 and "citation removed" not in q:  # never offer a question built on a removed source
             out.append(q)
     return out[:n]
 
@@ -100,7 +117,7 @@ def tools_payload(schemas):
                                                "parameters": t.input_schema}} for t in schemas]
 
 
-def run(question, schemas, call_tool, usage=None, skills_selected=None):
+def run(question, schemas, call_tool, usage=None, skills_selected=None, mode="answer"):
     """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
     usage: optional dict that receives the summed token counts reported by the provider.
     Raises RuntimeError with a user-safe message (never contains the key)."""
@@ -108,7 +125,7 @@ def run(question, schemas, call_tool, usage=None, skills_selected=None):
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
                            "(optionally OPENROUTER_MODEL) and restart the server.")
     tools = tools_payload(schemas)
-    messages = [{"role": "system", "content": system_prompt(skills_selected)}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system_prompt(skills_selected, mode)}, {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})
         if "choices" not in data:

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useStickToBottomContext } from "use-stick-to-bottom";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -36,6 +37,7 @@ export interface Turn {
   error?: unknown;
   pending?: boolean;
   cancelled?: boolean;
+  mode?: "proposal" | "answer";
 }
 
 export function ChatErrorCard({ error, onRetry }: { error: unknown; onRetry: () => void }) {
@@ -90,7 +92,7 @@ export function AnswerCard({
         <DemoBadge />
       </div>
       {r.facts !== null ? (
-        <div className="grid gap-3 xl:grid-cols-2">
+        <div className="space-y-3">
           <div className="glass p-4">
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Was wir wissen
@@ -110,13 +112,6 @@ export function AnswerCard({
             Antwort
           </h3>
           <Markdown text={r.answer} onOpen={onOpen} titles={titles} />
-        </div>
-      )}
-      {r.citations.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {r.citations.map((c) => (
-            <CitationChip key={c.id} id={c.id} title={c.title} onOpen={onOpen} />
-          ))}
         </div>
       )}
       {r.citation_check.removed > 0 ? (
@@ -144,7 +139,7 @@ export function AnswerCard({
       )}
       <Button size="sm" variant="secondary" onClick={onOnePager}>
         <FileText className="size-4" />
-        Als One-Pager öffnen
+        Als Dokument öffnen
       </Button>
     </motion.div>
   );
@@ -165,6 +160,7 @@ export function ChatTranscript({
 }) {
   return (
     <Conversation className="min-h-0">
+      <ScrollOnChange signal={turns.map((t) => (t.response ? "r" : "p")).join("")} />
       <ConversationContent className="mx-auto h-full w-full max-w-3xl gap-6 px-1 pb-6 pt-2 sm:px-3">
         {turns.length === 0 && (
           <ConversationEmptyState className="min-h-full px-4 py-10 sm:px-8">
@@ -227,12 +223,14 @@ export function Composer({
   onSend,
   disabledReason,
   busy,
+  placeholder = "Frage stellen …",
 }: {
   value: string;
   onChange: (v: string) => void;
   onSend: () => void;
   disabledReason: string | null;
   busy: boolean;
+  placeholder?: string | undefined;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -259,7 +257,7 @@ export function Composer({
           value={value}
           rows={2}
           aria-label="Frage an den Agenten"
-          placeholder="Kundenanfrage erklären oder Ausschreibungstext einfügen …"
+          placeholder={placeholder}
           onChange={(e) => onChange(e.target.value)}
           disabled={!!disabledReason || busy}
           className="max-h-60 min-h-16 px-2 text-sm leading-6 placeholder:text-muted-foreground"
@@ -278,6 +276,14 @@ export function Composer({
       </PromptInput>
     </div>
   );
+}
+
+function ScrollOnChange({ signal }: { signal: string }) {
+  const { scrollToBottom } = useStickToBottomContext();
+  useEffect(() => {
+    if (signal) void scrollToBottom();
+  }, [signal, scrollToBottom]);
+  return null;
 }
 
 export function Thinking() {

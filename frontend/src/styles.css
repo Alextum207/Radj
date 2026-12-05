@@ -218,7 +218,28 @@
   }
   .print-page {
     color: #111 !important;
-    font-size: 9.5pt;
+    font-size: 10.5pt;
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  /* the document lives in a fixed, scrolling overlay: print only it, at full length */
+  body * {
+    visibility: hidden;
+  }
+  .print-root,
+  .print-root * {
+    visibility: visible;
+  }
+  .print-root {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
   }
   .print-page * {
     color: #111 !important;

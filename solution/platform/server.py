@@ -732,6 +732,9 @@ async def api_chat(req: Request) -> Response:
     known = {s["name"] for s in chat.skills()}
     if picked is not None and not (isinstance(picked, list) and set(map(str, picked)) <= known):
         return err(400, "bad_request", f"skills must be a list of: {', '.join(sorted(known))}.")
+    mode = body.get("mode", "answer")  # "answer": short chat answer; "proposal": full bid from the template
+    if mode not in ("answer", "proposal"):
+        return err(400, "bad_request", "mode must be \"answer\" or \"proposal\".")
     if not os.environ.get("OPENROUTER_API_KEY"):
         return err(503, "llm_not_configured", "The chat is not configured: no LLM key is set on the server.")
     schemas = await mcp.list_tools()
@@ -744,7 +747,7 @@ async def api_chat(req: Request) -> Response:
     est = estimate(P, pid, schemas)  # forecast for the selection this question runs with
     usage, t0 = {}, time.monotonic()
     try:
-        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, picked)
+        raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, picked, mode)
     except RuntimeError as e:
         return err(502, "llm_error", str(e))
     sel = P.selection(pid)
@@ -754,8 +757,8 @@ async def api_chat(req: Request) -> Response:
     cites = [concept_ref(pid, k) for k in P.cited_concepts(pid, answer, sel)]
     n = len(removed)  # count only: the IDs themselves are never returned
     return JSONResponse({
-        "question": q, "answer": answer, "facts": facts, "recommendation": rec, "citations": cites,
-        "followups": chat.followups(answer),
+        "question": q, "answer": chat.without_followups(answer), "facts": facts, "recommendation": rec,
+        "citations": cites, "followups": chat.followups(answer),
         "citation_check": {"removed": n, "note": f"{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed "
                                                  "(not found or not accessible)" if n else None},
         "sources": len(cites),
