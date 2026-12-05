@@ -4,14 +4,16 @@ Run:  python server.py   ->  UI http://localhost:8000/   MCP http://localhost:80
 Identity = bearer token (Authorization header for the agent, cookie for the UI), mapped in policy.yaml.
 The agent can never change who it is; selecting bundles only narrows what it sees, never widens the policy.
 """
-import html, json
+import asyncio, html, json
+from types import SimpleNamespace
 from urllib.parse import quote
 
 from mcp.server.mcpserver import Context, MCPServer
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
-from core import Platform
+import chat
+from core import CITATION_NOTE, Platform
 
 P = Platform()
 DENIED = "Not found, or not accessible with your access rights."
@@ -183,7 +185,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{p
 def page(pid, body):
     p = P.personas.get(pid) if pid else None
     nav = (f"<span>{html.escape(p['name'])} · <span class=muted style='color:#9fb3d6'>{html.escape(p['role'])}</span>"
-           f"<a href='/'>Catalog</a><a href='/connect'>Connect agent</a><a href='/log'>Access log</a>"
+           f"<a href='/'>Catalog</a><a href='/chat'>Chat</a><a href='/connect'>Connect agent</a><a href='/log'>Access log</a>"
            f"<a href='/logout'>Log out</a></span>") if p else ""
     return HTMLResponse(f"<!DOCTYPE html><html><head><meta charset=utf-8><title>3C Knowledge Exchange</title>"
                         f"<style>{CSS}</style></head><body><header><b>3C Knowledge Exchange</b>{nav}</header>"
@@ -268,6 +270,73 @@ after that you pick knowledge bundles here or by asking the agent - no restart n
 cd agent-workspace
 opencode</pre><p class=muted>Your key identifies you to the platform. It decides what your agent may read.
 Never share it.</p>""")
+
+
+# ------------------------------------------------------------------ web chat
+LAST = {}  # persona -> last chat result (demo: one question at a time)
+CHAT_CSS = (".chat{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:start}"
+            ".panel{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px #0002}"
+            ".panel h3{margin-top:0}.txt{white-space:pre-wrap}.note{background:#fff1cc;border-radius:6px;padding:8px 12px}"
+            "textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:6px;border:1px solid #c5cedd;font:inherit}")
+
+
+@mcp.custom_route("/chat", methods=["GET"])
+async def chat_page(req: Request) -> Response:
+    pid = ui_pid(req)
+    if not pid:
+        return RedirectResponse("/", 303)
+    last, sel = LAST.get(pid), P.selection(pid)
+    esc = lambda t: html.escape(t or "")
+    out = ""
+    if last:
+        out = f"<div class=panel><p class=muted>You asked:</p><p class=txt>{esc(last['q'])}</p>"
+        if last.get("error"):
+            out += f"<p class=denied>{esc(last['error'])}</p>"
+        else:
+            answer = last["answer"].split("\n\n" + CITATION_NOTE)[0]
+            facts, rec = chat.split_sections(answer)
+            if facts is None:
+                out += f"<h3>Answer</h3><p class=txt>{esc(answer)}</p>"
+            else:
+                out += f"<h3>Facts</h3><p class=txt>{esc(facts)}</p><h3>Recommendation</h3><p class=txt>{esc(rec)}</p>"
+            if last["removed"]:
+                n = last["removed"]
+                out += f"<p class=note>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
+        out += "</div>"
+    rows = P.read_log(pid, P.session(pid))[-40:][::-1]
+    tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"
+                 f"<td class={r['decision']}>{r['decision']}</td></tr>" for r in rows)
+    form = (f"<form method=post action='/chat' onsubmit=\"this.querySelector('button').disabled=true;"
+            f"this.querySelector('button').textContent='Working...'\"><textarea name=q rows=3 required "
+            f"placeholder='Ask one question'></textarea><p><button>Ask</button> <span class=muted>Bundles in use: "
+            f"<b>{esc(', '.join(sel) or 'none - select some in the catalog')}</b></span></p></form>")
+    log = (f"<div class=panel><h3>Access log (this session)</h3><table><tr><th>Tool</th><th>Concept</th><th>Decision</th>"
+           f"</tr>{tr}</table><p class=muted><a href='/log'>Full log</a></p></div>")
+    return page(pid, f"<style>{CHAT_CSS}</style><div class=chat><div><div class=panel>{form}</div><p></p>{out}</div>{log}</div>")
+
+
+@mcp.custom_route("/chat", methods=["POST"])
+async def chat_ask(req: Request) -> Response:
+    pid, token = ui_pid(req), req.cookies.get("token")
+    q = str((await req.form()).get("q", "")).strip()
+    if pid and q:
+        schemas = await mcp.list_tools()
+        ctx = SimpleNamespace(headers={"authorization": f"Bearer {token}"})  # same identity path as the MCP tools
+
+        def call_tool(name, args):
+            if name not in {t.name for t in schemas}:
+                return f"Unknown tool {name}"
+            return globals()[name](ctx=ctx, **args)
+
+        res = {"q": q, "removed": []}
+        try:
+            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool)
+            res["answer"], removed = P.verify_citations(pid, raw, P.selection(pid))
+            res["removed"] = len(removed)  # count only: the IDs themselves are never shown
+        except RuntimeError as e:
+            res["error"] = str(e)
+        LAST[pid] = res
+    return RedirectResponse("/chat", 303)
 
 
 @mcp.custom_route("/log", methods=["GET"])

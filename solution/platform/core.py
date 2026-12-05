@@ -13,6 +13,7 @@ HERE = Path(__file__).parent
 STATE = HERE / "state"
 RESERVED = {"index.md", "log.md"}
 LEVELS = ["public", "internal", "confidential"]
+CITATION_NOTE = "Citation check:"
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
 
 
@@ -142,6 +143,33 @@ class Platform:
                 body = re.sub(rf"\[\^{fid}\]", "[^restricted]", body)
             meta["sources"] = [("restricted reference" if s in gone else s) for s in meta["sources"]]
         return body, meta
+
+    def verify_citations(self, pid, text, selection=None):
+        """Remove every cited concept ID that does not exist or that check() does not allow for this persona
+        (and selection, if given). Both cases are treated alike. Returns (text, removed IDs); when something was
+        removed, a visible note with only the count is appended (IDs must not be echoed: they could be confidential)."""
+        groups = "|".join(sorted({re.escape(b.split("/")[0]) for b in self.bundles}))
+        pat = re.compile(r"`([^`\s]+/[^`\s]+)`" + (rf"|\b((?:{groups})/[\w.-]+(?:/[\w.-]+)*[\w-])" if groups else ""))
+        removed = []
+
+        def verdict(m):
+            ref = m.group(1) or m.group(2)
+            ref_id = ref.split("#")[0]
+            shaped = ref_id.count("/") >= 2 or ref_id.split("/")[0] in groups.split("|")
+            if not shaped:  # e.g. `S/4HANA` is not a concept ID
+                return m.group(0)
+            key = self.resolve(ref_id)
+            if key and self.check(pid, key, selection)[0]:
+                return m.group(0)
+            removed.append(ref)
+            return "[citation removed]"
+
+        text = pat.sub(verdict, text)
+        removed = list(dict.fromkeys(removed))
+        if removed:
+            n = len(removed)
+            text += f"\n\n{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)"
+        return text, removed
 
     def snippet(self, pid, key, query, width=220):
         body = self.redacted(pid, key)[0]

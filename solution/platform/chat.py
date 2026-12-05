@@ -1,0 +1,80 @@
+"""Web-Chat agent loop: an OpenRouter model calls the same tool functions the MCP server exposes.
+
+The model never sees an identity or data except through those tools (token -> persona -> check()).
+Config via environment only: OPENROUTER_API_KEY (required), OPENROUTER_MODEL, OPENROUTER_BASE_URL.
+"""
+import json, os, re, urllib.error, urllib.request
+from pathlib import Path
+
+WORKSPACE = Path(__file__).resolve().parent.parent / "agent-workspace"
+DEFAULT_MODEL = "anthropic/claude-sonnet-4.5"
+MAX_STEPS, MAX_TOOL_CHARS = 12, 12000
+
+FORMAT = """You are answering in a web chat. You cannot write or read files here; the tools are your only source of
+3C and customer knowledge. Use them (several searches, then read_concept for what you cite), then answer in
+exactly two markdown sections:
+
+## Facts
+Only what the tools returned, one fact per bullet, each ending with its source concept ID(s) in backticks,
+formatted `<bundle>/<concept-id>` exactly as the tools return them. If something is not documented or not
+accessible, say so here.
+
+## Recommendation
+Your own reasoning and advice, clearly separate from the facts; refer to the facts by their concept IDs."""
+
+
+def system_prompt():
+    """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here."""
+    parts = [(WORKSPACE / "AGENTS.md").read_text(encoding="utf-8")]
+    for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
+        parts.append(f"# Skill: {f.parent.name}\n\n{f.read_text(encoding='utf-8')}")
+    return "\n\n".join(parts + [FORMAT])
+
+
+def split_sections(text):
+    """(facts, recommendation) from the model's two sections; (None, None) if it did not follow the format."""
+    m = re.search(r"(?im)^#{1,3}\s*facts?\b.*$", text)
+    r = re.search(r"(?im)^#{1,3}\s*recommendations?\b.*$", text)
+    if not (m and r and m.start() < r.start()):
+        return None, None
+    return text[m.end():r.start()].strip(), text[r.end():].strip()
+
+
+def _post(payload):
+    base = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+    req = urllib.request.Request(
+        base + "/chat/completions", json.dumps(payload).encode(),
+        {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"]})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"LLM request failed: HTTP {e.code} {e.read()[:300].decode('utf-8', 'replace')}") from None
+    except Exception as e:
+        raise RuntimeError(f"LLM request failed: {type(e).__name__}") from None
+
+
+def run(question, schemas, call_tool):
+    """Agent loop. schemas: MCP tool schemas; call_tool(name, args) -> str. Returns the model's final text.
+    Raises RuntimeError with a user-safe message (never contains the key)."""
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
+                           "(optionally OPENROUTER_MODEL) and restart the server.")
+    tools = [{"type": "function", "function": {"name": t.name, "description": t.description or "",
+                                               "parameters": t.input_schema}} for t in schemas]
+    messages = [{"role": "system", "content": system_prompt()}, {"role": "user", "content": question}]
+    for _ in range(MAX_STEPS):
+        data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})
+        if "choices" not in data:
+            raise RuntimeError("LLM request failed: " + str(data.get("error", {}).get("message", "no response"))[:300])
+        msg = data["choices"][0]["message"]
+        messages.append({k: v for k, v in msg.items() if v is not None})
+        if not msg.get("tool_calls"):
+            return msg.get("content") or ""
+        for tc in msg["tool_calls"]:
+            try:
+                out = call_tool(tc["function"]["name"], json.loads(tc["function"]["arguments"] or "{}"))
+            except Exception as e:
+                out = f"Tool error: {e}"
+            messages.append({"role": "tool", "tool_call_id": tc["id"], "content": str(out)[:MAX_TOOL_CHARS]})
+    raise RuntimeError("The agent did not finish within the step limit. Try a more specific question.")
