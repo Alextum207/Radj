@@ -5,10 +5,11 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 14:43
+Stand: 05.12.2026, 14:55
 
 - **Plattform** (`solution/platform/`, ein Python-Prozess `server.py`): Katalog-UI, 8 MCP-Tools, Zugriff in `core.py` (`check()`, `redacted()`), Access-Log pro Sitzung. `test_access.py` part 1 + 2 grün.
 - **Agent** (`solution/agent-workspace/`): OpenCode gesperrt (nur Skills `bid-strategy` und `rfp-proposal`, kein Bash/Grep/Web, keine Bundle-Dateien), live getestet → `solution/evidence/T4/`.
+- 14:55 (Claude) – **T3-Übungssituation** (Konsumgüter, 3× ECC) gelaufen und geprüft: 9/9 IDs, alle Zahlen belegt, keine Account-Daten → `solution/evidence/T3/`. Delphine hat jetzt auch `portfolio/ai` gewählt (UI-Login war vorher Teodoro).
 - **T3** gelaufen (14:29, Opus 4.5, Persona Delphine) und geprüft → `solution/evidence/T3/README.md`. Schwächen: Stakeholder-Aussagen ohne Concept-ID, `portfolio/cloud` gewählt aber ungenutzt, `portfolio/ai` fehlt für R5/R9.
 - **Offen** (Details und Aufwand: `docs/ARCHITECTURE.md` Abschnitte 5 und 6):
   - T5: Angebot A (HTML), B, C + AluTech-Negativkontrolle

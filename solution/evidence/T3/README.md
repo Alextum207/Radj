@@ -19,3 +19,16 @@
 - Stakeholder statements (Hartmann, Weber, Wagner) carry no concept ID, although the bundle supports them (e.g. `account/ferrostahl/initiatives/initiatives-assessment`).
 - `portfolio/cloud` was selected but not used, and the answer does not say why.
 - `portfolio/ai` was not selected, so R9 (AI governance) and R5 (knowledge base) lack portfolio items. The agent named the missing bundle and did not change the selection itself.
+
+# T3 – practice situation (consumer goods group, three ECC systems)
+
+- Run: 05.12.2026, ~14:50, same setup; `portfolio/ai` now also selected. Answer: [`t3-practice-situation.md`](t3-practice-situation.md)
+
+| Check | Result |
+|---|---|
+| Cited concept IDs exist and are visible | 9/9 |
+| Bundles combined | 3: portfolio/sap, portfolio/operations, portfolio/commercial-models |
+| No customer account data used for an unnamed customer | yes (0 account concepts cited) |
+| Owners, `maturity` and figures in the cited concepts (deadline, transformations, contract terms, rates, SLAs, reference results, delivery hubs) | all found |
+| Selected portfolios without a fit explained | yes (cloud, AI) |
+| Gaps named | run-phase price, customer details, SAP RISE hosting cost |
