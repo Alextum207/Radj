@@ -1,0 +1,41 @@
+{
+  "question": "Who owns the S/4HANA cut-over offering?",
+  "answer": "## Facts\n- The S/4HANA transformation offering (`3C.RISEPath`) is owned by Emeka Oyelaran (`portfolio/sap/items/rise-path`).\n\n## Recommendation\n- [Recommendation] When addressing cut-over planning, cutover runbooks, or S/4HANA transformation scope (as seen in references like `portfolio/sap/references/rise-path-retail-bluefield-waves`), coordinate directly with Emeka Oyelaran as the documented portfolio item owner (`portfolio/sap/items/rise-path`).",
+  "facts": "- The S/4HANA transformation offering (`3C.RISEPath`) is owned by Emeka Oyelaran (`portfolio/sap/items/rise-path`).",
+  "recommendation": "- [Recommendation] When addressing cut-over planning, cutover runbooks, or S/4HANA transformation scope (as seen in references like `portfolio/sap/references/rise-path-retail-bluefield-waves`), coordinate directly with Emeka Oyelaran as the documented portfolio item owner (`portfolio/sap/items/rise-path`).",
+  "citations": [
+    {
+      "id": "portfolio/sap/items/rise-path",
+      "title": "3C.RISEPath – S/4HANA & RISE Transformation",
+      "bundle": "portfolio/sap"
+    },
+    {
+      "id": "portfolio/sap/references/rise-path-retail-bluefield-waves",
+      "title": "Reference: Wave-based Bluefield transformation for a retail group",
+      "bundle": "portfolio/sap"
+    }
+  ],
+  "citation_check": {
+    "removed": 0,
+    "note": null
+  },
+  "sources": 2,
+  "usage": {
+    "prompt_tokens": 26880,
+    "completion_tokens": 175,
+    "total_tokens": 27055
+  },
+  "estimate": {
+    "tokens_low": 21100,
+    "tokens_high": 21100,
+    "bundles": [
+      {
+        "id": "portfolio/sap",
+        "tokens": 13219
+      }
+    ],
+    "basis": "Fixed prompt about 6,684 tokens (system prompt, skills, tools) per step + readable text of the selected bundles about 13,219 tokens, of which at most 135,000 can be pulled (loop limit). Calibrated on measured runs: narrow question 21,066, broad question 72,289 tokens (claude-sonnet-4.5, all bundles)."
+  },
+  "model": "google/gemini-3.5-flash-lite",
+  "elapsed_ms": 3913
+}
