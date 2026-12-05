@@ -31,10 +31,10 @@ use the editor.
 
 ## 3C Knowledge Exchange (frontend for github.com/Alextum207/Radj)
 - The app is a client for the existing JSON backend (docs/API.md in that repo); never add backend code or invent endpoints. Why: the Python platform owns access control.
-- Every call goes through `api()` in src/api/client.ts; mock mode answers from src/mock/*.json via src/api/mock.ts, kept separate. Why: one place for base URL, bearer header and error typing.
+- Every call goes through `api()` in src/api/client.ts against the real backend (`VITE_API_BASE_URL`, see `.env.example`). There is no mock mode. Why: one place for base URL, bearer header and error typing.
 - The login token lives only in React state (src/lib/session.tsx), never storage/URL/logs; logout clears the query cache and all view state. Why: no persona leakage between logins.
 - Views (overlay #arbeitet, one-pager #ergebnis) use the URL hash, all inside the `/` route. Why: spec forbids client-side paths.
 - The UI never computes rights or tokens; it only displays what the API returns. Why: enforcement is server-side.
 - Production target is the static SPA from `bun run build:static` (vite.static.config.ts, entry spa/, base "./") copied to solution/web/; the TanStack Start setup only serves the Lovable preview. Why: the Python backend serves the build itself, with no Node/SSR server.
-- Every response is checked against src/api/schemas.ts in dev only (warn with endpoint + field path, never values); src/mock/*.json mirror docs/mock in the repo and are tested against the schemas. Why: catch backend drift early.
+- Every response is checked against src/api/schemas.ts in dev only (warn with endpoint + field path, never values). Why: catch backend drift early.
 - One chat works with all currently selected bundles; bundles are never opened as separate chats. Why: the goal is one offer built from the chosen knowledge.

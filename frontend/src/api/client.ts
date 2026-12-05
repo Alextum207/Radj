@@ -1,20 +1,14 @@
 import { getBaseUrl } from "@/config";
-import { mockApi } from "./mock";
 import { checkShape } from "./schemas";
 
 import { ApiError } from "./errors";
 export { ApiError };
 
-export interface ApiCtx { token: string | null; mock: boolean }
+export interface ApiCtx { token: string | null }
 export interface ApiOpts { method?: "GET" | "POST"; body?: unknown; signal?: AbortSignal; timeoutMs?: number }
 
 /** The single entry point for every backend call. Never logs the token. */
 export async function api<T>(ctx: ApiCtx, path: string, opts: ApiOpts = {}): Promise<T> {
-  if (ctx.mock) {
-    const m = await mockApi<T>(path, opts);
-    checkShape(path, m);
-    return m;
-  }
   const headers: Record<string, string> = { Accept: "application/json" };
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   if (ctx.token) headers["Authorization"] = `Bearer ${ctx.token}`;
@@ -39,7 +33,8 @@ export async function api<T>(ctx: ApiCtx, path: string, opts: ApiOpts = {}): Pro
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
     const d = (data ?? {}) as { error?: string; message?: string };
-    throw new ApiError(res.status, d.error ?? "http_" + res.status, d.message ?? res.statusText);
+    const code = d.error ?? "http_" + res.status;
+    throw new ApiError(res.status, code, d.message ?? code);
   }
   checkShape(path, data);
   return data as T;

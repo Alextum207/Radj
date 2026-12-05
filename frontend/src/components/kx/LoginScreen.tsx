@@ -1,20 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, LogIn, Sparkles } from "lucide-react";
+import { Loader2, LogIn } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { BreadBuddy } from "./BreadBuddy";
 import { useSession } from "@/lib/session";
+import { ApiError } from "@/api/client";
 import type { Persona } from "@/api/types";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { SettingsPopover } from "./SettingsPopover";
 import { BrandLogo } from "./Brand";
-import { toast } from "sonner";
 
 export function LoginScreen() {
-  const { call, signIn, mock, setMock, epoch } = useSession();
+  const { call, signInPassword, epoch } = useSession();
   const [busy, setBusy] = useState<string | null>(null);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -33,7 +32,7 @@ export function LoginScreen() {
     setBuddyTop(a.top - c.top + a.height / 2 - 60);
   }, [field]);
   const q = useQuery({
-    queryKey: ["personas", mock, epoch],
+    queryKey: ["personas", epoch],
     queryFn: () => call<{ personas: Persona[] }>("/api/personas"),
     retry: false,
   });
@@ -51,13 +50,7 @@ export function LoginScreen() {
     <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
       <div className="mb-14 flex items-center justify-between">
         <div />
-        <div className="flex items-center gap-3">
-          <Label htmlFor="mock-login" className="text-sm text-muted-foreground">
-            Mock
-          </Label>
-          <Switch id="mock-login" checked={mock} onCheckedChange={setMock} />
-          <SettingsPopover />
-        </div>
+        <SettingsPopover />
       </div>
       <motion.div
         initial={{ opacity: 0, y: 8 }}
@@ -93,15 +86,10 @@ export function LoginScreen() {
           {q.error && (
             <div className="mt-6 rounded-lg border p-4 text-sm">
               <p className="font-medium">Das Backend ist nicht erreichbar.</p>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3">
                 <Button size="sm" variant="secondary" onClick={() => void q.refetch()}>
                   Erneut versuchen
                 </Button>
-                {!mock && (
-                  <Button size="sm" onClick={() => setMock(true)}>
-                    <Sparkles className="size-4" /> Demo-Daten nutzen
-                  </Button>
-                )}
               </div>
             </div>
           )}
@@ -110,23 +98,19 @@ export function LoginScreen() {
             onSubmit={async (e) => {
               e.preventDefault();
               setError(null);
-              const u = username.trim().toLowerCase();
+              const u = username.trim();
               if (!u || !password) {
                 setError("Bitte Benutzername und Passwort eingeben.");
                 return;
               }
-              const per = q.data?.personas.find(
-                (p) => p.id.toLowerCase() === u || p.name.toLowerCase() === u,
-              );
-              if (!per) {
-                setError("Benutzername oder Passwort ist falsch.");
-                return;
-              }
-              setBusy(per.id);
+              setBusy("password");
               try {
-                await signIn(per.id);
+                await signInPassword(u, password);
               } catch (err) {
-                toast.error(err instanceof Error ? err.message : "Anmeldung fehlgeschlagen");
+                const text = err instanceof ApiError
+                  ? (err.message && err.message !== err.code ? `${err.message} (${err.code})` : err.code)
+                  : "Anmeldung fehlgeschlagen";
+                setError(text);
               } finally {
                 setBusy(null);
               }
@@ -142,7 +126,7 @@ export function LoginScreen() {
                 onChange={(e) => setUsername(e.target.value)}
                 onFocus={() => setField("user")}
                 onBlur={() => setField(null)}
-                placeholder={q.data?.personas[0]?.id ?? "benutzername"}
+                placeholder="benutzername"
               />
             </div>
             <div ref={passRef} className="space-y-1">
@@ -159,14 +143,14 @@ export function LoginScreen() {
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="mt-3 h-11 w-full rounded-xl" disabled={!!busy || q.isPending}>
+            <Button type="submit" className="mt-3 h-11 w-full rounded-xl" disabled={!!busy}>
               {busy || q.isPending ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
               Anmelden
             </Button>
           </form>
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Demo-Anmeldung, in Produktion Firmen-SSO
+          Anmeldung über den Server. In Produktion Firmen-SSO
         </p>
       </motion.div>
     </div>
