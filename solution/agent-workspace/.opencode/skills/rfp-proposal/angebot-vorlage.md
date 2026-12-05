@@ -1,37 +1,37 @@
-# Vorlage: Angebot (Web-Chat, Modus "Angebot erstellen")
+# Vorlage: Angebot (Web-Chat, Modus proposal)
 
-Aufbau nach dem Shipley-Muster: Leitbotschaften (win themes) verbinden, was der Kunde will, mit dem, was 3C nachweisbar besser kann, und dem Beleg.
-Schreibe auf Deutsch, klar und menschlich, ohne Fachjargon der Werkzeuge. Jede Zahl, jeder Name, jeder Reifegrad kommt aus einem gelesenen Concept und trägt dessen ID in Backticks.
-Nichts erfinden: Was nicht dokumentiert oder nicht zugänglich ist, gehört unter "Offene Punkte".
+Absender: 3C
+
+Klartext auf Deutsch, kein Markdown. Jede Abschnittszeile steht allein und endet mit einem Doppelpunkt.
+Jede Tatsachenaussage endet mit der Quelle in Backticks, genau `bundle/concept-id`.
+Nichts erfinden. Was nicht dokumentiert oder nicht zugaenglich ist, als offen benennen.
+Preise, Saetze und Summen nur aus zitierten Quellen, sonst nach Absprache. Nie einen Preis oder Satz erfinden.
+Stunden nur, wenn ein zitiertes Concept sie nennt, sonst nach Absprache. Nie eine Stundenzahl erfinden.
 
 Genau diese Abschnitte, in dieser Reihenfolge:
 
-# Angebot: <Kunde oder Situation in wenigen Worten>
+Einleitung:
+Kunde und seine Aufgabe, wer wir sind, dann ein Satz, der das Projekt zusammenfasst.
 
-## Kurzfassung
-Drei Sätze: was der Kunde erreichen will, was wir anbieten, warum wir.
+Ziele:
+Genau drei Ziele. Jedes Ziel nennt, woran der Erfolg gemessen wird.
 
-## Leitbotschaften
-Drei Punkte, jeder so:
-- **<Botschaft in 3 bis 5 Worten>**: Kunde will … · Wir bieten … · Beleg `<bundle>/<concept-id>`
+Ansatz:
+Wie das Vorhaben umgesetzt wird.
 
-## Leistungspaket
-Ein Punkt pro 3C-Angebot, in der Reihenfolge der Umsetzung: was es leistet, Owner, Reifegrad, Abhängigkeiten, ID.
+Zeitplan:
+Eine Kopfzeile, danach eine Zeile pro Aktivitaet. Felder mit " | " trennen. Keine Markdown-Trennzeile aus Strichen.
+Aktivitaet | Verantwortlich | Start | Ende
 
-## Betriebs- und Preismodell
-Zwei bis vier Punkte: welches Betriebs- und welches kommerzielle Modell passt und warum, mit IDs.
+Team:
+Platzhalter fuer Name und Rolle, in der Form [Name], [Rolle].
 
-## Risiken und Gegenmaßnahmen
-Zwei bis vier Punkte: Risiko → Gegenmaßnahme, mit IDs. Interne Informationen als "(nur intern)" kennzeichnen.
+Investment:
+Eine Kopfzeile, danach eine Zeile pro Aufgabe. Felder mit " | " trennen. Keine Markdown-Trennzeile aus Strichen.
+Aufgabe | Satz | Stunden | Preis | Summe
 
-## Empfehlung
-Ein Satz: bieten ja oder nein, und der wichtigste Grund.
+Unterschriften:
+Drei Bloecke, jeder in einer eigenen Zeile: [Name], [Titel]
 
-## Nächste Schritte
-Drei konkrete Schritte mit Verantwortlichen, soweit dokumentiert.
-
-## Offene Punkte
-Was fehlt oder nicht zugänglich war. Leer lassen ist erlaubt ("Keine.").
-
-## Nachfragen
-Drei kurze Fragen (höchstens 10 Wörter), mit denen der Nutzer tiefer gehen kann. Ohne IDs.
+Anhaenge:
+Anhang A, Anhang B und weitere. Jeder Anhang nennt das zitierte Concept, auf das er sich bezieht.

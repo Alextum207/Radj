@@ -50,12 +50,60 @@ still apply exactly."""
 PROPOSAL = """You are writing a complete bid in a web chat. You cannot write or read files here; the tools are your only
 source of 3C and customer knowledge. Search broadly first (search_many over the customer's needs, 3C items, operating and
 commercial models, risks), then read_concepts for everything you cite. Always write in German (translate from the English
-bundles, keep concept IDs and product names). This layout overrides any output format in the skills above. Follow this
-template exactly:
+bundles, keep concept IDs and product names). Plain text only: each section label is on its own line and ends with a colon.
+No markdown headings, bold, tables or code fences. Pipe-separated rows are allowed only where the template shows them,
+with no separator line of dashes. This layout overrides any output format in the skills above. Follow this template exactly:
 
 """
 
+DECK = """You are writing a short offer as slides in a web chat. You cannot write or read files here; the tools are your only
+source of 3C and customer knowledge. Search first (search_many / search, then read_concepts / read_concept for what you cite).
+Always write in German, in plain text. No markdown, no emoji, no special Unicode.
+
+Reply with one JSON object and nothing else:
+{"slides": [{"title": "...", "bullets": ["...", "..."]}]}
+
+Rules:
+- 4 to 6 slides. Each slide has a title and 1 to 4 short bullets.
+- Slide 1 names the offering company __COMPANY__.
+- The last slide title is Investment and states the next step.
+- Prices and rates only from cited sources, otherwise write nach Absprache. Never invent a price or a rate.
+- Put each citation at the end of the bullet it supports, in backticks, as `bundle/concept-id`.
+This layout overrides any output format in the skills above. Use the skills for how to search and reason.
+Their rules on concrete IDs still apply exactly."""
+
+EXPLAIN = """You are explaining an offer in a web chat, in the simplest words. You cannot write or read files here; the tools
+are your only source of 3C and customer knowledge. Search first (search_many / search, then read_concepts / read_concept
+for what you cite). Always write in German, in plain text. No labels, no markdown, no bullets, no emoji.
+
+Write 3 to 5 very short sentences. Each sentence is one line and ends with a period.
+A sentence that states a fact ends with its citation in backticks, as `bundle/concept-id`, before the period.
+Prices and rates only from cited sources, otherwise write nach Absprache. Never invent a price or a rate.
+This layout overrides any output format in the skills above. Use the skills for how to search and reason.
+Their rules on concrete IDs still apply exactly."""
+
 TEMPLATE = WORKSPACE / ".opencode/skills/rfp-proposal/angebot-vorlage.md"
+MODES = ("answer", "proposal", "proposal_deck", "proposal_explain")
+PROPOSAL_SECTIONS = (
+    "Einleitung", "Ziele", "Ansatz", "Zeitplan", "Team", "Investment", "Unterschriften", "Anhaenge")
+_DEFAULT_COMPANY = "Radj"
+
+
+def offering_company():
+    """Name on slide 1. RADJ_OFFER_COMPANY overrides the template.
+    Otherwise an Absender/Firma/Company/Sender line in the proposal template, otherwise Radj.
+    Nothing is hard-coded into the deck text."""
+    env = os.environ.get("RADJ_OFFER_COMPANY", "").strip()
+    if env:
+        return env
+    try:
+        text = TEMPLATE.read_text(encoding="utf-8")
+    except OSError:
+        text = ""
+    named = re.search(r"(?im)^(?:absender|firma|company|sender)\s*:\s*(\S(?:.*\S)?)\s*$", text)
+    if named:
+        return named.group(1).strip()
+    return _DEFAULT_COMPANY
 
 
 def skills():
@@ -69,13 +117,22 @@ def skills():
 
 def system_prompt(selected=None, mode="answer"):
     """Skills and workspace rules are read from the OpenCode workspace files; nothing is hard-coded here.
-    selected: skill names to include; None = all. mode: "answer" (short chat) or "proposal" (full bid from the template)."""
+    selected: skill names to include; None = all.
+    mode: "answer" (short chat), "proposal" (Angebotsvorlage), "proposal_deck" (slides) or "proposal_explain".
+    An unknown mode uses the short chat layout."""
     parts = [(WORKSPACE / "AGENTS.md").read_text(encoding="utf-8")]
     for f in sorted(WORKSPACE.glob(".opencode/skills/*/SKILL.md")):
         if selected is not None and f.parent.name not in selected:
             continue
         parts.append(f"# Skill: {f.parent.name}\n\n{f.read_text(encoding='utf-8')}")
-    tail = PROPOSAL + TEMPLATE.read_text(encoding="utf-8") if mode == "proposal" else FORMAT
+    if mode == "proposal":
+        tail = PROPOSAL + TEMPLATE.read_text(encoding="utf-8")
+    elif mode == "proposal_deck":
+        tail = DECK.replace("__COMPANY__", offering_company())
+    elif mode == "proposal_explain":
+        tail = EXPLAIN
+    else:
+        tail = FORMAT
     return "\n\n".join(parts + [tail])
 
 
@@ -106,6 +163,199 @@ def without_followups(text):
     """The answer text without its follow-up section (the UI shows those as buttons)."""
     f = FOLLOWUPS.search(text or "")
     return text[:f.start()].rstrip() if f else text
+
+
+def proposal_sections(text):
+    """Angebotsvorlage labels in document order, or [] if one is missing or they are out of order.
+    Anhaenge also matches the umlaut spelling. The label is the whole line and ends with a colon."""
+    positions = []
+    for name in PROPOSAL_SECTIONS:
+        token = r"Anh(?:ae|ä)nge" if name == "Anhaenge" else re.escape(name)
+        found = re.search(rf"(?im)^\s*{token}\s*:\s*$", text or "")
+        if not found:
+            return []
+        positions.append((found.start(), name))
+    names = [name for _, name in sorted(positions)]
+    return names if names == list(PROPOSAL_SECTIONS) else []
+
+
+def _json_object_at(text, start):
+    """The {...} object that starts at start, respecting strings, or None."""
+    if start < 0 or start >= len(text) or text[start] != "{":
+        return None
+    depth, in_str, esc = 0, False, False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1]
+    return None
+
+
+def _validate_slides(data):
+    """[{title, bullets}] with 4 to 6 slides and 1 to 4 bullets, or None. Extra bullets are dropped."""
+    if isinstance(data, dict):
+        data = data.get("slides")
+    if not isinstance(data, list) or not 4 <= len(data) <= 6:
+        return None
+    out = []
+    for item in data:
+        if not isinstance(item, dict):
+            return None
+        title, bullets = item.get("title"), item.get("bullets")
+        if not isinstance(title, str) or not title.strip() or not isinstance(bullets, list):
+            return None
+        clean = []
+        for bullet in bullets:
+            if not isinstance(bullet, str):
+                return None
+            if bullet.strip():
+                clean.append(bullet.strip())
+        clean = clean[:4]
+        if not clean:
+            return None
+        out.append({"title": title.strip(), "bullets": clean})
+    return out
+
+
+def _slides_from_json(text):
+    blobs = []
+    for fence in re.finditer(r"```(?:json)?\s*", text):
+        rest = text[fence.end():]
+        end = rest.find("```")
+        if end >= 0:
+            blobs.append(rest[:end].strip())
+    for brace in re.finditer(r"\{", text):
+        window = text[brace.start():brace.start() + 80]
+        if "slides" not in window and brace.start() != 0:
+            continue
+        obj = _json_object_at(text, brace.start())
+        if obj:
+            blobs.append(obj)
+    stripped = text.strip()
+    if stripped.startswith("["):
+        blobs.append(stripped)
+    seen = set()
+    for blob in blobs:
+        if blob in seen:
+            continue
+        seen.add(blob)
+        try:
+            data = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        slides = _validate_slides(data)
+        if slides:
+            return slides
+    return None
+
+
+def _slides_from_labels(text):
+    """Slides from plain lines 'Folie 1: title' / 'Slide 1: title' and the bullet lines under them."""
+    slides, cur = [], None
+    for line in text.splitlines():
+        head = re.match(r"(?im)^\s*(?:folie|slide)\s*\d*\s*:\s*(.+?)\s*$", line)
+        if head:
+            if cur:
+                slides.append(cur)
+            cur = {"title": head.group(1).strip(), "bullets": []}
+            continue
+        if cur is None:
+            continue
+        bullet = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
+        if bullet:
+            cur["bullets"].append(bullet)
+    if cur:
+        slides.append(cur)
+    return _validate_slides(slides)
+
+
+def _name_company(slides):
+    """Slide 1 names the offering company. A missing name is added as the first bullet, still at most 4."""
+    if not slides:
+        return slides
+    name = offering_company()
+    first = slides[0]
+    if not name or name in first["title"] or any(name in bullet for bullet in first["bullets"]):
+        return slides
+    named = {"title": first["title"], "bullets": ([name] + first["bullets"])[:4]}
+    return [named] + slides[1:]
+
+
+def parse_slides(text):
+    """(slides, error) from a model reply. Invalid JSON falls back to labelled lines.
+    Never raises. slides is None when both readings fail."""
+    raw = text if isinstance(text, str) else ""
+    try:
+        slides = _slides_from_json(raw) or _slides_from_labels(raw)
+    except Exception:
+        slides = None
+    if not slides:
+        return None, "Could not read 4 to 6 slides from the model output."
+    return _name_company(slides), None
+
+
+def parse_explain(text):
+    """(sentences, error). 3 to 5 sentences is a clean reading. Other counts still return the sentences."""
+    try:
+        body = without_followups(text if isinstance(text, str) else "").strip()
+        parts = re.split(r"(?<=[.!?])\s+", body.replace("\n", " ").strip())
+        sentences = [part.strip() for part in parts if part.strip()]
+    except Exception:
+        return None, "Could not read sentences from the model output."
+    if 3 <= len(sentences) <= 5:
+        return sentences, None
+    if sentences:
+        return sentences, f"Expected 3 to 5 sentences, got {len(sentences)}."
+    return None, "Could not read sentences from the model output."
+
+
+_CITE = re.compile(r"`[^`\s]+/[^`\s]+`")
+_INVESTMENT_END = re.compile(
+    r"(?im)^\s*(?:Einleitung|Ziele|Ansatz|Zeitplan|Team|Unterschriften|Anh(?:ae|ä)nge)\s*:\s*$")
+INVESTMENT_WARNING = ("An Investment line states a number with no citation on that line. "
+                      "Prices and rates are not verified; the prompt only asks for cited ones.")
+
+
+def investment_warning(text):
+    """Warning string when an Investment line contains a digit and no citation on that same line.
+    None otherwise. This does not check that the number came from the cited source."""
+    found = re.search(r"(?im)^\s*Investment\s*:\s*$", text or "")
+    if not found:
+        return None
+    rest = text[found.end():]
+    nxt = _INVESTMENT_END.search(rest)
+    block = rest[:nxt.start()] if nxt else rest
+    for line in block.splitlines():
+        if re.search(r"\d", line) and not _CITE.search(line):
+            return INVESTMENT_WARNING
+    return None
+
+
+def offer_fields(mode, answer):
+    """Extra JSON fields for an offer mode. A normal answer and an unknown mode add nothing."""
+    if mode == "proposal":
+        return {"mode": mode, "investment_warning": investment_warning(answer)}
+    if mode == "proposal_deck":
+        slides, err = parse_slides(answer)
+        return {"mode": mode, "slides": slides, "slides_error": err}
+    if mode == "proposal_explain":
+        sentences, err = parse_explain(answer)
+        return {"mode": mode, "sentences": sentences, "explain_error": err}
+    return {}
 
 
 def followups(text, n=3):
@@ -152,7 +402,8 @@ def run(question, schemas, call_tool, usage=None, skills_selected=None, mode="an
         raise RuntimeError("The chat is not configured: set the OPENROUTER_API_KEY environment variable "
                            "(optionally OPENROUTER_MODEL) and restart the server.")
     tools = tools_payload(schemas)
-    messages = [{"role": "system", "content": system_prompt(skills_selected, mode)}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system_prompt(skills_selected, mode)},
+                {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
         data = _post({"model": os.environ.get("OPENROUTER_MODEL", DEFAULT_MODEL), "messages": messages, "tools": tools})
         if "choices" not in data:

@@ -460,11 +460,18 @@ async def chat_page(req: Request) -> Response:
             out += f"<p class=denied>{esc(last['error'])}</p>"
         else:
             answer = last["answer"].split("\n\n" + CITATION_NOTE)[0]
-            facts, rec = chat.split_sections(answer)
-            if facts is None:
-                out += f"<h3>Answer</h3><p class=txt>{esc(answer)}</p>"
+            if last.get("slides"):
+                for s in last["slides"]:
+                    items = "".join(f"<li>{esc(b)}</li>" for b in s["bullets"])
+                    out += f"<h3>{esc(s['title'])}</h3><ul>{items}</ul>"
             else:
-                out += f"<h3>Facts</h3><p class=txt>{esc(facts)}</p><h3>Recommendation</h3><p class=txt>{esc(rec)}</p>"
+                facts, rec = chat.split_sections(answer)
+                if facts is None:
+                    out += f"<h3>Answer</h3><p class=txt>{esc(answer)}</p>"
+                else:
+                    out += f"<h3>Facts</h3><p class=txt>{esc(facts)}</p><h3>Recommendation</h3><p class=txt>{esc(rec)}</p>"
+            if last.get("slides_error"):
+                out += f"<p class=note>{esc(last['slides_error'])}</p>"
             if last["removed"]:
                 n = last["removed"]
                 out += f"<p class=note>{esc(CITATION_NOTE)} {n} citation{'s' if n > 1 else ''} removed (not found or not accessible)</p>"
@@ -475,10 +482,17 @@ async def chat_page(req: Request) -> Response:
     rows = P.read_log(pid, P.session(pid))[-40:][::-1]
     tr = "".join(f"<tr><td>{r['tool']}</td><td>{esc(str(r['concept'])) if r['decision'] == 'allowed' else '(restricted)'}</td>"
                  f"<td class={r['decision']}>{r['decision']}</td></tr>" for r in rows)
-    form = (f"<form method=post action='/chat' onsubmit=\"this.querySelector('button').disabled=true;"
-            f"this.querySelector('button').textContent='Working...'\"><textarea name=q rows=3 required "
-            f"placeholder='Ask one question'></textarea><p><button>Ask</button> <span class=muted>Bundles in use: "
-            f"<b>{esc(', '.join(sel) or 'none - select some in the catalog')}</b></span></p>"
+    # Defer the disable: a sync disable drops the clicked button's name=mode, so every
+    # offer button would post as the default mode.
+    form = (f"<form method=post action='/chat' onsubmit=\"var f=this;setTimeout(function(){{"
+            f"f.querySelectorAll('button').forEach(function(b){{b.disabled=true}})}},0)\">"
+            f"<textarea name=q rows=3 required "
+            f"placeholder='Ask one question'></textarea><p>"
+            f"<button name=mode value=proposal>Angebot</button> "
+            f"<button name=mode value=proposal_deck>Folien</button> "
+            f"<button name=mode value=proposal_explain>Kurz</button> "
+            f"<button name=mode value=answer>Ask</button> "
+            f"<span class=muted>Bundles in use: <b>{esc(', '.join(sel) or 'none - select some in the catalog')}</b></span></p>"
             f"<p class=muted id=forecast>{esc(forecast_line(await forecast(pid)))}</p></form>")
     log = (f"<div class=panel><h3>Access log (this session)</h3><table><tr><th>Tool</th><th>Concept</th><th>Decision</th>"
            f"</tr>{tr}</table><p class=muted><a href='/log'>Full log</a></p></div>")
@@ -491,7 +505,11 @@ async def chat_page(req: Request) -> Response:
 @mcp.custom_route("/chat", methods=["POST"])
 async def chat_ask(req: Request) -> Response:
     pid, token = ui_pid(req), req.cookies.get("token")
-    q = str((await req.form()).get("q", "")).strip()
+    form = await req.form()
+    q = str(form.get("q", "")).strip()
+    mode = str(form.get("mode") or "answer")
+    if mode not in chat.MODES:  # a crafted form value falls back to the short answer
+        mode = "answer"
     if pid and q:
         schemas = await mcp.list_tools()
         ctx = SimpleNamespace(headers={"authorization": f"Bearer {token}"})  # same identity path as the MCP tools
@@ -501,13 +519,15 @@ async def chat_ask(req: Request) -> Response:
                 return f"Unknown tool {name}"
             return globals()[name](ctx=ctx, **args)
 
-        res = {"q": q, "removed": [], "estimate": estimate(P, pid, schemas)}
+        res = {"q": q, "removed": [], "estimate": estimate(P, pid, schemas), "mode": mode}
         usage = {}
         try:
-            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage)
+            raw = await asyncio.to_thread(chat.run, q, schemas, call_tool, usage, None, mode)
             res["usage"] = usage
             res["answer"], removed = P.verify_citations(pid, raw, P.selection(pid))
             res["removed"] = len(removed)  # count only: the IDs themselves are never shown
+            shown = res["answer"].split("\n\n" + CITATION_NOTE)[0]
+            res.update(chat.offer_fields(mode, shown))
         except RuntimeError as e:
             res["error"] = str(e)
         LAST[pid] = res
@@ -732,9 +752,10 @@ async def api_chat(req: Request) -> Response:
     known = {s["name"] for s in chat.skills()}
     if picked is not None and not (isinstance(picked, list) and set(map(str, picked)) <= known):
         return err(400, "bad_request", f"skills must be a list of: {', '.join(sorted(known))}.")
-    mode = body.get("mode", "answer")  # "answer": short chat answer; "proposal": full bid from the template
-    if mode not in ("answer", "proposal"):
-        return err(400, "bad_request", "mode must be \"answer\" or \"proposal\".")
+    mode = body.get("mode", "answer")  # answer, or one of the three offer layouts
+    if mode not in chat.MODES:
+        return err(400, "bad_request",
+                   "mode must be \"answer\", \"proposal\", \"proposal_deck\" or \"proposal_explain\".")
     if not os.environ.get("OPENROUTER_API_KEY"):
         return err(503, "llm_not_configured", "The chat is not configured: no LLM key is set on the server.")
     schemas = await mcp.list_tools()
@@ -756,7 +777,7 @@ async def api_chat(req: Request) -> Response:
     facts, rec = chat.split_sections(answer)
     cites = [concept_ref(pid, k) for k in P.cited_concepts(pid, answer, sel)]
     n = len(removed)  # count only: the IDs themselves are never returned
-    return JSONResponse({
+    body = {
         "question": q, "answer": chat.without_followups(answer), "facts": facts, "recommendation": rec,
         "citations": cites, "followups": chat.followups(answer),
         "citation_check": {"removed": n, "note": f"{CITATION_NOTE} {n} citation{'s' if n > 1 else ''} removed "
@@ -764,7 +785,9 @@ async def api_chat(req: Request) -> Response:
         "sources": len(cites),
         "usage": {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage} or None,
         "estimate": est,
-        "model": os.environ.get("OPENROUTER_MODEL", chat.DEFAULT_MODEL), "elapsed_ms": int((time.monotonic() - t0) * 1000)})
+        "model": os.environ.get("OPENROUTER_MODEL", chat.DEFAULT_MODEL), "elapsed_ms": int((time.monotonic() - t0) * 1000)}
+    body.update(chat.offer_fields(mode, answer))
+    return JSONResponse(body)
 
 
 @mcp.custom_route("/api/concept/{ref:path}", methods=["GET"])
