@@ -169,7 +169,7 @@ Response `{"selected": [...], "unknown": [ids that are not registered, ignored],
 Errors: 400, 401. The selection only narrows what the agent sees; the policy decides. Logged as `select_bundles`.
 
 ### POST /api/chat
-Request `{"question": "<free text>", "skills": ["bid-strategy"]}`; `skills` is optional (missing = all skills; names come from `GET /api/whoami` → `skills`, unknown names → 400). Optional `"mode": "proposal"` writes a full bid in German from the template `solution/agent-workspace/.opencode/skills/rfp-proposal/angebot-vorlage.md` (Shipley structure: summary, win themes, service package, operating and commercial model, risks, recommendation, next steps, open points); default `"answer"` is the short chat answer. `answer` never contains the follow-up section. Synchronous: the agent loop runs several tool calls, typically 10 to 60 seconds, so
+Request `{"question": "<free text>", "skills": ["bid-strategy"], "mode": "answer"}`; `skills` is optional (missing = all skills; names come from `GET /api/whoami` → `skills`, unknown names → 400). `mode` is optional and defaults to `"answer"` (the short chat answer below). The three offer modes are [`proposal`](#proposal), [`proposal_deck`](#proposal_deck) and [`proposal_explain`](#proposal_explain). Any other `mode` is 400 `bad_request`. `answer` never contains the follow-up section. Synchronous: the agent loop runs several tool calls, typically 10 to 60 seconds, so
 show a busy state and use a long client timeout (180 s). The answer is verified server-side: every cited concept ID that
 does not exist, is not allowed for the persona, or is not in the selection is replaced by `[citation removed]` in the text.
 
@@ -225,6 +225,84 @@ does not exist, is not allowed for the persona, or is not in the selection is re
   "model": "anthropic/claude-sonnet-4.5",
   "elapsed_ms": 18400,
   "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": ["... as in whoami"], "basis": "..."}
+}
+```
+
+An offer mode uses the same object and adds the fields below. `"answer"` is unchanged and does not add them. Grounding, `verify_citations` and the persona filter are the same path for every mode. The classic UI at `/chat` has three buttons that send these modes: **Angebot**, **Folien**, **Kurz**.
+
+#### proposal
+Angebotsvorlage. German plain text in `answer`, no markdown. Each label is on its own line and ends with `:`, in this order: `Einleitung`, `Ziele` (exactly 3, each with how success is measured), `Ansatz`, `Zeitplan`, `Team`, `Investment`, `Unterschriften`, `Anhaenge`. `Zeitplan` rows are `Aktivitaet | Verantwortlich | Start | Ende`. `Investment` rows are `Aufgabe | Satz | Stunden | Preis | Summe`. `Team` uses placeholders `[Name], [Rolle]`. `Unterschriften` is three lines `[Name], [Titel]`. `Anhaenge` is `Anhang A`, `Anhang B`, ... citing concepts. A factual sentence keeps `` `bundle/concept-id` ``. Prices and rates are copied from cited sources, otherwise the text says `nach Absprache`. Hours are the numeric `hours` field of this response's `estimate` when that field exists; the token forecast does not have it, so the column says `nach Absprache` unless a cited concept states the hours. `facts` and `recommendation` are `null` when those chat labels are absent. `followups` is `[]` when the model gave none. No `slides` and no `sentences`.
+
+```json
+{
+  "mode": "proposal",
+  "question": "<the question>",
+  "answer": "Einleitung:\n<customer, who we are, one-sentence summary> `bundle/concept-id`\n\nZiele:\n<goal 1, how it is measured> `bundle/concept-id`\n<goal 2, how it is measured>\n<goal 3, how it is measured>\n\nAnsatz:\n<approach> `bundle/concept-id`\n\nZeitplan:\nAktivitaet | Verantwortlich | Start | Ende\n<row>\n\nTeam:\n[Name], [Rolle]\n\nInvestment:\nAufgabe | Satz | Stunden | Preis | Summe\n<task> | nach Absprache | nach Absprache | nach Absprache | nach Absprache\n\nUnterschriften:\n[Name], [Titel]\n[Name], [Titel]\n[Name], [Titel]\n\nAnhaenge:\nAnhang A <cited concept> `bundle/concept-id`\nAnhang B <cited concept> `bundle/concept-id`",
+  "facts": null,
+  "recommendation": null,
+  "followups": [],
+  "citations": [],
+  "citation_check": {"removed": 0, "note": null},
+  "sources": 0,
+  "usage": null,
+  "model": "anthropic/claude-sonnet-4.5",
+  "elapsed_ms": 0,
+  "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."}
+}
+```
+
+#### proposal_deck
+Four to six slides for a UI to show one at a time. `slides` is `[{"title": "<plain text>", "bullets": ["<plain text>", ...]}]`, 1 to 4 bullets per slide, German. Slide 1 names the offering company (`Absender:` / `Firma:` / `Company:` / `Sender:` in the proposal template, otherwise the env var `RADJ_OFFER_COMPANY`, otherwise `Radj`). The last slide title is `Investment` and states the next step; prices only from cited sources, otherwise `nach Absprache`. Citations inside bullets use the same `` `bundle/concept-id` `` form and go through `verify_citations` before parsing. If the model JSON is invalid, the server derives slides from lines `Folie 1: <title>` / `Slide 1: <title>`. If that also fails, `slides` is `null` and `slides_error` is a short string. The handler does not crash.
+
+```json
+{
+  "mode": "proposal_deck",
+  "question": "<the question>",
+  "answer": "<verified model text the slides were read from>",
+  "facts": null,
+  "recommendation": null,
+  "followups": [],
+  "citations": [],
+  "citation_check": {"removed": 0, "note": null},
+  "sources": 0,
+  "usage": null,
+  "model": "anthropic/claude-sonnet-4.5",
+  "elapsed_ms": 0,
+  "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."},
+  "slides": [
+    {"title": "Radj", "bullets": ["<offering> `bundle/concept-id`"]},
+    {"title": "<title>", "bullets": ["<bullet>"]},
+    {"title": "<title>", "bullets": ["<bullet>"]},
+    {"title": "Investment", "bullets": ["nach Absprache. <next step>"]}
+  ],
+  "slides_error": null
+}
+```
+
+#### proposal_explain
+Three to five very short German sentences in `answer` (plain text, no labels). A factual sentence ends with `` `bundle/concept-id` ``. `sentences` is those sentences as a list. A count outside 3 to 5 still returns `sentences` and sets `explain_error`; an unreadable reply sets `sentences` to `null` and `explain_error` to a short string.
+
+```json
+{
+  "mode": "proposal_explain",
+  "question": "<the question>",
+  "answer": "Erster Satz `bundle/concept-id`. Zweiter Satz. Dritter Satz.",
+  "facts": null,
+  "recommendation": null,
+  "followups": [],
+  "citations": [],
+  "citation_check": {"removed": 0, "note": null},
+  "sources": 0,
+  "usage": null,
+  "model": "anthropic/claude-sonnet-4.5",
+  "elapsed_ms": 0,
+  "estimate": {"tokens_low": 21100, "tokens_high": 32200, "bundles": [], "basis": "..."},
+  "sentences": [
+    "Erster Satz `bundle/concept-id`.",
+    "Zweiter Satz.",
+    "Dritter Satz."
+  ],
+  "explain_error": null
 }
 ```
 

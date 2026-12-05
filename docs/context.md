@@ -5,8 +5,9 @@ Regeln: vor jeder Aufgabe lesen; nach Abschluss eintragen; Neuestes oben; Veralt
 Format der Einträge: `HH:MM (wer/welcher Chat) – Inhalt`.
 
 ## Aktueller Stand
-Stand: 05.12.2026, 18:10
+Stand: 05.12.2026, 18:35
 
+- 18:35 (Cursor) – **Drei Angebots-Modi** an `POST /api/chat`: `mode=proposal` (Klartext-Vorlage Einleitung…Anhaenge), `proposal_deck` (`slides`, 4–6, Firma aus Vorlage oder `RADJ_OFFER_COMPANY`, sonst Radj), `proposal_explain` (3–5 Saetze). Gleicher `check()`/`verify_citations`-Weg. Unbekannter `mode` ist 400. Classic-UI: Buttons Angebot, Folien, Kurz. Doku `docs/API.md`. Branch `cursor/proposal-output-modes-5dc4`.
 - 18:10 (Cursor) – **Chat immer Deutsch:** FORMAT verlangt immer Deutsch, Labels nur `Fakten:` / `Empfehlung:` / `Weiterführende Fragen:`. Beispiel im Prompt nur `bundle/concept-id`. Parser liest diese Labels und weiter `#`-Überschriften. `docs/API.md` Beispiel im Klartext-Format. `answer` bleibt der volle Text.
 - 18:05 (Cursor) – **Klartext-Abschnitte werden gelesen:** `split_sections` / `followups` erkennen neben `#`-Überschriften die Zeilen `Facts:`/`Fakten:`, `Recommendation:`/`Empfehlung:`, `Follow-up questions:`/`Weiterführende Fragen:` (Gross/Klein, Doppelpunkt optional). `answer` bleibt der volle Text. Test in `test_citations.py` (`sections ok`). Ersetzt die Null-Aussage im Eintrag 18:00.
 - 18:00 (Cursor) – **Chat-Antwortstil** nur `solution/platform/chat.py` FORMAT: ein Satz, dann höchstens 3-4 Zeilen mit "- ", Fakten und Empfehlung als Klartextzeilen, kein Markdown. Zitierformat `` `bundle/concept-id` `` und die konkrete-ID-Regel unverändert; "not documented" / not accessible bleibt (im Repo gibt es kein "nicht vorhanden"). `split_sections` und `followups` parsen weiter `#`-Überschriften, sonst null bzw. []. Tests grün. Branch `cursor/plain-chat-answer-style-c6aa`.

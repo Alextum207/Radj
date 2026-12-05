@@ -87,9 +87,14 @@ assert call("POST", "/api/session/new", {}, TOK["claudia"])[1]["session"] != old
 # ---- chat: validation always; 503 shape when the server has no LLM key
 who = call("GET", "/api/whoami", token=TOK["claudia"])[1]
 assert call("POST", "/api/chat", {"question": "  "}, TOK["claudia"])[0] == 400
+s, b, _ = call("POST", "/api/chat", {"question": "hello", "mode": "not-a-mode"}, TOK["claudia"])
+assert s == 400 and b["error"] == "bad_request", (s, b)
 if not who["chat_enabled"]:
     s, b, _ = call("POST", "/api/chat", {"question": "hello"}, TOK["claudia"])
     assert s == 503 and b["error"] == "llm_not_configured", (s, b)
+    for mode in ("proposal", "proposal_deck", "proposal_explain"):
+        s, b, _ = call("POST", "/api/chat", {"question": "hello", "mode": mode}, TOK["claudia"])
+        assert s == 503 and b["error"] == "llm_not_configured", (mode, s, b)
 
 # ---- CORS: off unless RADJ_CORS_ORIGIN is set (run this test with the server's value), only for /api/*
 origins = [o.strip().rstrip("/") for o in os.environ.get("RADJ_CORS_ORIGIN", "").split(",") if o.strip()]
